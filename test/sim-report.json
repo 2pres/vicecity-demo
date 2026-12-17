@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-17T06:57:11.518Z",
+  "results": [
+    {
+      "name": "building count 300-900",
+      "pass": true,
+      "detail": "408"
+    },
+    {
+      "name": "towers 15-40 floors",
+      "pass": true,
+      "detail": "towers=133"
+    },
+    {
+      "name": "oldtown 3-8 floors & signs",
+      "pass": true,
+      "detail": "old=44 signs=38"
+    },
+    {
+      "name": "terrain: summit plateau ≈80",
+      "pass": true,
+      "detail": "80.000"
+    },
+    {
+      "name": "terrain: city 0",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "terrain: sea < -3",
+      "pass": true,
+      "detail": "-3.20"
+    },
+    {
+      "name": "terrain: bay water",
+      "pass": true,
+      "detail": "-3.20"
+    },
+    {
+      "name": "terrain: bayfront land",
+      "pass": true,
+      "detail": "0.000"
+    },
+    {
+      "name": "terrain: island 1.0",
+      "pass": true,
+      "detail": "1.000"
+    },
+    {
+      "name": "terrain: beach waterline between 560 and 600",
+      "pass": true,
+      "detail": "-0.19 / -1.13"
+    },
+    {
+      "name": "bridge deck: mid 11, ends 0.03/1.0",
+      "pass": true,
+      "detail": "11 0.03 1"
+    },
+    {
+      "name": "surfaceH on bridge = deck",
+      "pass": true,
+      "detail": "11.00"
+    },
+    {
+      "name": "hill road max grade < 9%",
+      "pass": true,
+      "detail": "8.5%"
+    },
+    {
+      "name": "hill road cross-flat < 0.5m",
+      "pass": true,
+      "detail": "0.000"
+    },
+    {
+      "name": "hill road end height = plateau",
+      "pass": true,
+      "detail": "80.00"
+    },
+    {
+      "name": "lane samples inside road corridor",
+      "pass": true,
+      "detail": "3433 samples, 0 outside"
+    },
+    {
+      "name": "connector samples inside junction squares",
+      "pass": true,
+      "detail": "1605 samples, 0 outside"
+    },
+    {
+      "name": "district beach",
+      "pass": true,
+      "detail": "Beach Boulevard 海滨大道"
+    },
+    {
+      "name": "district oldtown",
+      "pass": true,
+      "detail": "Old Town Art Deco 老街"
+    },
+    {
+      "name": "district downtown",
+      "pass": true,
+      "detail": "Downtown 市中心"
+    },
+    {
+      "name": "district bridge",
+      "pass": true,
+      "detail": "Bay Bridge 跨海大桥"
+    },
+    {
+      "name": "district hilltop",
+      "pass": true,
+      "detail": "Hilltop Overlook 山顶观景台"
+    },
+    {
+      "name": "district marina",
+      "pass": true,
+      "detail": "Marina 游艇码头"
+    },
+    {
+      "name": "0-4s throttle → ≥80 km/h",
+      "pass": true,
+      "detail": "138.8 km/h"
+    },
+    {
+      "name": "20s throttle → ≥150 km/h",
+      "pass": true,
+      "detail": "198.0 km/h"
+    },
+    {
+      "name": "top speed ≤ ~210",
+      "pass": true,
+      "detail": "198.0"
+    },
+    {
+      "name": "0-100 km/h ≈ 3s (2.3-3.8)",
+      "pass": true,
+      "detail": "2.58 s"
+    },
+    {
+      "name": "steer 1 for 2s → Δheading ≥ 0.3 rad",
+      "pass": true,
+      "detail": "2.29 rad, speed 140"
+    },
+    {
+      "name": "handbrake+steer slip angle ≥ 0.15",
+      "pass": true,
+      "detail": "0.291 rad, speed 149 km/h"
+    },
+    {
+      "name": "car.slip matches",
+      "pass": true,
+      "detail": "-0.291"
+    },
+    {
+      "name": "collision: not inside building",
+      "pass": true,
+      "detail": "car z=487.35 facade z=485.00 speed=0"
+    },
+    {
+      "name": "collision: speed reduced",
+      "pass": true,
+      "detail": "0.1 km/h"
+    },
+    {
+      "name": "reverse away after collision",
+      "pass": true,
+      "detail": "z=499.00 (facade 485.00)"
+    },
+    {
+      "name": "nearestRoad returns a road point",
+      "pass": true,
+      "detail": "-345.5,500.0 h=1.57"
+    },
+    {
+      "name": "sea = invisible wall (car stays on land)",
+      "pass": true,
+      "detail": "z=566.1 h=-0.30"
+    },
+    {
+      "name": "bridge drivable end to end",
+      "pass": true,
+      "detail": "x=931 maxY=11.0 y=1.00"
+    },
+    {
+      "name": "hill road drivable to the top",
+      "pass": true,
+      "detail": "idx=395/403 maxY=80.0 maxOffRoad=10.6m"
+    },
+    {
+      "name": "traffic: all cars on road after 33s",
+      "pass": true,
+      "detail": "0 off road of 28"
+    },
+    {
+      "name": "traffic: ≥ 90% cars moved ≥2 in 3s",
+      "pass": true,
+      "detail": "28/28"
+    },
+    {
+      "name": "traffic: cars above ground (y ≥ -0.3)",
+      "pass": true,
+      "detail": "0.03"
+    },
+    {
+      "name": "peds: none on the carriageway",
+      "pass": true,
+      "detail": "0 off of 52"
+    },
+    {
+      "name": "peds: ≥ 90% moved ≥2 in 3s",
+      "pass": true,
+      "detail": "52/52"
+    },
+    {
+      "name": "peds: on ground (y ≥ -0.2)",
+      "pass": true,
+      "detail": "-0.08"
+    }
+  ]
+}

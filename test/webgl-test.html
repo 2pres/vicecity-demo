@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>webgl test</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x203040);
+const cam = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 100);
+cam.position.set(0, 1, 4);
+const m = new THREE.Mesh(new THREE.BoxGeometry(1.5,1.5,1.5), new THREE.MeshStandardMaterial({color:0xff6a3d, emissive:0x331100}));
+scene.add(m);
+scene.add(new THREE.DirectionalLight(0xffffff, 3));
+scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+const gl = renderer.getContext();
+const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+const info = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'n/a';
+let frames = 0;
+renderer.setAnimationLoop(()=>{ m.rotation.y += 0.03; renderer.render(scene, cam); frames++;
+  if (frames===3) { window.__test = { ok:true, frames, renderer: info, version: THREE.REVISION }; } });
+window.__test = { ok:false };
+</script>
+</body></html>

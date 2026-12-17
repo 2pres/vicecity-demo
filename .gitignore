@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+test/node_modules/
+
+# npm cache used inside the sandbox
+test/.npm-cache/
+
+# Chrome profiles created by the test bench (thousands of cache files)
+test/.chrome-headless/
+test/.chrome-headful/
+test/.chrome-*/
+
+# scratch artifacts
+test/.module-check.mjs
+test/chrome-*.log
+*.log
