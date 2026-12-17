@@ -18,6 +18,16 @@ function record(id, title, pass, detail) { results.push({ id, title, pass: !!pas
 const S = page => page.evaluate(() => window.__demo.state());
 const N = page => page.evaluate(() => window.__demo.npcs());
 const shoot = async (page, name) => { const p = `shots/${name}.png`; const buf = await page.screenshot({ path: p, type: 'png' }); const st = await analyzePng(page, buf); shots.push({ name, path: p, meanBrightness: st.mean, nonBlackRatio: st.nonBlackRatio }); return st; };
+// region statistics of a PNG (fractions of dark / bright pixels) — used for HUD/cockpit framing checks
+const regionStats = (page, buf, x0, y0, x1, y1) => page.evaluate(async ([b64, x0, y0, x1, y1]) => {
+  const img = new Image(); await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/png;base64,' + b64; });
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const sx = c.width / 1280, sy = c.height / 720;
+  const d = g.getImageData(Math.round(x0 * sx), Math.round(y0 * sy), Math.round((x1 - x0) * sx), Math.round((y1 - y0) * sy)).data;
+  let dark = 0, bright = 0, red = 0, n = d.length / 4, sum = 0;
+  for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; sum += v; if (v < 180) dark++; if (v > 330) bright++; if (d[i] > 90 && d[i] > 1.6 * (d[i + 1] + d[i + 2])) red++; }
+  return { darkRatio: +(dark / n).toFixed(3), brightRatio: +(bright / n).toFixed(3), redRatio: +(red / n).toFixed(3), mean: +(sum / n / 3).toFixed(1) };
+}, [buf.toString('base64'), x0, y0, x1, y1]);
 
 const ctx = await startChrome({ headless: true, port: PORT });
 const T0 = Date.now();
@@ -41,7 +51,9 @@ try {
   // ---------- geometry helpers for NPC corridor checks (mirror of the sim) ----------
   const distToPolyline = (pts, x, z) => { let best = Infinity; for (let i = 1; i < pts.length; i++) { const ax = pts[i - 1][0], az = pts[i - 1][1], bx = pts[i][0], bz = pts[i][1], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1, t = clamp(((x - ax) * dx + (z - az) * dz) / L2, 0, 1); best = Math.min(best, Math.hypot(x - (ax + dx * t), z - (az + dz * t))); } return best; };
   const onRoad = (x, z, tol) => dbg.streets.some(st => st.pts ? distToPolyline(st.pts, x, z) <= st.hw + tol : (() => { const len = Math.hypot(st.b[0] - st.a[0], st.b[1] - st.a[1]), dx = (st.b[0] - st.a[0]) / len, dz = (st.b[1] - st.a[1]) / len, px = x - st.a[0], pz = z - st.a[1], along = px * dx + pz * dz, lat = Math.abs(px * dz - pz * dx); return along >= -1 && along <= len + 1 && lat <= st.hw + tol; })()) || dbg.junctions.some(J => Math.abs(x - J.x) <= J.hw + tol && Math.abs(z - J.z) <= J.hw + tol);
-  const lateralToStreet = (x, z) => { let best = Infinity; for (const st of dbg.streets) { if (st.pts) continue; const len = Math.hypot(st.b[0] - st.a[0], st.b[1] - st.a[1]), dx = (st.b[0] - st.a[0]) / len, dz = (st.b[1] - st.a[1]) / len, px = x - st.a[0], pz = z - st.a[1], along = px * dx + pz * dz; if (along < 0 || along > len) continue; best = Math.min(best, Math.abs(px * dz - pz * dx) - st.hw); } return best; };
+  // lateral clearance to the nearest carriageway edge (negative = on the road). The bridge footway sits inside the deck
+  // footprint by design, so the bridge street is excluded here (its pedestrians are still covered by nearPedPath).
+  const lateralToStreet = (x, z) => { let best = Infinity; for (const st of dbg.streets) { if (st.pts || st.kind === 'bridge') continue; const len = Math.hypot(st.b[0] - st.a[0], st.b[1] - st.a[1]), dx = (st.b[0] - st.a[0]) / len, dz = (st.b[1] - st.a[1]) / len, px = x - st.a[0], pz = z - st.a[1], along = px * dx + pz * dz; if (along < 0 || along > len) continue; best = Math.min(best, Math.abs(px * dz - pz * dx) - st.hw); } return best; };
   const nearPedPath = (x, z) => dbg.pedPaths.some(p => distToPolyline(p.pts, x, z) <= 2.0);
 
   // ---------- 1) acceleration ----------
@@ -172,7 +184,8 @@ try {
   record('autoplay', 'no AudioContext autoplay errors/warnings', autoplayErrs.length === 0, autoplayErrs);
 
   // ---------- 9) HUD ----------
-  await page.evaluate(() => window.__demo.view('chase')); await sleep(500);
+  await page.evaluate(() => window.__demo.view('chase')); await sleep(400);
+  const toastNow = await page.evaluate(() => ({ toast: document.getElementById('toast').textContent, on: document.getElementById('toast').classList.contains('on'), district: window.__demo.state().district }));
   await drive(3, { throttle: 1, steer: 0 });
   const hud = await page.evaluate(() => ({ speedText: parseInt(document.getElementById('speed').textContent, 10), gear: document.getElementById('gear').textContent, toast: document.getElementById('toast').textContent, toastOn: document.getElementById('toast').classList.contains('on'), mode: document.getElementById('chipMode').textContent, cam: document.getElementById('chipCam').textContent }));
   const stHud = await S(page);
@@ -180,7 +193,7 @@ try {
   const mm = await page.evaluate(() => { const c = document.getElementById('minimap'); const g = c.getContext('2d'); const d = g.getImageData(0, 0, c.width, c.height).data; const set = new Set(); let nonBg = 0; for (let i = 0; i < d.length; i += 4) { const k = (d[i] >> 4) + ',' + (d[i + 1] >> 4) + ',' + (d[i + 2] >> 4); set.add(k); if (k !== '1,2,5' && k !== '1,2,4') nonBg++; } return { colors: set.size, nonBgRatio: +(nonBg / (d.length / 4)).toFixed(3) }; });
   record('hud-speed', 'HUD speedometer within ±5 of state.speedKmh', Math.abs(hud.speedText - stHud.speedKmh) <= 5, { hud: hud.speedText, state: stHud.speedKmh, gear: hud.gear });
   record('hud-minimap', 'minimap renders road network (varied colors, roads drawn)', mm.colors > 12 && mm.nonBgRatio > 0.3, mm);
-  record('hud-toast', 'district toast shown on entering a district', hud.toastOn && /Beach|海滨/i.test(hud.toast), { toast: hud.toast, on: hud.toastOn, mode: hud.mode, cam: hud.cam });
+  record('hud-toast', 'district toast shown on entering a district', toastNow.on && /Beach|海滨/i.test(toastNow.toast) && toastNow.toast === toastNow.district, { toast: toastNow.toast, on: toastNow.on, district: toastNow.district, mode: hud.mode, cam: hud.cam });
   await page.evaluate(() => window.__demo.pressKey('h')); await sleep(400);
   const helpOn = await page.evaluate(() => document.getElementById('help').classList.contains('on'));
   await shoot(page, 'help');
@@ -200,9 +213,10 @@ try {
     const expectWalk = v === 'walkbeach';
     record(`view-${v}`, `preset "${v}" renders (mode=${expectWalk ? 'walk' : 'drive'}, non-blank, budget)`, st.mode === (expectWalk ? 'walk' : 'drive') && shot.nonBlackRatio > 0.6 && shot.mean > 12 && st.drawCalls <= 450 && st.triangles <= 1600000, { mode: st.mode, camera: st.camera, district: st.district, drawCalls: st.drawCalls, triangles: st.triangles, fps: st.fps, mean: shot.mean });
     if (v === 'cockpit') {
-      // cockpit framing sanity: lower-center region should contain dark dashboard pixels + bright hood/sky above
-      const framing = await page.evaluate(() => { const c = document.querySelector('#app canvas'); const g = document.createElement('canvas'); g.width = 64; g.height = 36; const ctx = g.getContext('2d'); ctx.drawImage(c, 0, 0, 64, 36); const d = ctx.getImageData(0, 0, 64, 36).data; let dark = 0, n = 0; for (let y = 22; y < 36; y++) for (let x = 8; x < 56; x++) { const i = (y * 64 + x) * 4; n++; if (d[i] + d[i + 1] + d[i + 2] < 150) dark++; } let bright = 0, m = 0; for (let y = 2; y < 14; y++) for (let x = 8; x < 56; x++) { const i = (y * 64 + x) * 4; m++; if (d[i] + d[i + 1] + d[i + 2] > 300) bright++; } return { darkBottomRatio: +(dark / n).toFixed(2), brightTopRatio: +(bright / m).toFixed(2) }; });
-      record('cockpit-framing', 'cockpit view: dark dashboard/wheel in lower area, bright scene above', framing.darkBottomRatio > 0.25 && framing.brightTopRatio > 0.3, framing);
+      // cockpit framing sanity (from the screenshot): dark dashboard/wheel in the lower-centre band, bright scene through the windshield above it
+      const buf = await page.screenshot({ type: 'png' });
+      const dash = await regionStats(page, buf, 420, 350, 860, 470), hood = await regionStats(page, buf, 300, 600, 980, 700), top = await regionStats(page, buf, 100, 220, 1180, 330);
+      record('cockpit-framing', 'cockpit view: dark dashboard/wheel band, red bonnet below it, bright scene through the windshield', dash.darkRatio > 0.5 && top.brightRatio > 0.3 && hood.redRatio > 0.5, { dash, hood, upper: top });
     }
   }
   // fps after warm-up (10s) on a representative driving view
