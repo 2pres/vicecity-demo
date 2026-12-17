@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T08:57:15.299Z",
-  "durationMs": 107292,
+  "generatedAt": "2026-12-17T09:03:03.460Z",
+  "durationMs": 109022,
   "url": "http://127.0.0.1:8765/vicecity/index.html",
   "environment": {
     "cdnReachable": true,
@@ -35,14 +35,14 @@
       "id": "ready",
       "title": "__demo.ready within 30s",
       "pass": true,
-      "detail": "2663 ms (first frame 1609 ms)"
+      "detail": "2853 ms (first frame 1705 ms)"
     },
     {
       "id": "accel",
       "title": "setThrottle(1) 4s → speedKmh ≥ 80 (and ≥150 sustained)",
       "pass": true,
       "detail": {
-        "speedAfter4s": 132.2
+        "speedAfter4s": 130.9
       }
     },
     {
@@ -58,8 +58,8 @@
       "title": "moving + setSteer(1) → |Δheading| ≥ 0.3 rad",
       "pass": true,
       "detail": {
-        "deltaHeadingRad": 1.905,
-        "speedKmh": 117.3
+        "deltaHeadingRad": 1.209,
+        "speedKmh": 1.7
       }
     },
     {
@@ -67,8 +67,8 @@
       "title": "handbrake + steer → velocity/heading slip angle ≥ 0.15 rad",
       "pass": true,
       "detail": {
-        "slipRad": 0.279,
-        "speedKmh": 140.4
+        "slipRad": 0.276,
+        "speedKmh": 140.6
       }
     },
     {
@@ -97,7 +97,7 @@
       "pass": true,
       "detail": {
         "zAfterHit": 487.35,
-        "zAfterReverse": 493.2
+        "zAfterReverse": 491.74
       }
     },
     {
@@ -106,7 +106,7 @@
       "pass": true,
       "detail": {
         "pos": {
-          "x": -345.14,
+          "x": -345.6,
           "y": 0.03,
           "z": 500
         },
@@ -129,7 +129,7 @@
       "pass": true,
       "detail": {
         "modeAfterE": "walk",
-        "moved": 3
+        "moved": 3.08
       }
     },
     {
@@ -192,7 +192,7 @@
       "pass": true,
       "detail": {
         "rpmIdle": 900,
-        "rpmAtSpeed": 5717
+        "rpmAtSpeed": 5727
       }
     },
     {
@@ -206,8 +206,8 @@
       "title": "HUD speedometer within ±5 of state.speedKmh",
       "pass": true,
       "detail": {
-        "hud": 115,
-        "state": 114.8,
+        "hud": 112,
+        "state": 111.9,
         "gear": "D"
       }
     },
@@ -216,7 +216,7 @@
       "title": "minimap renders road network (varied colors, roads drawn)",
       "pass": true,
       "detail": {
-        "colors": 136,
+        "colors": 137,
         "nonBgRatio": 0.804
       }
     },
@@ -251,8 +251,8 @@
         "district": "Beach Boulevard 海滨大道",
         "drawCalls": 131,
         "triangles": 151665,
-        "fps": 17,
-        "mean": 117.34
+        "fps": 16,
+        "mean": 93.79
       }
     },
     {
@@ -265,8 +265,8 @@
         "district": "Old Town Art Deco 老街",
         "drawCalls": 139,
         "triangles": 160147,
-        "fps": 15,
-        "mean": 111.11
+        "fps": 13,
+        "mean": 63.1
       }
     },
     {
@@ -279,8 +279,8 @@
         "district": "Downtown 市中心",
         "drawCalls": 131,
         "triangles": 151665,
-        "fps": 16,
-        "mean": 121.55
+        "fps": 14,
+        "mean": 56.73
       }
     },
     {
@@ -293,8 +293,8 @@
         "district": "Bay Bridge 跨海大桥",
         "drawCalls": 122,
         "triangles": 127013,
-        "fps": 19,
-        "mean": 96.4
+        "fps": 18,
+        "mean": 96.16
       }
     },
     {
@@ -307,8 +307,8 @@
         "district": "Hilltop Overlook 山顶观景台",
         "drawCalls": 151,
         "triangles": 177567,
-        "fps": 17,
-        "mean": 113.71
+        "fps": 14,
+        "mean": 112.76
       }
     },
     {
@@ -321,8 +321,8 @@
         "district": "Marina 游艇码头",
         "drawCalls": 141,
         "triangles": 154655,
-        "fps": 21,
-        "mean": 141.58
+        "fps": 18,
+        "mean": 141.47
       }
     },
     {
@@ -335,8 +335,8 @@
         "district": "Beach Boulevard 海滨大道",
         "drawCalls": 97,
         "triangles": 151001,
-        "fps": 16,
-        "mean": 73.32
+        "fps": 14,
+        "mean": 56
       }
     },
     {
@@ -357,10 +357,10 @@
           "mean": 46.9
         },
         "upper": {
-          "darkRatio": 0.216,
-          "brightRatio": 0.739,
+          "darkRatio": 0.515,
+          "brightRatio": 0.417,
           "redRatio": 0.008,
-          "mean": 125.2
+          "mean": 79.2
         }
       }
     },
@@ -374,8 +374,8 @@
         "district": "Beach Boulevard 海滨大道",
         "drawCalls": 131,
         "triangles": 151665,
-        "fps": 16,
-        "mean": 115.48
+        "fps": 15,
+        "mean": 92.71
       }
     },
     {
@@ -388,8 +388,8 @@
         "district": "Beach Boulevard 海滨大道",
         "drawCalls": 65,
         "triangles": 159201,
-        "fps": 20,
-        "mean": 144.03
+        "fps": 18,
+        "mean": 136.05
       }
     },
     {
@@ -397,13 +397,13 @@
       "title": "fps ≥ 15 after 10s warm-up (1280×720, SwiftShader)",
       "pass": true,
       "detail": {
-        "avg": 17,
+        "avg": 15,
         "samples": [
-          18,
-          17,
-          17,
-          17,
-          16
+          15,
+          15,
+          15,
+          15,
+          15
         ],
         "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
       }
@@ -433,91 +433,91 @@
     {
       "name": "drift",
       "path": "shots/drift.png",
-      "meanBrightness": 118.08,
+      "meanBrightness": 117.91,
       "nonBlackRatio": 0.998
     },
     {
       "name": "collision",
       "path": "shots/collision.png",
-      "meanBrightness": 143.63,
+      "meanBrightness": 115.07,
       "nonBlackRatio": 0.994
     },
     {
       "name": "cockpit",
       "path": "shots/cockpit.png",
-      "meanBrightness": 73.39,
-      "nonBlackRatio": 0.961
+      "meanBrightness": 56,
+      "nonBlackRatio": 0.934
     },
     {
       "name": "chase",
       "path": "shots/chase.png",
-      "meanBrightness": 115.6,
-      "nonBlackRatio": 0.994
+      "meanBrightness": 92.75,
+      "nonBlackRatio": 0.975
     },
     {
       "name": "walk",
       "path": "shots/walk.png",
-      "meanBrightness": 116.98,
-      "nonBlackRatio": 1
+      "meanBrightness": 88.81,
+      "nonBlackRatio": 0.972
     },
     {
       "name": "help",
       "path": "shots/help.png",
-      "meanBrightness": 43.21,
+      "meanBrightness": 40.39,
       "nonBlackRatio": 1
     },
     {
       "name": "beach",
       "path": "shots/beach.png",
-      "meanBrightness": 117.34,
-      "nonBlackRatio": 0.993
+      "meanBrightness": 93.79,
+      "nonBlackRatio": 0.974
     },
     {
       "name": "oldtown",
       "path": "shots/oldtown.png",
-      "meanBrightness": 111.11,
-      "nonBlackRatio": 0.99
+      "meanBrightness": 63.1,
+      "nonBlackRatio": 0.942
     },
     {
       "name": "downtown",
       "path": "shots/downtown.png",
-      "meanBrightness": 121.55,
-      "nonBlackRatio": 0.994
+      "meanBrightness": 56.73,
+      "nonBlackRatio": 0.883
     },
     {
       "name": "bridge",
       "path": "shots/bridge.png",
-      "meanBrightness": 96.4,
-      "nonBlackRatio": 0.954
+      "meanBrightness": 96.16,
+      "nonBlackRatio": 0.959
     },
     {
       "name": "hilltop",
       "path": "shots/hilltop.png",
-      "meanBrightness": 113.71,
+      "meanBrightness": 112.76,
       "nonBlackRatio": 0.944
     },
     {
       "name": "marina",
       "path": "shots/marina.png",
-      "meanBrightness": 141.58,
+      "meanBrightness": 141.47,
       "nonBlackRatio": 0.987
     },
     {
       "name": "cockpit",
       "path": "shots/cockpit.png",
-      "meanBrightness": 73.32,
-      "nonBlackRatio": 0.961
+      "meanBrightness": 56,
+      "nonBlackRatio": 0.934
     },
     {
       "name": "chase",
       "path": "shots/chase.png",
-      "meanBrightness": 115.48,
-      "nonBlackRatio": 0.994
+      "meanBrightness": 92.71,
+      "nonBlackRatio": 0.975
     },
     {
       "name": "walkbeach",
       "path": "shots/walkbeach.png",
-      "meanBrightness": 144.03,
+      "meanBrightness": 136.05,
       "nonBlackRatio": 1
     }
   ]

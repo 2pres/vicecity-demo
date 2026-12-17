@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17T06:57:11.518Z",
+  "date": "2026-12-17T09:03:05.811Z",
   "results": [
     {
       "name": "building count 300-900",
@@ -17,9 +17,9 @@
       "detail": "old=44 signs=38"
     },
     {
-      "name": "terrain: summit plateau ≈80",
+      "name": "terrain: summit plateau �?0",
       "pass": true,
-      "detail": "80.000"
+      "detail": "104.000"
     },
     {
       "name": "terrain: city 0",
@@ -64,17 +64,17 @@
     {
       "name": "hill road max grade < 9%",
       "pass": true,
-      "detail": "8.5%"
+      "detail": "7.7%"
     },
     {
       "name": "hill road cross-flat < 0.5m",
       "pass": true,
-      "detail": "0.000"
+      "detail": "0.008"
     },
     {
       "name": "hill road end height = plateau",
       "pass": true,
-      "detail": "80.00"
+      "detail": "104.00"
     },
     {
       "name": "lane samples inside road corridor",
@@ -117,32 +117,32 @@
       "detail": "Marina 游艇码头"
     },
     {
-      "name": "0-4s throttle → ≥80 km/h",
+      "name": "0-4s throttle �?�?0 km/h",
       "pass": true,
       "detail": "138.8 km/h"
     },
     {
-      "name": "20s throttle → ≥150 km/h",
+      "name": "20s throttle �?�?50 km/h",
       "pass": true,
       "detail": "198.0 km/h"
     },
     {
-      "name": "top speed ≤ ~210",
+      "name": "top speed �?~210",
       "pass": true,
       "detail": "198.0"
     },
     {
-      "name": "0-100 km/h ≈ 3s (2.3-3.8)",
+      "name": "0-100 km/h �?3s (2.3-3.8)",
       "pass": true,
       "detail": "2.58 s"
     },
     {
-      "name": "steer 1 for 2s → Δheading ≥ 0.3 rad",
+      "name": "steer 1 for 2s �?Δheading �?0.3 rad",
       "pass": true,
       "detail": "2.29 rad, speed 140"
     },
     {
-      "name": "handbrake+steer slip angle ≥ 0.15",
+      "name": "handbrake+steer slip angle �?0.15",
       "pass": true,
       "detail": "0.291 rad, speed 149 km/h"
     },
@@ -184,7 +184,7 @@
     {
       "name": "hill road drivable to the top",
       "pass": true,
-      "detail": "idx=395/403 maxY=80.0 maxOffRoad=10.6m"
+      "detail": "idx=395/403 maxY=104.0 maxOffRoad=10.6m"
     },
     {
       "name": "traffic: all cars on road after 33s",
@@ -192,12 +192,12 @@
       "detail": "0 off road of 28"
     },
     {
-      "name": "traffic: ≥ 90% cars moved ≥2 in 3s",
+      "name": "traffic: �?90% cars moved �? in 3s",
       "pass": true,
       "detail": "28/28"
     },
     {
-      "name": "traffic: cars above ground (y ≥ -0.3)",
+      "name": "traffic: cars above ground (y �?-0.3)",
       "pass": true,
       "detail": "0.03"
     },
@@ -207,12 +207,12 @@
       "detail": "0 off of 52"
     },
     {
-      "name": "peds: ≥ 90% moved ≥2 in 3s",
+      "name": "peds: �?90% moved �? in 3s",
       "pass": true,
       "detail": "52/52"
     },
     {
-      "name": "peds: on ground (y ≥ -0.2)",
+      "name": "peds: on ground (y �?-0.2)",
       "pass": true,
       "detail": "-0.08"
     }

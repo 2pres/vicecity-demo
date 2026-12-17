@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-17T09:00:13.157Z",
+  "externalChrome": true,
+  "url": "http://127.0.0.1:8765/vicecity/index.html",
+  "errors": [],
+  "consoleErrors": [],
+  "views": {
+    "beach": {
+      "path": "shots/headful.png",
+      "state": {
+        "mode": "drive",
+        "camera": "chase",
+        "speedKmh": 0,
+        "pos": {
+          "x": -120,
+          "y": 0.03,
+          "z": 505.5
+        },
+        "heading": 1.571,
+        "vel": {
+          "x": 0,
+          "z": 0
+        },
+        "rpm": 900,
+        "radio": true,
+        "muted": false,
+        "fps": 62,
+        "district": "Beach Boulevard 海滨大道",
+        "drawCalls": 156,
+        "triangles": 492392,
+        "softRenderer": false,
+        "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "meanBrightness": 89.64,
+      "nonBlackRatio": 0.961
+    },
+    "cockpit": {
+      "path": "shots/headful-cockpit.png",
+      "state": {
+        "mode": "drive",
+        "camera": "cockpit",
+        "speedKmh": 0,
+        "pos": {
+          "x": -40,
+          "y": 0.03,
+          "z": 505.5
+        },
+        "heading": 1.571,
+        "vel": {
+          "x": 0,
+          "z": 0
+        },
+        "rpm": 900,
+        "radio": true,
+        "muted": false,
+        "fps": 66,
+        "district": "Beach Boulevard 海滨大道",
+        "drawCalls": 122,
+        "triangles": 491728,
+        "softRenderer": false,
+        "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "meanBrightness": 70.29,
+      "nonBlackRatio": 0.953
+    }
+  },
+  "readyMs": 4082,
+  "ready": true,
+  "pass": true
+}

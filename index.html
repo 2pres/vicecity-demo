@@ -1067,8 +1067,8 @@ function paintGeo(g, color) {
     }
   }
   // facades: two draws (glass / pastel) with per-building colour baked into vertex colours
-  const glassMat = new THREE.MeshLambertMaterial({ map: TEX.glass.map, emissive: new THREE.Color(0xffc48a), emissiveIntensity: 0.85, vertexColors: true, emissiveMap: Q.buildingEmissive ? TEX.glass.emissive : null });
-  const pastelMat = new THREE.MeshLambertMaterial({ map: TEX.pastel.map, emissive: new THREE.Color(0xffc48a), emissiveIntensity: 0.7, vertexColors: true, emissiveMap: Q.buildingEmissive ? TEX.pastel.emissive : null });
+  const glassMat = new THREE.MeshLambertMaterial({ map: TEX.glass.map, emissive: new THREE.Color(Q.buildingEmissive ? 0xffc48a : 0x000000), emissiveIntensity: 0.85, vertexColors: true, emissiveMap: Q.buildingEmissive ? TEX.glass.emissive : null });
+  const pastelMat = new THREE.MeshLambertMaterial({ map: TEX.pastel.map, emissive: new THREE.Color(Q.buildingEmissive ? 0xffc48a : 0x000000), emissiveIntensity: 0.7, vertexColors: true, emissiveMap: Q.buildingEmissive ? TEX.pastel.emissive : null });
   for (const [list, mat] of [[glassList, glassMat], [pastelList, pastelMat]]) {
     const m = new THREE.Mesh(mergeGeometries(list), mat); m.castShadow = true; m.receiveShadow = true; scene.add(m);
   }
