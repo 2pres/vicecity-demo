@@ -1591,8 +1591,9 @@ function drawCluster(kmh, rpmN, gear) {
 //  Skid marks — one pre-allocated dynamic BufferGeometry shared by both quality tiers.
 //  A ring of MAX quads; each rear-wheel contact patch appends a quad when it has slid STEP metres from its
 //  previous point. Per-vertex "birth" time drives an exponential-free fade in the vertex shader, so the hot
-//  loop only writes the newly appended quads (bufferSubData of 80 bytes each), never allocates, and the whole
-//  system is a single draw call. polygonOffset + a 2 cm lift keep the bands glued to the asphalt.
+//  loop only uploads the quads appended since the previous frame (one merged bufferSubData per attribute per
+//  frame), never allocates, and the whole system is a single draw call. polygonOffset + a 2 cm lift keep the
+//  bands glued to the asphalt.
 // =====================================================================================
 const SKID = { MAX: 1024, LIFE: 12, HOLD: 3, W: 0.3, STEP: 0.45, MIN_HB: 4, MIN_SLIP: 8, SLIP: 0.22 };
 const skid = (function buildSkid() {
@@ -1601,7 +1602,9 @@ const skid = (function buildSkid() {
   birth.fill(-1e4);
   for (let i = 0; i < N; i++) {
     const v = i * 4, o = i * 6;
-    idx[o] = v; idx[o + 1] = v + 2; idx[o + 2] = v + 1; idx[o + 3] = v; idx[o + 4] = v + 3; idx[o + 5] = v + 2;
+    // (a,b,c) + (a,c,d) are counter-clockwise seen from above, i.e. the quads face +y. The reverse order faced down
+    // and the default FrontSide culling removed every band before it reached the screen (both quality tiers).
+    idx[o] = v; idx[o + 1] = v + 1; idx[o + 2] = v + 2; idx[o + 3] = v; idx[o + 4] = v + 2; idx[o + 5] = v + 3;
     side[v] = -1; side[v + 1] = -1; side[v + 2] = 1; side[v + 3] = 1;
   }
   const geo = new THREE.BufferGeometry();
@@ -1626,7 +1629,7 @@ const skid = (function buildSkid() {
     fragmentShader: `uniform vec3 uColor; varying float vA; void main(){ if (vA < 0.004) discard; gl_FragColor = vec4(uColor, vA * 0.9); }`
   });
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 1; scene.add(mesh);
-  const ATTR = [aPos, aBirth, aStr], RANGES = [{ start: 0, count: 0 }, { start: 0, count: 0 }, { start: 0, count: 0 }];
+  const ATTR = [aPos, aBirth, aStr], LEN = [N * 12, N * 4, N * 4], RANGES = [{ start: 0, count: 0 }, { start: 0, count: 0 }, { start: 0, count: 0 }];
   const S = { count: 0, mesh, mat, head: 0, oldest: 0, used: 0, active: [false, false], lx: [0, 0], ly: [0, 0], lz: [0, 0], maxSeg: 0 };
   function push(w, x, y, z, t, s) {
     const i = S.head, v = i * 12, b = i * 4;
@@ -1638,12 +1641,18 @@ const skid = (function buildSkid() {
     pos[v + 9] = ax - nx; pos[v + 10] = ay; pos[v + 11] = az - nz;    // d: start, right edge
     birth[b] = birth[b + 1] = birth[b + 2] = birth[b + 3] = t;
     str[b] = str[b + 1] = str[b + 2] = str[b + 3] = s;
-    // partial uploads: only the appended quad (three r160 WebGLAttributes honours attribute.updateRanges; the range
-    // objects are pre-allocated so the hot loop never allocates)
+    // Incremental upload. three r160 uploads every entry of attribute.updateRanges at render time and then clears the
+    // list, but the physics loop can append several quads (two wheels × several 1/60 s sub-steps) before that render,
+    // so the per-push ranges must be MERGED into one range instead of replacing each other. Replacing them left every
+    // quad but the last one of each frame at birth = -1e4 on the GPU (vA = 0 → discarded): the marks were invisible
+    // on the software tier, which runs 3–7 sub-steps per frame. Consecutive quads are adjacent in the ring, so the
+    // pre-allocated range object is simply grown; a ring wrap degrades to one full upload of that attribute (≤ 48 KB).
     for (let k = 0; k < 3; k++) {
-      const attr = ATTR[k], r = RANGES[k];
-      r.start = k === 0 ? v : b; r.count = k === 0 ? 12 : 4;
-      attr.updateRanges.length = 0; attr.updateRanges.push(r); attr.needsUpdate = true;
+      const attr = ATTR[k], r = RANGES[k], s0 = k === 0 ? v : b, n0 = k === 0 ? 12 : 4;
+      if (attr.updateRanges.length === 0) { r.start = s0; r.count = n0; attr.updateRanges.push(r); }   // first write since the last upload
+      else if (s0 === r.start + r.count) r.count += n0;                                               // adjacent quad: extend
+      else if (s0 < r.start || s0 + n0 > r.start + r.count) { r.start = 0; r.count = LEN[k]; }        // wrapped: upload everything
+      attr.needsUpdate = true;
     }
     S.lx[w] = x; S.ly[w] = y; S.lz[w] = z;
     if (S.used < N) S.used++; else S.oldest = (S.oldest + 1) % N;
@@ -1671,7 +1680,7 @@ const skid = (function buildSkid() {
     S.count = S.used;
   };
   S.breakTrack = () => { S.active[0] = S.active[1] = false; };
-  S.clear = () => { S.head = S.oldest = S.used = S.count = 0; birth.fill(-1e4); aBirth.needsUpdate = true; S.breakTrack(); };
+  S.clear = () => { S.head = S.oldest = S.used = S.count = 0; birth.fill(-1e4); for (const a of ATTR) a.updateRanges.length = 0; aBirth.needsUpdate = true; S.breakTrack(); };
   return S;
 })();
 
