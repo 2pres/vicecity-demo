@@ -662,8 +662,9 @@ const SOFT = /swiftshader|llvmpipe|software|basic render/i.test(rendererName);
 // Quality tiers: real GPUs get HDR (half-float) post with MSAA + dense terrain; software renderers (SwiftShader) get a
 // cheaper LDR post chain and coarser static meshes so the demo stays interactive. Scene content is identical.
 const Q = SOFT
-  ? { rtType: THREE.UnsignedByteType, samples: 0, pixelRatio: 0.42, litePost: true, env: false, fillLight: false, buildingEmissive: false, shadowType: THREE.BasicShadowMap, bloomStrength: 0.7, glowTaps: 6,
-      hillStep: 12, flatStep: 40, waterSegs: 32, skySegs: [24, 12], fronds: 5, frondSegs: 3, trunkSegs: [5, 4], lampSegs: 4, pedHead: [5, 3], npcWheelSegs: 8, shadowRes: 768, castSmall: false, staticMerge: true, terrainNoise: false, hudEvery: 2 }
+  ? { rtType: THREE.UnsignedByteType, samples: 0, pixelRatio: 0.35, litePost: true, env: false, fillLight: false, buildingEmissive: false, shadowType: THREE.BasicShadowMap, bloomStrength: 0.7, glowTaps: 4,
+      hillStep: 12, flatStep: 40, waterSegs: 32, skySegs: [24, 12], fronds: 5, frondSegs: 2, trunkSegs: [5, 2], lampSegs: 4, pedHead: [5, 3], npcWheelSegs: 8, shadowRes: 640, castSmall: false, staticMerge: true, terrainNoise: false, hudEvery: 3,
+      bakedSky: true, npcMerge: true, yachtBob: false, carMerge: true, staticBatch: true }
   : { rtType: THREE.HalfFloatType, samples: 4, pixelRatio: 1, litePost: false, env: true, fillLight: true, shadowType: THREE.PCFSoftShadowMap, bloomStrength: 0.55,
       hillStep: 4, flatStep: 8, waterSegs: 100, skySegs: [40, 20], fronds: 9, frondSegs: 5, trunkSegs: [6, 6], lampSegs: 6, pedHead: [8, 6], npcWheelSegs: 10, shadowRes: 2048, castSmall: true, staticMerge: false, glowTaps: 9, terrainNoise: true, hudEvery: 1 };
 // Instanced rendering is very slow in SwiftShader (each instance is processed like a draw call), so static
@@ -683,7 +684,8 @@ function makeInstances(geo, mat, matrices, cast, receive) {
   return obj;
 }
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+// (the soft tier renders the scene into a non-MSAA target anyway, so the default framebuffer's MSAA would only cost a resolve)
+const renderer = new THREE.WebGLRenderer({ antialias: !SOFT, powerPreference: 'high-performance' });
 // Software renderers (SwiftShader) run the whole pipeline at half resolution and let the browser upscale the canvas.
 const PR = SOFT ? Q.pixelRatio : Math.min(window.devicePixelRatio, 1.75);
 renderer.setPixelRatio(PR);
@@ -693,6 +695,8 @@ renderer.toneMappingExposure = 1.08;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = Q.shadowType;
+renderer.shadowMap.autoUpdate = !SOFT;                   // soft tier refreshes the map explicitly (see main loop)
+renderer.shadowMap.needsUpdate = true;
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -715,8 +719,31 @@ const fill = new THREE.DirectionalLight(0x7a7acd, 0.28);      // cool fill from 
 fill.position.set(300, 200, -500);
 if (Q.fillLight) scene.add(fill);
 
-// ---- sky dome (gradient + sun disk + glow)
-const skyMat = new THREE.ShaderMaterial({
+// ---- sky dome (gradient + sun disk + glow). Real GPUs evaluate the analytic gradient per pixel; software renderers
+// sample the identical gradient baked once into an sRGB equirectangular canvas (one texture fetch per pixel instead
+// of ~40 ALU ops with four pow()).
+function bakeSky() {
+  const W = 512, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), img = g.createImageData(W, H), d = img.data;
+  const lin = (r, gg, b) => [Math.pow(r, 2.2), Math.pow(gg, 2.2), Math.pow(b, 2.2)];
+  const zen = lin(0.20, 0.12, 0.38), mid = lin(0.90, 0.42, 0.60), hor = lin(1.00, 0.62, 0.34), low = lin(0.55, 0.30, 0.42), g1 = lin(1.0, 0.55, 0.30), g2 = lin(1.0, 0.72, 0.45);
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const enc = v => { v = clamp(v, 0, 1); return Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)); };
+  for (let j = 0; j < H; j++) {
+    const theta = (1 - (j + 0.5) / H) * Math.PI, st = Math.sin(theta), dy = Math.cos(theta);
+    for (let i = 0; i < W; i++) {
+      const phi = ((i + 0.5) / W) * Math.PI * 2, dx = -Math.cos(phi) * st, dz = Math.sin(phi) * st;     // SphereGeometry mapping
+      let col = mix(hor, mid, sstep(-0.02, 0.16, dy)); col = mix(col, zen, sstep(0.10, 0.55, dy)); col = mix(col, low, sstep(0.0, -0.25, dy));
+      const sd = Math.max(dx * SUN_DIR.x + dy * SUN_DIR.y + dz * SUN_DIR.z, 0), sd2 = sd * sd;
+      const glow = sd2 * sd2 * sd2 * 0.28, disk = Math.pow(sd, 90) * 0.45, core = sstep(0.99935, 0.99965, sd);
+      const o = (j * W + i) * 4;
+      d[o] = enc(col[0] + g1[0] * glow + g2[0] * disk + 1.7 * core); d[o + 1] = enc(col[1] + g1[1] * glow + g2[1] * disk + 1.25 * core); d[o + 2] = enc(col[2] + g1[2] * glow + g2[2] * disk + 0.85 * core); d[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const skyMat = Q.bakedSky ? new THREE.MeshBasicMaterial({ map: bakeSky(), side: THREE.BackSide, depthWrite: false, fog: false }) : new THREE.ShaderMaterial({
   uniforms: { sunDir: { value: SUN_DIR.clone() } },
   side: THREE.BackSide, depthWrite: false, fog: false,
   vertexShader: `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
@@ -781,13 +808,14 @@ const waterMat = new THREE.ShaderMaterial({
     void main(){
       vec3 n = normalize(vN);
       vec3 v = normalize(cameraPosition - vWorld);
-      float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+      float f0 = 1.0 - max(dot(n, v), 0.0);
+      float fres = f0 * f0 * f0;
       vec3 col = mix(deep, shallow, clamp(fres * 0.7 + 0.15, 0.0, 1.0));
       col = mix(col, skyCol, fres * 0.42);
       vec3 r = reflect(-v, n);
-      float s = max(dot(r, sunDir), 0.0);
-      col += vec3(1.0, 0.62, 0.30) * pow(s, 160.0) * 0.85;
-      col += vec3(1.0, 0.50, 0.30) * pow(s, 12.0) * 0.12;
+      float s = max(dot(r, sunDir), 0.0), s2 = s * s, s4 = s2 * s2, s8 = s4 * s4, s16 = s8 * s8, s32 = s16 * s16, s64 = s32 * s32;
+      col += vec3(1.0, 0.62, 0.30) * (s64 * s64 * s32) * 0.85;     // s^160 (same value as pow(), no transcendental)
+      col += vec3(1.0, 0.50, 0.30) * (s8 * s4) * 0.12;               // s^12
       gl_FragColor = vec4(col, 1.0);
       #include <fog_fragment>
     }`
@@ -1307,6 +1335,7 @@ const yachts = [];
   shape.moveTo(-1.4, -4.2); shape.lineTo(1.4, -4.2); shape.lineTo(1.55, 1.4); shape.quadraticCurveTo(1.45, 3.8, 0, 4.9); shape.quadraticCurveTo(-1.45, 3.8, -1.55, 1.4); shape.lineTo(-1.4, -4.2);
   const hullGeo = new THREE.ExtrudeGeometry(shape, { depth: 1.3, bevelEnabled: false }); hullGeo.rotateX(Math.PI / 2); hullGeo.translate(0, 1.3, 0);
   const yachtMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const yachtGeos = [];
   slots.slice(0, 12).forEach(([x, z, ry], i) => {
     const col = hullColors[i], c = new THREE.Color(col);
     const geos = [], colors = [];
@@ -1318,12 +1347,19 @@ const yachts = [];
     if (i % 3 === 0) { paint(new THREE.BoxGeometry(1.8, 0.9, 1.8).translate(0, 2.9, -0.9), new THREE.Color(0xf4f4f0)); paint(new THREE.BoxGeometry(2.0, 0.08, 2.0).translate(0, 3.6, -0.9), new THREE.Color(0xe8e8e4)); }
     paint(new THREE.CylinderGeometry(0.05, 0.07, 2.4, 5).translate(0.3, 3.3, -1.7), new THREE.Color(0xdedede));
     paint(new THREE.BoxGeometry(1.2, 0.06, 0.9).translate(0, 3.9, -1.2), new THREE.Color(0xf0f0f0));
-    const mesh = new THREE.Mesh(mergeGeometries(geos), yachtMat);
-    mesh.castShadow = Q.castSmall; mesh.position.set(x, WORLD.waterY - 0.25, z); mesh.rotation.y = ry + (i % 2 ? Math.PI : 0);
-    mesh.scale.setScalar(1.25); mesh.userData.phase = i * 0.7;
-    scene.add(mesh); yachts.push(mesh);
+    const geo = mergeGeometries(geos);
+    if (Q.yachtBob) {                    // real GPUs: 12 meshes bobbing individually
+      const mesh = new THREE.Mesh(geo, yachtMat);
+      mesh.castShadow = Q.castSmall; mesh.position.set(x, WORLD.waterY - 0.25, z); mesh.rotation.y = ry + (i % 2 ? Math.PI : 0);
+      mesh.scale.setScalar(1.25); mesh.userData.phase = i * 0.7;
+      scene.add(mesh); yachts.push(mesh);
+    } else {                             // software tier: all hulls baked into one static mesh (one draw call)
+      geo.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, WORLD.waterY - 0.25, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry + (i % 2 ? Math.PI : 0)), new THREE.Vector3(1.25, 1.25, 1.25)));
+      yachtGeos.push(geo);
+    }
     colliders.push({ x0: x - 1.7, x1: x + 1.7, z0: z - 5, z1: z + 5 });
   });
+  if (yachtGeos.length) scene.add(new THREE.Mesh(mergeGeometries(yachtGeos), yachtMat));
   // pier railings (low posts + rope rail) on the main pier
   const posts = [];
   for (let z = 560; z <= 730; z += 6) for (const side of [1, -1]) posts.push(new THREE.BoxGeometry(0.12, 1.0, 0.12).translate(-650 + 2.8 * side, 1.1, z));
@@ -1371,6 +1407,49 @@ const yachts = [];
   const bp = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.6, 0.25), M.metal); bp.position.set(O.x - 6, O.y + 1.3, O.z - O.r + 3); scene.add(bp);
 })();
 // =====================================================================================
+//  Static draw-call batching (software tier only)
+// =====================================================================================
+(function batchStatic() {
+  if (!Q.staticBatch) return;
+  // A draw call costs ~0.3 ms in SwiftShader and a shader-program switch about as much again, so every static opaque
+  // mesh whose material is "map + colour" is re-baked into vertex colours and merged into one mesh per program
+  // (material type, map, side, shadow flags). The ~45 static draws of the city collapse into ~15; emissive (basic)
+  // materials keep their HDR colours as float vertex colours. Sky, water, instanced props and anything transparent or
+  // emissive-mapped are left untouched.
+  const groups = new Map();
+  scene.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh || o === sky || o === water) return;
+    const m = o.material;
+    if (!m || m.isShaderMaterial || m.transparent || m.emissiveMap || (m.emissive && m.emissive.getHex() !== 0) || !(m.isMeshLambertMaterial || m.isMeshBasicMaterial)) return;
+    const key = [m.type, m.map ? m.map.uuid : '-', m.side, o.castShadow ? 1 : 0, o.receiveShadow ? 1 : 0].join('|');
+    if (!groups.has(key)) groups.set(key, { mat: m, cast: o.castShadow, recv: o.receiveShadow, items: [] });
+    groups.get(key).items.push(o);
+  });
+  for (const g of groups.values()) {
+    if (g.items.length < 2) continue;
+    const geos = [];
+    for (const o of g.items) {
+      let geo = o.geometry.clone();
+      if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2));
+      if (!geo.attributes.normal) geo.computeVertexNormals();
+      if (geo.index) geo = geo.toNonIndexed();
+      const n = geo.attributes.position.count, col = geo.attributes.color, out = col ? col.array : new Float32Array(n * 3), c = o.material.color;
+      for (let i = 0; i < n; i++) { out[i * 3] *= c.r; out[i * 3 + 1] *= c.g; out[i * 3 + 2] *= c.b; }   // existing colours × material colour (or 0 → fill)
+      if (!col) for (let i = 0; i < n; i++) { out[i * 3] = c.r; out[i * 3 + 1] = c.g; out[i * 3 + 2] = c.b; }
+      geo.setAttribute('color', new THREE.BufferAttribute(out, 3));
+      o.updateWorldMatrix(true, false); geo.applyMatrix4(o.matrixWorld);
+      geos.push(geo);
+    }
+    const merged = mergeGeometries(geos);
+    if (!merged) continue;                                   // attribute mismatch → keep the originals
+    const mat = g.mat.clone(); mat.vertexColors = true; mat.color.set(0xffffff);
+    const mesh = new THREE.Mesh(merged, mat); mesh.castShadow = g.cast; mesh.receiveShadow = g.recv;
+    for (const o of g.items) o.parent.remove(o);
+    scene.add(mesh);
+  }
+})();
+
+// =====================================================================================
 //  Player sports car (procedural low-poly) + cockpit interior
 // =====================================================================================
 const CARMAT = {
@@ -1379,6 +1458,7 @@ const CARMAT = {
   cabin: new THREE.MeshLambertMaterial({ color: 0x1c1c22 }),
   dark: new THREE.MeshLambertMaterial({ color: 0x4a4a56, emissive: 0x0c0c10 }),
   interior: new THREE.MeshLambertMaterial({ color: 0x565662, emissive: 0x0c0c10 }),
+  wood: new THREE.MeshLambertMaterial({ color: 0x5a3a2a }),
   seat: new THREE.MeshLambertMaterial({ color: 0x5a2229 }),
   chrome: new THREE.MeshStandardMaterial({ color: 0xd8d8dc, metalness: 0.9, roughness: 0.2, envMapIntensity: 1.0 }),
   tire: new THREE.MeshLambertMaterial({ color: 0x111114 }),
@@ -1400,11 +1480,14 @@ const steerWheel = new THREE.Group();
 const wheelSpin = [], wheelPivot = [];
 let clusterCtx, clusterTex;
 (function buildPlayerCar() {
-  const lower = profileSolid([[-2.25, 0.34], [2.25, 0.34], [2.3, 0.56], [2.12, 0.74], [0.98, 0.86], [-1.25, 0.98], [-2.1, 0.92], [-2.3, 0.62]], 1.86);
-  const body = new THREE.Mesh(lower, CARMAT.paint); body.castShadow = true; carGroup.add(body);
-  const cabin = new THREE.Mesh(profileSolid([[0.95, 0.86], [0.33, 1.29], [-0.7, 1.27], [-1.22, 0.98]], 1.8), CARMAT.cabin); cabin.castShadow = true; carGroup.add(cabin);
-  carGroup.add(new THREE.Mesh(profileSolid([[0.98, 0.86], [0.32, 1.34], [-0.72, 1.32], [-1.25, 0.98]], 1.9), CARMAT.glass));
-  const add = (w, h, d, x, y, z, mat, rx = 0, ry = 0, rz = 0, parent = carGroup) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); parent.add(m); return m; };
+  // Every static part is baked into one mesh per material (a draw call costs ~0.3 ms in SwiftShader, the car used
+  // to be ~53 of them); the wheels keep their spin/steer groups, the two rear wheels share one axle mesh.
+  const bags = new Map();
+  const put = (mat, g) => { if (!bags.has(mat)) bags.set(mat, []); bags.get(mat).push(g); };
+  const add = (w, h, d, x, y, z, mat, rx = 0, ry = 0, rz = 0) => { const g = new THREE.BoxGeometry(w, h, d); g.rotateZ(rz); g.rotateY(ry); g.rotateX(rx); g.translate(x, y, z); put(mat, g); };
+  put(CARMAT.paint, profileSolid([[-2.25, 0.34], [2.25, 0.34], [2.3, 0.56], [2.12, 0.74], [0.98, 0.86], [-1.25, 0.98], [-2.1, 0.92], [-2.3, 0.62]], 1.86));
+  put(CARMAT.cabin, profileSolid([[0.95, 0.86], [0.33, 1.29], [-0.7, 1.27], [-1.22, 0.98]], 1.8));
+  put(CARMAT.glass, profileSolid([[0.98, 0.86], [0.32, 1.34], [-0.72, 1.32], [-1.25, 0.98]], 1.9));
   // exterior details
   add(0.52, 0.13, 0.08, 0.62, 0.62, 2.3, CARMAT.headlight); add(0.52, 0.13, 0.08, -0.62, 0.62, 2.3, CARMAT.headlight);
   add(1.7, 0.07, 0.06, 0, 0.8, -2.32, CARMAT.taillight);
@@ -1413,20 +1496,7 @@ let clusterCtx, clusterTex;
   for (const sx of [1, -1]) {
     add(0.2, 0.1, 0.14, 1.04 * sx, 0.96, 0.62, CARMAT.paint); add(0.1, 0.03, 0.03, 0.95 * sx, 0.96, 0.62, CARMAT.dark);
     add(0.06, 0.3, 0.05, 0.93 * sx, 0.7, 0.4, CARMAT.dark);          // door handle-ish trim
-    const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.16, 8), CARMAT.chrome); ex.rotation.x = Math.PI / 2; ex.position.set(0.38 * sx, 0.4, -2.3); carGroup.add(ex);
-  }
-  // wheels
-  const tireG = new THREE.CylinderGeometry(0.34, 0.34, 0.27, 18); tireG.rotateZ(Math.PI / 2);
-  const rimG = new THREE.CylinderGeometry(0.21, 0.21, 0.29, 10); rimG.rotateZ(Math.PI / 2);
-  const hubG = new THREE.CylinderGeometry(0.07, 0.07, 0.31, 8); hubG.rotateZ(Math.PI / 2);
-  const spokeG = new THREE.BoxGeometry(0.3, 0.36, 0.05);
-  for (const [x, z] of [[0.84, 1.35], [-0.84, 1.35], [0.84, -1.35], [-0.84, -1.35]]) {
-    const pivot = new THREE.Group(); pivot.position.set(x, 0.34, z); carGroup.add(pivot);
-    const spin = new THREE.Group(); pivot.add(spin);
-    const tire = new THREE.Mesh(tireG, CARMAT.tire); tire.castShadow = true; spin.add(tire);
-    spin.add(new THREE.Mesh(rimG, CARMAT.rim)); spin.add(new THREE.Mesh(hubG, CARMAT.dark));
-    for (let k = 0; k < 5; k++) { const sp = new THREE.Mesh(spokeG, CARMAT.rim); sp.rotation.x = k / 5 * Math.PI * 2; spin.add(sp); }
-    wheelSpin.push(spin); if (z > 0) wheelPivot.push(pivot);
+    const ex = new THREE.CylinderGeometry(0.06, 0.06, 0.16, 8); ex.rotateX(Math.PI / 2); ex.translate(0.38 * sx, 0.4, -2.3); put(CARMAT.chrome, ex);
   }
   // ---- cockpit interior (visible in cockpit view)
   add(1.76, 0.06, 2.3, 0, 0.4, -0.1, CARMAT.dark);
@@ -1434,7 +1504,7 @@ let clusterCtx, clusterTex;
   add(0.08, 0.62, 2.1, 0.9, 0.74, -0.15, CARMAT.interior); add(0.08, 0.62, 2.1, -0.9, 0.74, -0.15, CARMAT.interior);
   add(1.72, 0.3, 0.5, 0, 0.67, 0.6, CARMAT.dark);
   add(1.72, 0.06, 0.34, 0, 0.80, 0.5, CARMAT.dark);
-  add(1.72, 0.04, 0.5, 0, 0.82, 0.6, new THREE.MeshLambertMaterial({ color: 0x5a3a2a }));   // wood-ish dash trim
+  add(1.72, 0.04, 0.5, 0, 0.82, 0.6, CARMAT.wood);                  // wood-ish dash trim
   add(0.08, 0.84, 0.08, 0.9, 1.09, 0.65, CARMAT.dark, -0.6); add(0.08, 0.84, 0.08, -0.9, 1.09, 0.65, CARMAT.dark, -0.6);
   add(1.8, 0.04, 0.07, 0, 1.33, 0.33, CARMAT.dark);
   add(0.22, 0.07, 0.03, 0, 1.26, 0.46, CARMAT.dark); add(0.19, 0.045, 0.01, 0, 1.26, 0.44, CARMAT.mirror);
@@ -1445,23 +1515,66 @@ let clusterCtx, clusterTex;
     add(0.52, 0.62, 0.12, 0.37 * sx, 0.85, -0.84, CARMAT.seat, -0.15);
     add(0.3, 0.14, 0.1, 0.37 * sx, 1.18, -0.9, CARMAT.seat);
   }
+  add(0.05, 0.05, 0.3, 0.37, 0.78, 0.52, CARMAT.dark, 0.45);
+  add(0.5, 0.22, 0.03, 0.37, 0.95, 0.625, CARMAT.dark, 0.25);       // cluster housing + hood
+  add(0.52, 0.02, 0.14, 0.37, 1.035, 0.66, CARMAT.dark, 0.25);
+  // Software tier: a draw call AND a shader-program switch cost ~0.3–0.6 ms in SwiftShader, so all opaque parts are
+  // re-baked into ONE vertex-coloured Lambert mesh (lights keep their HDR colours in one basic mesh; glass stays a
+  // transparent Lambert). Real GPUs keep the per-material PBR bags.
+  const VC = !!Q.carMerge;
+  const CARVC = VC ? { lam: new THREE.MeshLambertMaterial({ vertexColors: true }), lit: new THREE.MeshBasicMaterial({ vertexColors: true }), glass: new THREE.MeshLambertMaterial({ color: 0x0d1a26, transparent: true, opacity: 0.4, side: THREE.DoubleSide }) } : null;
+  if (VC) {
+    const lam = [], lit = [], glassGeo = bags.get(CARMAT.glass);
+    for (const [mat, list] of bags) {
+      if (mat === CARMAT.glass) continue;
+      const target = mat.isMeshBasicMaterial ? lit : lam;
+      for (const g of list) { paintGeo(g, mat.color); target.push(g.index ? g.toNonIndexed() : g); }
+    }
+    bags.clear(); bags.set(CARVC.lam, lam); bags.set(CARVC.lit, lit); bags.set(CARVC.glass, glassGeo);
+  }
+  const ni = g => g.index ? g.toNonIndexed() : g;
+  for (const [mat, list] of bags) {
+    const m = new THREE.Mesh(mergeGeometries(list.map(ni)), mat);
+    m.castShadow = VC ? mat === CARVC.lam : (mat === CARMAT.paint || mat === CARMAT.cabin); carGroup.add(m);
+  }
+  // wheels: tire+hub (black) and rim+spokes (alloy) per wheel; the rear pair shares one axle-aligned mesh
+  const tireG = new THREE.CylinderGeometry(0.34, 0.34, 0.27, 18); tireG.rotateZ(Math.PI / 2);
+  const rimG = new THREE.CylinderGeometry(0.21, 0.21, 0.29, 10); rimG.rotateZ(Math.PI / 2);
+  const hubG = new THREE.CylinderGeometry(0.07, 0.07, 0.31, 8); hubG.rotateZ(Math.PI / 2);
+  const spokes = [];
+  for (let k = 0; k < 5; k++) { const sp = new THREE.BoxGeometry(0.3, 0.36, 0.05); sp.rotateX(k / 5 * Math.PI * 2); spokes.push(sp); }
+  const tireGeo = VC ? mergeGeometries([paintGeo(tireG, 0x111114), paintGeo(hubG, 0x111114), paintGeo(rimG, 0xd0d0d4), ...spokes.map(s => paintGeo(s, 0xd0d0d4))].map(ni)) : mergeGeometries([tireG, hubG].map(ni));
+  const rimGeo = VC ? null : mergeGeometries([rimG, ...spokes].map(ni));
+  const wheelMat = VC ? CARVC.lam : CARMAT.tire;
+  const addWheelMeshes = (spin, offs) => {
+    const t = new THREE.Mesh(offs.length === 1 ? tireGeo : mergeGeometries(offs.map(o => tireGeo.clone().translate(o, 0, 0))), wheelMat); t.castShadow = true; spin.add(t);
+    if (rimGeo) spin.add(new THREE.Mesh(offs.length === 1 ? rimGeo : mergeGeometries(offs.map(o => rimGeo.clone().translate(o, 0, 0))), CARMAT.rim));
+    wheelSpin.push(spin);
+  };
+  for (const x of [0.84, -0.84]) { const pivot = new THREE.Group(); pivot.position.set(x, 0.34, 1.35); carGroup.add(pivot); const spin = new THREE.Group(); pivot.add(spin); addWheelMeshes(spin, [0]); wheelPivot.push(pivot); }
+  { const pivot = new THREE.Group(); pivot.position.set(0, 0.34, -1.35); carGroup.add(pivot); const spin = new THREE.Group(); pivot.add(spin); addWheelMeshes(spin, [0.84, -0.84]); }
   // steering wheel (tilted), rotates with steering input
   const tilt = new THREE.Group(); tilt.position.set(0.37, 0.80, 0.40); tilt.rotation.x = 0.45; carGroup.add(tilt); tilt.add(steerWheel);
-  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.026, 8, 28), CARMAT.dark); steerWheel.add(torus);
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 12), CARMAT.dark); hub.rotation.x = Math.PI / 2; steerWheel.add(hub);
-  for (let k = 0; k < 3; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.17, 0.025), CARMAT.dark); sp.position.set(Math.sin(k * 2.094) * 0.09, Math.cos(k * 2.094) * 0.09, 0); sp.rotation.z = -k * 2.094; steerWheel.add(sp); }
-  add(0.05, 0.05, 0.3, 0.37, 0.78, 0.52, CARMAT.dark, 0.45);
+  const sw = [new THREE.TorusGeometry(0.18, 0.026, 8, 28)];
+  const hub = new THREE.CylinderGeometry(0.045, 0.045, 0.03, 12); hub.rotateX(Math.PI / 2); sw.push(hub);
+  for (let k = 0; k < 3; k++) { const sp = new THREE.BoxGeometry(0.035, 0.17, 0.025); sp.rotateZ(-k * 2.094); sp.translate(Math.sin(k * 2.094) * 0.09, Math.cos(k * 2.094) * 0.09, 0); sw.push(sp); }
+  const swGeo = mergeGeometries(sw.map(ni));
+  if (VC) paintGeo(swGeo, CARMAT.dark.color);
+  steerWheel.add(new THREE.Mesh(swGeo, VC ? CARVC.lam : CARMAT.dark));
   // instrument cluster (live canvas)
   const cc = document.createElement('canvas'); cc.width = 256; cc.height = 128; clusterCtx = cc.getContext('2d');
   clusterTex = new THREE.CanvasTexture(cc); clusterTex.colorSpace = THREE.SRGBColorSpace;
   const cluster = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.2), new THREE.MeshBasicMaterial({ map: clusterTex }));
   cluster.position.set(0.37, 0.95, 0.605);
   cluster.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.25).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI));
-  carGroup.add(cluster);
-  add(0.5, 0.22, 0.03, 0.37, 0.95, 0.625, CARMAT.dark, 0.25);
-  add(0.52, 0.02, 0.14, 0.37, 1.035, 0.66, CARMAT.dark, 0.25);
-  cluster.renderOrder = 1;
+  cluster.renderOrder = 1; carGroup.add(cluster);
+  if (SOFT) carGroup.traverse(o => { if (o.isMesh) o.castShadow = false; });   // soft tier: the car wears a blob instead (see updateCamera)
 })();
+const carBlob = SOFT ? (() => {
+  const tex = canvasTex(64, 64, g => { const grd = g.createRadialGradient(32, 32, 6, 32, 32, 31); grd.addColorStop(0, 'rgba(0,0,0,0.8)'); grd.addColorStop(0.55, 'rgba(0,0,0,0.5)'); grd.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = grd; g.fillRect(0, 0, 64, 64); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 5.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
+  scene.add(m); return m;
+})() : null;
 function drawCluster(kmh, rpmN, gear) {
   const g = clusterCtx; if (!g) return;
   g.fillStyle = '#07070c'; g.fillRect(0, 0, 256, 128);
@@ -1567,14 +1680,24 @@ const skid = (function buildSkid() {
 // =====================================================================================
 const traffic = makeTraffic(28), peds = makePeds(52);
 for (const p of peds) p.pants = rnd() < 0.5 ? 0x2a2a3a : (rnd() < 0.5 ? 0xd8d0c0 : 0x4a5a7a);
-const npcBodyIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.5, 4.2).translate(0, 0.56, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), traffic.length);
-const npcCabinIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1.64, 0.48, 2.0).translate(0, 1.04, -0.2), new THREE.MeshLambertMaterial({ color: 0x1a2430 }), traffic.length);
-const npcWheelIM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, Q.npcWheelSegs).rotateZ(Math.PI / 2), CARMAT.tire, traffic.length * 4);
+// Software renderers pay per instance, so there the body, cabin and wheels are baked into ONE vertex-coloured geometry
+// (instance colour = paint; the black tyres / dark cabin stay dark because they are multiplied by it). Real GPUs keep
+// the separate instanced parts with spinning wheels.
+let npcBodyGeo = new THREE.BoxGeometry(1.8, 0.5, 4.2).translate(0, 0.56, 0);
+if (Q.npcMerge) {
+  const parts = [paintGeo(npcBodyGeo, 0xffffff), paintGeo(new THREE.BoxGeometry(1.64, 0.48, 2.0).translate(0, 1.04, -0.2), 0x1a2430)];
+  for (const [ox, oz] of [[0.85, 1.3], [-0.85, 1.3], [0.85, -1.3], [-0.85, -1.3]]) parts.push(paintGeo(new THREE.CylinderGeometry(0.32, 0.32, 0.24, Q.npcWheelSegs).rotateZ(Math.PI / 2).translate(ox, 0.32, oz), 0x111114));
+  npcBodyGeo = mergeGeometries(parts.map(g => g.index ? g.toNonIndexed() : g));
+}
+const npcBodyIM = new THREE.InstancedMesh(npcBodyGeo, new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!Q.npcMerge }), traffic.length);
+const npcCabinIM = Q.npcMerge ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(1.64, 0.48, 2.0).translate(0, 1.04, -0.2), new THREE.MeshLambertMaterial({ color: 0x1a2430 }), traffic.length);
+const npcWheelIM = Q.npcMerge ? null : new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, Q.npcWheelSegs).rotateZ(Math.PI / 2), CARMAT.tire, traffic.length * 4);
 const npcHeadIM = new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(0.45, 0.14, 0.08).translate(0.6, 0.62, 2.12), new THREE.BoxGeometry(0.45, 0.14, 0.08).translate(-0.6, 0.62, 2.12)]), CARMAT.headlight, traffic.length);
 const npcTailIM = new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(0.5, 0.12, 0.06).translate(0.58, 0.66, -2.12), new THREE.BoxGeometry(0.5, 0.12, 0.06).translate(-0.58, 0.66, -2.12)]), CARMAT.taillight, traffic.length);
-npcBodyIM.castShadow = npcCabinIM.castShadow = npcWheelIM.castShadow = Q.castSmall;
+npcBodyIM.castShadow = Q.castSmall; if (npcCabinIM) npcCabinIM.castShadow = npcWheelIM.castShadow = Q.castSmall;
 traffic.forEach((c, i) => npcBodyIM.setColorAt(i, new THREE.Color(c.color)));
-scene.add(npcBodyIM, npcCabinIM, npcWheelIM, npcHeadIM, npcTailIM);
+if (npcCabinIM) scene.add(npcCabinIM, npcWheelIM);
+scene.add(npcBodyIM, npcHeadIM, npcTailIM);
 const pedTorsoIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.54, 0.2).translate(0, 1.15, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), peds.length);
 const pedHeadIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.125, Q.pedHead[0], Q.pedHead[1]).translate(0, 1.57, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), peds.length);
 const pedLegIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.88, 0.15).translate(0, -0.44, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), peds.length * 2);
@@ -1586,8 +1709,9 @@ const _d = new THREE.Object3D(), _c = new THREE.Color(), _v = new THREE.Vector3(
 function updateTrafficMeshes(dt) {
   traffic.forEach((c, i) => {
     _d.position.set(c.x, c.y, c.z); _d.rotation.set(0, c.h, 0); _d.scale.set(c.wid / 1.8, 1, c.len / 4.2); _d.updateMatrix();
-    npcBodyIM.setMatrixAt(i, _d.matrix); npcCabinIM.setMatrixAt(i, _d.matrix); npcHeadIM.setMatrixAt(i, _d.matrix); npcTailIM.setMatrixAt(i, _d.matrix);
+    npcBodyIM.setMatrixAt(i, _d.matrix); if (npcCabinIM) npcCabinIM.setMatrixAt(i, _d.matrix); npcHeadIM.setMatrixAt(i, _d.matrix); npcTailIM.setMatrixAt(i, _d.matrix);
     c.wheel = (c.wheel || 0) + c.v * dt / 0.32;
+    if (!npcWheelIM) return;
     let k = 0;
     for (const [ox, oz] of [[0.85, 1.3], [-0.85, 1.3], [0.85, -1.3], [-0.85, -1.3]]) {
       _v.set(ox * (c.wid / 1.8), 0.32, oz * (c.len / 4.2)).applyAxisAngle(_up, c.h);
@@ -1595,7 +1719,8 @@ function updateTrafficMeshes(dt) {
       npcWheelIM.setMatrixAt(i * 4 + k++, _d.matrix);
     }
   });
-  npcBodyIM.instanceMatrix.needsUpdate = npcCabinIM.instanceMatrix.needsUpdate = npcWheelIM.instanceMatrix.needsUpdate = npcHeadIM.instanceMatrix.needsUpdate = npcTailIM.instanceMatrix.needsUpdate = true;
+  npcBodyIM.instanceMatrix.needsUpdate = npcHeadIM.instanceMatrix.needsUpdate = npcTailIM.instanceMatrix.needsUpdate = true;
+  if (npcCabinIM) npcCabinIM.instanceMatrix.needsUpdate = npcWheelIM.instanceMatrix.needsUpdate = true;
 }
 const _up = new THREE.Vector3(0, 1, 0);
 function updatePedMeshes() {
@@ -1621,20 +1746,34 @@ let dtPed = 0.016;
 // =====================================================================================
 renderer.info.autoReset = false;
 let composer, bloomPass;
-// Single-pass "glow + tone-map" composite used on software renderers: the multi-pass UnrealBloom chain costs
-// ~100 ms/frame in SwiftShader because every FBO pass has a large fixed overhead there.
+// "glow + tone-map" composite used on software renderers: the multi-pass UnrealBloom chain costs ~100 ms/frame in
+// SwiftShader. The bright-pass is taken at 1/4 resolution (7 k pixels instead of 113 k — a bilinear fetch from the
+// full-size target costs ~30 ns there) and the composite taps that cache-sized texture.
 class GlowCompositePass extends Pass {
   constructor(strength, threshold, exposure) {
     super();
     this.uniforms = {
-      tDiffuse: { value: null }, texel: { value: new THREE.Vector2(1 / 640, 1 / 360) },
+      tDiffuse: { value: null }, tGlow: { value: null }, texel: { value: new THREE.Vector2(1 / 160, 1 / 90) },
       strength: { value: strength }, threshold: { value: threshold }, exposure: { value: exposure }
     };
+    this.small = new THREE.WebGLRenderTarget(112, 63, { type: THREE.UnsignedByteType, depthBuffer: false, stencilBuffer: false });
+    this.downMat = new THREE.ShaderMaterial({
+      uniforms: { tDiffuse: { value: null }, texel: { value: new THREE.Vector2() }, threshold: { value: threshold } }, depthTest: false, depthWrite: false,
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `
+        uniform sampler2D tDiffuse; uniform vec2 texel; uniform float threshold; varying vec2 vUv;
+        void main(){
+          vec3 c = texture2D(tDiffuse, vUv + vec2(-0.5, -0.5) * texel).rgb + texture2D(tDiffuse, vUv + vec2(0.5, -0.5) * texel).rgb
+                 + texture2D(tDiffuse, vUv + vec2(-0.5, 0.5) * texel).rgb + texture2D(tDiffuse, vUv + vec2(0.5, 0.5) * texel).rgb;
+          gl_FragColor = vec4(max(c * 0.25 - threshold, 0.0), 1.0);
+        }`
+    });
+    this.downQuad = new FullScreenQuad(this.downMat);
     this.material = new THREE.ShaderMaterial({
       uniforms: this.uniforms, defines: { TAPS: String(Q.glowTaps) }, depthTest: false, depthWrite: false,
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: `
-        uniform sampler2D tDiffuse; uniform vec2 texel; uniform float strength; uniform float threshold; uniform float exposure;
+        uniform sampler2D tDiffuse; uniform sampler2D tGlow; uniform vec2 texel; uniform float strength; uniform float exposure;
         varying vec2 vUv;
         vec3 glowRRT(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
         vec3 glowAces(vec3 color){
@@ -1649,9 +1788,9 @@ class GlowCompositePass extends Pass {
           for (int i = 0; i < 9; i++) {
             if (i >= TAPS) continue;
             float a = float(i) * 0.698 + 0.39;
-            float r = (i < TAPS / 2) ? 2.0 : 5.5;
+            float r = (i < TAPS / 2) ? 1.5 : 4.0;          // in 1/4-res texels → 6 / 16 full-res texels
             vec2 o = vec2(cos(a), sin(a)) * texel * r;
-            g += max(texture2D(tDiffuse, vUv + o).rgb - threshold, 0.0);
+            g += texture2D(tGlow, vUv + o).rgb;
           }
           c += g * strength * (0.9 / float(TAPS));
           gl_FragColor = vec4(glowSRGB(glowAces(c)), 1.0);
@@ -1660,13 +1799,20 @@ class GlowCompositePass extends Pass {
     this.fsQuad = new FullScreenQuad(this.material);
   }
   render(renderer, writeBuffer, readBuffer) {
+    const w = Math.max(1, readBuffer.width >> 2), h = Math.max(1, readBuffer.height >> 2);
+    if (this.small.width !== w || this.small.height !== h) this.small.setSize(w, h);
+    this.downMat.uniforms.tDiffuse.value = readBuffer.texture;
+    this.downMat.uniforms.texel.value.set(1 / readBuffer.width, 1 / readBuffer.height);
+    renderer.setRenderTarget(this.small);
+    this.downQuad.render(renderer);
     this.uniforms.tDiffuse.value = readBuffer.texture;
-    this.uniforms.texel.value.set(1 / readBuffer.width, 1 / readBuffer.height);
+    this.uniforms.tGlow.value = this.small.texture;
+    this.uniforms.texel.value.set(1 / w, 1 / h);
     renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
     this.fsQuad.render(renderer);
   }
   setSize() {}
-  dispose() { this.material.dispose(); this.fsQuad.dispose(); }
+  dispose() { this.material.dispose(); this.fsQuad.dispose(); this.downMat.dispose(); this.downQuad.dispose(); this.small.dispose(); }
 }
 (function buildPost() {
   const gl = renderer.getContext();
@@ -1779,7 +1925,7 @@ const game = {
   keys: {}, api: { throttle: null, steer: null, handbrake: null },
   started: false, helpOpen: false, radio: true, muted: false,
   fps: 0, frames: 0, fpsT: 0, district: '', toastT: 0, rpm: 900, gear: 'N', acc: 0,
-  camPos: new THREE.Vector3(), camInit: false, carPitch: 0, carRoll: 0, shoreDist: 999, simT: 0
+  camPos: new THREE.Vector3(), camInit: false, carPitch: 0, carRoll: 0, shoreDist: 999, simT: 0, shadowX: 1e9, shadowY: 1e9, shadowZ: 1e9
 };
 const KEYMAP = { KeyW: 'fwd', ArrowUp: 'fwd', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hb', ShiftLeft: 'run', ShiftRight: 'run' };
 const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: 'f' };
@@ -1847,6 +1993,7 @@ function updateCarTransform(dt) {
   const tp = -Math.atan2(hF - hB, 2.7) - clamp(acc, -12, 12) * 0.006, tr = Math.atan2(hL - hR, 1.7) + clamp(c.omega * c.vf * 0.004, -0.09, 0.09);
   const k = Math.min(1, dt * 8); game.carPitch += (tp - game.carPitch) * k; game.carRoll += (tr - game.carRoll) * k;
   carGroup.position.set(c.x, c.y, c.z); carGroup.rotation.set(game.carPitch, c.h, game.carRoll, 'YXZ');
+  if (carBlob) { carBlob.position.set(c.x, c.y + 0.04, c.z); carBlob.rotation.y = c.h; }
   for (const p of wheelPivot) p.rotation.y = -game.lastSteer * 0.45;
   for (const s of wheelSpin) s.rotation.x += c.vf * dt / 0.34;
   steerWheel.rotation.z = game.lastSteer * 1.3;
@@ -1874,8 +2021,13 @@ function updateCamera(dt, snap) {
     camera.lookAt(_cv2);
   }
   sky.position.copy(camera.position);
-  sun.position.set(c.x + SUN_DIR.x * 420, c.y + SUN_DIR.y * 420, c.z + SUN_DIR.z * 420);
-  sun.target.position.set(game.mode === 'walk' ? game.walk.x : c.x, c.y, game.mode === 'walk' ? game.walk.z : c.z);
+  // Sun rig follows the player. The soft tier snaps it to a coarse grid: with only static casters in the shadow map,
+  // the map then stays valid until the rig jumps, so driving costs no shadow passes at all (the car wears a blob).
+  let tx = game.mode === 'walk' ? game.walk.x : c.x, tz = game.mode === 'walk' ? game.walk.z : c.z, ty = c.y;
+  if (SOFT) { tx = Math.round(tx / 60) * 60; tz = Math.round(tz / 60) * 60; ty = Math.round(ty / 4) * 4; }
+  game.sunX = tx; game.sunY = ty; game.sunZ = tz;
+  sun.position.set(tx + SUN_DIR.x * 420, ty + SUN_DIR.y * 420, tz + SUN_DIR.z * 420);
+  sun.target.position.set(tx, ty, tz);
 }
 function stepWalk(dt, inp) {
   const w = game.walk, yaw = game.look.yaw;
@@ -1893,6 +2045,10 @@ function stepWalk(dt, inp) {
 // ---- HUD
 const el = id => document.getElementById(id);
 const hud = { speed: el('speed'), gear: el('gear'), drift: el('drift'), toast: el('toast'), chipMode: el('chipMode'), chipCam: el('chipCam'), chipRadio: el('chipRadio'), chipAudio: el('chipAudio') };
+// DOM writes only when the text really changes: every innerHTML/textContent assignment invalidates layout, and in a
+// software-composited headless page that repaint shows up in the frame budget.
+const setText = (node, txt) => { if (node.__t !== txt) { node.__t = txt; node.textContent = txt; } };
+let lastKmh = -1;
 let toastTimer = 0;
 function showToast(text) { hud.toast.textContent = text; hud.toast.classList.add('on'); toastTimer = 3.2; }
 const mm = el('minimap'), mg = mm.getContext('2d');
@@ -1925,14 +2081,14 @@ function drawMinimap() {
 function updateHUD(dt) {
   const c = game.car, drive = game.mode === 'drive';
   const kmh = drive ? c.speed() * 3.6 : 0;
-  hud.speed.innerHTML = `${Math.round(kmh)}<small>KM/H</small>`;
-  hud.gear.textContent = drive ? (c.vf < -0.5 ? 'R' : (c.speed() < 0.6 && Math.abs(effectiveInput().throttle) < 0.05 ? 'N' : 'D')) : '步行';
+  const kmhR = Math.round(kmh); if (kmhR !== lastKmh) { lastKmh = kmhR; hud.speed.innerHTML = `${kmhR}<small>KM/H</small>`; }
+  setText(hud.gear, drive ? (c.vf < -0.5 ? 'R' : (c.speed() < 0.6 && Math.abs(effectiveInput().throttle) < 0.05 ? 'N' : 'D')) : '步行');
   const drifting = drive && Math.abs(c.slip) > 0.15 && c.speed() > 6;
   hud.drift.style.opacity = drifting ? '1' : '0';
-  hud.chipMode.textContent = drive ? '驾驶' : '步行';
-  hud.chipCam.textContent = drive ? (game.camera === 'cockpit' ? '车内视角' : '跟随视角') : '第一人称';
-  hud.chipRadio.textContent = '电台 ' + (game.radio ? 'ON' : 'OFF');
-  hud.chipAudio.textContent = '声音 ' + (game.muted ? 'OFF' : 'ON');
+  setText(hud.chipMode, drive ? '驾驶' : '步行');
+  setText(hud.chipCam, drive ? (game.camera === 'cockpit' ? '车内视角' : '跟随视角') : '第一人称');
+  setText(hud.chipRadio, '电台 ' + (game.radio ? 'ON' : 'OFF'));
+  setText(hud.chipAudio, '声音 ' + (game.muted ? 'OFF' : 'ON'));
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) hud.toast.classList.remove('on'); }
   if (game.frames % Q.hudEvery === 0) drawMinimap();
   const d = districtAt(px(drive), pz(drive), drive ? c.y : surfaceH(game.walk.x, game.walk.z));
@@ -2039,6 +2195,12 @@ renderer.setAnimationLoop(() => {
   game.shoreDist = Math.min(Math.hypot(sx - 0, sz - 560), Math.hypot(sx - 560, sz - 150) - 270);
   audio.update(clamp((game.rpm - 900) / 6100, 0, 1), drive ? inp.throttle : 0, drive, game.shoreDist);
   updateHUD(dt);
+  // Soft tier: the shadow map is refreshed only when the snapped sun rig jumps (every caster in it is static).
+  if (SOFT) {
+    if (game.sunX !== game.shadowX || game.sunY !== game.shadowY || game.sunZ !== game.shadowZ) {
+      renderer.shadowMap.needsUpdate = true; game.shadowX = game.sunX; game.shadowY = game.sunY; game.shadowZ = game.sunZ;
+    }
+  }
   renderer.info.reset();
   composer.render();
   game.frames++;

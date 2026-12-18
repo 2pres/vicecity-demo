@@ -72,7 +72,7 @@ try {
   await measure('hide sky (BackSide shader)', hideBy('o.isMesh && o.material && o.material.isShaderMaterial && o.material.side === 1'), unhide);
   await measure('hide water (shader w/ time)', hideBy('o.isMesh && o.material && o.material.uniforms && o.material.uniforms.time'), unhide);
   await measure('hide player car', () => { window.__demo._car.visible = false; }, () => { window.__demo._car.visible = true; });
-  for (const pr of [0.38, 0.35, 0.3]) await measure('pixelRatio ' + pr, (p) => { const c = window.__demo._composer(); c.renderer.setPixelRatio(p); c.composer.setSize(1280 * p, 720 * p); }, () => { const c = window.__demo._composer(); c.renderer.setPixelRatio(0.42); c.composer.setSize(1280 * 0.42, 720 * 0.42); }, pr);
+  for (const pr of [0.42, 0.38, 0.3]) await measure('pixelRatio ' + pr, (p) => { const c = window.__demo._composer(); c.renderer.setPixelRatio(p); c.composer.setSize(1280 * p, 720 * p); }, () => { const c = window.__demo._composer(); c.renderer.setPixelRatio(0.35); c.composer.setSize(1280 * 0.35, 720 * 0.35); }, pr);
   await measure('hide HUD minimap', () => { document.getElementById('minimap').style.display = 'none'; }, () => { document.getElementById('minimap').style.display = ''; });
   await measure('baseline (end)');
   log('errors:', JSON.stringify(errors));
