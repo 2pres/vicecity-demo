@@ -96,6 +96,7 @@ try {
   const driftShot = await shoot(page, 'drift');
   await resetInputs();
   record('drift', 'handbrake + steer → velocity/heading slip angle ≥ 0.15 rad', slip >= 0.15, { slipRad: +slip.toFixed(3), speedKmh: st3.speedKmh });
+  record('skid', 'handbrake drift leaves visible skid marks (state.skidMarks > 0)', st3.skidMarks > 0, { skidMarks: st3.skidMarks, slipRad: +slip.toFixed(3) });
 
   // ---------- 4) collision ----------
   const b = dbg.buildings.find(b => b.facing === 'S' && b.z < 500 && b.z > 460 && Math.abs(b.x + 200) < 150) || dbg.buildings.find(b => b.facing === 'S');
@@ -164,6 +165,9 @@ try {
   record('npc-move', 'cars & peds move ≥2 units in 3s (≥90%)', carsMoved >= cars2.length * 0.9 && pedsMoved >= peds2.length * 0.9, { carsMoved: `${carsMoved}/${cars2.length}`, pedsMoved: `${pedsMoved}/${peds2.length}` });
   record('npc-road', 'all traffic cars inside the road corridor', carsOffRoad === 0 && carsGround, { offRoad: carsOffRoad, minCarY: Math.min(...cars2.map(c => c.pos.y)) });
   record('npc-sidewalk', 'pedestrians on sidewalks/promenade/pier (none on the carriageway)', pedsOnRoad === 0 && pedsNearPath >= peds2.length * 0.9, { onCarriageway: pedsOnRoad, nearWalkPath: `${pedsNearPath}/${peds2.length}` });
+  // skid marks fade: ~25 s after the drift test the ring must have expired the bands laid there
+  const skidLater = (await S(page)).skidMarks;
+  record('skid-fade', 'skid marks expire (skidMarks lower ~25s after the drift)', skidLater < st3.skidMarks, { rightAfterDrift: st3.skidMarks, later: skidLater });
 
   // ---------- 8) radio / rpm / autoplay ----------
   await page.evaluate(() => window.__demo.pressKey('r')); await sleep(200);

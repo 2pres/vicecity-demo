@@ -1475,6 +1475,94 @@ function drawCluster(kmh, rpmN, gear) {
 }
 
 // =====================================================================================
+//  Skid marks — one pre-allocated dynamic BufferGeometry shared by both quality tiers.
+//  A ring of MAX quads; each rear-wheel contact patch appends a quad when it has slid STEP metres from its
+//  previous point. Per-vertex "birth" time drives an exponential-free fade in the vertex shader, so the hot
+//  loop only writes the newly appended quads (bufferSubData of 80 bytes each), never allocates, and the whole
+//  system is a single draw call. polygonOffset + a 2 cm lift keep the bands glued to the asphalt.
+// =====================================================================================
+const SKID = { MAX: 1024, LIFE: 12, HOLD: 3, W: 0.3, STEP: 0.45, MIN_HB: 4, MIN_SLIP: 8, SLIP: 0.22 };
+const skid = (function buildSkid() {
+  const N = SKID.MAX;
+  const pos = new Float32Array(N * 12), birth = new Float32Array(N * 4), str = new Float32Array(N * 4), side = new Float32Array(N * 4), idx = new Uint32Array(N * 6);
+  birth.fill(-1e4);
+  for (let i = 0; i < N; i++) {
+    const v = i * 4, o = i * 6;
+    idx[o] = v; idx[o + 1] = v + 2; idx[o + 2] = v + 1; idx[o + 3] = v; idx[o + 4] = v + 3; idx[o + 5] = v + 2;
+    side[v] = -1; side[v + 1] = -1; side[v + 2] = 1; side[v + 3] = 1;
+  }
+  const geo = new THREE.BufferGeometry();
+  const aPos = new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage);
+  const aBirth = new THREE.BufferAttribute(birth, 1).setUsage(THREE.DynamicDrawUsage);
+  const aStr = new THREE.BufferAttribute(str, 1).setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('position', aPos); geo.setAttribute('birth', aBirth); geo.setAttribute('str', aStr); geo.setAttribute('side', new THREE.BufferAttribute(side, 1));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 1e6);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uNow: { value: 0 }, uLife: { value: SKID.LIFE }, uHold: { value: SKID.HOLD }, uColor: { value: new THREE.Color(0x05050a) } },
+    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6,
+    vertexShader: `
+      attribute float birth; attribute float str; attribute float side;
+      uniform float uNow; uniform float uLife; uniform float uHold; varying float vA;
+      void main(){
+        float age = uNow - birth;
+        float f = 1.0 - smoothstep(uHold, uLife, age);
+        vA = (age < 0.0 || age > uLife) ? 0.0 : str * f * (1.0 - 0.55 * side * side);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `uniform vec3 uColor; varying float vA; void main(){ if (vA < 0.004) discard; gl_FragColor = vec4(uColor, vA * 0.9); }`
+  });
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 1; scene.add(mesh);
+  const ATTR = [aPos, aBirth, aStr], RANGES = [{ start: 0, count: 0 }, { start: 0, count: 0 }, { start: 0, count: 0 }];
+  const S = { count: 0, mesh, mat, head: 0, oldest: 0, used: 0, active: [false, false], lx: [0, 0], ly: [0, 0], lz: [0, 0], maxSeg: 0 };
+  function push(w, x, y, z, t, s) {
+    const i = S.head, v = i * 12, b = i * 4;
+    const dx = x - S.lx[w], dz = z - S.lz[w], len = Math.hypot(dx, dz) || 1, nx = -dz / len * SKID.W * 0.5, nz = dx / len * SKID.W * 0.5;
+    const ax = S.lx[w], ay = S.ly[w], az = S.lz[w];
+    pos[v] = ax + nx; pos[v + 1] = ay; pos[v + 2] = az + nz;          // a: start, left edge
+    pos[v + 3] = x + nx; pos[v + 4] = y; pos[v + 5] = z + nz;         // b: end, left edge
+    pos[v + 6] = x - nx; pos[v + 7] = y; pos[v + 8] = z - nz;         // c: end, right edge
+    pos[v + 9] = ax - nx; pos[v + 10] = ay; pos[v + 11] = az - nz;    // d: start, right edge
+    birth[b] = birth[b + 1] = birth[b + 2] = birth[b + 3] = t;
+    str[b] = str[b + 1] = str[b + 2] = str[b + 3] = s;
+    // partial uploads: only the appended quad (three r160 WebGLAttributes honours attribute.updateRanges; the range
+    // objects are pre-allocated so the hot loop never allocates)
+    for (let k = 0; k < 3; k++) {
+      const attr = ATTR[k], r = RANGES[k];
+      r.start = k === 0 ? v : b; r.count = k === 0 ? 12 : 4;
+      attr.updateRanges.length = 0; attr.updateRanges.push(r); attr.needsUpdate = true;
+    }
+    S.lx[w] = x; S.ly[w] = y; S.lz[w] = z;
+    if (S.used < N) S.used++; else S.oldest = (S.oldest + 1) % N;
+    S.head = (S.head + 1) % N;
+    if (S.used > S.maxSeg) S.maxSeg = S.used;
+  }
+  S.step = (c, inp, t) => {
+    const sp = c.speed();
+    let sliding = false, s = 0;
+    if (sp > SKID.MIN_HB && inp.handbrake) { sliding = true; s = clamp(0.45 + Math.abs(c.vl) / 8, 0.45, 1); }
+    else if (sp > SKID.MIN_SLIP && Math.abs(c.slip) > SKID.SLIP) { sliding = true; s = clamp(0.3 + Math.abs(c.slip) * 1.4, 0.3, 1); }
+    if (sliding) {
+      const fx = Math.sin(c.h), fz = Math.cos(c.h), cx = c.x - fx * 1.35, cz = c.z - fz * 1.35, ox = Math.cos(c.h) * 0.84, oz = -Math.sin(c.h) * 0.84;
+      for (let w = 0; w < 2; w++) {
+        const sx = w ? cx - ox : cx + ox, sz = w ? cz - oz : cz + oz;
+        const sy = surfaceH(sx, sz) + (sx < -470 && sz < -370 ? 0.12 : 0.02);      // hill road ribbon sits 10 cm above the terrain
+        if (!S.active[w]) { S.active[w] = true; S.lx[w] = sx; S.ly[w] = sy; S.lz[w] = sz; continue; }
+        if (Math.hypot(sx - S.lx[w], sz - S.lz[w]) >= SKID.STEP) push(w, sx, sy, sz, t, s);
+      }
+    } else { S.active[0] = S.active[1] = false; }
+  };
+  // expire from the ring's tail (segments are strictly chronological); runs every frame in either mode
+  S.tick = (t) => {
+    while (S.used > 0 && birth[S.oldest * 4] < t - SKID.LIFE) { S.oldest = (S.oldest + 1) % N; S.used--; }
+    S.count = S.used;
+  };
+  S.breakTrack = () => { S.active[0] = S.active[1] = false; };
+  S.clear = () => { S.head = S.oldest = S.used = S.count = 0; birth.fill(-1e4); aBirth.needsUpdate = true; S.breakTrack(); };
+  return S;
+})();
+
+// =====================================================================================
 //  NPC meshes: instanced traffic cars + instanced pedestrians
 // =====================================================================================
 const traffic = makeTraffic(28), peds = makePeds(52);
@@ -1691,7 +1779,7 @@ const game = {
   keys: {}, api: { throttle: null, steer: null, handbrake: null },
   started: false, helpOpen: false, radio: true, muted: false,
   fps: 0, frames: 0, fpsT: 0, district: '', toastT: 0, rpm: 900, gear: 'N', acc: 0,
-  camPos: new THREE.Vector3(), camInit: false, carPitch: 0, carRoll: 0, shoreDist: 999
+  camPos: new THREE.Vector3(), camInit: false, carPitch: 0, carRoll: 0, shoreDist: 999, simT: 0
 };
 const KEYMAP = { KeyW: 'fwd', ArrowUp: 'fwd', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hb', ShiftLeft: 'run', ShiftRight: 'run' };
 const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: 'f' };
@@ -1867,6 +1955,7 @@ const VIEWS = {
 };
 function placeCar(x, z, h) {
   const c = game.car; c.x = x; c.z = z; if (h !== undefined) c.h = h; c.vx = c.vz = c.vf = c.vl = 0; c.y = surfaceH(x, z); game.camInit = false;
+  skid.breakTrack();                                   // a teleport must not draw a band across the map
 }
 window.__demo.state = () => {
   const c = game.car, drive = game.mode === 'drive', r = renderer.info.render;
@@ -1875,7 +1964,7 @@ window.__demo.state = () => {
     pos: { x: +(drive ? c.x : game.walk.x).toFixed(2), y: +(drive ? c.y : surfaceH(game.walk.x, game.walk.z)).toFixed(2), z: +(drive ? c.z : game.walk.z).toFixed(2) },
     heading: +(drive ? c.h : game.look.yaw + Math.PI).toFixed(3), vel: { x: +c.vx.toFixed(2), z: +c.vz.toFixed(2) },
     rpm: Math.round(game.rpm), radio: game.radio, muted: game.muted, fps: Math.round(game.fps), district: game.district,
-    drawCalls: r.calls, triangles: r.triangles, softRenderer: SOFT, renderer: rendererName
+    drawCalls: r.calls, triangles: r.triangles, softRenderer: SOFT, renderer: rendererName, skidMarks: skid.count
   };
 };
 window.__demo.npcs = () => [
@@ -1924,12 +2013,14 @@ const stepPhysics = (dt) => {
   if (game.mode === 'drive') {
     traffic.forEach((c, i) => { dynColliders[i].x = c.x; dynColliders[i].z = c.z; });
     game.car.step(dt, inp, allColliders);
+    skid.step(game.car, inp, game.simT);
   } else stepWalk(dt, inp);
 };
 renderer.setAnimationLoop(() => {
   const now = performance.now(); const rawDt = Math.max(0.0001, (now - last) / 1000); let dt = Math.min(0.1, rawDt); last = now;
   dtPed = dt;
   game.acc += dt; let n = 0;
+  game.simT += dt; skid.mat.uniforms.uNow.value = game.simT; skid.tick(game.simT);
   while (game.acc >= 1 / 60 && n < 7) { stepPhysics(1 / 60); game.acc -= 1 / 60; n++; }
   if (n === 7) game.acc = 0;
   const inp = effectiveInput();

@@ -47,6 +47,11 @@ export async function startChrome({ headless = true, profile = 'headless', port 
 }
 
 export async function stopChrome(ctx) {
+  // Close the pages this bench created before letting go of an external browser: a forgotten page keeps running the
+  // demo's animation loop in the background and skews every later fps measurement on that Chrome.
+  const pages = ctx.browser.__benchPages || [];
+  for (const p of pages) { try { await p.close(); } catch {} }
+  ctx.browser.__benchPages = [];
   try { await ctx.browser.disconnect(); } catch {}
   try { if (ctx.proc) ctx.proc.kill(); } catch {}
   await sleep(300);
@@ -54,6 +59,7 @@ export async function stopChrome(ctx) {
 
 export async function newPage(browser) {
   const page = await browser.newPage();
+  (browser.__benchPages = browser.__benchPages || []).push(page);
   const logs = [];
   page.on('console', m => { const t = m.type(); if (t === 'error' || t === 'warning') logs.push(`[console.${t}] ${m.text()}`); });
   page.on('pageerror', e => logs.push(`[pageerror] ${e.message}`));

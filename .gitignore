@@ -8,6 +8,7 @@ test/.npm-cache/
 # Chrome profiles created by the test bench (thousands of cache files)
 test/.chrome-headless/
 test/.chrome-headful/
+test/.chrome-headless-gpu/
 test/.chrome-*/
 
 # scratch artifacts
