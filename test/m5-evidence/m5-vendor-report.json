@@ -1,0 +1,658 @@
+{
+  "generatedAt": "2026-12-21T18:05:30.018Z",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "allPass": true
+  },
+  "results": [
+    {
+      "id": "V1a",
+      "title": "vendor/three manifest + every file hashes to the recorded jsDelivr sha256 (three@0.160.0)",
+      "pass": true,
+      "detail": {
+        "files": 13,
+        "bad": [],
+        "extra": [],
+        "license": true
+      }
+    },
+    {
+      "id": "V1b",
+      "title": "every static import in index.html (three + 6 addons) resolves through the importmap into vendor/three, recursively, with no unresolved specifier",
+      "pass": true,
+      "detail": {
+        "staticImports": [
+          "three",
+          "three/addons/postprocessing/EffectComposer.js",
+          "three/addons/postprocessing/RenderPass.js",
+          "three/addons/postprocessing/UnrealBloomPass.js",
+          "three/addons/postprocessing/OutputPass.js",
+          "three/addons/postprocessing/Pass.js",
+          "three/addons/utils/BufferGeometryUtils.js"
+        ],
+        "graphFiles": [
+          "build/three.module.js",
+          "examples/jsm/postprocessing/EffectComposer.js",
+          "examples/jsm/postprocessing/MaskPass.js",
+          "examples/jsm/postprocessing/OutputPass.js",
+          "examples/jsm/postprocessing/Pass.js",
+          "examples/jsm/postprocessing/RenderPass.js",
+          "examples/jsm/postprocessing/ShaderPass.js",
+          "examples/jsm/postprocessing/UnrealBloomPass.js",
+          "examples/jsm/shaders/CopyShader.js",
+          "examples/jsm/shaders/LuminosityHighPassShader.js",
+          "examples/jsm/shaders/OutputShader.js",
+          "examples/jsm/utils/BufferGeometryUtils.js"
+        ],
+        "unresolved": []
+      }
+    },
+    {
+      "id": "V1c",
+      "title": "importmap source points three + three/addons/ at ./vendor/three/ (CDN kept only as the fallback map)",
+      "pass": true,
+      "detail": {
+        "vendorDecl": "var VENDOR = { three: './vendor/three/build/three.module.js', 'three/addons/': './vendor/three/examples/jsm/' };"
+      }
+    },
+    {
+      "id": "V2a",
+      "title": "page boots with the local importmap: 12 three modules served from /vicecity/vendor/three/, three.module.js itself local",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "threeSource": "vendor",
+        "importmap": "{\"imports\":{\"three\":\"./vendor/three/build/three.module.js\",\"three/addons/\":\"./vendor/three/examples/jsm/\"}}",
+        "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+        "threeModuleMs": 6.5,
+        "vendorRequests": 12
+      }
+    },
+    {
+      "id": "V2b",
+      "title": "zero CDN requests in a normal boot (only Google Fonts is external) and the page drives",
+      "pass": true,
+      "detail": {
+        "external": [
+          "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        ],
+        "speedKmh": 36.1
+      }
+    },
+    {
+      "id": "V2c",
+      "title": "zero __demo.errors / pageerror / console.error on the vendor boot",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "logs": []
+      }
+    },
+    {
+      "id": "V3",
+      "title": "OFFLINE (cdn.jsdelivr.net intercepted + aborted): page ready, driving, zero errors — no CDN request is even attempted",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "blockedCdn": 0,
+        "speedKmh": 44.2,
+        "errors": [],
+        "logs": []
+      }
+    },
+    {
+      "id": "V3b",
+      "title": "HARD OFFLINE (every non-127.0.0.1 request aborted incl. Google Fonts): still ready + driving, app errors zero; only the blocked font requests show in the network log",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "blockedExt": 1,
+        "speedKmh": 59.4,
+        "errors": [],
+        "logs": [
+          "[requestfailed] https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap net::ERR_BLOCKED_BY_CLIENT.Inspector",
+          "[console.error] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        ],
+        "expectedBlockedLogs": 2
+      }
+    },
+    {
+      "id": "V4",
+      "title": "CDN FALLBACK: vendor/three/ requests aborted → module watchdog reloads ONCE → CDN importmap boots from cdn.jsdelivr.net, playable, zero errors",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "navigations": 2,
+        "blockedVendor": 7,
+        "fallbackMs": 3468,
+        "flags": {
+          "src": "cdn",
+          "tried": "1"
+        },
+        "threeSource": "cdn",
+        "cdnModules": 12,
+        "threeModuleMs": 11.7,
+        "speedKmh": 20.9,
+        "errors": [],
+        "unexpectedLogs": [],
+        "abortedByBench": 14
+      }
+    },
+    {
+      "id": "V4b",
+      "title": "vendor + CDN both blocked: exactly ONE fallback reload (no loop), then a readable fail-safe instead of a blank page",
+      "pass": true,
+      "detail": {
+        "nav": "reload",
+        "flags": {
+          "src": "cdn",
+          "tried": "1"
+        },
+        "started": false,
+        "failed": true,
+        "reason": "script error event",
+        "ready": false,
+        "errors": [
+          "CDN three failed too (script error event)",
+          "ready timeout after 20s at boot stage ignition"
+        ],
+        "err": "Vice City 尚未就绪（20s）：请检查 vendor/three/ 是否完整（或联网以走 CDN 回退）与浏览器控制台；启动进度停在：点燃引擎 / IGNITION。",
+        "nav2": 2
+      }
+    },
+    {
+      "id": "V5",
+      "title": "COLD START recorded (fresh profile, cache disabled): local vendor vs CDN — three.module.js fetch, DOMContentLoaded, load, ready",
+      "pass": true,
+      "detail": {
+        "summary": {
+          "vendor": {
+            "runs": 3,
+            "readyMedian": 3382,
+            "readyMin": 3368,
+            "readyMax": 3396,
+            "firstFrameMedian": 3227,
+            "dclMedian": 264,
+            "loadMedian": 2188,
+            "threeModuleMedian": 5.4
+          },
+          "cdn": {
+            "runs": 3,
+            "readyMedian": 4016,
+            "readyMin": 3988,
+            "readyMax": 4109,
+            "firstFrameMedian": 3865,
+            "dclMedian": 2041,
+            "loadMedian": 3002,
+            "threeModuleMedian": 1794.2
+          }
+        },
+        "perRun": {
+          "vendor": [
+            {
+              "run": 0,
+              "ok": true,
+              "wall": 3553,
+              "readyMs": 3396,
+              "firstFrameMs": 3235,
+              "threeModuleMs": 5.8,
+              "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+              "threeSource": "vendor",
+              "nav": {
+                "responseStart": 44,
+                "domContentLoaded": 260,
+                "loadEvent": 2184
+              },
+              "errors": 0
+            },
+            {
+              "run": 1,
+              "ok": true,
+              "wall": 3556,
+              "readyMs": 3382,
+              "firstFrameMs": 3227,
+              "threeModuleMs": 5.4,
+              "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+              "threeSource": "vendor",
+              "nav": {
+                "responseStart": 48,
+                "domContentLoaded": 264,
+                "loadEvent": 2188
+              },
+              "errors": 0
+            },
+            {
+              "run": 2,
+              "ok": true,
+              "wall": 3539,
+              "readyMs": 3368,
+              "firstFrameMs": 3218,
+              "threeModuleMs": 5,
+              "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+              "threeSource": "vendor",
+              "nav": {
+                "responseStart": 47,
+                "domContentLoaded": 268,
+                "loadEvent": 2196
+              },
+              "errors": 0
+            }
+          ],
+          "cdn": [
+            {
+              "run": 0,
+              "ok": true,
+              "wall": 4280,
+              "readyMs": 4109,
+              "firstFrameMs": 3948,
+              "threeModuleMs": 1794.2,
+              "threeModuleUrl": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+              "threeSource": "cdn",
+              "nav": {
+                "responseStart": 48,
+                "domContentLoaded": 2104,
+                "loadEvent": 3002
+              },
+              "errors": 0
+            },
+            {
+              "run": 1,
+              "ok": true,
+              "wall": 4166,
+              "readyMs": 3988,
+              "firstFrameMs": 3837,
+              "threeModuleMs": 1713.6,
+              "threeModuleUrl": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+              "threeSource": "cdn",
+              "nav": {
+                "responseStart": 46,
+                "domContentLoaded": 2028,
+                "loadEvent": 3112
+              },
+              "errors": 0
+            },
+            {
+              "run": 2,
+              "ok": true,
+              "wall": 4203,
+              "readyMs": 4016,
+              "firstFrameMs": 3865,
+              "threeModuleMs": 1934.9,
+              "threeModuleUrl": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+              "threeSource": "cdn",
+              "nav": {
+                "responseStart": 45,
+                "domContentLoaded": 2041,
+                "loadEvent": 2812
+              },
+              "errors": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V5b",
+      "title": "local vendor cold start is clearly faster than the CDN cold start (three.module.js fetch, DOMContentLoaded and ready medians)",
+      "pass": true,
+      "detail": {
+        "vendor": {
+          "runs": 3,
+          "readyMedian": 3382,
+          "readyMin": 3368,
+          "readyMax": 3396,
+          "firstFrameMedian": 3227,
+          "dclMedian": 264,
+          "loadMedian": 2188,
+          "threeModuleMedian": 5.4
+        },
+        "cdn": {
+          "runs": 3,
+          "readyMedian": 4016,
+          "readyMin": 3988,
+          "readyMax": 4109,
+          "firstFrameMedian": 3865,
+          "dclMedian": 2041,
+          "loadMedian": 3002,
+          "threeModuleMedian": 1794.2
+        },
+        "saved": {
+          "readyMs": 634,
+          "dclMs": 1777,
+          "threeFetchMs": 1788.8,
+          "threeFetchRatio": "332×"
+        }
+      }
+    }
+  ],
+  "ev": {
+    "url": "http://127.0.0.1:8765/vicecity/index.html",
+    "runs": 3,
+    "blocked": {},
+    "timing": {
+      "vendor": [
+        {
+          "run": 0,
+          "ok": true,
+          "wall": 3553,
+          "readyMs": 3396,
+          "firstFrameMs": 3235,
+          "threeModuleMs": 5.8,
+          "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+          "threeSource": "vendor",
+          "nav": {
+            "responseStart": 44,
+            "domContentLoaded": 260,
+            "loadEvent": 2184
+          },
+          "errors": 0
+        },
+        {
+          "run": 1,
+          "ok": true,
+          "wall": 3556,
+          "readyMs": 3382,
+          "firstFrameMs": 3227,
+          "threeModuleMs": 5.4,
+          "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+          "threeSource": "vendor",
+          "nav": {
+            "responseStart": 48,
+            "domContentLoaded": 264,
+            "loadEvent": 2188
+          },
+          "errors": 0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "wall": 3539,
+          "readyMs": 3368,
+          "firstFrameMs": 3218,
+          "threeModuleMs": 5,
+          "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+          "threeSource": "vendor",
+          "nav": {
+            "responseStart": 47,
+            "domContentLoaded": 268,
+            "loadEvent": 2196
+          },
+          "errors": 0
+        }
+      ],
+      "cdn": [
+        {
+          "run": 0,
+          "ok": true,
+          "wall": 4280,
+          "readyMs": 4109,
+          "firstFrameMs": 3948,
+          "threeModuleMs": 1794.2,
+          "threeModuleUrl": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "threeSource": "cdn",
+          "nav": {
+            "responseStart": 48,
+            "domContentLoaded": 2104,
+            "loadEvent": 3002
+          },
+          "errors": 0
+        },
+        {
+          "run": 1,
+          "ok": true,
+          "wall": 4166,
+          "readyMs": 3988,
+          "firstFrameMs": 3837,
+          "threeModuleMs": 1713.6,
+          "threeModuleUrl": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "threeSource": "cdn",
+          "nav": {
+            "responseStart": 46,
+            "domContentLoaded": 2028,
+            "loadEvent": 3112
+          },
+          "errors": 0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "wall": 4203,
+          "readyMs": 4016,
+          "firstFrameMs": 3865,
+          "threeModuleMs": 1934.9,
+          "threeModuleUrl": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "threeSource": "cdn",
+          "nav": {
+            "responseStart": 45,
+            "domContentLoaded": 2041,
+            "loadEvent": 2812
+          },
+          "errors": 0
+        }
+      ]
+    },
+    "runtime": {
+      "info": {
+        "threeSource": "vendor",
+        "vcSource": "vendor",
+        "importmap": "{\"imports\":{\"three\":\"./vendor/three/build/three.module.js\",\"three/addons/\":\"./vendor/three/examples/jsm/\"}}",
+        "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+        "threeModuleMs": 6.5,
+        "threeModuleBytes": 1272972,
+        "cdnRequests": [
+          "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/Pass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/CopyShader.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/OutputShader.js"
+        ],
+        "external": [
+          "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        ],
+        "readyMs": 3283,
+        "firstFrameMs": 3130,
+        "errors": [],
+        "version": "1.0.0",
+        "productVersion": "2.0.0"
+      },
+      "drive": {
+        "speedKmh": 36.1,
+        "ui": "playing",
+        "mode": "drive"
+      },
+      "logs": []
+    },
+    "offline": {
+      "blockedCdn": 0,
+      "info": {
+        "threeSource": "vendor",
+        "vcSource": "vendor",
+        "importmap": "{\"imports\":{\"three\":\"./vendor/three/build/three.module.js\",\"three/addons/\":\"./vendor/three/examples/jsm/\"}}",
+        "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+        "threeModuleMs": 9,
+        "threeModuleBytes": 1272972,
+        "cdnRequests": [
+          "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/Pass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/CopyShader.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/OutputShader.js"
+        ],
+        "external": [
+          "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        ],
+        "readyMs": 3236,
+        "firstFrameMs": 3083,
+        "errors": [],
+        "version": "1.0.0",
+        "productVersion": "2.0.0"
+      },
+      "drive": {
+        "speedKmh": 44.2,
+        "ui": "playing",
+        "mode": "drive"
+      },
+      "logs": []
+    },
+    "hardOffline": {
+      "blockedExt": 1,
+      "externalBefore": [
+        "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      ],
+      "info": {
+        "threeSource": "vendor",
+        "vcSource": "vendor",
+        "importmap": "{\"imports\":{\"three\":\"./vendor/three/build/three.module.js\",\"three/addons/\":\"./vendor/three/examples/jsm/\"}}",
+        "threeModuleUrl": "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+        "threeModuleMs": 7.6,
+        "threeModuleBytes": 1272972,
+        "cdnRequests": [
+          "http://127.0.0.1:8765/vicecity/vendor/three/build/three.module.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/Pass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/CopyShader.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/OutputShader.js",
+          "http://127.0.0.1:8765/vicecity/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js"
+        ],
+        "external": [
+          "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        ],
+        "readyMs": 3120,
+        "firstFrameMs": 2966,
+        "errors": [],
+        "version": "1.0.0",
+        "productVersion": "2.0.0"
+      },
+      "drive": {
+        "speedKmh": 59.4,
+        "ui": "playing",
+        "mode": "drive"
+      },
+      "logs": [
+        "[requestfailed] https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "[console.error] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ]
+    },
+    "fallback": {
+      "navCount": 2,
+      "blockedVendor": 7,
+      "fbMs": 3468,
+      "info": {
+        "threeSource": "cdn",
+        "vcSource": "cdn",
+        "importmap": "{\"imports\":{\"three\":\"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js\",\"three/addons/\":\"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/\"}}",
+        "threeModuleUrl": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "threeModuleMs": 11.7,
+        "threeModuleBytes": 200866,
+        "cdnRequests": [
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js"
+        ],
+        "external": [
+          "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js",
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js",
+          "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2",
+          "https://fonts.gstatic.com/s/spacemono/v17/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2"
+        ],
+        "readyMs": 3230,
+        "firstFrameMs": 3078,
+        "errors": [],
+        "version": "1.0.0",
+        "productVersion": "2.0.0"
+      },
+      "flags": {
+        "src": "cdn",
+        "tried": "1"
+      },
+      "drive": {
+        "speedKmh": 20.9,
+        "ui": "playing",
+        "mode": "drive"
+      },
+      "logs": [],
+      "abortedLogs": 14
+    },
+    "noLoop": {
+      "nav2": 2,
+      "nav": "reload",
+      "flags": {
+        "src": "cdn",
+        "tried": "1"
+      },
+      "started": false,
+      "failed": true,
+      "reason": "script error event",
+      "ready": false,
+      "errors": [
+        "CDN three failed too (script error event)",
+        "ready timeout after 20s at boot stage ignition"
+      ],
+      "err": "Vice City 尚未就绪（20s）：请检查 vendor/three/ 是否完整（或联网以走 CDN 回退）与浏览器控制台；启动进度停在：点燃引擎 / IGNITION。"
+    },
+    "timingSummary": {
+      "vendor": {
+        "runs": 3,
+        "readyMedian": 3382,
+        "readyMin": 3368,
+        "readyMax": 3396,
+        "firstFrameMedian": 3227,
+        "dclMedian": 264,
+        "loadMedian": 2188,
+        "threeModuleMedian": 5.4
+      },
+      "cdn": {
+        "runs": 3,
+        "readyMedian": 4016,
+        "readyMin": 3988,
+        "readyMax": 4109,
+        "firstFrameMedian": 3865,
+        "dclMedian": 2041,
+        "loadMedian": 3002,
+        "threeModuleMedian": 1794.2
+      }
+    }
+  }
+}

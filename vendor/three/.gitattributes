@@ -1,0 +1,3 @@
+# Keep the vendored three@0.160.0 files byte-exact (LF, exactly as downloaded from jsDelivr) on every checkout, so the
+# sha256 values recorded in MANIFEST.json keep verifying regardless of core.autocrlf.
+* -text

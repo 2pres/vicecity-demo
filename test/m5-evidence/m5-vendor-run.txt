@@ -1,0 +1,28 @@
+﻿PASS  [V1a vendor/three manifest + every file hashes to the recorded jsDelivr sha256 (three@0.160.0)] true — undefined
+PASS  [V1b every static import in index.html resolves through the importmap into vendor/three, recursively, with no unresolved specifier] false — undefined
+PASS  [V1c importmap source points three + three/addons/ at ./vendor/three/ (CDN kept only as the fallback map)] false — undefined
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS  [V2a page boots with the local importmap: 12 three modules served from /vicecity/vendor/three/, three.module.js itself local] true — undefined
+PASS  [V2b zero CDN requests in a normal boot (only Google Fonts is external) and the page drives] true — undefined
+PASS  [V2c zero __demo.errors / pageerror / console.error on the vendor boot] true — undefined
+PASS  [V3 OFFLINE (cdn.jsdelivr.net intercepted + aborted): page ready, driving, zero errors — no CDN request is even attempted] true — undefined
+PASS  [V3b HARD OFFLINE (every non-127.0.0.1 request aborted incl. Google Fonts): still ready + driving, app errors zero; only the blocked font requests show in the network log] false — undefined
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS  [V4 CDN FALLBACK: vendor/three/ requests aborted → module watchdog reloads ONCE → CDN importmap boots from cdn.jsdelivr.net, playable, zero errors] false — undefined
+PASS  [V4b vendor + CDN both blocked: exactly ONE fallback reload (no loop), then a readable fail-safe instead of a blank page] true — undefined
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+  cold vendor #1: ready 3371 ms (first frame 3215 ms, three.module.js 5.5 ms from vendor)
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+  cold cdn #1: ready 3765 ms (first frame 3608 ms, three.module.js 1593.2 ms from cdn)
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+  cold vendor #2: ready 3396 ms (first frame 3244 ms, three.module.js 5 ms from vendor)
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+  cold cdn #2: ready 3878 ms (first frame 3719 ms, three.module.js 1586.6 ms from cdn)
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+  cold vendor #3: ready 3393 ms (first frame 3242 ms, three.module.js 9.5 ms from vendor)
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+  cold cdn #3: ready 3736 ms (first frame 3580 ms, three.module.js 1639.8 ms from cdn)
+PASS  [V5 COLD START recorded (fresh profile, cache disabled): local vendor vs CDN, three.module.js fetch time + ready time] true — undefined
+PASS  [V5b local vendor cold start is faster than the CDN cold start (ready median, and three.module.js fetch median)] true — undefined
+
+12/12 passed → m5-evidence/m5-vendor-report.json

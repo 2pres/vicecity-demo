@@ -517,15 +517,111 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
   #mtTimer.urgent{animation:none!important}
   .result-card{animation:none!important}
 }
+
+/* ───────────────────────────── v2-M5 · version labels / touch layer / a11y ───────────────────────────── */
+.boot-foot b{font-weight:700;color:var(--vc-gold)}
+.kicker b{font-weight:700;color:var(--vc-cream);letter-spacing:.14em}
+.title-ver{color:var(--vc-gold);letter-spacing:.14em}
+.title-ver::before{background:var(--vc-gold)}
+.manual-devices-head{display:flex;align-items:baseline;gap:10px;margin:16px 0 -2px;padding-top:12px;border-top:1px solid var(--vc-line-strong);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--vc-sand)}
+.manual-devices-head span{font-family:var(--font-mono);font-size:8px;font-weight:400;letter-spacing:.16em;color:var(--vc-gold)}
+.manual-grid-devices{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){ .manual-grid-devices{grid-template-columns:minmax(0,1fr)} }
+
+/* Touch layer (SL-UI-06): shown only on touch devices while driving. Left half = dynamic stick (spawns where the finger
+   lands), right half = look drag, round action buttons ≥48px sit in the right thumb rest. HUD readouts move up out of
+   the thumb zones (html.is-touch rules below) so nothing important is covered. */
+#touchUI{position:fixed;inset:0;z-index:8;display:none;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none}
+html.is-touch[data-ui="playing"][data-panel=""] #touchUI{display:block}
+.touch-zone{position:absolute;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#stickZone{left:0;width:50%;top:18%;bottom:0}
+#lookZone{right:0;width:50%;top:0;bottom:0}
+.stick{position:absolute;left:0;top:0;width:128px;height:128px;margin:-64px 0 0 -64px;pointer-events:none;opacity:0;transition:opacity .12s var(--ease-out);will-change:left,top}
+.stick.on{opacity:1;animation:stickIn .14s var(--ease-out) both}
+@keyframes stickIn{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
+.stick-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,217,160,.55);background:radial-gradient(circle,rgba(19,8,32,.26) 0 46%,rgba(19,8,32,.5) 64%,rgba(19,8,32,.18) 100%);box-shadow:0 0 0 6px rgba(255,179,71,.08),0 10px 30px rgba(4,1,10,.4)}
+.stick-ring::before,.stick-ring::after{content:'';position:absolute;background:rgba(255,217,160,.18)}
+.stick-ring::before{left:50%;top:12px;bottom:12px;width:1px}.stick-ring::after{top:50%;left:12px;right:12px;height:1px}
+.stick-knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:1.5px solid var(--vc-gold);background:radial-gradient(circle at 38% 32%,rgba(255,217,160,.55),rgba(255,140,66,.42) 58%,rgba(255,61,141,.38));box-shadow:0 0 22px rgba(255,179,71,.5),0 8px 20px rgba(4,1,10,.45);will-change:transform}
+.tbtn{position:absolute;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:50%;border:1.5px solid rgba(255,217,160,.5);background:rgba(16,7,28,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--vc-cream);font-family:var(--font-mono);font-weight:700;letter-spacing:.06em;line-height:1;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .08s var(--ease-out),background .08s,border-color .08s,box-shadow .08s}
+.tbtn span{font-size:15px}
+.tbtn small{font-family:var(--font-label);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--vc-sand)}
+.tbtn.on,.tbtn:active{background:rgba(255,179,71,.32);border-color:var(--vc-gold);box-shadow:0 0 26px rgba(255,179,71,.45);transform:scale(.95)}
+.tbtn:focus-visible{outline:2px solid var(--vc-gold);outline-offset:3px}
+.tbtn-hb{right:18px;bottom:max(22px,env(safe-area-inset-bottom));width:92px;height:92px}
+.tbtn-hb span{font-size:20px}
+.tbtn-use{right:122px;bottom:max(44px,env(safe-area-inset-bottom));width:74px;height:74px}
+.tbtn-use span{font-size:22px}
+.tbtn-cam{right:36px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 108px);width:62px;height:62px}
+.tbtn-pause{right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 78px);width:48px;height:48px;border-radius:var(--r-xs)}
+/* HUD yields the thumb zones on touch devices: speedometer above the button cluster, keyboard hints gone, tracker/feed/subtitle lifted. */
+html.is-touch #hints{display:none}
+html.is-touch #toast{top:96px}
+html.is-touch #mapFrame{top:76px;width:118px;padding:5px}
+html.is-touch #minimap{width:108px;height:80px}
+html.is-touch #modebar{top:144px;right:10px;flex-direction:column;align-items:flex-end;gap:4px}
+html.is-touch .chip{min-width:0;flex-direction:row;align-items:center;gap:5px;padding:5px 8px;font-size:10px;letter-spacing:.05em}
+html.is-touch .chip::before{margin:0;font-size:7px;letter-spacing:.1em}
+html.is-touch #speedbox{top:266px;bottom:auto;right:14px;padding-left:14px}
+html.is-touch #speed{font-size:48px}
+html.is-touch #missionTracker{top:190px;left:12px;width:min(300px,calc(100vw - 150px))}
+html.is-touch #missionTracker #mtTitle{font-size:14px}
+html.is-touch #missionFeed{top:364px;bottom:auto;right:10px;max-width:58vw}
+html.is-touch #subtitle{bottom:240px;width:calc(100vw - 20px)}
+html.is-touch #subText{padding:8px 12px;font-size:14px}
+html.is-touch #missionCard{top:178px;padding:12px 14px;gap:12px}
+html.is-touch #missionCard .mc-big{white-space:normal;font-size:clamp(26px,7vw,40px);line-height:1.05}
+html.is-touch #missionCard .mc-note{white-space:normal}
+html.is-touch #interactPrompt{top:50%;padding:8px 14px 8px 10px}
+html.is-touch .ip-ring,html.is-touch .ip-ring svg{width:50px;height:50px}
+html.is-touch .ip-copy b{font-size:13px}
+/* the narration subtitle sits above result cards by design, but it must not type over a pause / settings / manual card */
+html[data-ui="paused"] #subtitle,html[data-panel="settings"] #subtitle,html[data-panel="controls"] #subtitle,html[data-panel="help"] #subtitle{opacity:0!important;visibility:hidden!important}
+html:not(.is-touch) .only-touch{display:none}
+html.is-touch .not-touch{display:none}
+@media (orientation:landscape){
+  .tbtn-pause{top:max(10px,env(safe-area-inset-top));right:10px}
+  html.is-touch #mapFrame{top:86px}
+  html.is-touch #modebar{top:88px;left:138px;right:auto;flex-direction:row;align-items:center}
+  html.is-touch #speedbox{top:84px;right:14px;bottom:auto}
+  html.is-touch #speed{font-size:44px}
+  html.is-touch #missionTracker{top:178px}
+  html.is-touch #missionFeed{top:182px}
+  html.is-touch #subtitle{bottom:16px;width:min(46vw,440px)}
+  html.is-touch #missionCard{top:66px}
+  .tbtn-hb{right:22px;bottom:16px}
+  .tbtn-use{right:128px;bottom:28px}
+  .tbtn-cam{right:52px;bottom:116px}
+  #stickZone{top:0;width:46%}
+  #lookZone{width:54%}
+}
+@media (prefers-reduced-motion:reduce){
+  #touchUI *,#touchUI *::before,#touchUI *::after{transition:none!important;animation:none!important}
+  .stick.on{opacity:1}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
+<script>
+// v2-M5 · Three.js localisation (D08). The page imports three@0.160.0 from vendor/three/ — byte-identical to the jsDelivr
+// files (test/m5_vendor_fetch.mjs + vendor/three/MANIFEST.json record url/sha256 for every file), so no CDN request is
+// needed to boot. CDN fallback: if the vendor module graph fails to load (missing/corrupt vendor folder), the module script
+// raises __VC.moduleFailed() → sessionStorage flips to 'cdn' and the page reloads ONCE per session with the importmap below
+// pointing at cdn.jsdelivr.net. The import map is registered here, before any module specifier is resolved (HTML rule).
+(function () {
+  var VENDOR = { three: './vendor/three/build/three.module.js', 'three/addons/': './vendor/three/examples/jsm/' };
+  var CDN = { three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', 'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/' };
+  var src = 'vendor';
+  try { if (sessionStorage.getItem('vc.three.src') === 'cdn') src = 'cdn'; } catch (_) {}
+  window.__VC_SRC = src;
+  window.__VC = window.__VC || {};
+  window.__VC.threeSource = src;
+  var s = document.createElement('script');
+  s.type = 'importmap'; s.id = 'vcImportMap';
+  s.textContent = JSON.stringify({ imports: src === 'cdn' ? CDN : VENDOR });
+  document.head.appendChild(s);
+})();
 </script>
 </head>
 <body>
@@ -543,7 +639,7 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
     <div class="boot-caption">A golden-hour joyride in six districts</div>
     <div class="boot-cn">六片城区 · 一条海岸线 · 一整场日落</div>
   </div>
-  <div class="boot-foot">VICE CITY <span>◆</span> SUNSET DRIVE <span>◆</span> NEON TIDE 98.6</div>
+  <div class="boot-foot">VICE CITY <span>◆</span> SUNSET DRIVE <span>◆</span> NEON TIDE 98.6 <span>◆</span> <b id="bootVersion">v2.0.0</b></div>
 </div>
 
 <!-- In-game HUD: original readouts kept, re-cut to the shared sunset design tokens. -->
@@ -551,7 +647,9 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
 <div id="modebar" class="hud"><div class="chip hot" id="chipMode">驾驶</div><div class="chip" id="chipCam">车内视角</div><div class="chip" id="chipRadio">电台 ON</div><div class="chip" id="chipAudio">声音 ON</div></div>
 <div id="speedbox" class="hud"><div id="speed">0<small>KM/H</small></div><div><span id="gear">N</span><span id="drift">DRIFT</span></div></div>
 <div id="hints" class="hud"><b>H</b> 驾驶手册 <i>·</i> <b>P</b> 暂停</div>
-<div id="toast" class="hud" role="status" aria-live="polite"></div>
+<!-- v2-M5 a11y: the visual banners below are aria-hidden; ONE polite live region (#srLive, end of this block) speaks their
+     content once per event (district / objective / subtitle line / result), so per-frame HUD updates never spam a reader. -->
+<div id="toast" class="hud" aria-hidden="true"></div>
 
 <!-- v2-M3 mission layer: compass tape, objective tracker, layered feed, world marker, hold-E prompt, cards, flash, narration. -->
 <div id="compass" class="hud off" aria-hidden="true">
@@ -562,14 +660,14 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
     <div id="compassMarker" class="compass-marker"><i></i><span class="cm-label"><b id="compassMarkerCode">P1</b><em id="compassMarkerDist">0m</em></span></div>
   </div>
 </div>
-<div id="missionTracker" class="hud" aria-live="polite">
+<div id="missionTracker" class="hud" role="group" aria-label="任务目标与计时">
   <div class="mt-kicker"><span id="mtMode">Objective · 当前目标</span><span id="mtStage">STAGE 01 / 04</span></div>
   <div id="mtTitle">—</div>
   <div class="mt-meta"><span id="mtPips">□□□</span><span id="mtCounter">明信片 0/3</span><span id="mtTimer">T− 00:00</span><span id="mtDist">0 M</span></div>
   <div class="mt-bar" id="mtBar"><i id="mtFill"></i></div>
   <div id="mtHint">—</div>
 </div>
-<div id="missionFeed" class="hud" aria-live="polite"></div>
+<div id="missionFeed" class="hud" aria-hidden="true"></div>
 <div id="worldMarker" class="hud" aria-hidden="true">
   <i class="wm-diamond"></i><span class="wm-arrow" id="wmArrow"></span><span class="wm-code" id="wmCode">P1</span><span class="wm-dist" id="wmDist">0m</span>
 </div>
@@ -585,7 +683,20 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
   <div class="mc-body"><div class="mc-kicker" id="mcKicker"></div><div class="mc-big" id="mcBig"></div><div class="mc-zh" id="mcZh"></div><div class="mc-note" id="mcNote"></div></div>
 </div>
 <div id="cameraFlash" aria-hidden="true"></div>
-<div id="subtitle" role="status" aria-live="polite"><div class="sub-speaker" id="subSpeaker"></div><div id="subText"></div></div>
+<div id="subtitle" aria-hidden="true"><div class="sub-speaker" id="subSpeaker"></div><div id="subText"></div></div>
+
+<!-- v2-M5 touch layer (SL-UI-06): rendered only on touch devices while playing (html.is-touch + data-ui). Left half spawns
+     the dynamic stick where the finger lands; right half drags the look; four round buttons (handbrake hold / E hold / camera /
+     pause) live in the right thumb rest. Zones are aria-hidden pointer surfaces; the buttons carry the semantics. -->
+<div id="touchUI" role="group" aria-label="触控驾驶">
+  <div id="stickZone" class="touch-zone" aria-hidden="true"><div id="stick" class="stick"><div class="stick-ring"></div><div class="stick-knob" id="stickKnob"></div></div></div>
+  <div id="lookZone" class="touch-zone" aria-hidden="true"></div>
+  <button id="tHb" class="tbtn tbtn-hb" type="button" aria-label="手刹漂移，按住生效"><span>HB</span><small>手刹</small></button>
+  <button id="tUse" class="tbtn tbtn-use" type="button" aria-label="交互，按住拍明信片"><span>E</span><small id="tUseLabel">交互</small></button>
+  <button id="tCam" class="tbtn tbtn-cam" type="button" aria-label="切换车内与车外视角"><span>CAM</span></button>
+  <button id="tPause" class="tbtn tbtn-pause" type="button" aria-label="暂停"><span>Ⅱ</span></button>
+</div>
+<div id="srLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- Live cinematic title: the real city renders behind this transparent scrim. #start stays the single deploy hook. -->
 <div id="startOverlay" class="overlay title-screen hidden" aria-label="Vice City Sunset Drive 标题菜单">
@@ -608,7 +719,7 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
       <span class="me-best" id="missionBest">BEST —</span>
       <span class="me-arrow" aria-hidden="true">→</span>
     </button>
-    <div class="title-meta"><span>六区自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span></div>
+    <div class="title-meta"><span>六区自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span><span class="title-ver" id="titleVersion">v2.0.0</span></div>
   </div>
   <aside class="title-notes" aria-label="电台与快捷操作">
     <div class="on-air"><span class="on-air-dot" aria-hidden="true"></span><div><strong>NEON TIDE 98.6</strong><span>正在播放 · 日落合成波</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
@@ -640,7 +751,7 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
       <button id="pauseControls" class="btn btn-ghost" type="button">操作说明 <span class="en">CONTROLS</span></button>
       <button id="pauseRestart" class="btn btn-ghost" type="button">重新开始 <span class="en">RESTART DRIVE</span></button>
     </nav>
-    <div class="pause-foot">ESC / P 继续 · 鼠标视角在继续后重新捕获</div>
+    <div class="pause-foot"><span class="not-touch">ESC / P 继续 · 鼠标视角在继续后重新捕获</span><span class="only-touch">点「继续旅程」回到驾驶 · 触控摇杆与按钮在恢复后重现</span></div>
   </div>
 </div>
 
@@ -656,6 +767,9 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
         <div class="setting-row"><label class="setting-name" for="setSensitivity">鼠标灵敏度<small>Look sensitivity</small></label><output class="setting-value" id="sensOut" for="setSensitivity">1.00×</output><input id="setSensitivity" type="range" min="0.2" max="3" step="0.05" value="1" aria-label="鼠标灵敏度"></div>
         <div class="setting-row"><span class="setting-name" id="invertLabel">Y 轴反转<small>Invert vertical look</small></span><button id="setInvertY" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="invertLabel" aria-label="Y 轴反转"></button></div>
         <div class="setting-row"><label class="setting-name" for="setFov">视野角度 FOV<small>Field of view</small></label><output class="setting-value" id="fovOut" for="setFov">70°</output><input id="setFov" type="range" min="55" max="100" step="1" value="70" aria-label="视野角度 FOV"></div>
+        <div class="setting-row seg-row"><span class="setting-name" id="touchLabel">触控显示<small>Touch controls · 自动 = 仅触屏设备显示</small></span><div class="seg" id="touchSeg" role="radiogroup" aria-labelledby="touchLabel">
+          <button type="button" role="radio" aria-checked="true" data-touch="auto">AUTO</button><button type="button" role="radio" aria-checked="false" data-touch="on">ON</button><button type="button" role="radio" aria-checked="false" data-touch="off">OFF</button>
+        </div></div>
       </section>
       <section class="setting-group" aria-labelledby="setAudioTitle">
         <h3 class="setting-title" id="setAudioTitle">声音 <span>AUDIO MIX</span></h3>
@@ -679,19 +793,21 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
 <div id="help" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
   <div class="sheet manual-sheet">
     <header class="sheet-head">
-      <div><div class="kicker">Field manual · 驾驶手册</div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整条海岸线都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
+      <div><div class="kicker">Field manual · 驾驶手册 · <b id="helpVersion">v2.0.0</b></div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整条海岸线都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
       <button id="helpClose" class="btn-close" type="button" aria-label="关闭操作说明">ESC / 返回</button>
     </header>
     <div id="helpControls" class="manual-grid"></div>
-    <div class="manual-note"><span><b>鼠标环视：</b>游玩时点击画面捕获鼠标，Esc 释放并自动暂停。</span><span><b>H：</b>随时翻开或合上本手册。</span><span><b>区间：</b>摇杆触控驾驶将在后续版本登场。</span></div>
+    <div class="manual-devices-head">触控与手柄 <span>TOUCH &amp; GAMEPAD · v2-M5</span></div>
+    <div id="helpDevices" class="manual-grid manual-grid-devices" aria-label="触控与手柄键位"></div>
+    <div class="manual-note"><span><b>鼠标环视：</b>游玩时点击画面捕获鼠标，Esc 释放并自动暂停。</span><span><b>H：</b>随时翻开或合上本手册。</span><span><b>触控：</b>触屏设备自动显示动态摇杆与按钮，设置 → 「触控显示」可强制开 / 关；与键鼠可同时使用。</span><span><b>手柄：</b>标准映射（Xbox / DualShock 布局）插入即用，连接 / 断开有提示；菜单中用十字键移动焦点、A 确认、B 返回。</span></div>
     <div class="manual-note mission-rules-note"><span><b>SUNSET RUN · 日落速递：</b>标题页进入四阶段任务。在目标区停稳车后按住 E 2.2 秒拍明信片（松开、离开或超速都会清零进度）；老街内漂移累计 500 分达标（每秒 = 车速 m/s × |滑移角| rad × 600）；每阶段限时，超时即日落失约。</span><span><b>评级公式：</b>SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)；S ≥ 4800，A ≥ 4200，B ≥ 3600，其余 C。</span></div>
-    <footer class="sheet-foot"><span>键盘 + 鼠标 · 全键位文档</span><button id="helpDone" class="btn btn-primary" type="button">返回 · BACK</button></footer>
+    <footer class="sheet-foot"><span>键盘 + 鼠标 · 触控 · 手柄 · 全键位文档</span><button id="helpDone" class="btn btn-primary" type="button">返回 · BACK</button></footer>
   </div>
 </div>
 
 <!-- v2-M3 sunset debrief (rated) and failure (retry) cards: same tokens as pause/settings, one main action each. -->
-<div id="debriefOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="debriefHeading">
-  <div class="result-card debrief-card">
+<div id="debriefOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="debriefHeading" aria-label="任务结算 SUNSET RUN 结算卡">
+  <div class="result-card debrief-card" tabindex="-1">
     <div class="result-top"><span class="kicker">Palmetto Coast Picture · 今日冲印</span><span class="result-badge" id="debriefBadge">SUNSET RUN · DEBRIEF</span></div>
     <h2 class="result-title" id="debriefHeading"><span class="rt-en">SUNSET DELIVERED</span><span class="rt-zh">日落已签收 · 三张明信片全部寄出</span></h2>
     <div class="rating-row">
@@ -715,8 +831,8 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
   </div>
 </div>
 
-<div id="failOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="failHeading">
-  <div class="result-card fail-card">
+<div id="failOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="failHeading" aria-label="任务失败 日落失约，可重试">
+  <div class="result-card fail-card" tabindex="-1">
     <div class="result-top"><span class="kicker">Signal lost · 信号中断</span><span class="result-badge" id="failBadge">TIMEOUT · 限时耗尽</span></div>
     <h2 class="result-title" id="failHeading"><span class="rt-en">SUNSET LOST</span><span class="rt-zh">日落失约 · 太阳没有等你</span></h2>
     <p class="result-lead" id="failLead">倒计时归零，最后一缕金色沉进了海湾。电台里只剩沙沙的潮声——但维斯的夜晚才刚开始。</p>
@@ -732,7 +848,9 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
 
 <script>
 // Early error capture + boot / controls / watchdog (classic script so the first paint and the fail-safe work even if the module never imports).
-window.__demo = { ready: false, version: '1.0.0', errors: [], _t0: Date.now() };
+// v2-M5 version hygiene: `version` stays '1.0.0' because it is the *debug-API contract* version that the acceptance benches
+// assert (capture / m3 X1a / m4 A1f); the product version shown on boot / title / help and reported by state() is `productVersion`.
+window.__demo = { ready: false, version: '1.0.0', productVersion: '2.0.0', threeSource: window.__VC_SRC || 'vendor', errors: [], _t0: Date.now() };
 window.addEventListener('error', e => { const m = (e.message || '') + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : ''); window.__demo.errors.push(m); });
 window.addEventListener('unhandledrejection', e => { window.__demo.errors.push('unhandledrejection: ' + (e.reason && (e.reason.stack || e.reason.message || e.reason) || 'unknown')); });
 document.documentElement.dataset.ui = 'boot';
@@ -761,6 +879,27 @@ const VC_CONTROLS = [
     { id: 'pause', keys: ['P', 'Esc'], action: '暂停 / 继续；Esc 同时释放鼠标' },
     { id: 'help', keys: ['H'], action: '打开 / 合上驾驶手册' },
     { id: 'close', keys: ['Esc'], action: '关闭设置 / 手册 · 返回上一层' }
+  ]},
+  // v2-M5 device groups (same single source): rendered as the "触控 / 手柄" columns of the same manual, see renderVCControls.
+  { id: 'touch', zh: '触控 · 触屏', en: 'TOUCH', device: true, items: [
+    { id: 't-stick', keys: ['左半屏'], action: '动态摇杆：按下处生成 · 左右转向 · 上推油门 · 下拉刹车 / 倒车' },
+    { id: 't-look', keys: ['右半屏'], action: '拖动环视（按钮以外的区域）' },
+    { id: 't-hb', keys: ['HB'], action: '手刹漂移 · 按住' },
+    { id: 't-use', keys: ['E'], action: '交互：下车 / 上车 · 任务中按住拍明信片' },
+    { id: 't-cam', keys: ['CAM'], action: '车内座舱 / 车外跟随' },
+    { id: 't-pause', keys: ['Ⅱ'], action: '暂停 / 继续' }
+  ]},
+  { id: 'gamepad', zh: '手柄 · 标准映射', en: 'GAMEPAD', device: true, items: [
+    { id: 'g-steer', keys: ['LS'], action: '左摇杆 转向（死区 0.12）' },
+    { id: 'g-throttle', keys: ['RT'], action: '右扳机 油门（线性）' },
+    { id: 'g-brake', keys: ['LT'], action: '左扳机 刹车 / 倒车（线性）' },
+    { id: 'g-hb', keys: ['RB'], action: '手刹漂移 · 按住' },
+    { id: 'g-use', keys: ['A'], action: '交互：下车 / 上车 · 任务中按住拍明信片' },
+    { id: 'g-cam', keys: ['Y'], action: '车内座舱 / 车外跟随' },
+    { id: 'g-reset', keys: ['X'], action: '复位跑车到最近路面' },
+    { id: 'g-radio', keys: ['LB'], action: '车载电台 开 / 关' },
+    { id: 'g-pause', keys: ['B', 'Start'], action: '暂停 / 继续 · 菜单中返回' },
+    { id: 'g-menu', keys: ['D-pad', 'A'], action: '菜单 / 设置中移动焦点 · A 确认' }
   ]}
 ];
 (function renderVCControls() {
@@ -768,10 +907,13 @@ const VC_CONTROLS = [
   const legendIds = ['throttle', 'brake', 'steer', 'handbrake', 'camera', 'radio', 'pause', 'help'];
   const legendShort = { throttle: '油门', brake: '刹车 / 倒车', steer: '转向', handbrake: '手刹漂移', camera: '视角切换', radio: '电台开关', pause: '暂停 / 继续', help: '驾驶手册' };
   const all = VC_CONTROLS.flatMap(g => g.items);
+  const groupHtml = g => '<section class="manual-group" aria-label="' + g.zh + '"><h3>' + g.zh + ' <span>' + g.en + '</span></h3>' + g.items.map(it => '<div class="manual-row"><div class="keys">' + kbd(it.keys) + '</div><div class="action">' + it.action + '</div></div>').join('') + '</section>';
   const legend = document.getElementById('titleLegend');
   if (legend) legend.innerHTML = '<div class="legend-grid">' + legendIds.map(id => { const it = all.find(x => x.id === id); return it ? '<div class="legend-item"><span>' + (legendShort[id] || it.action) + '</span><span class="keys">' + it.keys.map(k => '<kbd>' + k + '</kbd>').join('') + '</span></div>' : ''; }).join('') + '</div>';
   const manual = document.getElementById('helpControls');
-  if (manual) manual.innerHTML = VC_CONTROLS.map(g => '<section class="manual-group" aria-label="' + g.zh + '"><h3>' + g.zh + ' <span>' + g.en + '</span></h3>' + g.items.map(it => '<div class="manual-row"><div class="keys">' + kbd(it.keys) + '</div><div class="action">' + it.action + '</div></div>').join('') + '</section>').join('');
+  if (manual) manual.innerHTML = VC_CONTROLS.filter(g => !g.device).map(groupHtml).join('');
+  const devices = document.getElementById('helpDevices');
+  if (devices) devices.innerHTML = VC_CONTROLS.filter(g => g.device).map(groupHtml).join('');
 })();
 
 // Named boot stages map 1:1 to real initialisation blocks in the module below. Each stage paints before the next heavy block runs.
@@ -800,13 +942,35 @@ const vcBoot = {
     await Promise.all([paint, new Promise(resolve => setTimeout(resolve, 150))]);
   }
 };
-window.__VC = { boot: vcBoot, controls: VC_CONTROLS };
+window.__VC = Object.assign(window.__VC || {}, { boot: vcBoot, controls: VC_CONTROLS, moduleStarted: false });
 vcBoot.record('ignition', '点燃引擎', 'IGNITION', 4);
 
-setTimeout(() => { if (!window.__demo.ready) { const el = document.getElementById('err'); if (el) { el.style.display = 'block'; el.textContent = 'Vice City 尚未就绪（20s）：请检查 cdn.jsdelivr.net 可达性与浏览器控制台；启动进度停在：' + vcBoot.stageZh + ' / ' + vcBoot.stageEn + '。'; } window.__demo.errors.push('ready timeout after 20s at boot stage ' + vcBoot.stageId); } }, 20000);
+// v2-M5 CDN fallback watchdog: the module script flips __VC.moduleStarted on its first line, i.e. only after the whole
+// vendor import graph resolved. If that never happens (vendor/ missing or corrupt) reload ONCE with the CDN importmap.
+window.__VC.moduleFailed = function (reason) {
+  const VC = window.__VC;
+  if (VC.moduleStarted || VC.failed) return;
+  VC.failed = true; VC.failReason = reason || 'unknown';
+  let tried = false;
+  try { tried = sessionStorage.getItem('vc.three.fallbackTried') === '1'; } catch (_) {}
+  if (window.__VC_SRC === 'vendor' && !tried) {
+    try { sessionStorage.setItem('vc.three.src', 'cdn'); sessionStorage.setItem('vc.three.fallbackTried', '1'); } catch (_) {}
+    window.__demo.errors.push('vendor three failed (' + VC.failReason + ') → CDN fallback reload');
+    location.reload();
+  } else if (window.__VC_SRC === 'cdn') {
+    window.__demo.errors.push('CDN three failed too (' + VC.failReason + ')');
+  }
+};
+// Timeout path only covers a vendor file that is present but syntactically broken (a missing file raises the script error
+// event above, which falls back immediately). 12 s keeps a slow remote host that is still downloading the 1.3 MB vendor
+// graph from being mistaken for a failure and re-downloading everything from the CDN.
+setTimeout(() => { if (!window.__VC.moduleStarted) window.__VC.moduleFailed('module graph did not start within 12s'); }, 12000);
+setTimeout(() => { if (!window.__demo.ready) { const el = document.getElementById('err'); if (el) { el.style.display = 'block'; el.textContent = 'Vice City 尚未就绪（20s）：请检查 vendor/three/ 是否完整（或联网以走 CDN 回退）与浏览器控制台；启动进度停在：' + vcBoot.stageZh + ' / ' + vcBoot.stageEn + '。'; } window.__demo.errors.push('ready timeout after 20s at boot stage ' + vcBoot.stageId); } }, 20000);
 </script>
 
-<script type="module">
+<script type="module" onerror="window.__VC.moduleFailed('script error event')">
+// First line of the module body: every static import above has resolved → the vendor graph is complete (v2-M5 CDN fallback watchdog).
+window.__VC.moduleStarted = true; window.__VC.threeSource = window.__VC_SRC; window.__demo.threeSource = window.__VC_SRC;
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -821,7 +985,8 @@ const boot = window.__VC.boot;
 //  PURE LOGIC LAYER — no DOM, no THREE. Deterministic (seeded RNG) so the layout is
 //  identical in the browser and in the Node simulation harness (test/sim.mjs).
 // =====================================================================================
-const VERSION = '1.0.0';
+const VERSION = '1.0.0';          // debug-API contract version (window.__demo.version) — asserted by the acceptance benches, never the product label
+const PRODUCT_VERSION = '2.0.0';  // v2-M5: product version shown on boot / title / help and reported by __demo.state().productVersion
 const WORLD = { minX: -1170, maxX: 1170, minZ: -1120, maxZ: 760, waterY: -0.35 };
 const SHORE_Z = 530;                                            // sand starts south of here
 const BRIDGE = { x0: 560, x1: 920, z: 500, hw: 8, H: 11, upTo: 660, downFrom: 800 };
@@ -4471,7 +4636,8 @@ await boot.stage('audio', '调校电台与声浪', 'RADIO & ENGINE', 88);
 // =====================================================================================
 // ---- M2 settings model: validated, instant-apply, persisted under one versioned key.
 const SETTINGS_KEY = 'vicecity.sunset.settings.v2';
-const DEFAULT_SETTINGS = Object.freeze({ sensitivity: 1, invertY: false, master: 80, music: 70, engine: 80, fov: 70, quality: 'auto', fullscreen: false });
+const DEFAULT_SETTINGS = Object.freeze({ sensitivity: 1, invertY: false, master: 80, music: 70, engine: 80, fov: 70, quality: 'auto', fullscreen: false, touchUI: 'auto' });
+const TOUCH_UI_ORDER = ['auto', 'on', 'off'];
 function sanitizeSettings(raw) {
   const s = { ...DEFAULT_SETTINGS };
   if (!raw || typeof raw !== 'object') return s;
@@ -4481,6 +4647,7 @@ function sanitizeSettings(raw) {
   const f = Number(raw.fov); if (Number.isFinite(f)) s.fov = Math.round(clamp(f, 55, 100));
   if (raw.quality === 'auto' || QUALITY_ORDER.includes(raw.quality)) s.quality = raw.quality;
   s.fullscreen = raw.fullscreen === true;
+  if (TOUCH_UI_ORDER.includes(raw.touchUI)) s.touchUI = raw.touchUI;   // v2-M5
   return s;
 }
 function loadSettings() { try { const raw = localStorage.getItem(SETTINGS_KEY); return sanitizeSettings(raw ? JSON.parse(raw) : null); } catch (_) { return sanitizeSettings(null); } }
@@ -4491,6 +4658,10 @@ const game = {
   mode: 'drive', camera: 'cockpit', car: new Car(START_POSE.x, START_POSE.z, START_POSE.h),
   walk: { x: 0, z: 0 }, look: { yaw: 0, pitch: 0 },
   keys: {}, api: { throttle: null, steer: null, handbrake: null },
+  // v2-M5 input devices. touch = the on-screen stick/buttons (reset by clearKeys like the keyboard), pad = polled gamepad
+  // state (refreshed every frame only while a pad is connected). effectiveInput() merges both underneath the debug API.
+  touch: { active: false, id: null, ox: 0, oy: 0, steer: 0, throttle: 0, hb: false, use: false, lookId: null, events: 0 },
+  pad: { active: false, index: -1, id: '', mapping: '', steer: 0, steerRaw: 0, throttle: 0, throttleRaw: 0, brakeRaw: 0, hb: false, use: false, run: false, prev: {}, polls: 0, lastPollAt: 0, override: null, connectedAt: 0 },
   started: false, helpOpen: false, paused: false, radio: true, muted: false,
   fps: 0, frames: 0, fpsT: 0, district: '', toastT: 0, rpm: 900, gear: 'N', acc: 0,
   camPos: new THREE.Vector3(), camInit: false, carPitch: 0, carRoll: 0, shoreDist: 999, simT: 0, shadowX: 1e9, shadowY: 1e9, shadowZ: 1e9
@@ -4498,7 +4669,7 @@ const game = {
 const ui = {
   state: 'boot', ready: false, panel: null, reducedMotion: false, titleTime: 0, titleReadyAt: 0,
   deployVisible: false, deployTimer: 0, helpFreezes: false, helpHadLock: false, returnFocus: null,
-  autoPaused: false, pauseReason: null, worldT: 0, lockHeldAt: 0
+  autoPaused: false, pauseReason: null, worldT: 0, lockHeldAt: 0, touchCapable: false, touchMode: 'auto'
 };
 // Apply the persisted model before the first title frame: volumes feed the real WebAudio nodes later, FOV the live camera, quality M1's setter.
 audio.setVolumes({ master: settings.master / 100, music: settings.music / 100, engine: settings.engine / 100 });
@@ -4516,9 +4687,17 @@ const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: '
 function effectiveInput() {
   const k = game.keys, a = game.api;
   const kbTh = (k.fwd ? 1 : 0) - (k.back ? 1 : 0), kbSt = (k.right ? 1 : 0) - (k.left ? 1 : 0);
-  return { throttle: a.throttle ?? kbTh, steer: a.steer ?? kbSt, handbrake: a.handbrake ?? !!k.hb, run: !!k.run };
+  // v2-M5: touch stick and gamepad sit between the debug API override and the keyboard, so a connected device drives the car
+  // while the keyboard stays usable alongside it; on overlapping axes the device with the larger deflection wins.
+  const t = game.touch, p = game.pad, ta = t && t.active, pa = p && p.active;
+  const pick = (x, y) => Math.abs(x) >= Math.abs(y) ? x : y;
+  const devTh = ta ? t.throttle : 0, padTh = pa ? p.throttle : 0, devSt = ta ? t.steer : 0, padSt = pa ? p.steer : 0;
+  const devThAll = pick(devTh, padTh), devStAll = pick(devSt, padSt);
+  const th = Math.abs(devThAll) > 0.001 ? devThAll : kbTh, st = Math.abs(devStAll) > 0.001 ? devStAll : kbSt;
+  const devHb = (ta && t.hb) || (pa && p.hb);
+  return { throttle: a.throttle ?? th, steer: a.steer ?? st, handbrake: a.handbrake ?? (devHb || !!k.hb), run: !!k.run || (pa && p.run) };
 }
-function clearKeys() { for (const k in game.keys) game.keys[k] = false; }
+function clearKeys() { for (const k in game.keys) game.keys[k] = false; if (game.touch) touchReset(); }
 function toggleCamera() { game.camera = game.camera === 'cockpit' ? 'chase' : 'cockpit'; }
 function toggleRadio() { game.radio = !game.radio; audio.radioOn = game.radio; audio.applyRadio(); try { audio.play(game.radio ? 'ui_toggle_on' : 'ui_toggle_off'); } catch (_) {} }
 function toggleMute() { game.muted = !game.muted; audio.setMuted(game.muted); }
@@ -4612,7 +4791,12 @@ document.addEventListener('mousemove', e => {
   game.look.yaw -= e.movementX * k;
   game.look.pitch = clamp(game.look.pitch + (settings.invertY ? 1 : -1) * e.movementY * k, -1.25, 1.25);
 });
-function requestLock() { try { const p = renderer.domElement.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+function requestLock() {
+  // v2-M5: touch hardware never takes the pointer lock (no mouse to capture; a granted lock would only trip the
+  // lost-lock auto-pause). Touch look goes through the right-half drag zone instead.
+  if (ui.touchCapable) return;
+  try { const p = renderer.domElement.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+}
 renderer.domElement.addEventListener('click', () => { if (ui.state === 'playing' && !game.paused && !game.helpOpen && document.pointerLockElement !== renderer.domElement) requestLock(); });
 document.addEventListener('pointerlockchange', () => {
   const locked = document.pointerLockElement === renderer.domElement;
@@ -4625,6 +4809,221 @@ document.addEventListener('fullscreenchange', () => {
   const on = !!document.fullscreenElement;
   if (settings.fullscreen !== on) { settings.fullscreen = on; saveSettings(); }
   syncSettingsUI();
+});
+
+// =====================================================================================
+//  v2-M5 · Input devices + live announcements — touch stick/buttons (SL-UI-06), Gamepad API polling (SL-UI-05/07),
+//  one polite screen-reader channel (SL-UI-08). All of it is additive: keyboard/mouse keep M1/M2 behaviour.
+// =====================================================================================
+const TOUCH_DZ = 0.14, STICK_R = 46, PAD_DZ = 0.12;
+const dzResp = (v, dz) => Math.abs(v) < dz ? 0 : (v - Math.sign(v) * dz) / (1 - dz);
+const coarseQuery = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
+const fineQuery = window.matchMedia ? window.matchMedia('(any-pointer: fine)') : null;
+function detectTouchCapable() {
+  // AUTO = touch hardware: a coarse primary pointer (phones / tablets), or touch points with no fine pointer at all.
+  // 'ontouchstart' in window is deliberately NOT used: desktop Chrome exposes it on every mouse-only machine, which would
+  // pin the layer on for desktop players. Hybrid laptops (touch + mouse) stay keyboard-first and can force ON in settings.
+  return !!(coarseQuery && coarseQuery.matches) || ((navigator.maxTouchPoints || 0) > 0 && !(fineQuery && fineQuery.matches));
+}
+function touchWanted() { return settings.touchUI === 'on' || (settings.touchUI === 'auto' && ui.touchCapable); }
+function applyTouchMode() {
+  ui.touchCapable = detectTouchCapable();
+  const on = touchWanted();
+  document.documentElement.classList.toggle('is-touch', on);
+  ui.touchMode = on ? 'on' : 'off';
+  if (!on) touchReset();
+}
+function touchReset() {
+  const T = game.touch; if (!T) return;
+  T.active = false; T.id = null; T.lookId = null; T.steer = 0; T.throttle = 0; T.hb = false; T.use = false;
+  const stick = document.getElementById('stick'); if (stick) stick.classList.remove('on');
+  const knob = document.getElementById('stickKnob'); if (knob) knob.style.transform = 'translate(0,0)';
+  for (const id of ['tHb', 'tUse']) { const b = document.getElementById(id); if (b) b.classList.remove('on'); }
+  if (game.keys) game.keys.use = false;
+}
+function initTouchInput() {
+  const zone = el('stickZone'), look = el('lookZone'), stick = el('stick'), knob = el('stickKnob'), T = game.touch;
+  const changed = (e, id) => { for (const t of e.changedTouches) if (t.identifier === id) return t; return null; };
+  const active = () => ui.state === 'playing' && !game.paused && !game.helpOpen && !ui.panel && touchWanted();
+  zone.addEventListener('touchstart', e => {
+    if (!active()) return;
+    e.preventDefault();
+    if (T.id !== null) return;                                   // one stick finger at a time
+    const t = e.changedTouches[0]; T.id = t.identifier; T.ox = t.clientX; T.oy = t.clientY; T.active = true; T.steer = 0; T.throttle = 0; T.events++;
+    stick.style.left = T.ox + 'px'; stick.style.top = T.oy + 'px'; stick.classList.add('on'); knob.style.transform = 'translate(0,0)';
+  }, { passive: false });
+  zone.addEventListener('touchmove', e => {
+    if (T.id === null) return;
+    e.preventDefault();
+    const t = changed(e, T.id); if (!t) return;
+    let dx = t.clientX - T.ox, dy = t.clientY - T.oy; const m = Math.hypot(dx, dy);
+    if (m > STICK_R) { dx *= STICK_R / m; dy *= STICK_R / m; }
+    knob.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    T.steer = +dzResp(dx / STICK_R, TOUCH_DZ).toFixed(4); T.throttle = +dzResp(-dy / STICK_R, TOUCH_DZ).toFixed(4); T.events++;
+    stick.dataset.x = T.steer; stick.dataset.y = T.throttle;
+  }, { passive: false });
+  const stickEnd = e => {
+    if (T.id === null) return;
+    e.preventDefault();
+    if (!changed(e, T.id)) return;
+    T.id = null; T.active = false; T.steer = 0; T.throttle = 0; stick.classList.remove('on'); knob.style.transform = 'translate(0,0)';
+    delete stick.dataset.x; delete stick.dataset.y;
+  };
+  zone.addEventListener('touchend', stickEnd, { passive: false }); zone.addEventListener('touchcancel', stickEnd, { passive: false });
+  // Right half = look drag (yaw always; pitch follows the Y-invert setting, same sign convention as the mouse).
+  look.addEventListener('touchstart', e => { if (!active()) return; e.preventDefault(); if (T.lookId !== null) return; const t = e.changedTouches[0]; T.lookId = t.identifier; T.lx = t.clientX; T.ly = t.clientY; T.events++; }, { passive: false });
+  look.addEventListener('touchmove', e => {
+    if (T.lookId === null) return;
+    e.preventDefault();
+    const t = changed(e, T.lookId); if (!t) return;
+    const k = 0.0042 * settings.sensitivity;
+    game.look.yaw -= (t.clientX - T.lx) * k;
+    game.look.pitch = clamp(game.look.pitch + (settings.invertY ? 1 : -1) * (t.clientY - T.ly) * k, -1.25, 1.25);
+    T.lx = t.clientX; T.ly = t.clientY; T.events++;
+  }, { passive: false });
+  const lookEnd = e => { if (T.lookId === null) return; e.preventDefault(); if (changed(e, T.lookId)) T.lookId = null; };
+  look.addEventListener('touchend', lookEnd, { passive: false }); look.addEventListener('touchcancel', lookEnd, { passive: false });
+  // Buttons. Hold buttons mirror the keyboard semantics exactly: HB → game.touch.hb, E → game.keys.use (+ doAction('e') on press,
+  // so the M3 hold-to-capture ring and the exit/enter-car tap both work). Tap buttons call the same doAction as C / P.
+  const setOn = (b, v) => b.classList.toggle('on', v);
+  const holdBtn = (b, set) => {
+    b.addEventListener('touchstart', e => { e.preventDefault(); if (!active()) return; b.dataset.source = 'touch'; set(true); setOn(b, true); }, { passive: false });
+    const up = e => { if (e) e.preventDefault(); set(false); setOn(b, false); };
+    b.addEventListener('touchend', up, { passive: false }); b.addEventListener('touchcancel', up, { passive: false });
+    // Mouse path (touch UI forced ON for a mouse-driven desktop): press-and-hold with the left button.
+    b.addEventListener('mousedown', e => { if (e.button !== 0) return; e.preventDefault(); if (!active()) return; b.dataset.source = 'mouse'; set(true); setOn(b, true); });
+    b.addEventListener('mouseup', up); b.addEventListener('mouseleave', () => { if (b.dataset.source === 'mouse') up(); });
+  };
+  const tapBtn = (b, fn) => {
+       b.addEventListener('touchstart', e => { e.preventDefault(); if (!active()) return; fn(); }, { passive: false });
+    // keyboard Enter/Space or a real mouse click; a touch-generated click is already handled above (and suppressed by preventDefault)
+    b.addEventListener('click', e => { const fromTouch = e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents; if (!fromTouch) fn(); });
+  };
+  holdBtn(el('tHb'), v => { T.hb = v; });
+  holdBtn(el('tUse'), v => { T.use = v; game.keys.use = v; if (v) doAction('e'); });
+  tapBtn(el('tCam'), () => doAction('c'));
+  tapBtn(el('tPause'), () => doAction('p'));
+  // A coarse-pointer change (DevTools device toggle, hybrid laptop) re-evaluates the AUTO mode live.
+  if (coarseQuery && coarseQuery.addEventListener) coarseQuery.addEventListener('change', applyTouchMode);
+  applyTouchMode();
+}
+// ---- Gamepad (standard mapping): LS steer · RT throttle · LT brake · RB handbrake · A interact/hold · Y camera · X reset ·
+// LB radio · B/Start pause (B = back inside menus) · D-pad / LS-Y move the menu focus, A confirms. Zero cost without a pad:
+// nothing is polled until a gamepadconnected event (or the one-time start-up scan) sets pad.active.
+function padName(gp) { const id = String(gp && gp.id || 'Gamepad'); return id.length > 48 ? id.slice(0, 45) + '…' : id; }
+function padConnected(gp, viaEvent) {
+  const P = game.pad;
+  if (!gp) return false;
+  P.index = gp.index !== undefined ? gp.index : P.index; P.id = gp.id || P.id || 'Gamepad'; P.mapping = gp.mapping || ''; P.active = true; P.prev = {}; P.connectedAt = Math.round(performance.now());
+  if (viaEvent === 'mock') P.override = gp;
+  showToast('手柄已连接 · ' + padName(gp), 'notice');   // showToast() also feeds the polite live channel
+  return true;
+}
+function padDisconnected(reason) {
+  const P = game.pad;
+  if (!P.active) return false;
+  P.active = false; P.override = null; P.steer = 0; P.throttle = 0; P.hb = false; P.use = false; P.run = false; P.prev = {};
+  if (game.keys) game.keys.use = false;
+  showToast('手柄已断开 · 键盘 / 触控仍可驾驶', 'notice');
+  P.lastDisconnect = reason || 'event';
+  return true;
+}
+function padEdge(P, name, now, down, up) {
+  const was = !!P.prev[name]; P.prev[name] = !!now;
+  if (now && !was) { if (down) down(); return 'down'; }
+  if (!now && was) { if (up) up(); return 'up'; }
+  return '';
+}
+function padFocusScope() { const m = activeModal(); if (m) return m; return ui.state === 'title' && !ui.panel ? el('startOverlay') : null; }
+function padTabbables(scope) {
+  if (!scope) return [];
+  return [...scope.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n => n.getClientRects().length && !n.inert);
+}
+function padMenuFocus(dir) {
+  const scope = padFocusScope(); if (!scope) return false;
+  const nodes = padTabbables(scope); if (!nodes.length) return false;
+  let i = nodes.indexOf(document.activeElement); if (i < 0 || !scope.contains(document.activeElement)) i = dir > 0 ? -1 : 0;
+  i = (i + dir + nodes.length) % nodes.length;
+  try { nodes[i].focus({ preventScroll: true }); } catch (_) { nodes[i].focus(); }
+  return true;
+}
+function padConfirm() {
+  const scope = padFocusScope(); if (!scope) return false;
+  const nodes = padTabbables(scope); if (!nodes.length) return false;
+  const cur = document.activeElement;
+  if (cur && scope.contains(cur) && nodes.includes(cur)) { cur.click(); return true; }
+  try { nodes[0].focus({ preventScroll: true }); } catch (_) { nodes[0].focus(); }
+  return true;
+}
+function padBack() {
+  if (ui.panel === 'settings') { closeSubpanel(); return true; }
+  if (ui.panel === 'controls' || ui.panel === 'help') { closeHelp(); return true; }
+  if (ui.state === 'paused' && ui.panel === 'pause') { resumeGame(); return true; }
+  return false;
+}
+function padButton(kind) {
+  // A/B act on the open menu first (confirm / back); in play they are the keyboard's E / P.
+  if (padFocusScope() && (ui.panel || ui.state !== 'playing')) { if (kind === 'a') return padConfirm(); return padBack(); }
+  if (kind === 'b') return togglePause();
+  return false;
+}
+function pollPad() {
+  const P = game.pad;
+  let gp = P.override;
+  if (!gp) { const list = navigator.getGamepads ? navigator.getGamepads() : null; gp = list ? list[P.index] : null; }
+  if (!gp || !gp.connected) { padDisconnected('gone'); return; }
+  P.polls++; P.lastPollAt = Math.round(performance.now());
+  const ax = gp.axes || [], bt = gp.buttons || [];
+  const val = i => { const b = bt[i]; if (!b) return 0; return typeof b.value === 'number' ? b.value : (b.pressed ? 1 : 0); };
+  const pressed = i => !!(bt[i] && bt[i].pressed);
+  P.steerRaw = +(ax[0] || 0).toFixed(4); P.steer = +dzResp(ax[0] || 0, PAD_DZ).toFixed(4);
+  P.throttleRaw = +val(7).toFixed(4); P.brakeRaw = +val(6).toFixed(4); P.throttle = +P.throttleRaw - +P.brakeRaw;
+  P.hb = pressed(5);
+  padEdge(P, 'a', pressed(0), () => { if (padFocusScope() && (ui.panel || ui.state !== 'playing')) { padConfirm(); return; } P.use = true; game.keys.use = true; doAction('e'); }, () => { P.use = false; game.keys.use = false; });
+  padEdge(P, 'b', pressed(1), () => padButton('b'));
+  padEdge(P, 'start', pressed(9), () => padButton('b'));
+  padEdge(P, 'y', pressed(3), () => doAction('c'));
+  padEdge(P, 'x', pressed(2), () => doAction('f'));
+  padEdge(P, 'lb', pressed(4), () => doAction('r'));
+  // menu navigation: D-pad up/down (12/13) or the left stick's Y axis past 0.5, re-triggerable only after the input returns to centre
+  const stickY = ax[1] || 0;
+  const upNow = pressed(12) || stickY < -0.55, downNow = pressed(13) || stickY > 0.55;
+  if (padFocusScope()) {
+    padEdge(P, 'navUp', upNow, () => padMenuFocus(-1));
+    padEdge(P, 'navDown', downNow, () => padMenuFocus(1));
+  } else { P.prev.navUp = upNow; P.prev.navDown = downNow; }
+}
+function initGamepadInput() {
+  window.addEventListener('gamepadconnected', e => padConnected(e.gamepad || (navigator.getGamepads && navigator.getGamepads()[e.gamepad.index]), 'event'));
+  window.addEventListener('gamepaddisconnected', e => { if (game.pad.active && (e.gamepad.index === game.pad.index || !game.pad.override)) padDisconnected('event'); });
+  // One-time scan: Chrome only raises gamepadconnected on the pad's first input, so a pad that was already attached when the
+  // page loaded is picked up here instead of waiting for a button press. Costs one getGamepads() call at boot.
+  if (navigator.getGamepads) { try { for (const gp of navigator.getGamepads()) if (gp && gp.connected) { padConnected(gp, 'scan'); break; } } catch (_) {} }
+}
+// ---- one polite live channel: visual banners stay aria-hidden; their content is spoken here once per event, coalesced
+// (at most one announcement per 1.2 s, the newest replaces a pending one) so a reader never hears per-frame HUD churn.
+const SR = { node: null, pending: '', lastAt: 0, count: 0, timer: 0, log: [] };
+function announce(text) {
+  const t = String(text || '').trim(); if (!t) return;
+  SR.count++; SR.log.push({ at: Math.round(performance.now()), text: t }); if (SR.log.length > 40) SR.log.shift();
+  SR.pending = t;
+  const flush = () => {
+    SR.timer = 0; const wait = Math.max(0, 1200 - (performance.now() - SR.lastAt));
+    if (wait > 0) { SR.timer = setTimeout(flush, wait); return; }
+    if (!SR.node) SR.node = document.getElementById('srLive');
+    if (SR.node) { SR.node.textContent = SR.pending; SR.spoken = (SR.spoken || 0) + 1; SR.lastSpoken = SR.pending; SR.lastSpokenAt = Math.round(performance.now()); }
+    SR.lastAt = performance.now(); SR.pending = '';
+  };
+  if (SR.timer) clearTimeout(SR.timer);
+  SR.timer = setTimeout(flush, 0);
+}
+function announceState() { return { count: SR.count, spoken: SR.spoken || 0, pending: SR.pending, lastSpoken: SR.lastSpoken || null, lastSpokenAt: SR.lastSpokenAt || 0, node: !!document.getElementById('srLive'), live: (document.getElementById('srLive') || {}).getAttribute ? document.getElementById('srLive').getAttribute('aria-live') : null, log: SR.log.slice(-12) }; }
+// Focus containment beyond the Tab trap: any focus that lands outside the open modal (script, touch, virtual cursor) is pulled back in.
+document.addEventListener('focusin', e => {
+  const m = activeModal();
+  if (!m || m.contains(e.target)) return;
+  const nodes = padTabbables(m);
+  try { (nodes[0] || m).focus({ preventScroll: true }); } catch (_) {}
 });
 
 // ---- camera
@@ -4720,6 +5119,7 @@ function showToast(text, kind = 'location') {
   hud.toast.textContent = text;
   hud.toast.classList.add('on');
   toastTimer = kind === 'location' ? 3.8 : 3.0;
+  announce(text);   // v2-M5: the visual banner is aria-hidden; the single polite live channel speaks it once
 }
 const mm = el('minimap'), mg = mm.getContext('2d');
 const MM_S = 164 / 1920, MM_X = x => (x + 1200) * MM_S + 7, MM_Y = z => (z + 1160) * MM_S;
@@ -4769,6 +5169,8 @@ function updateHUD(dt) {
   }
   function px(dr) { return dr ? c.x : game.walk.x; } function pz(dr) { return dr ? c.z : game.walk.z; }
   if ((game.frames & 7) === 0) drawCluster(kmh, (game.rpm - 900) / 6100, hud.gear.textContent);
+  // v2-M5: the touch E button names its current meaning (postcard capture inside a SUNSET RUN zone, otherwise exit / enter car)
+  if (ui.touchMode === 'on') { const lbl = el('tUseLabel'); if (lbl) setText(lbl, missionInterceptsE() ? '拍照' : (game.mode === 'drive' ? '下车' : '上车')); }
 }
 
 // ---- M2 unified menu / pause / settings / persistence controller
@@ -4783,6 +5185,7 @@ function syncSettingsUI() {
   const inv = el('setInvertY'); if (inv) inv.setAttribute('aria-checked', settings.invertY ? 'true' : 'false');
   const fs = el('setFullscreen'); if (fs) fs.setAttribute('aria-checked', document.fullscreenElement ? 'true' : 'false');
   const seg = el('qualitySeg'); if (seg) for (const b of seg.querySelectorAll('button')) b.setAttribute('aria-checked', b.dataset.quality === settings.quality ? 'true' : 'false');
+  const tseg = el('touchSeg'); if (tseg) for (const b of tseg.querySelectorAll('button')) b.setAttribute('aria-checked', b.dataset.touch === settings.touchUI ? 'true' : 'false');
   try {
     const cfg = getRenderConfig();
     const label = settings.quality === 'auto' ? '自动 → ' + QUAL.name.toUpperCase() : settings.quality.toUpperCase();
@@ -4808,6 +5211,8 @@ async function setSetting(key, value) {
     const n = Number(value); if (Number.isFinite(n)) { settings.fov = Math.round(clamp(n, 55, 100)); camera.fov = settings.fov; camera.updateProjectionMatrix(); }
   } else if (key === 'quality') {
     if (value === 'auto' || QUALITY_ORDER.includes(value)) return { ...getSettingsSnapshot(), render: applyQualitySetting(value) };
+  } else if (key === 'touchUI') {   // v2-M5: auto = follow the hardware (pointer: coarse / touch points), on/off force the layer
+    if (TOUCH_UI_ORDER.includes(value)) { settings.touchUI = value; applyTouchMode(); }
   } else if (key === 'fullscreen') {
     const want = value === true || value === 'true' || value === 1;
     try {
@@ -5104,6 +5509,7 @@ function beginSub(item) {
   SUBS.history.push({ id: item.id, tag: item.tag, speaker: item.speaker, text: item.text, at: Math.round(performance.now()) });
   if (SUBS.history.length > 48) SUBS.history.shift();
   mdom.sub.classList.add('on'); mdom.sub.classList.remove('done'); setText(mdom.subSpeaker, item.speaker);
+  announce(item.text);   // v2-M5: speak the whole line once instead of every typewriter tick
 }
 function updateSubtitles(dt) {
   if (!SUBS.current) {
@@ -5156,6 +5562,7 @@ function showMissionCard(kind, kicker, big, zh, note, ms = 2400) {
   mdom.card.classList.add('on');
   mission.feedback.card = { kind, kicker, big, zh, at: Math.round(performance.now()) }; mission.feedback.cardCount++;
   ui.missionCardVisible = true;
+  if (kind === 'stage') announce(zh);   // v2-M5: stage ribbon (= area card) spoken once; postcard cards are announced by takePostcard
   missionCardTimer = setTimeout(() => { mdom.card.classList.remove('on'); ui.missionCardVisible = false; }, ms);
 }
 function hideMissionCard() { clearTimeout(missionCardTimer); mdom.card.classList.remove('on'); ui.missionCardVisible = false; }
@@ -5216,6 +5623,7 @@ function takePostcard() {
   audio.play('postcard', { delay: 0.16, gain: 0.75 });   // printed-postcard chime rides after the shutter; sfxLog.last stays 'shutter'
   mission.feedback.last = 'postcard'; mission.feedback.shutterCount++; mission.feedback.flashCount++;
   pushFeed('明信片 +1 · ' + mission.postcards + '/' + MISSION_TOTAL_POSTCARDS, 'good');
+  announce('明信片 ' + mission.postcards + ' / ' + MISSION_TOTAL_POSTCARDS + ' 已拍下');
   showMissionCard('photo', 'POSTCARD ' + String(mission.postcards).padStart(2, '0') + ' / ' + String(MISSION_TOTAL_POSTCARDS).padStart(2, '0') + ' · ' + st.zh, st.en, st.zh + ' · 黄金时刻 19:42', 'PALMETTO COAST PICTURE · 今日冲印', 2400);
   sayMission('s' + (mission.stageIndex + 1) + 'clear', true, 'clear:' + st.id);
   advanceMissionStage();
@@ -5252,6 +5660,7 @@ function fillDebrief(res) {
 function completeMission() {
   mission.status = 'outro'; mission.holdActive = false; mission.holdProgress = 0; mission.driftActive = false; mission.driftRate = 0;
   game.paused = true; game.helpOpen = false; clearKeys(); game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
+  announce('日落已签收 · 三张明信片全部寄出');
   if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
   const res = computeMissionResult(); mission.result = res;
   audio.sfx('complete'); mission.feedback.last = 'complete';
@@ -5290,6 +5699,7 @@ function failMission(reason = 'timeout') {
   if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
   audio.sfx('fail'); mission.feedback.last = 'failed';
   fillFailScreen();
+  announce('日落失约 · 限时耗尽，可重新追逐日落');
   sayMission('fail', true, 'fail:' + reason);
   ui.state = 'failed'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false;
   syncUI();
@@ -5340,7 +5750,7 @@ function updateMissionAmbient(dt) {
 
 // ---- per-rendered-frame HUD sync (compass also runs in free drive; tracker / prompt / marker only in SUNSET RUN)
 const _wmV = new THREE.Vector3(), _wmV2 = new THREE.Vector3();
-let _wmShown = null, _wmX = '', _wmY = '', _wmClass = '', _wmArrowRot = -999, _ringP = -1, _promptClass = '', _barP = -1, _timerUrgent = null, _driftFillW = -1;
+let _wmShown = null, _wmX = '', _wmY = '', _wmClass = '', _wmArrowRot = -999, _ringP = -1, _promptClass = '', _barP = -1, _timerUrgent = null, _driftFillW = -1, _promptShown = false;
 function updateMissionHUD(dt) {
   updateCompass();
   const running = mission.status === 'running';
@@ -5373,6 +5783,7 @@ function updateMissionHUD(dt) {
   // hold-E prompt + ring (only while driving inside a postcard zone)
   const showPrompt = st.kind === 'postcard' && game.mode === 'drive' && mission.inZone && ui.state === 'playing';
   mdom.prompt.classList.toggle('on', showPrompt);
+  if (showPrompt !== _promptShown) { _promptShown = showPrompt; if (showPrompt) announce(mission.stopped ? '已入位 · 按住 E 拍明信片' : '已进入拍照区 · 先停稳车'); }   // v2-M5 a11y: prompt shown once per entry
   if (showPrompt) {
     const canHold = mission.stopped, p = clamp(mission.holdProgress / MISSION_RULES.HOLD_SEC, 0, 1);
     const pc = (canHold ? 'can' : 'slow') + (mission.holdActive ? ' hold' : '');
@@ -5567,6 +5978,9 @@ function finishTitleBoot() {
   el('setInvertY').addEventListener('click', () => { setSetting('invertY', !settings.invertY); });
   el('setFullscreen').addEventListener('click', () => { setSetting('fullscreen', !document.fullscreenElement); });
   for (const b of el('qualitySeg').querySelectorAll('button')) b.addEventListener('click', () => { setSetting('quality', b.dataset.quality); });
+  for (const b of el('touchSeg').querySelectorAll('button')) b.addEventListener('click', () => { setSetting('touchUI', b.dataset.touch); });
+  // v2-M5 input devices (touch layer + Gamepad API) are wired once here, after every helper they call exists.
+  initTouchInput(); initGamepadInput();
 })();
 // v2-M4: UI foley via one delegated listener set. Clicks/toggles/hover/slider ticks all go through the pooled cue pipeline;
 // before the first user gesture the AudioContext does not exist yet, so these calls are silent no-ops (autoplay-safe).
@@ -5625,6 +6039,11 @@ window.__demo.state = () => {
     title: { time: +ui.titleTime.toFixed(3), camera: { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) } },
     deploy: { visible: ui.deployVisible, zh: ui.deployInfo ? ui.deployInfo.zh : null, en: ui.deployInfo ? ui.deployInfo.en : null },
     boot: { stage: boot.stageId, zh: boot.stageZh, en: boot.stageEn, pct: boot.pct, stages: boot.stages.length },
+    // v2-M5 additive fields: product label (version above stays the debug-API contract), touch / gamepad input state, a11y channel
+    productVersion: PRODUCT_VERSION, threeSource: window.__VC_SRC || 'vendor',
+    touch: { capable: !!ui.touchCapable, mode: ui.touchMode, setting: settings.touchUI, active: !!game.touch.active, steer: +game.touch.steer.toFixed(3), throttle: +game.touch.throttle.toFixed(3), hb: !!game.touch.hb, use: !!game.touch.use, stickOn: document.getElementById('stick').classList.contains('on') },
+    pad: { active: !!game.pad.active, id: game.pad.id, index: game.pad.index, steer: +game.pad.steer.toFixed(3), throttle: +game.pad.throttle.toFixed(3), hb: !!game.pad.hb, use: !!game.pad.use, polls: game.pad.polls, lastPollAt: game.pad.lastPollAt },
+    input: effectiveInput(), keys: { ...game.keys }, announcements: announceState().spoken,
     mission: missionSnapshot()
   };
 };
@@ -5656,7 +6075,9 @@ window.__demo.debugInfo = () => ({
   junctions: [...JUNCTIONS.values()].map(j => ({ x: j.x, z: j.z, hw: j.hw })),
   buildings: BUILDINGS.map(b => ({ x: b.x, z: b.z, w: b.w, d: b.d, facing: b.facing, style: b.style })),
   pedPaths: PED_PATHS.map(p => ({ kind: p.kind, pts: p.pts })),
-  cdn: [...performance.getEntriesByType('resource')].map(e => e.name).filter(n => /three/.test(n))
+  cdn: [...performance.getEntriesByType('resource')].map(e => e.name).filter(n => /three/.test(n)),
+  threeSource: window.__VC_SRC || 'vendor',   // v2-M5: 'vendor' = local vendor/three, 'cdn' = fallback importmap
+  externalRequests: [...performance.getEntriesByType('resource')].map(e => e.name).filter(n => !/^https?:\/\/127\.0\.0\.1:8765\//.test(n) && !/^data:/.test(n))
 });
 window.__demo._car = carGroup; window.__demo._scene = scene; window.__demo._camera = camera; window.__demo._composer = () => ({ composer, bloomPass, renderer });
 // v1.5 fault-injection handle for the acceptance test: `_traffic()[i].seg = undefined` simulates a corrupt AI state;
@@ -5709,6 +6130,32 @@ window.__demo.audio = {
   playImpact: (impact, x, y, z) => audio.playImpact(impact, x, y, z)
 };
 window.__demo.subtitle = () => subtitleSnapshot();
+// v2-M5 additive handles: touch / gamepad input, mock gamepad (headless benches have no physical pad), the live-announcement
+// channel and the product version. Existing handles above are untouched; `version` stays the debug-API contract '1.0.0'.
+window.__demo.productVersion = PRODUCT_VERSION;
+window.__demo.threeSource = window.__VC_SRC || 'vendor';
+window.__demo.inputState = () => ({ merged: effectiveInput(), keys: { ...game.keys }, api: { ...game.api }, touch: { ...game.touch }, pad: { ...game.pad, prev: { ...game.pad.prev } }, touchCapable: !!ui.touchCapable, touchMode: ui.touchMode, touchSetting: settings.touchUI, isTouchClass: document.documentElement.classList.contains('is-touch') });
+window.__demo.touch = {
+  state: () => ({ ...game.touch, capable: !!ui.touchCapable, mode: ui.touchMode, setting: settings.touchUI, visible: getComputedStyle(document.getElementById('touchUI')).display !== 'none', isTouchClass: document.documentElement.classList.contains('is-touch') }),
+  rects: () => { const r = id => { const b = document.getElementById(id).getBoundingClientRect(); return { x: +b.x.toFixed(1), y: +b.y.toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1) }; }; return { stickZone: r('stickZone'), lookZone: r('lookZone'), tHb: r('tHb'), tUse: r('tUse'), tCam: r('tCam'), tPause: r('tPause') }; },
+  setSetting: v => setSetting('touchUI', v)
+};
+window.__demo.pad = {
+  // mock: inject a standard-mapping Gamepad-like object ({ axes:[x,y,rx,ry], buttons:[{pressed,value} | 0..1] }) through the real
+  // connect path (toast + polling start). disconnect(): real disconnect path (polling stops, state cleared). state(): telemetry.
+  mock: m => { const gp = normalizeMockPad(m); game.pad.index = gp.index; return padConnected(gp, 'mock'); },
+  disconnect: () => { const P = game.pad; const was = P.active; if (was) padDisconnected('mock'); P.override = null; return was; },
+  update: m => { if (!game.pad.override) return false; const gp = normalizeMockPad(m); Object.assign(game.pad.override, gp); return true; },
+  state: () => ({ ...game.pad, prev: { ...game.pad.prev }, isMock: !!game.pad.override }),
+  mapping: { steer: 'axes[0]', throttle: 'buttons[7].value (RT)', brake: 'buttons[6].value (LT)', handbrake: 'buttons[5] (RB)', interact: 'buttons[0] (A, hold = keys.use)', camera: 'buttons[3] (Y)', reset: 'buttons[2] (X)', radio: 'buttons[4] (LB)', pause: 'buttons[1] (B) / buttons[9] (Start)', menu: 'buttons[12]/[13] (D-pad up/down) or axes[1]', deadzone: PAD_DZ }
+};
+function normalizeMockPad(m) {
+  const axes = Array.from(m && m.axes || [0, 0, 0, 0]).slice(0, 4); while (axes.length < 4) axes.push(0);
+  const raw = Array.from(m && m.buttons || []); const buttons = [];
+  for (let i = 0; i < 17; i++) { const b = raw[i]; if (b === undefined || b === null) buttons.push({ pressed: false, value: 0 }); else if (typeof b === 'number') buttons.push({ pressed: b >= 0.5, value: b }); else buttons.push({ pressed: !!b.pressed, value: typeof b.value === 'number' ? b.value : (b.pressed ? 1 : 0) }); }
+  return { id: (m && m.id) || 'Mock Gamepad (Standard)', index: (m && m.index !== undefined) ? m.index : 0, connected: (m && m.connected) !== false, mapping: (m && m.mapping) || 'standard', axes, buttons, timestamp: performance.now() };
+}
+window.__demo.announce = { say: t => announce(t), state: () => announceState() };
 
 // =====================================================================================
 //  Main loop
@@ -5758,6 +6205,7 @@ function frame() {
     if (ns !== DYN.scale) { DYN.scale = ns; applyRenderSize(); }
   }
   const playing = ui.state === 'playing' && !game.helpOpen && !ui.panel;
+  if (game.pad.active) { try { pollPad(); } catch (e) { reportRuntimeError('pad', e); } }   // v2-M5: zero cost without a connected pad
   const inp = effectiveInput();
   const c = game.car, drive = game.mode === 'drive';
   if (!paused) {
