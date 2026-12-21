@@ -6,38 +6,311 @@
 <title>Vice City 兜风 · Sunset Drive</title>
 <link rel="icon" href="data:,">
 <style>
-:root{--pink:#ff3d8d;--cyan:#2ee6d6;--amber:#ffb347;--ink:#160a24}
-html,body{margin:0;height:100%;overflow:hidden;background:#1a0b2e;font-family:Bahnschrift,'Segoe UI',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+:root{
+  color-scheme:dark;
+  /* Vice City sunset palette: deep plum nights, golden-hour cream, coral and flamingo neon */
+  --vc-void:#0d0519; --vc-night:#160a24; --vc-plum:#28113b; --vc-wine:#3a1437;
+  --vc-cream:#fff4df; --vc-sand:#ffd9a0; --vc-gold:#ffb347; --vc-amber:#ff8c42;
+  --vc-coral:#ff6262; --vc-flamingo:#ff3d8d; --vc-magenta:#d93b9a; --vc-aqua:#56e6d2;
+  --vc-ink:#25101d;
+  --vc-cream-dim:rgba(255,244,223,.68); --vc-cream-faint:rgba(255,244,223,.38);
+  --vc-line:rgba(255,217,160,.2); --vc-line-strong:rgba(255,217,160,.46);
+  --vc-glass:rgba(19,8,32,.72); --vc-glass-deep:rgba(12,5,23,.93);
+  /* Compatibility aliases for older snippets/tests that read the original token names */
+  --pink:var(--vc-flamingo); --cyan:var(--vc-aqua); --amber:var(--vc-gold); --ink:var(--vc-night);
+  /* Type: three roles — display wordmark, geometric label/body, mono instrumentation */
+  --font-display:'Bebas Neue','Bahnschrift SemiCondensed','Impact','Microsoft YaHei','PingFang SC',sans-serif;
+  --font-label:'Josefin Sans','Bahnschrift','Microsoft YaHei','PingFang SC',sans-serif;
+  --font-mono:'Space Mono','Cascadia Mono','Consolas','Microsoft YaHei',monospace;
+  --sp-0:0; --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:40px; --sp-8:48px; --sp-9:64px; --sp-10:88px;
+  --r-xs:2px; --r-sm:6px; --r-md:12px; --r-pill:999px;
+  --shadow-window:0 28px 90px rgba(4,1,10,.72),0 1px 0 rgba(255,244,223,.08) inset;
+  --shadow-gold:0 0 28px rgba(255,179,71,.3);
+  --shadow-pink:0 0 26px rgba(255,61,141,.36);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --dur-fast:.16s; --dur-mid:.28s; --dur-slow:.55s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--vc-void);color:var(--vc-cream);font-family:var(--font-label);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--vc-gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none!important}
 #app{position:fixed;inset:0}
 #app canvas{display:block;width:100%;height:100%}
-.hud{position:fixed;pointer-events:none;z-index:5}
-#minimap{left:18px;top:18px;width:220px;height:164px;border:2px solid rgba(255,61,141,.75);border-radius:10px;background:rgba(22,10,36,.55);box-shadow:0 0 18px rgba(255,61,141,.35)}
-#speedbox{right:22px;bottom:20px;text-align:right;text-shadow:0 0 12px rgba(255,61,141,.6)}
-#speed{font-size:64px;font-weight:700;font-style:italic;letter-spacing:2px;line-height:1;color:#fff}
-#speed small{font-size:18px;color:var(--cyan);margin-left:6px;letter-spacing:3px;font-style:normal}
-#gear{display:inline-block;margin-top:6px;padding:2px 10px;border:1px solid var(--cyan);border-radius:6px;color:var(--cyan);font-weight:700;letter-spacing:2px}
-#drift{display:inline-block;margin-left:8px;margin-top:6px;padding:2px 10px;border-radius:6px;background:var(--pink);color:#fff;font-weight:700;letter-spacing:3px;opacity:0;transition:opacity .15s}
-#modebar{right:22px;top:18px;display:flex;gap:8px}
-.chip{padding:4px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(22,10,36,.5);font-size:13px;letter-spacing:1px;white-space:nowrap}
-.chip.hot{border-color:var(--pink);color:var(--pink)}
-#hints{left:18px;bottom:18px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.82);letter-spacing:.4px}
-#hints b{color:var(--amber);font-weight:600}
-#toast{left:50%;top:11%;transform:translateX(-50%);font-size:30px;font-style:italic;font-weight:700;letter-spacing:3px;color:#fff;text-shadow:0 0 18px var(--pink),0 0 40px rgba(255,61,141,.5);opacity:0;transition:opacity .6s;white-space:nowrap}
+
+/* ───────────────────────────── branded boot / SL-STR-01..03 ───────────────────────────── */
+#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity var(--dur-slow) var(--ease-out),visibility var(--dur-slow);
+  background:radial-gradient(ellipse 78% 72% at 74% 70%,rgba(255,140,66,.36),transparent 62%),radial-gradient(ellipse 62% 55% at 12% 10%,rgba(217,59,154,.22),transparent 64%),linear-gradient(158deg,#1b0a27 0%,#0d0519 55%,#210b2a 100%)}
+#boot::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(to bottom,rgba(255,244,223,.035) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
+#boot::after{content:'';position:absolute;left:0;right:0;bottom:0;height:32%;pointer-events:none;opacity:.22;
+  background:linear-gradient(90deg,transparent 0 49.5%,rgba(255,179,71,.7) 49.5% 50.5%,transparent 50.5%) 0 0/120px 100%,repeating-linear-gradient(to right,transparent 0 69px,rgba(255,179,71,.55) 69px 71px,transparent 71px 120px),repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,179,71,.5) 31px 33px,transparent 33px 62px);
+  transform:perspective(420px) rotateX(62deg) scale(1.8);transform-origin:50% 100%;mask-image:linear-gradient(to top,#000,transparent 82%)}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot-sun{position:absolute;left:72%;top:55%;width:min(52vw,600px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.5;
+  background:linear-gradient(180deg,#fff1c3 0%,#ffd37a 22%,#ff9e52 52%,#ff5c86 78%,#d93b9a 100%);box-shadow:0 0 150px rgba(255,140,66,.42),0 0 50px rgba(255,61,141,.3);
+  -webkit-mask-image:repeating-linear-gradient(to bottom,#000 0 68%,transparent 68% 71%);mask-image:repeating-linear-gradient(to bottom,#000 0 68%,transparent 68% 71%)}
+.boot-inner{position:relative;z-index:2;width:min(760px,90vw);text-align:center;padding:var(--sp-5)}
+.boot-eyebrow{display:flex;justify-content:center;align-items:center;gap:var(--sp-3);font-family:var(--font-mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--vc-sand);opacity:.86}
+.boot-eyebrow::before,.boot-eyebrow::after{content:'';width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--vc-gold))}
+.boot-eyebrow::after{transform:scaleX(-1)}
+.boot-mark{margin:clamp(18px,4vh,38px) 0 clamp(18px,3vh,30px)}
+.boot-vice{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(92px,16vw,200px);line-height:.8;letter-spacing:.012em;
+  background:linear-gradient(180deg,#fff8e9 6%,#ffe4ac 46%,#ffb347 72%,#ff6a72 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 rgba(255,61,141,.42)) drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+.boot-sub{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px;font-family:var(--font-label);font-weight:600;font-size:clamp(13px,1.8vw,19px);letter-spacing:.58em;padding-left:.58em;color:var(--vc-gold)}
+.boot-sub::before,.boot-sub::after{content:'';height:1px;flex:1;max-width:110px;background:linear-gradient(90deg,transparent,var(--vc-flamingo))}
+.boot-sub::after{transform:scaleX(-1)}
+.boot-status{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:min(480px,82vw);margin:0 auto 10px;text-align:left}
+#bootStageZh{font-weight:600;font-size:16px;letter-spacing:.18em;color:var(--vc-cream)}
+#bootStageEn{font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;color:var(--vc-gold);text-align:right}
+.boot-track{position:relative;width:min(480px,82vw);height:2px;margin:0 auto;background:rgba(255,244,223,.15);overflow:visible}
+.boot-fill{position:absolute;left:0;top:0;bottom:0;width:4%;background:linear-gradient(90deg,var(--vc-flamingo),var(--vc-amber) 58%,var(--vc-gold));box-shadow:0 0 14px rgba(255,179,71,.75);transition:width .42s var(--ease-out)}
+.boot-fill::after{content:'';position:absolute;right:-3px;top:-3px;width:8px;height:8px;transform:rotate(45deg);background:var(--vc-cream);box-shadow:0 0 12px var(--vc-gold)}
+.boot-meta{display:flex;justify-content:space-between;align-items:center;width:min(480px,82vw);margin:12px auto 0;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--vc-cream-faint)}
+#bootPct{color:var(--vc-sand);font-weight:700}
+.boot-caption{margin-top:clamp(28px,7vh,58px);font-size:11px;letter-spacing:.3em;color:var(--vc-cream-faint);text-transform:uppercase}
+.boot-cn{margin-top:8px;font-size:13px;letter-spacing:.32em;color:var(--vc-sand);opacity:.8}
+.boot-foot{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center;font-family:var(--font-mono);font-size:9px;letter-spacing:.28em;color:rgba(255,244,223,.34)}
+.boot-foot span{color:var(--vc-flamingo);margin:0 8px}
+
+/* ───────────────────────────── shared overlays, buttons, cards ───────────────────────────── */
+.overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:var(--sp-5)}
+.overlay.on{display:flex}
+#help,#settingsOverlay,#pauseOverlay{background:radial-gradient(ellipse at 72% 64%,rgba(255,140,66,.14),transparent 48%),radial-gradient(ellipse at 20% 15%,rgba(255,61,141,.12),transparent 46%),rgba(10,4,20,.72);-webkit-backdrop-filter:blur(9px) saturate(.9);backdrop-filter:blur(9px) saturate(.9)}
+#help.on,#settingsOverlay.on,#pauseOverlay.on{animation:veilIn var(--dur-mid) var(--ease-out) both}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:var(--r-xs);font-family:var(--font-label);font-weight:600;font-size:15px;letter-spacing:.16em;cursor:pointer;text-decoration:none;transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast),border-color var(--dur-fast),box-shadow var(--dur-fast),color var(--dur-fast);-webkit-tap-highlight-color:transparent}
+.btn small{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;opacity:.68;font-weight:400}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{color:var(--vc-ink);border-color:rgba(255,244,223,.32);background:linear-gradient(102deg,var(--vc-gold) 0%,#ffc15e 34%,var(--vc-amber) 68%,var(--vc-coral) 118%);box-shadow:0 8px 28px rgba(255,140,66,.32),0 1px 0 rgba(255,255,255,.45) inset}
+.btn-primary:hover{box-shadow:0 12px 34px rgba(255,140,66,.46),0 1px 0 rgba(255,255,255,.55) inset;filter:saturate(1.08) brightness(1.04)}
+.btn-primary small{opacity:.72}
+.btn-ghost{color:var(--vc-cream);border-color:var(--vc-line-strong);background:rgba(20,9,34,.56)}
+.btn-ghost:hover{border-color:var(--vc-gold);background:rgba(255,179,71,.12);color:#fff8ea;box-shadow:var(--shadow-gold)}
+.btn-close{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--vc-line);background:rgba(255,255,255,.03);border-radius:var(--r-xs);font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;white-space:nowrap;color:var(--vc-sand);cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background var(--dur-fast)}
+.btn-close:hover{border-color:var(--vc-gold);color:var(--vc-cream);background:rgba(255,179,71,.1)}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10px;line-height:1.5;letter-spacing:.26em;text-transform:uppercase;color:var(--vc-gold)}
+.kicker::before{content:'';width:22px;height:1px;background:var(--vc-gold);flex:none}
+
+/* ───────────────────────────── cinematic live-3D title ───────────────────────────── */
+.title-screen{position:fixed;inset:0;z-index:20;display:flex;align-items:stretch;justify-content:flex-start;padding:clamp(24px,4.8vh,54px) clamp(22px,5vw,76px);pointer-events:none;overflow:hidden;
+  background:linear-gradient(90deg,rgba(13,5,25,.96) 0%,rgba(15,6,28,.86) 23%,rgba(16,7,29,.58) 43%,rgba(16,7,29,.12) 66%,rgba(16,7,29,0) 84%),linear-gradient(0deg,rgba(13,5,25,.82) 0%,rgba(13,5,25,.18) 32%,transparent 52%),linear-gradient(180deg,rgba(13,5,25,.55) 0%,transparent 22%)}
+.title-screen::before{content:'';position:absolute;left:0;right:0;top:0;height:clamp(8px,1.5vh,14px);background:linear-gradient(90deg,var(--vc-gold),var(--vc-coral) 36%,var(--vc-flamingo) 68%,transparent);opacity:.9}
+.title-screen::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,rgba(255,61,141,.65) 30%,rgba(255,179,71,.75) 70%,transparent)}
+.title-shell{position:relative;z-index:2;width:min(720px,100%);display:flex;flex-direction:column;justify-content:center;min-height:0}
+.title-screen.ready .title-eyebrow{animation:titleRise .75s var(--ease-out) both}
+.title-screen.ready .title-lockup{animation:titleRise .95s .08s var(--ease-out) both}
+.title-screen.ready .title-premise{animation:titleRise .8s .2s var(--ease-out) both}
+.title-screen.ready .title-actions{animation:titleRise .8s .3s var(--ease-out) both}
+.title-screen.ready .title-meta{animation:titleRise .8s .4s var(--ease-out) both}
+.title-screen.ready .title-notes{animation:titleRise .9s .45s var(--ease-out) both}
+@keyframes titleRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.title-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--vc-sand)}
+.eyebrow-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;background:var(--vc-gold);color:var(--vc-ink);font-family:var(--font-label);font-weight:700;font-size:10px;letter-spacing:.18em}
+.eyebrow-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--vc-flamingo);box-shadow:0 0 10px var(--vc-flamingo)}
+.title-lockup{position:relative;margin:clamp(8px,1.8vh,18px) 0 clamp(10px,1.6vh,16px)}
+.title-vice{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(74px,20vw,204px);line-height:.78;letter-spacing:.012em;
+  background:linear-gradient(180deg,#fff9ec 4%,#ffe7b5 42%,#ffbd5c 68%,#ff7770 96%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(4px 4px 0 rgba(255,61,141,.46)) drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+.title-drive{display:flex;align-items:center;gap:14px;margin-top:clamp(8px,1.4vh,14px);font-family:var(--font-label);font-weight:600;font-size:clamp(12px,1.55vw,19px);line-height:1;letter-spacing:.52em;color:var(--vc-gold);text-transform:uppercase;white-space:nowrap}
+.title-drive::after{content:'';height:1px;flex:1;max-width:170px;background:linear-gradient(90deg,var(--vc-flamingo),transparent)}
+.title-drive-cn{font-size:.72em;letter-spacing:.34em;color:var(--vc-sand);margin-left:2px}
+.title-premise{max-width:580px;margin:0;font-size:clamp(14px,1.35vw,17px);line-height:1.85;letter-spacing:.045em;color:var(--vc-cream-dim);text-shadow:0 2px 14px rgba(5,2,12,.8)}
+.title-premise strong{font-weight:600;color:var(--vc-cream)}
+.title-premise em{font-style:normal;color:var(--vc-gold)}
+.title-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,3vh,30px)}
+#start{pointer-events:auto;min-width:min(340px,100%);min-height:58px;padding:0 34px;font-size:17px;letter-spacing:.2em;justify-content:space-between}
+#start .start-arrow{font-family:var(--font-mono);font-size:18px;font-weight:700;transition:transform var(--dur-fast) var(--ease-out)}
+#start:hover .start-arrow{transform:translateX(4px)}
+#start .start-en{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;font-weight:400;opacity:.66}
+.title-actions .btn-ghost{pointer-events:auto;min-width:138px;min-height:52px;padding:0 20px;flex-direction:column;gap:2px;font-size:14px}
+.title-actions .btn-ghost small{font-size:8px;letter-spacing:.18em}
+.title-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:clamp(14px,2.4vh,24px);font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:rgba(255,244,223,.48);text-transform:uppercase}
+.title-meta span{display:inline-flex;align-items:center;gap:8px}
+.title-meta span::before{content:'';width:4px;height:4px;transform:rotate(45deg);background:var(--vc-flamingo)}
+.title-notes{display:none}
+@media (min-width:1100px) and (min-height:650px){
+  .title-notes{position:absolute;right:clamp(28px,4.6vw,70px);bottom:clamp(28px,5.2vh,54px);z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:16px;width:min(340px,31vw)}
+}
+.on-air{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(255,217,160,.22);border-left:2px solid var(--vc-flamingo);background:linear-gradient(100deg,rgba(19,8,32,.78),rgba(19,8,32,.42));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(4,1,10,.32)}
+.on-air-dot{width:8px;height:8px;border-radius:50%;background:var(--vc-flamingo);box-shadow:0 0 12px var(--vc-flamingo);animation:onAirPulse 1.8s ease-in-out infinite}
+.on-air strong{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--vc-cream);font-weight:700}
+.on-air span{display:block;margin-top:4px;font-size:10px;letter-spacing:.16em;color:var(--vc-cream-dim)}
+.equalizer{display:flex;align-items:flex-end;gap:3px;height:22px}
+.equalizer i{display:block;width:3px;height:100%;background:linear-gradient(to top,var(--vc-flamingo),var(--vc-gold));transform-origin:bottom;animation:eqBounce 1.1s ease-in-out infinite}
+.equalizer i:nth-child(2){animation-delay:-.35s}.equalizer i:nth-child(3){animation-delay:-.7s}.equalizer i:nth-child(4){animation-delay:-.2s}
+@keyframes eqBounce{0%,100%{transform:scaleY(.28)}35%{transform:scaleY(1)}65%{transform:scaleY(.52)}}
+.title-legend{width:100%;padding:12px 14px 10px;border:1px solid rgba(255,217,160,.14);background:rgba(13,5,25,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.legend-head{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:8px;letter-spacing:.2em;color:var(--vc-gold);margin-bottom:6px;text-transform:uppercase}
+.legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.legend-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(255,244,223,.1);font-size:11px;color:var(--vc-cream-dim)}
+.legend-item .keys{display:inline-flex;gap:4px;align-items:center;flex:none}
+.legend-item .keys span{font-family:var(--font-mono);font-size:8px;color:var(--vc-cream-faint)}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:22px;padding:0 6px;border:1px solid rgba(255,217,160,.4);border-bottom-color:rgba(255,217,160,.68);border-radius:3px;background:rgba(255,244,223,.06);color:var(--vc-sand);font-family:var(--font-mono);font-size:10px;font-weight:700;line-height:1;white-space:nowrap}
+
+/* ───────────────────────────── settings / controls / pause cards ───────────────────────────── */
+.sheet{position:relative;width:min(960px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:clamp(18px,2.1vw,26px) clamp(18px,3.2vw,36px);border:1px solid var(--vc-line);border-radius:var(--r-md);background:linear-gradient(145deg,rgba(38,17,54,.98),rgba(13,6,25,.98) 68%);box-shadow:var(--shadow-window);overscroll-behavior:contain}
+.sheet::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--vc-gold),var(--vc-coral) 40%,var(--vc-flamingo) 70%,transparent)}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.sheet h2{margin:4px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;line-height:1}
+.sheet h2 .zh{font-family:var(--font-label);font-weight:600;font-size:clamp(20px,2.1vw,26px);letter-spacing:.18em;color:var(--vc-cream)}
+.sheet h2 .en{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4vw,48px);letter-spacing:.055em;color:var(--vc-gold)}
+.sheet-lead{margin:6px 0 0;max-width:620px;font-size:12px;line-height:1.6;letter-spacing:.04em;color:var(--vc-cream-dim)}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px;margin:14px 0}
+.setting-group{min-width:0;padding-top:10px;border-top:1px solid var(--vc-line)}
+.setting-group.visual{grid-column:1/-1}
+.setting-title{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--vc-sand)}
+.setting-title span{font-family:var(--font-mono);font-size:9px;font-weight:400;letter-spacing:.2em;color:var(--vc-cream-faint)}
+.setting-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:5px 0;border-bottom:1px dashed rgba(255,244,223,.09)}
+.setting-row:last-child{border-bottom:0}
+.setting-name{font-size:13px;letter-spacing:.06em;color:var(--vc-cream)}
+.setting-name small{display:block;margin-top:2px;font-family:var(--font-mono);font-size:8px;letter-spacing:.13em;color:var(--vc-cream-faint);text-transform:uppercase}
+.setting-value{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--vc-gold);white-space:nowrap}
+.setting-row input[type=range]{grid-column:1/-1;width:100%;min-width:0;height:22px;margin:0;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:0;background:linear-gradient(90deg,rgba(255,61,141,.7),rgba(255,179,71,.7));opacity:.72}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-7px;border-radius:50%;border:2px solid var(--vc-gold);background:var(--vc-cream);box-shadow:0 0 14px rgba(255,179,71,.56)}
+input[type=range]::-moz-range-track{height:3px;background:rgba(255,179,71,.65)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(--vc-gold);border-radius:50%;background:var(--vc-cream)}
+.switch{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-width:98px;min-height:38px;padding:0 10px;border:1px solid var(--vc-line);border-radius:var(--r-xs);background:rgba(255,255,255,.035);color:var(--vc-cream-dim);font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast),color var(--dur-fast)}
+.switch::before{content:'';width:24px;height:12px;border-radius:8px;background:rgba(255,244,223,.18);box-shadow:inset 0 0 0 1px rgba(255,244,223,.2);transition:background var(--dur-fast)}
+.switch::after{content:'OFF'}
+.switch[aria-checked=true]{border-color:rgba(255,179,71,.7);background:rgba(255,179,71,.12);color:var(--vc-gold)}
+.switch[aria-checked=true]::before{background:var(--vc-gold);box-shadow:0 0 12px rgba(255,179,71,.6)}
+.switch[aria-checked=true]::after{content:'ON'}
+.seg{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.seg button{min-height:42px;padding:0 15px;border:1px solid var(--vc-line);border-radius:var(--r-xs);background:rgba(255,255,255,.03);color:var(--vc-sand);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;cursor:pointer;transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
+.seg button:hover{border-color:var(--vc-line-strong);background:rgba(255,179,71,.1);color:var(--vc-cream)}
+.seg button[aria-checked=true]{border-color:var(--vc-gold);background:var(--vc-gold);color:var(--vc-ink);font-weight:700;box-shadow:0 0 22px rgba(255,179,71,.26)}
+.quality-detail{margin:6px 0 0;font-family:var(--font-mono);font-size:9px;line-height:1.55;letter-spacing:.06em;color:var(--vc-cream-faint)}
+.sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:0;padding-top:10px;border-top:1px solid var(--vc-line);font-size:11px;line-height:1.6;letter-spacing:.08em;color:var(--vc-cream-faint)}
+.sheet-foot .btn{min-height:42px;padding:0 22px;font-size:13px}
+.manual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin:12px 0 10px}
+.manual-group{min-width:0;padding-top:9px;border-top:1px solid var(--vc-line)}
+.manual-group h3{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--vc-sand)}
+.manual-group h3 span{font-family:var(--font-mono);font-size:8px;font-weight:400;letter-spacing:.16em;color:var(--vc-gold)}
+.manual-row{display:flex;flex-direction:column;gap:4px;padding:4px 0;border-bottom:1px dashed rgba(255,244,223,.09)}
+.manual-row:last-child{border-bottom:0}
+.manual-row .keys{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.manual-row .keys span{font-family:var(--font-mono);font-size:8px;color:var(--vc-cream-faint);margin:0 1px}
+.manual-row .action{font-size:12px;line-height:1.45;letter-spacing:.035em;color:var(--vc-cream-dim)}
+.manual-note{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 10px;padding:7px 12px;border-left:2px solid var(--vc-flamingo);background:rgba(255,61,141,.07);font-size:11px;line-height:1.6;color:var(--vc-cream-dim)}
+.manual-note b{font-weight:600;color:var(--vc-sand)}
+
+#pauseOverlay{z-index:34}
+.pause-card{position:relative;width:min(430px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:clamp(24px,4vw,38px) clamp(22px,4vw,36px);border:1px solid var(--vc-line);border-radius:var(--r-md);background:linear-gradient(155deg,rgba(41,18,57,.97),rgba(13,6,25,.97));box-shadow:var(--shadow-window);text-align:left}
+.pause-card::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--vc-gold),var(--vc-coral) 45%,var(--vc-flamingo))}
+.pause-title{margin:12px 0 2px;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
+.pause-title .zh{font-weight:600;font-size:26px;letter-spacing:.18em;color:var(--vc-cream)}
+.pause-title .en{font-family:var(--font-display);font-weight:400;font-size:62px;line-height:.86;letter-spacing:.05em;color:var(--vc-gold);filter:drop-shadow(2px 2px 0 rgba(255,61,141,.35))}
+.pause-line{margin:10px 0 16px;font-size:12px;line-height:1.75;letter-spacing:.06em;color:var(--vc-cream-dim)}
+.pause-meta{display:flex;justify-content:space-between;gap:12px;padding:9px 0;margin-bottom:16px;border-top:1px solid var(--vc-line);border-bottom:1px solid var(--vc-line);font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:var(--vc-gold)}
+.pause-meta span:last-child{color:var(--vc-cream-faint)}
+.menu-stack{display:flex;flex-direction:column;gap:8px}
+.menu-stack .btn{width:100%;justify-content:space-between;min-height:50px;padding:0 18px}
+.menu-stack .btn .en{font-family:var(--font-mono);font-size:9px;font-weight:400;letter-spacing:.16em;opacity:.62}
+.pause-foot{margin-top:18px;text-align:center;font-family:var(--font-mono);font-size:8px;line-height:1.7;letter-spacing:.14em;color:var(--vc-cream-faint)}
+
+/* ───────────────────────────── deploy + district title cards ───────────────────────────── */
+#deploy{position:fixed;inset:0;z-index:12;pointer-events:none;visibility:hidden;opacity:0;overflow:hidden;background:radial-gradient(ellipse at 62% 62%,rgba(255,140,66,.22),transparent 54%),linear-gradient(180deg,rgba(13,5,25,.86),rgba(25,9,34,.72))}
+#deploy.on{visibility:visible;animation:deployVeil 2.15s var(--ease-out) both}
+@keyframes deployVeil{0%{opacity:0}12%{opacity:1}52%{opacity:.86}100%{opacity:0;visibility:hidden}}
+.loc-card{position:absolute;left:clamp(24px,6vw,86px);bottom:clamp(110px,20vh,190px);padding:6px 0 12px 24px;border-left:2px solid var(--vc-gold);text-shadow:0 6px 24px rgba(0,0,0,.55)}
+#deploy.on .loc-card{animation:locCard 2.1s var(--ease-out) both}
+@keyframes locCard{0%{opacity:0;transform:translateY(18px);clip-path:inset(0 100% 0 0)}14%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}72%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}100%{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 0 0)}}
+.loc-kicker{font-family:var(--font-mono);font-size:10px;letter-spacing:.34em;color:var(--vc-gold);text-transform:uppercase}
+.loc-zh{margin-top:8px;font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.2;letter-spacing:.24em;color:var(--vc-cream)}
+.loc-en{margin-top:2px;font-family:var(--font-display);font-weight:400;font-size:clamp(48px,7vw,92px);line-height:.92;letter-spacing:.06em;color:transparent;background:linear-gradient(180deg,#fff2d2,#ffb347 70%,#ff6a72);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
+.loc-rule{width:min(360px,74vw);height:1px;margin:12px 0 8px;background:linear-gradient(90deg,var(--vc-flamingo),var(--vc-gold) 55%,transparent)}
+.loc-note{font-size:12px;letter-spacing:.2em;color:var(--vc-sand);opacity:.86}
+
+/* ───────────────────────────── HUD — same tokens, all original readouts ───────────────────────────── */
+.hud{position:fixed;pointer-events:none;z-index:5;transition:opacity var(--dur-mid) var(--ease-out),visibility var(--dur-mid)}
+html[data-ui="boot"] .hud,html[data-ui="title"] .hud{opacity:0;visibility:hidden}
+html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paused"] .hud{opacity:.12}
+#mapFrame{left:var(--sp-5);top:var(--sp-5);width:236px;padding:8px;background:linear-gradient(160deg,rgba(18,8,32,.82),rgba(18,8,32,.52));border:1px solid rgba(255,217,160,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 16px 40px rgba(4,1,10,.36);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.map-head{display:flex;justify-content:space-between;align-items:center;padding:0 2px 7px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:var(--vc-gold);text-transform:uppercase}
+.map-head span:last-child{color:var(--vc-cream-faint)}
+#minimap{display:block;width:220px;height:164px;background:#1b2a55;border:1px solid rgba(255,61,141,.42)}
+#modebar{right:var(--sp-5);top:var(--sp-5);display:flex;align-items:center;gap:6px}
+.chip{display:flex;flex-direction:column;align-items:flex-start;min-width:68px;padding:7px 11px 6px;border:1px solid rgba(255,217,160,.22);border-radius:var(--r-xs);background:rgba(16,7,28,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12px;font-weight:600;line-height:1.15;letter-spacing:.08em;color:var(--vc-cream);white-space:nowrap}
+.chip::before{display:block;margin-bottom:3px;font-family:var(--font-mono);font-size:7px;font-weight:400;letter-spacing:.2em;color:var(--vc-gold)}
+#chipMode::before{content:'MODE'}#chipCam::before{content:'VIEW'}#chipRadio::before{content:'TIDE'}#chipAudio::before{content:'MIX'}
+.chip.hot{border-color:rgba(255,61,141,.65);box-shadow:inset 0 -2px 0 rgba(255,61,141,.55)}
+#speedbox{right:var(--sp-5);bottom:var(--sp-5);padding:4px 0 4px 22px;border-left:1px solid rgba(255,217,160,.34);text-align:right;text-shadow:none}
+#speedbox::before{content:'SPEED · 速度';display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:var(--vc-gold)}
+#speed{font-family:var(--font-mono);font-size:clamp(54px,5.8vw,76px);font-weight:700;font-style:normal;letter-spacing:-.06em;line-height:.9;color:var(--vc-cream);text-shadow:0 0 26px rgba(255,140,66,.36)}
+#speed small{font-family:var(--font-label);font-size:11px;font-weight:600;letter-spacing:.18em;font-style:normal;color:var(--vc-gold);margin-left:9px}
+#gear{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:28px;margin-top:8px;padding:2px 10px;border:1px solid var(--vc-gold);border-radius:var(--r-xs);background:rgba(16,7,28,.56);color:var(--vc-gold);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.06em}
+#drift{display:inline-flex;align-items:center;min-height:28px;margin-left:7px;margin-top:8px;padding:2px 11px;border:1px solid rgba(255,255,255,.28);border-radius:var(--r-xs);background:var(--vc-flamingo);color:#fff;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.16em;box-shadow:var(--shadow-pink);opacity:0;transition:opacity .15s}
+#hints{left:var(--sp-5);bottom:var(--sp-5);display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;line-height:1;letter-spacing:.15em;color:rgba(255,244,223,.64);text-transform:uppercase}
+#hints b{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 6px;border:1px solid rgba(255,217,160,.42);border-radius:3px;color:var(--vc-gold);font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0}
+#hints i{font-style:normal;opacity:.32;margin:0 3px}
+#toast{left:50%;top:10%;transform:translateX(-50%);min-width:min(360px,80vw);max-width:min(760px,86vw);padding:4px 8px 8px 20px;border-left:2px solid var(--vc-gold);text-align:left;font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.2;letter-spacing:.1em;color:var(--vc-cream);text-shadow:0 4px 22px rgba(7,2,14,.85),0 0 24px rgba(255,140,66,.25);white-space:nowrap;opacity:0;transition:opacity .5s var(--ease-out)}
+#toast::before{content:'NOW ENTERING · 驶入';display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:9px;font-weight:400;letter-spacing:.32em;color:var(--vc-gold)}
+#toast::after{content:'';display:block;width:100%;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--vc-gold),var(--vc-flamingo) 52%,transparent)}
 #toast.on{opacity:1}
-.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(60,20,90,.78),rgba(16,6,30,.94));z-index:10}
-.panel{max-width:760px;padding:34px 44px;border:1px solid rgba(255,61,141,.6);border-radius:16px;background:rgba(22,10,36,.85);box-shadow:0 0 60px rgba(255,61,141,.35);text-align:center}
-h1{margin:0 0 6px;font-size:58px;font-style:italic;letter-spacing:6px;line-height:1;background:linear-gradient(180deg,#ffd36b,#ff3d8d 60%,#b45cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--cyan);letter-spacing:4px;font-size:14px;margin-bottom:22px}
-.keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;text-align:left;font-size:14px;margin:0 auto 24px;max-width:600px}
-.keys div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,255,255,.12);padding:4px 0}
-.keys b{color:var(--amber);font-weight:600;white-space:nowrap}
-#start{pointer-events:auto;cursor:pointer;font:inherit;font-size:20px;font-weight:700;letter-spacing:4px;padding:12px 36px;border-radius:999px;border:0;color:#fff;background:linear-gradient(90deg,#ff3d8d,#ff8c42);box-shadow:0 0 30px rgba(255,61,141,.6)}
-#start:hover{filter:brightness(1.1)}
-#help{display:none}
-#help.on{display:flex}
-.hidden{display:none!important}
-#err{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;background:#3a0a18;border:1px solid #ff3d8d;padding:16px 24px;border-radius:10px;display:none;max-width:80vw;font-size:14px;white-space:pre-wrap}
+#toast.notice{min-width:0;max-width:min(520px,88vw);padding:10px 16px;border-left:1px solid var(--vc-pink);background:linear-gradient(90deg,rgba(16,7,28,.88),rgba(16,7,28,.4));font-family:var(--font-label);font-size:15px;font-weight:600;letter-spacing:.08em;white-space:normal;text-align:center}
+#toast.notice::before,#toast.notice::after{display:none}
+
+#err{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:200;display:none;max-width:min(80vw,620px);padding:18px 24px;border:1px solid var(--vc-flamingo);border-left-width:3px;border-radius:var(--r-sm);background:#2c0b22;color:var(--vc-cream);font-family:var(--font-mono);font-size:13px;line-height:1.7;white-space:pre-wrap;box-shadow:var(--shadow-window)}
+
+@media (max-width:900px){
+  .manual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .settings-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .setting-group.visual{grid-column:auto}
+  .setting-row.seg-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .setting-row.seg-row .seg{grid-column:1/-1;width:100%}
+  .sheet{max-height:calc(100vh - 24px);padding:20px 18px}
+  .overlay{padding:12px}
+}
+@media (max-width:640px){
+  .boot-sun{left:78%;top:64%;width:74vw;opacity:.34}
+  .boot-inner{width:92vw;padding:16px}
+  #bootStageZh{font-size:14px;letter-spacing:.1em}
+  #bootStageEn{font-size:8px;letter-spacing:.12em}
+  .boot-foot{bottom:18px;font-size:8px;letter-spacing:.18em}
+  .title-screen{padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));align-items:center;background:linear-gradient(180deg,rgba(13,5,25,.86) 0%,rgba(13,5,25,.6) 36%,rgba(13,5,25,.48) 60%,rgba(13,5,25,.93) 100%)}
+  .title-shell{justify-content:center;width:100%}
+  .title-eyebrow{font-size:8px;letter-spacing:.18em;gap:8px 10px}
+  .title-lockup{margin-top:12px}
+  .title-vice{font-size:clamp(74px,20.5vw,110px)}
+  .title-drive{gap:9px;font-size:11px;letter-spacing:.34em}
+  .title-drive::after{max-width:40px}
+  .title-premise{font-size:14px;line-height:1.78;max-width:100%}
+  .title-actions{gap:10px;margin-top:24px}
+  #start{flex:1 0 100%;width:100%;min-width:0;padding:0 20px;font-size:15px;letter-spacing:.14em}
+  .title-actions .btn-ghost{flex:1 1 0;min-width:0;min-height:48px;padding:0 10px;font-size:13px;letter-spacing:.1em}
+  .title-meta{gap:6px 12px;font-size:8px;letter-spacing:.1em}
+  .manual-grid{grid-template-columns:minmax(0,1fr)}
+  .btn-close{width:44px;min-width:44px;padding:0;font-size:0}
+  .btn-close::after{content:'×';font-size:22px;line-height:1;color:var(--vc-sand)}
+  .sheet-foot{align-items:flex-start;flex-direction:column}
+  .sheet-foot .btn{width:100%}
+  .seg button{flex:1 1 auto;padding:0 11px}
+  .loc-card{left:18px;bottom:26vh;padding-left:16px}
+  .loc-en{font-size:46px}
+  #mapFrame{left:10px;top:max(10px,env(safe-area-inset-top));width:150px;padding:5px}
+  .map-head{padding-bottom:4px;font-size:7px;letter-spacing:.12em}
+  #minimap{width:138px;height:103px}
+  #modebar{right:10px;top:max(10px,env(safe-area-inset-top));flex-direction:column;align-items:flex-end;gap:4px}
+  .chip{min-width:0;flex-direction:row;align-items:center;gap:5px;padding:5px 8px;font-size:10px;letter-spacing:.05em}
+  .chip::before{margin:0;font-size:7px;letter-spacing:.1em}
+  #speedbox{right:14px;bottom:max(16px,env(safe-area-inset-bottom));padding-left:14px}
+  #speed{font-size:52px}
+  #hints{left:14px;bottom:max(18px,env(safe-area-inset-bottom));max-width:160px;font-size:9px;letter-spacing:.08em}
+  #toast{top:132px;min-width:0;max-width:calc(100vw - 32px);font-size:24px;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .on-air-dot,.equalizer i{animation:none!important}
+}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -47,45 +320,198 @@ h1{margin:0 0 6px;font-size:58px;font-style:italic;letter-spacing:6px;line-heigh
 </head>
 <body>
 <div id="app"></div>
-<canvas id="minimap" class="hud" width="220" height="164"></canvas>
+
+<!-- Branded boot: painted from static HTML before any module/CDN work, so the first paint is never blank. -->
+<div id="boot" role="status" aria-live="polite" aria-label="Vice City Sunset Drive 正在启动">
+  <div class="boot-sun" aria-hidden="true"></div>
+  <div class="boot-inner">
+    <div class="boot-eyebrow">Palmetto Coast Picture · 黄昏特辑</div>
+    <div class="boot-mark"><span class="boot-vice">VICE CITY</span><span class="boot-sub">SUNSET DRIVE</span></div>
+    <div class="boot-status"><span id="bootStageZh">点燃引擎</span><span id="bootStageEn">IGNITION</span></div>
+    <div class="boot-track" id="bootProgress" role="progressbar" aria-label="启动进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4"><div class="boot-fill" id="bootFill"></div></div>
+    <div class="boot-meta"><span id="bootPct">04%</span><span id="bootHint">黄金时刻 19:42 · 海风已进场</span></div>
+    <div class="boot-caption">A golden-hour joyride in six districts</div>
+    <div class="boot-cn">六片城区 · 一条海岸线 · 一整场日落</div>
+  </div>
+  <div class="boot-foot">VICE CITY <span>◆</span> SUNSET DRIVE <span>◆</span> NEON TIDE 98.6</div>
+</div>
+
+<!-- In-game HUD: original readouts kept, re-cut to the shared sunset design tokens. -->
+<div id="mapFrame" class="hud"><div class="map-head"><span>Navigation · 导航</span><span>VC / 01</span></div><canvas id="minimap" width="220" height="164"></canvas></div>
 <div id="modebar" class="hud"><div class="chip hot" id="chipMode">驾驶</div><div class="chip" id="chipCam">车内视角</div><div class="chip" id="chipRadio">电台 ON</div><div class="chip" id="chipAudio">声音 ON</div></div>
 <div id="speedbox" class="hud"><div id="speed">0<small>KM/H</small></div><div><span id="gear">N</span><span id="drift">DRIFT</span></div></div>
-<div id="hints" class="hud"><b>W/S</b> 油门/刹车·倒车 &nbsp; <b>A/D</b> 转向 &nbsp; <b>Space</b> 手刹漂移 &nbsp; <b>C</b> 视角 &nbsp; <b>E</b> 上下车 &nbsp; <b>R</b> 电台 &nbsp; <b>M</b> 静音 &nbsp; <b>Q</b> 画质 &nbsp; <b>H</b> 帮助 &nbsp; <b>F</b> 复位 &nbsp; <b>Esc</b> 释放鼠标</div>
-<div id="toast" class="hud"></div>
-<div id="startOverlay" class="overlay"><div class="panel">
-  <h1>VICE CITY 兜风</h1>
-  <div class="sub">SUNSET DRIVE · 黄金时刻 · 美式海滨城市</div>
-  <div class="keys">
-    <div><span>油门 / 刹车·倒车</span><b>W / S</b></div><div><span>转向</span><b>A / D</b></div>
-    <div><span>手刹漂移</span><b>Space</b></div><div><span>车内 / 跟随视角</span><b>C</b></div>
-    <div><span>下车 / 上车</span><b>E</b></div><div><span>步行 跑步</span><b>Shift</b></div>
-    <div><span>车载电台 开/关</span><b>R</b></div><div><span>总静音</span><b>M</b></div>
-    <div><span>车复位到最近路面</span><b>F</b></div><div><span>帮助</span><b>H</b></div>
-    <div><span>鼠标环视（指针锁定）</span><b>移动鼠标</b></div><div><span>释放鼠标</span><b>Esc</b></div>
+<div id="hints" class="hud"><b>H</b> 驾驶手册 <i>·</i> <b>P</b> 暂停</div>
+<div id="toast" class="hud" role="status" aria-live="polite"></div>
+
+<!-- Live cinematic title: the real city renders behind this transparent scrim. #start stays the single deploy hook. -->
+<div id="startOverlay" class="overlay title-screen hidden" aria-label="Vice City Sunset Drive 标题菜单">
+  <div class="title-shell">
+    <div class="title-eyebrow"><span class="eyebrow-badge">Vice City · Vol. 01</span><span>Palmetto Coast · 黄金时刻 19:42</span></div>
+    <div class="title-lockup">
+      <span class="title-vice" role="heading" aria-level="1">VICE CITY</span>
+      <span class="title-drive">Sunset Drive <span class="title-drive-cn">日落兜风</span></span>
+    </div>
+    <p class="title-premise"><strong>黄昏七点四十二。</strong>把后视镜留给白天，沿六片城区的海岸线一路向北。<em>让引擎盖过潮汐</em>，开到霓虹亮起，开到日落尽头。</p>
+    <div class="title-actions">
+      <button id="start" class="btn btn-primary" type="button"><span>发动引擎 · 出发 <span class="start-en">DEPLOY</span></span><span class="start-arrow" aria-hidden="true">→</span></button>
+      <button id="btnTitleSettings" class="btn btn-ghost" type="button">设置 <small>SETTINGS</small></button>
+      <button id="btnTitleControls" class="btn btn-ghost" type="button">操作说明 <small>CONTROLS</small></button>
+    </div>
+    <div class="title-meta"><span>六区自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span></div>
   </div>
-  <button id="start">点 击 开 始</button>
-  <div class="sub" style="margin-top:14px;font-size:12px;letter-spacing:2px">海滨大道 · Art Deco 老街 · 市中心 · 跨海大桥 · 盘山路观景台 · 游艇码头</div>
-</div></div>
-<div id="help" class="overlay"><div class="panel">
-  <h1 style="font-size:40px">按键说明</h1>
-  <div class="keys">
-    <div><span>油门 / 刹车·倒车</span><b>W / S（↑ ↓）</b></div><div><span>转向</span><b>A / D（← →）</b></div>
-    <div><span>手刹漂移（可反打）</span><b>Space</b></div><div><span>车内 cockpit / 车外跟随</span><b>C</b></div>
-    <div><span>下车（靠近车再按上车）</span><b>E</b></div><div><span>步行加速跑</span><b>Shift</b></div>
-    <div><span>电台 开/关</span><b>R</b></div><div><span>总静音 开/关</span><b>M</b></div>
-    <div><span>车复位到最近路面</span><b>F</b></div><div><span>帮助 开/关</span><b>H</b></div>
-    <div><span>鼠标环视</span><b>鼠标（指针锁定时）</b></div><div><span>释放鼠标 / 关闭帮助</span><b>Esc</b></div>
+  <aside class="title-notes" aria-label="电台与快捷操作">
+    <div class="on-air"><span class="on-air-dot" aria-hidden="true"></span><div><strong>NEON TIDE 98.6</strong><span>正在播放 · 日落合成波</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    <div class="title-legend"><div class="legend-head"><span>Quick Shift · 快捷键</span><span>KBM</span></div><div id="titleLegend"></div></div>
+  </aside>
+</div>
+
+<!-- Deploy is a real, non-blocking transition: controls are live from the click, the card simply plays over the opening metres. -->
+<div id="deploy" aria-live="polite">
+  <div class="loc-card" id="deployCard">
+    <div class="loc-kicker">Now entering · 驶入</div>
+    <div class="loc-zh" id="deployZh">海滨大道</div>
+    <div class="loc-en" id="deployEn">BEACH BOULEVARD</div>
+    <div class="loc-rule"></div>
+    <div class="loc-note" id="deployNote">黄金时刻 · 沿着海岸线向北</div>
   </div>
-  <div class="sub" style="margin:0">按 H 或 Esc 关闭</div>
-</div></div>
+</div>
+
+<!-- Pause / Settings / Controls share one card language and one state machine. -->
+<div id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseHeading">
+  <div class="pause-card">
+    <div class="kicker">Intermission · 黄昏间歇</div>
+    <h2 class="pause-title" id="pauseHeading"><span class="zh">暂停</span><span class="en">PAUSED</span></h2>
+    <p class="pause-line">潮汐不会走远，霓虹也等你回来。<br>车流、物理与声浪都停在这一帧。</p>
+    <div class="pause-meta"><span id="pauseDistrict">BEACH BOULEVARD</span><span>NEON TIDE 98.6</span></div>
+    <nav class="menu-stack" aria-label="暂停菜单">
+      <button id="pauseResume" class="btn btn-primary" type="button">继续旅程 <span class="en">RESUME</span></button>
+      <button id="pauseSettings" class="btn btn-ghost" type="button">设置 <span class="en">SETTINGS</span></button>
+      <button id="pauseControls" class="btn btn-ghost" type="button">操作说明 <span class="en">CONTROLS</span></button>
+      <button id="pauseRestart" class="btn btn-ghost" type="button">重新开始 <span class="en">RESTART DRIVE</span></button>
+    </nav>
+    <div class="pause-foot">ESC / P 继续 · 鼠标视角在继续后重新捕获</div>
+  </div>
+</div>
+
+<div id="settingsOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+  <div class="sheet settings-sheet">
+    <header class="sheet-head">
+      <div><div class="kicker">Tune your ride · 调校座驾</div><h2 id="settingsHeading"><span class="zh">设置</span><span class="en">SETTINGS</span></h2><p class="sheet-lead">每一项改动即时生效，并自动保存在这台设备上。下次点火，还是你喜欢的黄昏。</p></div>
+      <button id="settingsClose" class="btn-close" type="button" aria-label="关闭设置">ESC / 返回</button>
+    </header>
+    <div class="settings-grid">
+      <section class="setting-group" aria-labelledby="setControlTitle">
+        <h3 class="setting-title" id="setControlTitle">操控 <span>CONTROL</span></h3>
+        <div class="setting-row"><label class="setting-name" for="setSensitivity">鼠标灵敏度<small>Look sensitivity</small></label><output class="setting-value" id="sensOut" for="setSensitivity">1.00×</output><input id="setSensitivity" type="range" min="0.2" max="3" step="0.05" value="1" aria-label="鼠标灵敏度"></div>
+        <div class="setting-row"><span class="setting-name" id="invertLabel">Y 轴反转<small>Invert vertical look</small></span><button id="setInvertY" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="invertLabel" aria-label="Y 轴反转"></button></div>
+        <div class="setting-row"><label class="setting-name" for="setFov">视野角度 FOV<small>Field of view</small></label><output class="setting-value" id="fovOut" for="setFov">70°</output><input id="setFov" type="range" min="55" max="100" step="1" value="70" aria-label="视野角度 FOV"></div>
+      </section>
+      <section class="setting-group" aria-labelledby="setAudioTitle">
+        <h3 class="setting-title" id="setAudioTitle">声音 <span>AUDIO MIX</span></h3>
+        <div class="setting-row"><label class="setting-name" for="setMaster">主音量<small>Master · 总输出</small></label><output class="setting-value" id="masterOut" for="setMaster">80%</output><input id="setMaster" type="range" min="0" max="100" step="1" value="80" aria-label="主音量"></div>
+        <div class="setting-row"><label class="setting-name" for="setMusic">电台音乐<small>Music · Neon Tide 98.6</small></label><output class="setting-value" id="musicOut" for="setMusic">70%</output><input id="setMusic" type="range" min="0" max="100" step="1" value="70" aria-label="电台音乐音量"></div>
+        <div class="setting-row"><label class="setting-name" for="setEngine">引擎与声浪<small>Engine · 转速与胎噪</small></label><output class="setting-value" id="engineOut" for="setEngine">80%</output><input id="setEngine" type="range" min="0" max="100" step="1" value="80" aria-label="引擎与声浪音量"></div>
+      </section>
+      <section class="setting-group visual" aria-labelledby="setVisualTitle">
+        <h3 class="setting-title" id="setVisualTitle">画面 <span>VISUAL / QUALITY</span></h3>
+        <div class="setting-row seg-row"><span class="setting-name" id="qualityLabel">画质档位<small>Render preset · 即时切换阴影 / 后期 / 粒子预算</small></span><div class="seg" id="qualitySeg" role="radiogroup" aria-labelledby="qualityLabel">
+          <button type="button" role="radio" aria-checked="false" data-quality="auto">AUTO</button><button type="button" role="radio" aria-checked="false" data-quality="low">LOW</button><button type="button" role="radio" aria-checked="false" data-quality="medium">MEDIUM</button><button type="button" role="radio" aria-checked="false" data-quality="high">HIGH</button><button type="button" role="radio" aria-checked="false" data-quality="ultra">ULTRA</button>
+        </div></div>
+        <p class="quality-detail" id="qualityDetail">当前：自动 → HIGH</p>
+        <div class="setting-row"><span class="setting-name" id="fullscreenLabel">全屏驾驶<small>Fullscreen · 沉浸式落日</small></span><button id="setFullscreen" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="fullscreenLabel" aria-label="全屏驾驶"></button></div>
+      </section>
+    </div>
+    <footer class="sheet-foot"><span>更改即时生效 · 已自动保存至本机 · Esc 返回</span><button id="settingsDone" class="btn btn-primary" type="button">完成 · DONE</button></footer>
+  </div>
+</div>
+
+<div id="help" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
+  <div class="sheet manual-sheet">
+    <header class="sheet-head">
+      <div><div class="kicker">Field manual · 驾驶手册</div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整条海岸线都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
+      <button id="helpClose" class="btn-close" type="button" aria-label="关闭操作说明">ESC / 返回</button>
+    </header>
+    <div id="helpControls" class="manual-grid"></div>
+    <div class="manual-note"><span><b>鼠标环视：</b>游玩时点击画面捕获鼠标，Esc 释放并自动暂停。</span><span><b>H：</b>随时翻开或合上本手册。</span><span><b>区间：</b>摇杆触控驾驶将在后续版本登场。</span></div>
+    <footer class="sheet-foot"><span>键盘 + 鼠标 · 全键位文档</span><button id="helpDone" class="btn btn-primary" type="button">返回 · BACK</button></footer>
+  </div>
+</div>
 <div id="err"></div>
 
 <script>
-// Early error capture + watchdog (classic script so it runs even if the module fails to import)
+// Early error capture + boot / controls / watchdog (classic script so the first paint and the fail-safe work even if the module never imports).
 window.__demo = { ready: false, version: '1.0.0', errors: [], _t0: Date.now() };
 window.addEventListener('error', e => { const m = (e.message || '') + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : ''); window.__demo.errors.push(m); });
 window.addEventListener('unhandledrejection', e => { window.__demo.errors.push('unhandledrejection: ' + (e.reason && (e.reason.stack || e.reason.message || e.reason) || 'unknown')); });
-setTimeout(() => { if (!window.__demo.ready) { const el = document.getElementById('err'); if (el) { el.style.display = 'block'; el.textContent = 'three.js / 页面模块 20s 内未就绪：检查 CDN 可达性 (cdn.jsdelivr.net) 与 console 错误。'; } window.__demo.errors.push('ready timeout after 20s'); } }, 20000);
+document.documentElement.dataset.ui = 'boot';
+
+// M2 unified controls data: title legend and the H / pause-menu manual are rendered from this single source.
+const VC_CONTROLS = [
+  { id: 'drive', zh: '驾驶', en: 'DRIVE', items: [
+    { id: 'throttle', keys: ['W', '↑'], action: '油门 · 踩下即走' },
+    { id: 'brake', keys: ['S', '↓'], action: '刹车 / 倒车' },
+    { id: 'steer', keys: ['A', 'D', '←', '→'], action: '转向 · 漂移时反打方向' },
+    { id: 'handbrake', keys: ['Space'], action: '手刹漂移 · 松开回正' },
+    { id: 'camera', keys: ['C'], action: '车内座舱 / 车外跟随' },
+    { id: 'exit', keys: ['E'], action: '下车看海；靠近跑车再上车' },
+    { id: 'reset', keys: ['F'], action: '复位跑车到最近路面' }
+  ]},
+  { id: 'walk', zh: '步行与视角', en: 'STRIDE & LOOK', items: [
+    { id: 'move', keys: ['W', 'A', 'S', 'D'], action: '步行移动（方向键同样可用）' },
+    { id: 'run', keys: ['Shift'], action: '步行加速跑' },
+    { id: 'enter', keys: ['E'], action: '靠近跑车 4 米内上车' },
+    { id: 'look', keys: ['鼠标'], action: '环视；点击画面重新捕获指针' }
+  ]},
+  { id: 'system', zh: '旅途系统', en: 'SYSTEMS', items: [
+    { id: 'radio', keys: ['R'], action: '车载电台 NEON TIDE 98.6 开 / 关' },
+    { id: 'mute', keys: ['M'], action: '总静音开 / 关' },
+    { id: 'quality', keys: ['Q'], action: '循环画质 low → medium → high → ultra' },
+    { id: 'pause', keys: ['P', 'Esc'], action: '暂停 / 继续；Esc 同时释放鼠标' },
+    { id: 'help', keys: ['H'], action: '打开 / 合上驾驶手册' },
+    { id: 'close', keys: ['Esc'], action: '关闭设置 / 手册 · 返回上一层' }
+  ]}
+];
+(function renderVCControls() {
+  const kbd = keys => keys.map(k => '<kbd>' + k + '</kbd>').join('<span>/</span>');
+  const legendIds = ['throttle', 'brake', 'steer', 'handbrake', 'camera', 'radio', 'pause', 'help'];
+  const legendShort = { throttle: '油门', brake: '刹车 / 倒车', steer: '转向', handbrake: '手刹漂移', camera: '视角切换', radio: '电台开关', pause: '暂停 / 继续', help: '驾驶手册' };
+  const all = VC_CONTROLS.flatMap(g => g.items);
+  const legend = document.getElementById('titleLegend');
+  if (legend) legend.innerHTML = '<div class="legend-grid">' + legendIds.map(id => { const it = all.find(x => x.id === id); return it ? '<div class="legend-item"><span>' + (legendShort[id] || it.action) + '</span><span class="keys">' + it.keys.map(k => '<kbd>' + k + '</kbd>').join('') + '</span></div>' : ''; }).join('') + '</div>';
+  const manual = document.getElementById('helpControls');
+  if (manual) manual.innerHTML = VC_CONTROLS.map(g => '<section class="manual-group" aria-label="' + g.zh + '"><h3>' + g.zh + ' <span>' + g.en + '</span></h3>' + g.items.map(it => '<div class="manual-row"><div class="keys">' + kbd(it.keys) + '</div><div class="action">' + it.action + '</div></div>').join('') + '</section>').join('');
+})();
+
+// Named boot stages map 1:1 to real initialisation blocks in the module below. Each stage paints before the next heavy block runs.
+const vcBoot = {
+  stages: [], stageId: '', stageZh: '', stageEn: '', pct: 0, done: false,
+  record(id, zh, en, pct) {
+    this.stageId = id; this.stageZh = zh; this.stageEn = en; this.pct = pct;
+    const at = Math.round(performance.now());
+    if (!this.stages.some(s => s.id === id)) this.stages.push({ id, zh, en, pct, t: at });
+    const $ = id => document.getElementById(id);
+    const zhEl = $('bootStageZh'), enEl = $('bootStageEn'), pctEl = $('bootPct'), fill = $('bootFill'), track = $('bootProgress');
+    if (zhEl) zhEl.textContent = zh; if (enEl) enEl.textContent = en; if (pctEl) pctEl.textContent = String(pct).padStart(2, '0') + '%';
+    if (fill) fill.style.width = pct + '%'; if (track) track.setAttribute('aria-valuenow', String(pct));
+    window.__demo.boot = { stage: id, zh, en, pct, stages: this.stages.slice() };
+  },
+  async stage(id, zh, en, pct) {
+    this.record(id, zh, en, pct);
+    // Each stage stays readable for at least 150 ms AND across two real compositor frames (timer fallback for throttled tabs):
+    // the DOM text must actually reach the screen before the next heavy synchronous build block starts.
+    const paint = new Promise(resolve => {
+      let settled = false;
+      const finish = () => { if (settled) return; settled = true; clearTimeout(timer); resolve(); };
+      const timer = setTimeout(finish, 500);
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(finish)); else setTimeout(finish, 60);
+    });
+    await Promise.all([paint, new Promise(resolve => setTimeout(resolve, 150))]);
+  }
+};
+window.__VC = { boot: vcBoot, controls: VC_CONTROLS };
+vcBoot.record('ignition', '点燃引擎', 'IGNITION', 4);
+
+setTimeout(() => { if (!window.__demo.ready) { const el = document.getElementById('err'); if (el) { el.style.display = 'block'; el.textContent = 'Vice City 尚未就绪（20s）：请检查 cdn.jsdelivr.net 可达性与浏览器控制台；启动进度停在：' + vcBoot.stageZh + ' / ' + vcBoot.stageEn + '。'; } window.__demo.errors.push('ready timeout after 20s at boot stage ' + vcBoot.stageId); } }, 20000);
 </script>
 
 <script type="module">
@@ -96,6 +522,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+const boot = window.__VC.boot;
 
 //[[PURE-START]]
 // =====================================================================================
@@ -812,6 +1239,7 @@ app.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(FOG_COLOR, 600, 1800);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.12, 4500);
+await boot.stage('renderer', '点亮黄金时刻 · 渲染器就绪', 'RENDERER ONLINE', 14);
 
 // ---- lights
 const sun = new THREE.DirectionalLight(0xffb46e, SOFT ? 2.55 : 2.35);
@@ -1095,6 +1523,7 @@ waterGeo.rotateX(-Math.PI / 2);
 const water = new THREE.Mesh(waterGeo, waterMat);
 water.position.y = WORLD.waterY;
 scene.add(water);
+await boot.stage('sky', '铺开落日与海面', 'SKY & SEA', 27);
 
 // =====================================================================================
 //  Canvas textures
@@ -1878,6 +2307,7 @@ const yachts = [];
     scene.add(mesh);
   }
 })();
+await boot.stage('city', '搭建六区街景', 'CITYSCAPE', 42);
 
 // =====================================================================================
 //  Player sports car (procedural low-poly) + cockpit interior
@@ -2141,6 +2571,7 @@ function drawCluster(kmh, rpmN, gear) {
   g.textAlign = 'center'; g.fillStyle = 'rgba(255,179,71,0.5)'; g.font = '600 11px Bahnschrift, "Segoe UI", Arial'; g.fillText('SUNSET DRIVE', 256, 238);
   clusterTex.needsUpdate = true;
 }
+await boot.stage('machine', '点亮跑车与座舱', 'MACHINE & CABIN', 55);
 
 // =====================================================================================
 //  Skid marks — one pre-allocated dynamic BufferGeometry shared by both quality tiers.
@@ -2465,6 +2896,7 @@ function updatePedMeshes() {
   pedTorsoIM.instanceMatrix.needsUpdate = pedHeadIM.instanceMatrix.needsUpdate = pedLegIM.instanceMatrix.needsUpdate = pedArmIM.instanceMatrix.needsUpdate = true;
 }
 let dtPed = 0.016;
+await boot.stage('streets', '唤醒街头的车流', 'STREETS ALIVE', 68);
 
 // =====================================================================================
 //  Post-processing (v2-M1): RenderPass(HDR half-float MSAA4) -> luminance/auto-exposure -> UnrealBloom -> GradePass
@@ -2748,17 +3180,18 @@ buildPost();
 POST.cfg = QUAL.cfg;
 if (POST.mode !== 'fallback' && bloomPass) { bloomPass.enabled = !!QUAL.cfg.bloom; }
 applyRenderSize();
+await boot.stage('grade', '调和电影光色', 'CINEMA GRADE', 80);
 
 // =====================================================================================
 //  Procedural audio (WebAudio): engine + synthwave radio + sea/wind ambience
 // =====================================================================================
 class GameAudio {
-  constructor() { this.ctx = null; this.radioOn = true; this.muted = false; this.gesture = false; }
+  constructor() { this.ctx = null; this.radioOn = true; this.muted = false; this.gesture = false; this.vol = { master: 0.8, music: 0.7, engine: 0.8 }; this.pausedByUI = false; }
   init() {
     if (this.ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     const ctx = this.ctx = new AC();
-    this.master = ctx.createGain(); this.master.gain.value = this.muted ? 0 : 1; this.master.connect(ctx.destination);
+    this.master = ctx.createGain(); this.master.gain.value = this.muted ? 0 : this.vol.master; this.master.connect(ctx.destination);
     this.engGain = ctx.createGain(); this.engGain.gain.value = 0;
     this.engFilter = ctx.createBiquadFilter(); this.engFilter.type = 'lowpass'; this.engFilter.frequency.value = 500; this.engFilter.Q.value = 1.5;
     this.engFilter.connect(this.engGain); this.engGain.connect(this.master);
@@ -2787,17 +3220,37 @@ class GameAudio {
   }
   applyRadio() {
     if (!this.ctx) return;
-    const v = this.radioOn ? (game.mode === 'walk' ? 0.07 : 0.2) : 0;
+    const v = this.radioOn && !this.muted ? (game.mode === 'walk' ? 0.07 : 0.2) * this.vol.music : 0;
     this.radioGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.15);
     this.radioFilter.frequency.setTargetAtTime(game.mode === 'walk' ? 1800 : 9000, this.ctx.currentTime, 0.2);
   }
-  setMuted(m) { this.muted = m; if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05); }
+  setMuted(m) { this.muted = m; if (this.ctx && this.master) this.master.gain.setTargetAtTime(m ? 0 : this.vol.master, this.ctx.currentTime, 0.05); this.applyRadio(); }
+  setVolumes(v) {
+    if (v.master !== undefined) this.vol.master = clamp(+v.master, 0, 1) || 0;
+    if (v.music !== undefined) this.vol.music = clamp(+v.music, 0, 1) || 0;
+    if (v.engine !== undefined) this.vol.engine = clamp(+v.engine, 0, 1) || 0;
+    if (this.ctx) {
+      const t = this.ctx.currentTime;
+      this.master.gain.setTargetAtTime(this.muted ? 0 : this.vol.master, t, 0.03);
+      this.applyRadio();
+    }
+  }
+  pause() { this.pausedByUI = true; if (this.ctx && this.ctx.state === 'running' && this.ctx.suspend) return this.ctx.suspend().catch(() => {}); return Promise.resolve(); }
+  resume() { this.pausedByUI = false; if (this.ctx && this.gesture && this.ctx.state === 'suspended' && this.ctx.resume) return this.ctx.resume().catch(() => {}); return Promise.resolve(); }
+  mixState() {
+    const ctx = this.ctx;
+    return {
+      context: ctx ? ctx.state : 'uninitialized', pausedByUI: this.pausedByUI, muted: this.muted, radioOn: this.radioOn,
+      target: { master: +this.vol.master.toFixed(3), music: +this.vol.music.toFixed(3), engine: +this.vol.engine.toFixed(3) },
+      actual: ctx ? { master: +this.master.gain.value.toFixed(4), music: +this.radioGain.gain.value.toFixed(4), engine: +this.engGain.gain.value.toFixed(4) } : null
+    };
+  }
   update(rpmN, throttle, drive, shoreDist) {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const t = this.ctx.currentTime, f = 80 + rpmN * 220;
     for (const { o, mult } of this.osc) o.frequency.setTargetAtTime(f * mult, t, 0.05);
     this.engFilter.frequency.setTargetAtTime(350 + rpmN * 1400 + Math.abs(throttle) * 500, t, 0.08);
-    this.engGain.gain.setTargetAtTime(drive ? 0.14 + Math.abs(throttle) * 0.16 + rpmN * 0.08 : 0, t, 0.1);
+    this.engGain.gain.setTargetAtTime((drive ? 0.14 + Math.abs(throttle) * 0.16 + rpmN * 0.08 : 0) * this.vol.engine, t, 0.1);
     this.seaGain.gain.setTargetAtTime(0.012 + 0.07 * clamp(1 - shoreDist / 220, 0, 1), t, 0.4);
   }
   schedule() {
@@ -2830,29 +3283,64 @@ class GameAudio {
   }
 }
 const audio = new GameAudio();
+await boot.stage('audio', '调校电台与声浪', 'RADIO & ENGINE', 88);
 
 // =====================================================================================
 //  Game state, input, camera, HUD
 // =====================================================================================
+// ---- M2 settings model: validated, instant-apply, persisted under one versioned key.
+const SETTINGS_KEY = 'vicecity.sunset.settings.v2';
+const DEFAULT_SETTINGS = Object.freeze({ sensitivity: 1, invertY: false, master: 80, music: 70, engine: 80, fov: 70, quality: 'auto', fullscreen: false });
+function sanitizeSettings(raw) {
+  const s = { ...DEFAULT_SETTINGS };
+  if (!raw || typeof raw !== 'object') return s;
+  const n = Number(raw.sensitivity); if (Number.isFinite(n)) s.sensitivity = Math.round(clamp(n, 0.2, 3) * 20) / 20;
+  s.invertY = raw.invertY === true;
+  for (const k of ['master', 'music', 'engine']) { const v = Number(raw[k]); if (Number.isFinite(v)) s[k] = Math.round(clamp(v, 0, 100)); }
+  const f = Number(raw.fov); if (Number.isFinite(f)) s.fov = Math.round(clamp(f, 55, 100));
+  if (raw.quality === 'auto' || QUALITY_ORDER.includes(raw.quality)) s.quality = raw.quality;
+  s.fullscreen = raw.fullscreen === true;
+  return s;
+}
+function loadSettings() { try { const raw = localStorage.getItem(SETTINGS_KEY); return sanitizeSettings(raw ? JSON.parse(raw) : null); } catch (_) { return sanitizeSettings(null); } }
+let settings = loadSettings();
+function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); return true; } catch (_) { return false; } }
+const START_POSE = { x: -200, z: 505.5, h: Math.PI / 2 };
 const game = {
-  mode: 'drive', camera: 'cockpit', car: new Car(-200, 505.5, Math.PI / 2),
+  mode: 'drive', camera: 'cockpit', car: new Car(START_POSE.x, START_POSE.z, START_POSE.h),
   walk: { x: 0, z: 0 }, look: { yaw: 0, pitch: 0 },
   keys: {}, api: { throttle: null, steer: null, handbrake: null },
-  started: false, helpOpen: false, radio: true, muted: false,
+  started: false, helpOpen: false, paused: false, radio: true, muted: false,
   fps: 0, frames: 0, fpsT: 0, district: '', toastT: 0, rpm: 900, gear: 'N', acc: 0,
   camPos: new THREE.Vector3(), camInit: false, carPitch: 0, carRoll: 0, shoreDist: 999, simT: 0, shadowX: 1e9, shadowY: 1e9, shadowZ: 1e9
 };
+const ui = {
+  state: 'boot', ready: false, panel: null, reducedMotion: false, titleTime: 0, titleReadyAt: 0,
+  deployVisible: false, deployTimer: 0, helpFreezes: false, helpHadLock: false, returnFocus: null,
+  autoPaused: false, pauseReason: null, worldT: 0, lockHeldAt: 0
+};
+// Apply the persisted model before the first title frame: volumes feed the real WebAudio nodes later, FOV the live camera, quality M1's setter.
+audio.setVolumes({ master: settings.master / 100, music: settings.music / 100, engine: settings.engine / 100 });
+camera.fov = settings.fov; camera.updateProjectionMatrix();
+applyQuality(settings.quality);
+const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+ui.reducedMotion = !!(reduceMotionQuery && reduceMotionQuery.matches);
+if (reduceMotionQuery) { const onMotionPref = e => { ui.reducedMotion = !!e.matches; syncUI(); }; if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', onMotionPref); else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(onMotionPref); }
+
+// Pose the player's car as a sunset hero prop while the title camera glides; Deploy resets to the exact original driving start.
+game.car.x = -215; game.car.z = 505; game.car.h = -Math.PI / 2 + 0.24; game.car.y = surfaceH(game.car.x, game.car.z);
+
 const KEYMAP = { KeyW: 'fwd', ArrowUp: 'fwd', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hb', ShiftLeft: 'run', ShiftRight: 'run' };
-const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: 'f', KeyQ: 'q' };
+const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: 'f', KeyQ: 'q', KeyP: 'p' };
 function effectiveInput() {
   const k = game.keys, a = game.api;
   const kbTh = (k.fwd ? 1 : 0) - (k.back ? 1 : 0), kbSt = (k.right ? 1 : 0) - (k.left ? 1 : 0);
   return { throttle: a.throttle ?? kbTh, steer: a.steer ?? kbSt, handbrake: a.handbrake ?? !!k.hb, run: !!k.run };
 }
+function clearKeys() { for (const k in game.keys) game.keys[k] = false; }
 function toggleCamera() { game.camera = game.camera === 'cockpit' ? 'chase' : 'cockpit'; }
 function toggleRadio() { game.radio = !game.radio; audio.radioOn = game.radio; audio.applyRadio(); }
 function toggleMute() { game.muted = !game.muted; audio.setMuted(game.muted); }
-function toggleHelp() { game.helpOpen = !game.helpOpen; document.getElementById('help').classList.toggle('on', game.helpOpen); if (game.helpOpen && document.pointerLockElement) document.exitPointerLock(); }
 function resetCar() {
   const r = nearestRoad(game.car.x, game.car.z, game.car.h);
   game.car.x = r.x; game.car.z = r.z; game.car.h = r.h; game.car.vx = game.car.vz = 0; game.car.y = surfaceH(r.x, r.z); game.camInit = false;
@@ -2867,40 +3355,104 @@ function exitCar() {
 function enterCar() {
   if (game.mode !== 'walk') return;
   const d = Math.hypot(game.walk.x - game.car.x, game.walk.z - game.car.z);
-  if (d > 4.2) { showToast('离车太远 · 走近跑车再按 E'); return; }
+  if (d > 4.2) { showToast('离车太远 · 走近跑车再按 E', 'notice'); return; }
   game.mode = 'drive'; game.look.yaw = 0; game.look.pitch = 0; game.camInit = false; audio.applyRadio();
 }
 function doAction(a) {
+  if (a === 'h') { toggleHelp(); return; }
+  if (a === 'p') { togglePause(); return; }
+  if (ui.state !== 'playing' || game.paused) return;
   if (a === 'c') toggleCamera();
   else if (a === 'e') { if (game.mode === 'drive') exitCar(); else enterCar(); }
   else if (a === 'r') { audio.init(); toggleRadio(); }
   else if (a === 'm') { audio.init(); toggleMute(); }
-  else if (a === 'h') toggleHelp();
   else if (a === 'f') resetCar();
-  else if (a === 'q') { const cfg = cycleQuality(); showToast('画质 ' + cfg.quality + ' · ' + cfg.shadowRes + ' 阴影' + (cfg.bloom ? ' · Bloom' : ' · 无 Bloom') + (cfg.exposure ? ' · 自动曝光' : '')); }
+  else if (a === 'q') {
+    const cur = QUAL.name, next = QUALITY_ORDER[(QUALITY_ORDER.indexOf(cur) + 1) % QUALITY_ORDER.length];
+    const cfg = applyQualitySetting(next);
+    showToast('画质 ' + cfg.quality + ' · ' + cfg.shadowRes + ' 阴影' + (cfg.bloom ? ' · Bloom' : ' · 无 Bloom') + (cfg.exposure ? ' · 自动曝光' : ''), 'notice');
+  }
+}
+function activeModal() { return ui.panel === 'settings' ? el('settingsOverlay') : (ui.panel === 'controls' || ui.panel === 'help') ? el('help') : (ui.state === 'paused' && ui.panel === 'pause') ? el('pauseOverlay') : null; }
+function trapFocus(e, modal) {
+  const nodes = [...modal.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n => n.getClientRects().length && !n.inert);
+  if (!nodes.length) return;
+  const first = nodes[0], last = nodes[nodes.length - 1], cur = document.activeElement;
+  if (e.shiftKey && (cur === first || !modal.contains(cur))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (cur === last || !modal.contains(cur))) { e.preventDefault(); first.focus(); }
 }
 window.addEventListener('keydown', e => {
+  const modal = activeModal();
+  if (e.code === 'Tab' && modal) { trapFocus(e, modal); return; }
+  if (e.code === 'Escape') {
+    if (e.repeat) return;
+    if (ui.panel === 'settings') { e.preventDefault(); closeSubpanel(); return; }
+    if (ui.panel === 'controls' || ui.panel === 'help') { e.preventDefault(); closeHelp(); return; }
+    if (ui.state === 'playing') { e.preventDefault(); pauseGame('escape'); return; }
+    if (ui.state === 'paused' && ui.panel === 'pause') { e.preventDefault(); resumeGame({ requestLock: e.isTrusted }); return; }
+    return;
+  }
+  if (e.code === 'KeyP') {
+    if (e.repeat) return;
+    if (ui.panel === 'settings' || ui.panel === 'controls' || ui.panel === 'help') { e.preventDefault(); if (ui.panel === 'settings') closeSubpanel(); else closeHelp(); return; }
+    if (ui.state === 'playing' || (ui.state === 'paused' && ui.panel === 'pause')) { e.preventDefault(); togglePause({ requestLock: e.isTrusted }); }
+    return;
+  }
+  if (e.code === 'KeyH') {
+    if (e.repeat) return;
+    if (ui.state !== 'boot' && !(ui.state === 'paused' && ui.panel === 'settings')) { e.preventDefault(); toggleHelp(); }
+    return;
+  }
+  if (ui.state !== 'playing' || game.paused) return;
   const k = KEYMAP[e.code];
   if (k) { game.keys[k] = true; if (e.code === 'Space') e.preventDefault(); }
   const a = ACTIONS[e.code];
   if (a && !e.repeat) { e.preventDefault(); doAction(a); }
-  if (e.code === 'Escape' && game.helpOpen) toggleHelp();
 });
 window.addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) game.keys[k] = false; });
-window.addEventListener('blur', () => { for (const k in game.keys) game.keys[k] = false; });
+window.addEventListener('blur', clearKeys);
 document.addEventListener('mousemove', e => {
-  if (document.pointerLockElement !== renderer.domElement) return;
-  game.look.yaw -= e.movementX * 0.0022;
-  game.look.pitch = clamp(game.look.pitch - e.movementY * 0.0022, -1.25, 1.25);
+  if (ui.state !== 'playing' || game.paused || document.pointerLockElement !== renderer.domElement) return;
+  const k = 0.0022 * settings.sensitivity;
+  game.look.yaw -= e.movementX * k;
+  game.look.pitch = clamp(game.look.pitch + (settings.invertY ? 1 : -1) * e.movementY * k, -1.25, 1.25);
 });
-function requestLock() { const p = renderer.domElement.requestPointerLock(); if (p && p.catch) p.catch(() => {}); }
-renderer.domElement.addEventListener('click', () => { if (game.started && !game.helpOpen && document.pointerLockElement !== renderer.domElement) requestLock(); });
-document.getElementById('start').addEventListener('click', () => {
-  document.getElementById('startOverlay').classList.add('hidden'); game.started = true; audio.gesture = true; audio.init(); requestLock();
+function requestLock() { try { const p = renderer.domElement.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+renderer.domElement.addEventListener('click', () => { if (ui.state === 'playing' && !game.paused && !game.helpOpen && document.pointerLockElement !== renderer.domElement) requestLock(); });
+document.addEventListener('pointerlockchange', () => {
+  const locked = document.pointerLockElement === renderer.domElement;
+  if (locked) { ui.lockHeldAt = performance.now(); return; }
+  const held = ui.lockHeldAt ? performance.now() - ui.lockHeldAt : 0; ui.lockHeldAt = 0;
+  // domClick() in the test bench hands the initial lock straight back (<1 ms); a real player who loses a held lock is auto-paused.
+  if (held > 120 && ui.state === 'playing' && !game.paused && !game.helpOpen && !ui.panel) pauseGame('pointerlock');
+});
+document.addEventListener('fullscreenchange', () => {
+  const on = !!document.fullscreenElement;
+  if (settings.fullscreen !== on) { settings.fullscreen = on; saveSettings(); }
+  syncSettingsUI();
 });
 
 // ---- camera
 const _cv = new THREE.Vector3(), _cv2 = new THREE.Vector3(), _shake = new THREE.Vector3();
+const _titleLook = new THREE.Vector3();
+const TITLE_CAM = { period: 46 };
+// Slow preset cruise along the ocean side of Beach Boulevard, aimed west-south-west into the setting sun.
+// The orbit is a closed, eased path, so there is never a camera cut. Reduced-motion pins it to its hero composition.
+function updateTitleCamera(dt) {
+  if (!ui.reducedMotion && ui.state === 'title' && !ui.panel) ui.titleTime += dt;
+  const a = (ui.titleTime / TITLE_CAM.period) * Math.PI * 2;
+  const px = -112 - 60 * (0.5 - 0.5 * Math.cos(a));
+  const py = 4.7 + 1.1 * Math.sin(a + 0.55);
+  const pz = 505 + 5.5 * Math.sin(a);
+  camera.position.set(px, py, pz);
+  camera.up.set(0, 1, 0);
+  _titleLook.set(px - 252 + 12 * Math.sin(a + 0.4), 8.8 + 2.2 * Math.sin(a + 0.2), 525 + 6.5 * Math.sin(a + 0.8));
+  camera.lookAt(_titleLook);
+  sky.position.copy(camera.position);
+  const tx = game.car.x, ty = game.car.y, tz = game.car.z;
+  sun.position.set(tx + SUN_DIR.x * 420, ty + SUN_DIR.y * 420, tz + SUN_DIR.z * 420);
+  sun.target.position.set(tx, ty, tz);
+}
 function updateCarTransform(dt) {
   const c = game.car, f = c.fwd(), rx = -f[1], rz = f[0];
   const hF = surfaceH(c.x + f[0] * 1.35, c.z + f[1] * 1.35), hB = surfaceH(c.x - f[0] * 1.35, c.z - f[1] * 1.35);
@@ -2915,6 +3467,7 @@ function updateCarTransform(dt) {
   steerWheel.rotation.z = game.lastSteer * 1.3;
 }
 function updateCamera(dt, snap) {
+  if (!game.started) { updateTitleCamera(dt); return; }
   const c = game.car, f = c.fwd();
   const sp = c.speed(), shakeA = Math.max(0, sp - 18) / 40 * 0.035;
   _shake.set((Math.random() - 0.5) * shakeA, (Math.random() - 0.5) * shakeA, (Math.random() - 0.5) * shakeA);
@@ -2966,7 +3519,13 @@ const hud = { speed: el('speed'), gear: el('gear'), drift: el('drift'), toast: e
 const setText = (node, txt) => { if (node.__t !== txt) { node.__t = txt; node.textContent = txt; } };
 let lastKmh = -1;
 let toastTimer = 0;
-function showToast(text) { hud.toast.textContent = text; hud.toast.classList.add('on'); toastTimer = 3.2; }
+function showToast(text, kind = 'location') {
+  hud.toast.classList.remove('on');
+  hud.toast.classList.toggle('notice', kind !== 'location');
+  hud.toast.textContent = text;
+  hud.toast.classList.add('on');
+  toastTimer = kind === 'location' ? 3.8 : 3.0;
+}
 const mm = el('minimap'), mg = mm.getContext('2d');
 const MM_S = 164 / 1920, MM_X = x => (x + 1200) * MM_S + 7, MM_Y = z => (z + 1160) * MM_S;
 const mmBase = document.createElement('canvas'); mmBase.width = 220; mmBase.height = 164;
@@ -3008,10 +3567,242 @@ function updateHUD(dt) {
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) hud.toast.classList.remove('on'); }
   if (game.frames % Q.hudEvery === 0) drawMinimap();
   const d = districtAt(px(drive), pz(drive), drive ? c.y : surfaceH(game.walk.x, game.walk.z));
-  if (d !== game.district) { game.district = d; showToast(d); }
+  if (d !== game.district) { game.district = d; showToast(d, 'location'); }
   function px(dr) { return dr ? c.x : game.walk.x; } function pz(dr) { return dr ? c.z : game.walk.z; }
   if ((game.frames & 7) === 0) drawCluster(kmh, (game.rpm - 900) / 6100, hud.gear.textContent);
 }
+
+// ---- M2 unified menu / pause / settings / persistence controller
+function getSettingsSnapshot() {
+  return { ...settings, fullscreen: !!document.fullscreenElement, fullscreenPreferred: settings.fullscreen, lookFactor: +(0.0022 * settings.sensitivity).toFixed(6), storageKey: SETTINGS_KEY };
+}
+function syncSettingsUI() {
+  const setVal = (id, v) => { const n = el(id); if (n && document.activeElement !== n && String(n.value) !== String(v)) n.value = v; };
+  setVal('setSensitivity', settings.sensitivity); setVal('setFov', settings.fov); setVal('setMaster', settings.master); setVal('setMusic', settings.music); setVal('setEngine', settings.engine);
+  const out = (id, txt) => { const n = el(id); if (n) n.textContent = txt; };
+  out('sensOut', settings.sensitivity.toFixed(2) + '×'); out('fovOut', settings.fov + '°'); out('masterOut', settings.master + '%'); out('musicOut', settings.music + '%'); out('engineOut', settings.engine + '%');
+  const inv = el('setInvertY'); if (inv) inv.setAttribute('aria-checked', settings.invertY ? 'true' : 'false');
+  const fs = el('setFullscreen'); if (fs) fs.setAttribute('aria-checked', document.fullscreenElement ? 'true' : 'false');
+  const seg = el('qualitySeg'); if (seg) for (const b of seg.querySelectorAll('button')) b.setAttribute('aria-checked', b.dataset.quality === settings.quality ? 'true' : 'false');
+  try {
+    const cfg = getRenderConfig();
+    const label = settings.quality === 'auto' ? '自动 → ' + QUAL.name.toUpperCase() : settings.quality.toUpperCase();
+    out('qualityDetail', '当前：' + label + ' · ' + cfg.shadowRes + ' 阴影 · 内部 ' + cfg.internal[0] + '×' + cfg.internal[1] + (cfg.ao ? ' · 接触 AO' : '') + (cfg.bloom ? ' · Bloom' : ' · 无 Bloom'));
+  } catch (_) {}
+}
+function applyQualitySetting(name) {
+  const cfg = applyQuality(name);
+  settings.quality = cfg.requested;
+  saveSettings();
+  syncSettingsUI();
+  return cfg;
+}
+async function setSetting(key, value) {
+  if (key === 'sensitivity') {
+    const n = Number(value); if (Number.isFinite(n)) settings.sensitivity = Math.round(clamp(n, 0.2, 3) * 20) / 20;
+  } else if (key === 'invertY') {
+    settings.invertY = value === true || value === 'true' || value === 1;
+  } else if (key === 'master' || key === 'music' || key === 'engine') {
+    const n = Number(value); if (Number.isFinite(n)) settings[key] = Math.round(clamp(n, 0, 100));
+    audio.setVolumes({ master: settings.master / 100, music: settings.music / 100, engine: settings.engine / 100 });
+  } else if (key === 'fov') {
+    const n = Number(value); if (Number.isFinite(n)) { settings.fov = Math.round(clamp(n, 55, 100)); camera.fov = settings.fov; camera.updateProjectionMatrix(); }
+  } else if (key === 'quality') {
+    if (value === 'auto' || QUALITY_ORDER.includes(value)) return { ...getSettingsSnapshot(), render: applyQualitySetting(value) };
+  } else if (key === 'fullscreen') {
+    const want = value === true || value === 'true' || value === 1;
+    try {
+      if (want && !document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else if (!want && document.fullscreenElement) await document.exitFullscreen();
+    } catch (e) {
+      showToast('浏览器未允许切换全屏 · 请再点一次', 'notice');
+    }
+    settings.fullscreen = !!document.fullscreenElement;
+  }
+  saveSettings();
+  syncSettingsUI();
+  return getSettingsSnapshot();
+}
+
+function focusSoon(node) {
+  if (!node || typeof node.focus !== 'function') return;
+  setTimeout(() => { try { node.focus({ preventScroll: true }); } catch (_) { try { node.focus(); } catch (_) {} } }, 0);
+}
+function syncUI() {
+  const root = document.documentElement;
+  root.dataset.ui = ui.state;
+  root.dataset.panel = ui.panel || '';
+  const title = el('startOverlay'), pause = el('pauseOverlay'), settingsEl = el('settingsOverlay'), helpEl = el('help');
+  const titleOn = ui.state === 'title';
+  title.classList.toggle('hidden', !titleOn);
+  title.classList.toggle('ready', titleOn && ui.ready);
+  title.inert = !titleOn || !!ui.panel;
+  title.setAttribute('aria-hidden', titleOn && !ui.panel ? 'false' : 'true');
+  const pauseOn = ui.state === 'paused' && ui.panel === 'pause';
+  pause.classList.toggle('on', pauseOn); pause.inert = !pauseOn; pause.setAttribute('aria-hidden', pauseOn ? 'false' : 'true');
+  const settingsOn = ui.panel === 'settings';
+  settingsEl.classList.toggle('on', settingsOn); settingsEl.inert = !settingsOn; settingsEl.setAttribute('aria-hidden', settingsOn ? 'false' : 'true');
+  const helpOn = ui.panel === 'controls' || ui.panel === 'help';
+  helpEl.classList.toggle('on', helpOn); helpEl.inert = !helpOn; helpEl.setAttribute('aria-hidden', helpOn ? 'false' : 'true');
+  document.body.classList.toggle('sim-paused', !!game.paused);
+}
+function openHelpFromPlay() {
+  if (ui.state !== 'playing' || game.paused) return;
+  ui.helpHadLock = document.pointerLockElement === renderer.domElement;
+  ui.helpFreezes = true; ui.panel = 'help'; game.helpOpen = true; game.paused = true; clearKeys();
+  if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
+  audio.pause();
+  syncUI();
+  focusSoon(el('helpClose'));
+}
+function openControlsFromMenu() {
+  if (!((ui.state === 'title' && !ui.panel) || (ui.state === 'paused' && ui.panel === 'pause'))) return;
+  ui.returnFocus = ui.state === 'title' ? el('btnTitleControls') : el('pauseControls');
+  ui.panel = 'controls'; game.helpOpen = true;
+  syncUI();
+  focusSoon(el('helpClose'));
+}
+function toggleHelp() {
+  if (ui.state === 'boot') return;
+  if (ui.panel === 'help' || ui.panel === 'controls') { closeHelp(); return; }
+  if (ui.state === 'title' && !ui.panel) { openControlsFromMenu(); return; }
+  if (ui.state === 'playing' && !game.paused) { openHelpFromPlay(); return; }
+  if (ui.state === 'paused' && ui.panel === 'pause') openControlsFromMenu();
+}
+function closeHelp() {
+  if (ui.panel !== 'help' && ui.panel !== 'controls') return;
+  const wasHelpFreeze = ui.panel === 'help' && ui.state === 'playing';
+  const hadLock = ui.helpHadLock, ret = ui.returnFocus;
+  ui.helpHadLock = false; ui.helpFreezes = false; ui.returnFocus = null; ui.panel = null; game.helpOpen = false;
+  if (wasHelpFreeze) { game.paused = false; clearKeys(); audio.resume(); }
+  else if (ui.state === 'paused') ui.panel = 'pause';
+  syncUI();
+  if (wasHelpFreeze) { if (hadLock) requestLock(); else if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  else focusSoon(ret || (ui.state === 'paused' ? el('pauseControls') : el('btnTitleControls')));
+}
+function openSettingsFromMenu() {
+  if (!((ui.state === 'title' && !ui.panel) || (ui.state === 'paused' && ui.panel === 'pause'))) return;
+  ui.returnFocus = ui.state === 'title' ? el('btnTitleSettings') : el('pauseSettings');
+  ui.panel = 'settings';
+  syncSettingsUI(); syncUI();
+  focusSoon(el('settingsClose'));
+}
+function closeSubpanel() {
+  if (ui.panel !== 'settings') return;
+  const ret = ui.returnFocus; ui.returnFocus = null;
+  ui.panel = ui.state === 'paused' ? 'pause' : null;
+  syncUI();
+  focusSoon(ret || (ui.state === 'paused' ? el('pauseSettings') : el('btnTitleSettings')));
+}
+function pauseGame(reason = 'key') {
+  if (ui.state !== 'playing') return false;
+  ui.state = 'paused'; ui.panel = 'pause'; ui.pauseReason = reason || 'key'; ui.autoPaused = reason === 'pointerlock';
+  game.paused = true; game.started = true; game.helpOpen = false; clearKeys();
+  if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
+  audio.pause();
+  el('pauseDistrict').textContent = game.district ? game.district.toUpperCase() : 'BEACH BOULEVARD';
+  syncUI();
+  focusSoon(el('pauseResume'));
+  return true;
+}
+function resumeGame(opts = {}) {
+  if (ui.state !== 'paused') return false;
+  ui.state = 'playing'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false; ui.helpHadLock = false; ui.helpFreezes = false;
+  game.paused = false; game.started = true; game.helpOpen = false; clearKeys();
+  audio.resume();
+  syncUI();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if (opts && opts.requestLock) requestLock();
+  return true;
+}
+function togglePause(opts = {}) {
+  if (ui.state === 'playing' && !game.paused) return pauseGame('key');
+  if (ui.state === 'paused' && ui.panel === 'pause') return resumeGame({ requestLock: !!opts.requestLock });
+  return false;
+}
+function showDeployCard(zh, en, note) {
+  const d = el('deploy'); clearTimeout(ui.deployTimer);
+  d.classList.remove('on'); void d.offsetWidth;
+  el('deployZh').textContent = zh; el('deployEn').textContent = en; el('deployNote').textContent = note;
+  d.classList.add('on'); ui.deployVisible = true; ui.deployInfo = { zh, en };
+  ui.deployTimer = setTimeout(() => { d.classList.remove('on'); ui.deployVisible = false; }, 2300);
+}
+function placeAtStartPose() {
+  const c = game.car;
+  c.x = START_POSE.x; c.z = START_POSE.z; c.h = START_POSE.h; c.y = surfaceH(c.x, c.z);
+  c.vx = c.vz = c.vf = c.vl = c.omega = c.slip = c.lastVf = c.impact = 0;
+  game.mode = 'drive'; game.camera = 'cockpit'; game.look.yaw = 0; game.look.pitch = 0; game.camOverride = null; game.camInit = false;
+  game.carPitch = 0; game.carRoll = 0; game.rpm = 900; game.lastSteer = 0;
+}
+function startDeploy() {
+  if (ui.state !== 'title' || !ui.ready) return false;
+  ui.state = 'playing'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false; ui.returnFocus = null;
+  game.started = true; game.paused = false; game.helpOpen = false; clearKeys();
+  placeAtStartPose();
+  game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
+  skid.breakTrack();
+  audio.gesture = true; audio.init(); audio.resume(); audio.applyRadio();
+  syncUI();
+  updateCarTransform(0.016); updateCamera(0.016, true);
+  game.district = ''; toastTimer = 0; hud.toast.classList.remove('on');
+  showDeployCard('海滨大道', 'BEACH BOULEVARD', '黄金时刻 · 沿着海岸线向北');
+  updateHUD(0.016);
+  if (settings.fullscreen && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+  requestLock();
+  return true;
+}
+function restartDrive(opts = {}) {
+  if (ui.state === 'boot' || ui.state === 'title') return false;
+  ui.state = 'playing'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false; ui.helpHadLock = false; ui.helpFreezes = false; ui.returnFocus = null;
+  game.started = true; game.paused = false; game.helpOpen = false; clearKeys();
+  game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
+  placeAtStartPose(); skid.clear(); audio.resume(); audio.applyRadio();
+  syncUI();
+  updateCarTransform(0.016); updateCamera(0.016, true);
+  game.district = ''; toastTimer = 0; hud.toast.classList.remove('on');
+  showDeployCard('海滨大道', 'BEACH BOULEVARD', '新的一圈 · 黄昏还在原地等你');
+  updateHUD(0.016);
+  if (!opts || opts.requestLock !== false) requestLock();
+  return true;
+}
+function finishTitleBoot() {
+  return boot.stage('ready', '黄金时刻 · 准备就绪', 'GOLDEN HOUR READY', 100).then(() => {
+    ui.ready = true; ui.state = 'title'; ui.titleReadyAt = performance.now();
+    boot.done = true;
+    document.getElementById('boot').classList.add('done');
+    syncUI();
+    const d = window.__demo;
+    d.ready = true; d.readyAt = Math.round(performance.now()); d.readyMs = Date.now() - d._t0; d.bootDone = true;
+    try { document.fonts && document.fonts.ready && document.fonts.ready.then(() => syncSettingsUI()); } catch (_) {}
+    setTimeout(() => { const b = el('boot'); if (b) b.setAttribute('aria-hidden', 'true'); }, 620);
+    setTimeout(() => { if (ui.state === 'title' && !ui.panel) focusSoon(el('start')); }, 80);
+    // A saved fullscreen preference is re-requested at the title (many browsers require a gesture and will reject this silently;
+    // Deploy retries from its real click, and the preference stays saved either way).
+    if (settings.fullscreen && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+  });
+}
+
+// Bind the unified UI once. All buttons are real <button>s: native Tab / Enter / Space work, focus is trapped inside open cards.
+(function initM2UI() {
+  syncUI(); syncSettingsUI();
+  el('start').addEventListener('click', startDeploy);
+  el('btnTitleSettings').addEventListener('click', openSettingsFromMenu);
+  el('btnTitleControls').addEventListener('click', openControlsFromMenu);
+  el('pauseResume').addEventListener('click', e => resumeGame({ requestLock: e.isTrusted }));
+  el('pauseSettings').addEventListener('click', openSettingsFromMenu);
+  el('pauseControls').addEventListener('click', openControlsFromMenu);
+  el('pauseRestart').addEventListener('click', e => restartDrive({ requestLock: e.isTrusted }));
+  el('settingsClose').addEventListener('click', closeSubpanel);
+  el('settingsDone').addEventListener('click', closeSubpanel);
+  el('helpClose').addEventListener('click', closeHelp);
+  el('helpDone').addEventListener('click', closeHelp);
+  const bindRange = (id, key) => { const n = el(id); if (n) n.addEventListener('input', () => { setSetting(key, Number(n.value)); }); };
+  bindRange('setSensitivity', 'sensitivity'); bindRange('setFov', 'fov'); bindRange('setMaster', 'master'); bindRange('setMusic', 'music'); bindRange('setEngine', 'engine');
+  el('setInvertY').addEventListener('click', () => { setSetting('invertY', !settings.invertY); });
+  el('setFullscreen').addEventListener('click', () => { setSetting('fullscreen', !document.fullscreenElement); });
+  for (const b of el('qualitySeg').querySelectorAll('button')) b.addEventListener('click', () => { setSetting('quality', b.dataset.quality); });
+})();
+await boot.stage('interface', '接入霓虹界面', 'INTERFACE READY', 94);
 
 // ---- debug / acceptance API
 const VIEWS = {
@@ -3038,7 +3829,15 @@ window.__demo.state = () => {
     rpm: Math.round(game.rpm), radio: game.radio, muted: game.muted, fps: Math.round(game.fps), district: game.district, frames: game.frames,
     drawCalls: r.calls, triangles: r.triangles, softRenderer: SOFT, renderer: rendererName, skidMarks: skid.count,
     quality: QUAL.name, qualityRequested: QUAL.requested, scale: +DYN.scale.toFixed(2), pixelRatio: +PR.toFixed(3), internalSize: [DYN.iw, DYN.ih],
-    post: POST.mode, exposure: +POST.auto.adapted.toFixed(3), ao: !!QUAL.cfg.ao, particles: (typeof FX !== 'undefined' ? FX.alive() : 0)
+    post: POST.mode, exposure: +POST.auto.adapted.toFixed(3), ao: !!QUAL.cfg.ao, particles: (typeof FX !== 'undefined' ? FX.alive() : 0),
+    paused: !!game.paused, ui: ui.state, panel: ui.panel || null, helpOpen: !!game.helpOpen, started: !!game.started,
+    fov: +camera.fov.toFixed(1), sensitivity: settings.sensitivity, invertY: settings.invertY,
+    look: { sensitivity: settings.sensitivity, coefficient: +(0.0022 * settings.sensitivity).toFixed(6), invertY: settings.invertY },
+    lookYaw: +game.look.yaw.toFixed(4), lookPitch: +game.look.pitch.toFixed(4),
+    audioMix: audio.mixState(), fullscreen: !!document.fullscreenElement, settings: getSettingsSnapshot(), reducedMotion: ui.reducedMotion,
+    title: { time: +ui.titleTime.toFixed(3), camera: { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) } },
+    deploy: { visible: ui.deployVisible, zh: ui.deployInfo ? ui.deployInfo.zh : null, en: ui.deployInfo ? ui.deployInfo.en : null },
+    boot: { stage: boot.stageId, zh: boot.stageZh, en: boot.stageEn, pct: boot.pct, stages: boot.stages.length }
   };
 };
 window.__demo.npcs = () => [
@@ -3048,7 +3847,7 @@ window.__demo.npcs = () => [
 window.__demo.setThrottle = v => { game.api.throttle = clamp(+v, -1, 1); };
 window.__demo.setSteer = v => { game.api.steer = clamp(+v, -1, 1); };
 window.__demo.setHandbrake = b => { game.api.handbrake = !!b; };
-window.__demo.pressKey = k => { if (['c', 'e', 'r', 'm', 'h', 'f', 'q'].includes(k)) doAction(k); };
+window.__demo.pressKey = k => { if (['c', 'e', 'r', 'm', 'h', 'f', 'q', 'p'].includes(k)) doAction(k); };
 window.__demo.teleport = (x, z, h) => {
   if (!Number.isFinite(+x) || !Number.isFinite(+z) || (h !== undefined && !Number.isFinite(+h))) return;   // v1.5: garbage in must not strand the car (NaN → every AudioParam call throws)
   if (game.mode === 'drive') placeCar(+x, +z, h); else { game.walk.x = +x; game.walk.z = +z; if (h !== undefined) game.look.yaw = +h + Math.PI; }
@@ -3077,14 +3876,27 @@ window.__demo._car = carGroup; window.__demo._scene = scene; window.__demo._came
 window.__demo._traffic = () => traffic; window.__demo._simErrors = SIM_ERRORS;
 window.__demo._hillRoad = () => ({ road: hillRoadMesh, terrain: hillTerrain.mesh });
 // v2-M1 quality / adaptive-resolution / post-fallback handles (additive: existing contract above is untouched).
-window.__demo.setQuality = (name) => applyQuality(name);
+window.__demo.setQuality = (name) => applyQualitySetting(name);
 window.__demo.getQuality = () => QUAL.name;
-window.__demo.cycleQuality = () => cycleQuality();
+window.__demo.cycleQuality = () => { const cfg = cycleQuality(); settings.quality = cfg.requested; saveSettings(); syncSettingsUI(); return cfg; };
 window.__demo.getRenderConfig = () => getRenderConfig();
 window.__demo.setScale = (s, manual) => setScale(s, manual);
 window.__demo.setPost = (mode) => setPostMode(mode);
 window.__demo._fx = () => (typeof FX !== 'undefined' ? FX.stats() : null);
 window.__demo._stress = (ms) => { DYN.stressMs = clamp(+ms || 0, 0, 30); return DYN.stressMs; };   // artificial per-frame CPU load (adaptive-resolution acceptance)
+// v2-M2 additive handles: boot/title/pause/settings/persistence/audio-mix/look coefficient. Existing fields above keep their meaning.
+window.__demo.settingsKey = SETTINGS_KEY;
+window.__demo.getSettings = getSettingsSnapshot;
+window.__demo.setSetting = setSetting;
+window.__demo.audioState = () => audio.mixState();
+window.__demo.lookState = () => ({ sensitivity: settings.sensitivity, coefficient: +(0.0022 * settings.sensitivity).toFixed(6), invertY: settings.invertY });
+window.__demo.pause = (reason = 'api') => pauseGame(reason || 'api');
+window.__demo.resume = (opts = {}) => resumeGame(opts);
+window.__demo.togglePause = () => togglePause();
+window.__demo.restart = () => restartDrive({ requestLock: false });
+window.__demo.uiState = () => ({ state: ui.state, panel: ui.panel || null, helpOpen: !!game.helpOpen, paused: !!game.paused, ready: ui.ready, reducedMotion: ui.reducedMotion, deployVisible: ui.deployVisible, pauseReason: ui.pauseReason });
+window.__demo.bootState = () => ({ stage: boot.stageId, zh: boot.stageZh, en: boot.stageEn, pct: boot.pct, done: boot.done, stages: boot.stages.map(s => ({ ...s })) });
+window.__demo.deployState = () => ({ visible: ui.deployVisible, info: ui.deployInfo || null });
 
 // =====================================================================================
 //  Main loop
@@ -3108,6 +3920,7 @@ simErrorSink = rec => {
 };
 const reportRuntimeError = (where, e) => simError(where, e, { frames: game.frames });
 let last = performance.now();
+let bootFinalizeStarted = false;
 const stepPhysics = (dt) => {
   const inp = effectiveInput();
   if (game.mode === 'drive') {
@@ -3118,7 +3931,9 @@ const stepPhysics = (dt) => {
 };
 function frame() {
   const now = performance.now(); const rawDt = Math.max(0.0001, (now - last) / 1000); let dt = Math.min(0.1, rawDt); last = now;
-  dtPed = dt;
+  const paused = !!game.paused;
+  const simDt = paused ? 0 : dt;
+  dtPed = simDt;
   // ---- adaptive internal resolution (both tiers): degrade after sustained slow frames, climb back after sustained
   // fast frames; manualScale (setScale(s, true)) pins it for screenshots / experiments. Hard floor 0.6.
   DYN.accMs += rawDt * 1000; DYN.accN++;
@@ -3130,31 +3945,40 @@ function frame() {
     else DYN.upHits = 0;
     if (ns !== DYN.scale) { DYN.scale = ns; applyRenderSize(); }
   }
-  game.acc += dt; let n = 0;
-  game.simT += dt; skid.mat.uniforms.uNow.value = game.simT; skid.tick(game.simT);
-  while (game.acc >= 1 / 60 && n < 7) {
-    try { stepPhysics(1 / 60); } catch (e) { reportRuntimeError('physics', e); resetCar(); }
-    game.acc -= 1 / 60; n++;
-  }
-  if (n === 7) game.acc = 0;
+  const playing = ui.state === 'playing' && !game.helpOpen && !ui.panel;
   const inp = effectiveInput();
-  try { stepTraffic(traffic, dt, game.mode === 'drive' ? { x: game.car.x, z: game.car.z, drive: true } : null); } catch (e) { reportRuntimeError('traffic', e); }
-  try { stepPeds(peds, dt); } catch (e) { reportRuntimeError('peds', e); }
-  updateTrafficMeshes(dt); updatePedMeshes();
-  game.lastSteer = inp.steer;
-  updateCarTransform(dt); updateCamera(dt, false);
-  waterMat.uniforms.time.value = now / 1000;
-  yachts.forEach((y, i) => { const ph = y.userData.phase + now / 1000; y.position.y = WORLD.waterY - 0.22 + Math.sin(ph * 0.8) * 0.07; y.rotation.z = Math.sin(ph * 0.6) * 0.025; y.rotation.x = Math.cos(ph * 0.5) * 0.015; });
-  // rpm / gear
   const c = game.car, drive = game.mode === 'drive';
-  const targetRpm = drive ? 900 + Math.abs(c.vf) * 105 + Math.abs(inp.throttle) * (c.speed() < 1 ? 600 : 250) : 900;
-  game.rpm += (targetRpm - game.rpm) * Math.min(1, dt * 6);
-  const sx = drive ? c.x : game.walk.x, sz = drive ? c.z : game.walk.z;
-  game.shoreDist = Math.min(Math.hypot(sx - 0, sz - 560), Math.hypot(sx - 560, sz - 150) - 270);
-  // Audio is non-critical: a bad AudioParam value (e.g. a NaN position fed through teleport) must not skip the render.
-  try { audio.update(clamp((game.rpm - 900) / 6100, 0, 1), drive ? inp.throttle : 0, drive, game.shoreDist); }
-  catch (e) { reportRuntimeError('audio', e); }
-  updateHUD(dt);
+  if (!paused) {
+    if (playing) {
+      game.acc += dt; let n = 0;
+      while (game.acc >= 1 / 60 && n < 7) {
+        try { stepPhysics(1 / 60); } catch (e) { reportRuntimeError('physics', e); resetCar(); }
+        game.acc -= 1 / 60; n++;
+      }
+      if (n === 7) game.acc = 0;
+    } else game.acc = 0;
+    if (ui.state === 'boot' || ui.state === 'title' || ui.state === 'playing') {
+      game.simT += simDt; skid.mat.uniforms.uNow.value = game.simT; skid.tick(game.simT);
+      ui.worldT += simDt;
+      try { stepTraffic(traffic, simDt, drive ? { x: c.x, z: c.z, drive: true } : null); } catch (e) { reportRuntimeError('traffic', e); }
+      try { stepPeds(peds, simDt); } catch (e) { reportRuntimeError('peds', e); }
+      updateTrafficMeshes(simDt); updatePedMeshes();
+    }
+    game.lastSteer = playing ? inp.steer : 0;
+    updateCarTransform(simDt); updateCamera(simDt, false);
+    waterMat.uniforms.time.value = ui.worldT;
+    yachts.forEach((y, i) => { const ph = y.userData.phase + ui.worldT; y.position.y = WORLD.waterY - 0.22 + Math.sin(ph * 0.8) * 0.07; y.rotation.z = Math.sin(ph * 0.6) * 0.025; y.rotation.x = Math.cos(ph * 0.5) * 0.015; });
+    if (ui.state === 'playing') {
+      const targetRpm = drive ? 900 + Math.abs(c.vf) * 105 + Math.abs(inp.throttle) * (c.speed() < 1 ? 600 : 250) : 900;
+      game.rpm += (targetRpm - game.rpm) * Math.min(1, simDt * 6);
+      const sx = drive ? c.x : game.walk.x, sz = drive ? c.z : game.walk.z;
+      game.shoreDist = Math.min(Math.hypot(sx - 0, sz - 560), Math.hypot(sx - 560, sz - 150) - 270);
+      // Audio is non-critical: a bad AudioParam value (e.g. a NaN position fed through teleport) must not skip the render.
+      try { audio.update(clamp((game.rpm - 900) / 6100, 0, 1), drive ? inp.throttle : 0, drive, game.shoreDist); }
+      catch (e) { reportRuntimeError('audio', e); }
+      updateHUD(simDt);
+    }
+  }
   // Soft tier: the shadow map is refreshed only when the snapped sun rig jumps (every caster in it is static).
   if (SOFT) {
     if (game.sunX !== game.shadowX || game.sunY !== game.shadowY || game.sunZ !== game.shadowZ) {
@@ -3163,7 +3987,7 @@ function frame() {
   }
   // ---- cinematic uniforms + FX + auto exposure (all advanced stages are optional: guarded by the post mode)
   const tSec = now / 1000;
-  if (!Q.bakedSky && skyMat.uniforms) skyMat.uniforms.time.value = tSec;
+  if (!Q.bakedSky && skyMat.uniforms) skyMat.uniforms.time.value = ui.worldT;
   if (bloomPass && bloomPass.uniforms && bloomPass.uniforms.uTime) bloomPass.uniforms.uTime.value = tSec;
   if (gradePass) gradePass.uniforms.uTime.value = tSec;
   if (POST.mode === 'gpu-full' && POST.cfg.exposure && exposurePass && !POST.auto.failed) {
@@ -3171,12 +3995,14 @@ function frame() {
     const L = 0.2126 * dec(b[0]) + 0.7152 * dec(b[1]) + 0.0722 * dec(b[2]);
     POST.auto.L = L;
     const target = clamp(POST.auto.key / Math.max(L, 0.02), POST.auto.min, POST.auto.max);
-    POST.auto.adapted += (target - POST.auto.adapted) * Math.min(1, dt * POST.auto.speed);
+    POST.auto.adapted += (target - POST.auto.adapted) * Math.min(1, simDt * POST.auto.speed);
     POST.auto.adapted = clamp(POST.auto.adapted, POST.auto.min, POST.auto.max);
     if (gradePass) gradePass.uniforms.uExposure.value = POST.auto.adapted;
   } else if (gradePass) { POST.auto.adapted = 1.0; gradePass.uniforms.uExposure.value = 1.0; }
-  try { if (typeof updateVehicleFX === 'function') updateVehicleFX(dt, tSec); } catch (e) { reportRuntimeError('fx', e); }
-  try { updateContactAO(); } catch (e) { reportRuntimeError('ao', e); }
+  if (!paused) {
+    try { if (typeof updateVehicleFX === 'function' && ui.state === 'playing') updateVehicleFX(simDt, ui.worldT); } catch (e) { reportRuntimeError('fx', e); }
+    try { updateContactAO(); } catch (e) { reportRuntimeError('ao', e); }
+  }
   renderer.info.reset();
   if (POST.mode === 'fallback' || !composer) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
@@ -3185,11 +4011,16 @@ function frame() {
   game.frames++;
   game.fps = game.fps ? game.fps * 0.9 + (1 / rawDt) * 0.1 : 1 / rawDt;
   if (DYN.stressMs > 0) { const s0 = performance.now(); while (performance.now() - s0 < DYN.stressMs) { /* injected load */ } }
-  if (!window.__demo.ready) { window.__demo.ready = true; window.__demo.firstFrameMs = Date.now() - window.__demo._t0; }
+  if (window.__demo.firstFrameAt === undefined) { window.__demo.firstFrameAt = Math.round(now); window.__demo.firstFrameMs = Date.now() - window.__demo._t0; }
+  if (ui.state === 'boot' && !bootFinalizeStarted) {
+    bootFinalizeStarted = true;
+    finishTitleBoot().catch(e => { reportRuntimeError('boot', e); });
+  }
 }
 renderer.setAnimationLoop(() => {
   try { frame(); } catch (e) { reportRuntimeError('frame', e); }
 });
+ui.worldT = performance.now() / 1000;
 game.lastSteer = 0;
 updateCarTransform(0.016); updateCamera(0.016, true);
 </script>

@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-12-21T12:30:19.581Z",
+  "m2": {
+    "allPass": true,
+    "passed": 22,
+    "total": 22,
+    "readyFirstLoadMs": 2430,
+    "readyReloadMs": 2589,
+    "bootStages": [
+      "IGNITION",
+      "RENDERER ONLINE",
+      "SKY & SEA",
+      "CITYSCAPE",
+      "MACHINE & CABIN",
+      "STREETS ALIVE",
+      "CINEMA GRADE",
+      "RADIO & ENGINE",
+      "INTERFACE READY",
+      "GOLDEN HOUR READY"
+    ],
+    "domObservedStages": 10,
+    "fonts": [
+      "Bebas Neue",
+      "Josefin Sans",
+      "Space Mono"
+    ]
+  },
+  "capture": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0,
+    "allPass": true,
+    "readyLine": {
+      "id": "ready",
+      "title": "__demo.ready within 30s",
+      "pass": true,
+      "detail": "3398 ms (first frame 3192 ms)"
+    }
+  },
+  "gpu": {
+    "pass": true,
+    "readyMs": 2551,
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drive": {
+      "min": 60,
+      "median": 60,
+      "max": 63,
+      "samples": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        61,
+        62,
+        60,
+        60,
+        60,
+        60,
+        62,
+        60,
+        63,
+        60,
+        60,
+        60,
+        60
+      ]
+    },
+    "errors": [],
+    "consoleErrs": []
+  },
+  "skidSoft": {
+    "pass": true,
+    "driftStartKmh": 70.8,
+    "skidMarks": {
+      "before": 0,
+      "after2s": 165,
+      "stopped": 165,
+      "arc4s": 165,
+      "arc6s": 165,
+      "walkLookback": 165,
+      "after13s": 0,
+      "gone": 0,
+      "goneAfterSec": 16.6
+    },
+    "visibleSkidPixels": {
+      "arc2s": 552,
+      "arc4s": 719,
+      "arc6s": 718,
+      "arc13s": 0,
+      "arcGone": 0,
+      "teleportArc": 5
+    },
+    "errors": 0,
+    "consoleErrs": 0
+  },
+  "skidGpu": {
+    "pass": true,
+    "driftStartKmh": 71.4,
+    "skidMarks": {
+      "before": 0,
+      "after2s": 165,
+      "stopped": 165,
+      "arc4s": 165,
+      "arc6s": 165,
+      "walkLookback": 165,
+      "after13s": 0,
+      "gone": 0,
+      "goneAfterSec": 14.2
+    },
+    "visibleSkidPixels": {
+      "arc2s": 1818,
+      "arc4s": 4349,
+      "arc6s": 4398,
+      "arc13s": 0,
+      "arcGone": 0,
+      "teleportArc": 7
+    },
+    "errors": 0,
+    "consoleErrs": 0
+  },
+  "v15": {
+    "passed": 34,
+    "total": 34,
+    "failed": []
+  },
+  "m1Verify": {
+    "allPass": true,
+    "checks": {
+      "tiers": true,
+      "postFallback": true,
+      "urlFallback": true,
+      "adaptive": true,
+      "cruise": true,
+      "drift": true,
+      "noErrors": true
+    },
+    "tiers": {
+      "distinctShadowRes": 4,
+      "distinctPixelRatioCap": 3,
+      "distinctParticleBudget": 4,
+      "lowBloom": false,
+      "highBloom": true,
+      "highExposure": true,
+      "highAO": true,
+      "lowAO": false,
+      "autoResolved": "high",
+      "pass": true
+    },
+    "adaptive": {
+      "startScale": 1,
+      "minScale": 0.6,
+      "endScale": 0.75,
+      "dropped": true,
+      "recovered": true,
+      "floorHeld": true,
+      "pass": true
+    },
+    "cruise": {
+      "medianFps": 60,
+      "maxCalls": 115,
+      "maxTris": 599027,
+      "budget": [
+        115,
+        599027
+      ],
+      "pass": true
+    },
+    "drift": {
+      "medianFps": 58.3,
+      "medianStateFps": 61,
+      "smokeAlivePeak": 188,
+      "maxCalls": 113,
+      "maxTris": 675967
+    }
+  }
+}

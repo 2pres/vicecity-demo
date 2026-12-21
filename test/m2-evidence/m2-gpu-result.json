@@ -1,0 +1,60 @@
+{
+ "pass": true,
+ "readyMs": 2551,
+ "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "softRenderer": false,
+ "drawCalls": 100,
+ "triangles": 558403,
+ "skidMarks": 32,
+ "drive": {
+  "min": 60,
+  "median": 60,
+  "max": 63,
+  "samples": [
+   60,
+   60,
+   60,
+   60,
+   60,
+   60,
+   60,
+   61,
+   62,
+   60,
+   60,
+   60,
+   60,
+   62,
+   60,
+   63,
+   60,
+   60,
+   60,
+   60
+  ]
+ },
+ "shots": [
+  {
+   "path": "shots/gpu-beach.png",
+   "mean": 66.13,
+   "nonBlack": 0.952
+  },
+  {
+   "path": "shots/gpu-cockpit.png",
+   "mean": 47.68,
+   "nonBlack": 0.928
+  },
+  {
+   "path": "shots/gpu-skid.png",
+   "mean": 97.35,
+   "nonBlack": 0.96
+  },
+  {
+   "path": "shots/gpu-skid-lookback.png",
+   "mean": 99.34,
+   "nonBlack": 1
+  }
+ ],
+ "errors": [],
+ "consoleErrs": []
+}

@@ -1,0 +1,91 @@
+{
+ "pass": true,
+ "camera": "chase",
+ "driftStartKmh": 70.8,
+ "skidMarks": {
+  "before": 0,
+  "after2s": 165,
+  "stopped": 165,
+  "arc4s": 165,
+  "arc6s": 165,
+  "walkLookback": 165,
+  "after13s": 0,
+  "gone": 0,
+  "goneAfterSec": 16.6
+ },
+ "visibleSkidPixels": {
+  "arc2s": 552,
+  "arc4s": 719,
+  "arc6s": 718,
+  "arc13s": 0,
+  "arcGone": 0,
+  "teleportArc": 5
+ },
+ "ageAtProbe": {
+  "arc2s": 1.79,
+  "arc4s": 4.32,
+  "arc6s": 6.06,
+  "arc13s": null
+ },
+ "wallAtProbe": {
+  "arc2s": 2.5,
+  "stopped": 5,
+  "arc4s": 5.7,
+  "arc6s": 7.9
+ },
+ "arc": {
+  "centroid": [
+   -1017.77,
+   0.12,
+   521.86
+  ],
+  "bbox": [
+   -1033.2,
+   -1008.5,
+   504.4,
+   532.1
+  ],
+  "maxEdge": 0.9
+ },
+ "teleport": {
+  "slidingBefore": 42,
+  "after": 51,
+  "maxEdge": 0.73,
+  "span": 25.200000000000045,
+  "nearLanding": true
+ },
+ "drawCalls": {
+  "before": 40,
+  "after": 37
+ },
+ "pos": {
+  "x": -1040.2,
+  "y": 0,
+  "z": 518.56
+ },
+ "stoppedPos": {
+  "x": -1028.21,
+  "y": 0.07,
+  "z": 535.71
+ },
+ "walkMode": "walk",
+ "shots": [
+  {
+   "path": "shots/skid-chase-9352.png",
+   "mean": 128.11,
+   "nonBlack": 0.998
+  },
+  {
+   "path": "shots/skid-lookback-9352.png",
+   "mean": 132.57,
+   "nonBlack": 1
+  },
+  {
+   "path": "shots/skid-faded-9352.png",
+   "mean": 132.79,
+   "nonBlack": 1
+  }
+ ],
+ "errors": [],
+ "consoleErrs": []
+}

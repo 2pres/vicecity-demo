@@ -1,0 +1,542 @@
+{
+  "generatedAt": "2026-12-21T12:29:45.906Z",
+  "durationMs": 132473,
+  "url": "http://127.0.0.1:8765/vicecity/index.html",
+  "environment": {
+    "cdnReachable": true,
+    "vendorFallback": false,
+    "externalChrome": false,
+    "port": 9351,
+    "url": "http://127.0.0.1:8765/vicecity/index.html",
+    "cdnResources": [
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js"
+    ],
+    "threeModuleSource": "CDN (cdn.jsdelivr.net, three@0.160.0)"
+  },
+  "summary": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0,
+    "allPass": true
+  },
+  "results": [
+    {
+      "id": "ready",
+      "title": "__demo.ready within 30s",
+      "pass": true,
+      "detail": "3398 ms (first frame 3192 ms)"
+    },
+    {
+      "id": "accel",
+      "title": "setThrottle(1) 4s → speedKmh ≥ 80 (and ≥150 sustained)",
+      "pass": true,
+      "detail": {
+        "speedAfter4s": 125.4
+      }
+    },
+    {
+      "id": "topspeed",
+      "title": "sustained full throttle reaches ≥150 km/h",
+      "pass": true,
+      "detail": {
+        "speedAfter20s": 198
+      }
+    },
+    {
+      "id": "steer",
+      "title": "moving + setSteer(1) → |Δheading| ≥ 0.3 rad",
+      "pass": true,
+      "detail": {
+        "deltaHeadingRad": 1.905,
+        "speedKmh": 117.3
+      }
+    },
+    {
+      "id": "drift",
+      "title": "handbrake + steer → velocity/heading slip angle ≥ 0.15 rad",
+      "pass": true,
+      "detail": {
+        "slipRad": 0.273,
+        "speedKmh": 140.2
+      }
+    },
+    {
+      "id": "skid",
+      "title": "handbrake drift leaves visible skid marks (state.skidMarks > 0)",
+      "pass": true,
+      "detail": {
+        "skidMarks": 102,
+        "slipRad": 0.273
+      }
+    },
+    {
+      "id": "collision",
+      "title": "drive into building → no penetration, speed cut",
+      "pass": true,
+      "detail": {
+        "building": {
+          "x": -345.54007727629505,
+          "z": 472.23049586173147,
+          "w": 30.774376906920224,
+          "d": 25.53900827653706
+        },
+        "carPos": {
+          "x": -344.81,
+          "y": 0.13,
+          "z": 487.35
+        },
+        "facadeZ": 485,
+        "speedKmhAfter": 0.1
+      }
+    },
+    {
+      "id": "collision-reverse",
+      "title": "reverse away from wall after impact",
+      "pass": true,
+      "detail": {
+        "zAfterHit": 487.35,
+        "zAfterReverse": 499.16
+      }
+    },
+    {
+      "id": "reset-f",
+      "title": "F resets car onto nearest road surface",
+      "pass": true,
+      "detail": {
+        "pos": {
+          "x": -344.81,
+          "y": 0.03,
+          "z": 500
+        },
+        "speedKmh": 0
+      }
+    },
+    {
+      "id": "camera",
+      "title": "C toggles cockpit ↔ chase",
+      "pass": true,
+      "detail": {
+        "start": "cockpit",
+        "afterC": "chase",
+        "back": "cockpit"
+      }
+    },
+    {
+      "id": "walk",
+      "title": "E exits car → walk mode; throttle moves the walker",
+      "pass": true,
+      "detail": {
+        "modeAfterE": "walk",
+        "moved": 2.92
+      }
+    },
+    {
+      "id": "walk-enter",
+      "title": "E near the car → back to drive mode",
+      "pass": true,
+      "detail": {
+        "mode": "drive"
+      }
+    },
+    {
+      "id": "npc-count",
+      "title": "NPC counts: 20–30 cars, 40–60 peds",
+      "pass": true,
+      "detail": {
+        "cars": 28,
+        "peds": 52
+      }
+    },
+    {
+      "id": "npc-move",
+      "title": "cars & peds move ≥2 units in 3s (≥90%)",
+      "pass": true,
+      "detail": {
+        "carsMoved": "28/28",
+        "pedsMoved": "52/52"
+      }
+    },
+    {
+      "id": "npc-road",
+      "title": "all traffic cars inside the road corridor",
+      "pass": true,
+      "detail": {
+        "offRoad": 0,
+        "minCarY": 0.03
+      }
+    },
+    {
+      "id": "npc-sidewalk",
+      "title": "pedestrians on sidewalks/promenade/pier (none on the carriageway)",
+      "pass": true,
+      "detail": {
+        "onCarriageway": 0,
+        "nearWalkPath": "52/52"
+      }
+    },
+    {
+      "id": "skid-fade",
+      "title": "skid marks expire (skidMarks lower ~25s after the drift)",
+      "pass": true,
+      "detail": {
+        "rightAfterDrift": 102,
+        "later": 0
+      }
+    },
+    {
+      "id": "radio",
+      "title": "R toggles radio, M toggles mute",
+      "pass": true,
+      "detail": {
+        "afterFirstR": false,
+        "afterSecondR": true,
+        "mutedAfterM": true
+      }
+    },
+    {
+      "id": "rpm",
+      "title": "rpm rises with speed",
+      "pass": true,
+      "detail": {
+        "rpmIdle": 900,
+        "rpmAtSpeed": 5686
+      }
+    },
+    {
+      "id": "autoplay",
+      "title": "no AudioContext autoplay errors/warnings",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "hud-speed",
+      "title": "HUD speedometer within ±5 of state.speedKmh",
+      "pass": true,
+      "detail": {
+        "hud": 113,
+        "state": 112.8,
+        "gear": "D"
+      }
+    },
+    {
+      "id": "hud-minimap",
+      "title": "minimap renders road network (varied colors, roads drawn)",
+      "pass": true,
+      "detail": {
+        "colors": 121,
+        "nonBgRatio": 0.804
+      }
+    },
+    {
+      "id": "hud-toast",
+      "title": "district toast shown on entering a district",
+      "pass": true,
+      "detail": {
+        "toast": "Beach Boulevard 海滨大道",
+        "on": true,
+        "district": "Beach Boulevard 海滨大道",
+        "mode": "驾驶",
+        "cam": "跟随视角"
+      }
+    },
+    {
+      "id": "hud-help",
+      "title": "H toggles the help overlay",
+      "pass": true,
+      "detail": {
+        "on": true,
+        "off": true
+      }
+    },
+    {
+      "id": "view-beach",
+      "title": "preset \"beach\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "chase",
+        "district": "Beach Boulevard 海滨大道",
+        "drawCalls": 37,
+        "triangles": 148670,
+        "fps": 28,
+        "mean": 72.12
+      }
+    },
+    {
+      "id": "view-oldtown",
+      "title": "preset \"oldtown\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "chase",
+        "district": "Old Town Art Deco 老街",
+        "drawCalls": 39,
+        "triangles": 148834,
+        "fps": 39,
+        "mean": 62.35
+      }
+    },
+    {
+      "id": "view-downtown",
+      "title": "preset \"downtown\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "chase",
+        "district": "Downtown 市中心",
+        "drawCalls": 37,
+        "triangles": 148670,
+        "fps": 33,
+        "mean": 53.03
+      }
+    },
+    {
+      "id": "view-bridge",
+      "title": "preset \"bridge\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "chase",
+        "district": "Bay Bridge 跨海大桥",
+        "drawCalls": 34,
+        "triangles": 141166,
+        "fps": 44,
+        "mean": 102.42
+      }
+    },
+    {
+      "id": "view-hilltop",
+      "title": "preset \"hilltop\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "chase",
+        "district": "Hilltop Overlook 山顶观景台",
+        "drawCalls": 40,
+        "triangles": 150584,
+        "fps": 45,
+        "mean": 124.85
+      }
+    },
+    {
+      "id": "view-marina",
+      "title": "preset \"marina\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "chase",
+        "district": "Marina 游艇码头",
+        "drawCalls": 38,
+        "triangles": 145090,
+        "fps": 35,
+        "mean": 146.39
+      }
+    },
+    {
+      "id": "view-cockpit",
+      "title": "preset \"cockpit\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "cockpit",
+        "district": "Beach Boulevard 海滨大道",
+        "drawCalls": 36,
+        "triangles": 148262,
+        "fps": 31,
+        "mean": 74.35
+      }
+    },
+    {
+      "id": "cockpit-framing",
+      "title": "cockpit view: dark dashboard/wheel band, red bonnet below it, bright scene through the windshield",
+      "pass": true,
+      "detail": {
+        "dash": {
+          "darkRatio": 0.855,
+          "brightRatio": 0.074,
+          "redRatio": 0,
+          "mean": 43.7
+        },
+        "hood": {
+          "darkRatio": 0,
+          "brightRatio": 0,
+          "redRatio": 1,
+          "mean": 91.4
+        },
+        "upper": {
+          "darkRatio": 0.526,
+          "brightRatio": 0.391,
+          "redRatio": 0.005,
+          "mean": 81
+        }
+      }
+    },
+    {
+      "id": "view-chase",
+      "title": "preset \"chase\" renders (mode=drive, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "drive",
+        "camera": "chase",
+        "district": "Beach Boulevard 海滨大道",
+        "drawCalls": 37,
+        "triangles": 148670,
+        "fps": 34,
+        "mean": 73.43
+      }
+    },
+    {
+      "id": "view-walkbeach",
+      "title": "preset \"walkbeach\" renders (mode=walk, non-blank, budget)",
+      "pass": true,
+      "detail": {
+        "mode": "walk",
+        "camera": "chase",
+        "district": "Beach Boulevard 海滨大道",
+        "drawCalls": 29,
+        "triangles": 144974,
+        "fps": 36,
+        "mean": 145.95
+      }
+    },
+    {
+      "id": "fps",
+      "title": "fps ≥ 15 after 10s warm-up (1280×720, SwiftShader)",
+      "pass": true,
+      "detail": {
+        "avg": 32.8,
+        "samples": [
+          35,
+          32,
+          31,
+          35,
+          31
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "id": "budget",
+      "title": "all presets within drawCalls ≤ 450 and triangles ≤ 1.6M",
+      "pass": true,
+      "detail": {
+        "worstCalls": 40,
+        "worstTris": 150584
+      }
+    },
+    {
+      "id": "errors",
+      "title": "__demo.errors empty and no console errors",
+      "pass": true,
+      "detail": {
+        "demoErrors": [],
+        "consoleErrors": []
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "shots": [
+    {
+      "name": "drift",
+      "path": "shots/drift.png",
+      "meanBrightness": 133.45,
+      "nonBlackRatio": 0.999
+    },
+    {
+      "name": "collision",
+      "path": "shots/collision.png",
+      "meanBrightness": 115.73,
+      "nonBlackRatio": 0.996
+    },
+    {
+      "name": "cockpit",
+      "path": "shots/cockpit.png",
+      "meanBrightness": 74.93,
+      "nonBlackRatio": 0.976
+    },
+    {
+      "name": "chase",
+      "path": "shots/chase.png",
+      "meanBrightness": 73.02,
+      "nonBlackRatio": 0.979
+    },
+    {
+      "name": "walk",
+      "path": "shots/walk.png",
+      "meanBrightness": 67.2,
+      "nonBlackRatio": 0.9
+    },
+    {
+      "name": "help",
+      "path": "shots/help.png",
+      "meanBrightness": 30.4,
+      "nonBlackRatio": 1
+    },
+    {
+      "name": "beach",
+      "path": "shots/beach.png",
+      "meanBrightness": 72.12,
+      "nonBlackRatio": 0.94
+    },
+    {
+      "name": "oldtown",
+      "path": "shots/oldtown.png",
+      "meanBrightness": 62.35,
+      "nonBlackRatio": 0.851
+    },
+    {
+      "name": "downtown",
+      "path": "shots/downtown.png",
+      "meanBrightness": 53.03,
+      "nonBlackRatio": 0.917
+    },
+    {
+      "name": "bridge",
+      "path": "shots/bridge.png",
+      "meanBrightness": 102.42,
+      "nonBlackRatio": 0.988
+    },
+    {
+      "name": "hilltop",
+      "path": "shots/hilltop.png",
+      "meanBrightness": 124.85,
+      "nonBlackRatio": 0.993
+    },
+    {
+      "name": "marina",
+      "path": "shots/marina.png",
+      "meanBrightness": 146.39,
+      "nonBlackRatio": 0.998
+    },
+    {
+      "name": "cockpit",
+      "path": "shots/cockpit.png",
+      "meanBrightness": 74.35,
+      "nonBlackRatio": 0.973
+    },
+    {
+      "name": "chase",
+      "path": "shots/chase.png",
+      "meanBrightness": 73.43,
+      "nonBlackRatio": 0.976
+    },
+    {
+      "name": "walkbeach",
+      "path": "shots/walkbeach.png",
+      "meanBrightness": 145.95,
+      "nonBlackRatio": 1
+    }
+  ]
+}
