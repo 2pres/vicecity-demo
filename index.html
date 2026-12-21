@@ -170,12 +170,26 @@ const HILL_ROAD_PTS = (() => {
   return pts.map((p, i) => ({ x: p[0], z: p[1], y: sm[i] }));
 })();
 function hillRoadNearest(x, z) {
+  // v1.5 (P0-2): distance AND height of the nearest point ON the road polyline, not of the nearest vertex. The old
+  // vertex-only search gave every terrain vertex within 8 m the height of the nearest sample point; on a climb that is
+  // up to half a segment's rise above the ribbon's interpolated height, so the terrain mesh poked through the road in
+  // a regular band pattern (player report: "black road cut into trapezoids from y≈13.7 m"). Now the flattening under
+  // the road is continuous along the road, exactly like the ribbon itself.
   let best = Infinity, bi = 0;
-  for (let i = 0; i < HILL_ROAD_PTS.length; i++) {
-    const p = HILL_ROAD_PTS[i], d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+  const P = HILL_ROAD_PTS, n = P.length;
+  for (let i = 0; i < n; i++) {
+    const p = P[i], d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
     if (d < best) { best = d; bi = i; }
   }
-  return { d: Math.sqrt(best), y: HILL_ROAD_PTS[bi].y };
+  // project onto the two segments that touch the nearest vertex (the true nearest point lies on one of them)
+  let bd = best, by = P[bi].y;
+  for (let i = Math.max(1, bi - 1); i <= Math.min(n - 1, bi + 1); i++) {
+    const a = P[i - 1], b = P[i], ex = b.x - a.x, ez = b.z - a.z, l2 = ex * ex + ez * ez || 1;
+    const t = clamp(((x - a.x) * ex + (z - a.z) * ez) / l2, 0, 1);
+    const d = (x - (a.x + ex * t)) ** 2 + (z - (a.z + ez * t)) ** 2;
+    if (d < bd) { bd = d; by = a.y + (b.y - a.y) * t; }
+  }
+  return { d: Math.sqrt(bd), y: by };
 }
 
 // ---------------------------------------------------------------- terrain & surfaces
@@ -241,7 +255,17 @@ function addJunction(x, z, hw) {
   STREETS.push({ a: [920, 500], b: [1100, 500], hw: 7, name: 'Island Rd', kind: 'st' });
   STREETS.push({ a: [-1050, -448], b: [OVERLOOK.x + 2, OVERLOOK.z + 4], hw: 4.5, name: 'Hill Rd', kind: 'hill', pts: HILL_ROAD_PTS });
   for (const s of STREETS) {
-    if (s.pts) { s.ja = addJunction(s.pts[0].x, s.pts[0].z, s.hw); s.ja.streets.push(s); s.jb = null; continue; }
+    if (s.pts) {
+      // v1.5 (P0-1 root cause): a polyline street used to get NO end junction (jb = null), so buildLanes never made a
+      // connector out of its forward lane (next = []). The first NPC that reached the end of Hill Rd then picked
+      // CONNECTORS[undefined] and the resulting TypeError killed the whole animation loop. The dead end is now a real
+      // junction, which yields a U-turn connector onto the return lane; the flat junction pad / sidewalk pads that the
+      // road builder draws for city junctions make no sense on a hill, so it is flagged to skip them.
+      const last = s.pts[s.pts.length - 1];
+      s.ja = addJunction(s.pts[0].x, s.pts[0].z, s.hw); s.ja.streets.push(s);
+      s.jb = addJunction(last.x, last.z, s.hw); s.jb.streets.push(s); s.jb.noPad = true;
+      continue;
+    }
     s.ja = addJunction(s.a[0], s.a[1], s.hw); s.jb = addJunction(s.b[0], s.b[1], s.hw);
     s.ja.streets.push(s); s.jb.streets.push(s);
     s.len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]);
@@ -385,9 +409,12 @@ const LANES = [], CONNECTORS = [];
     for (const fwd of [true, false]) {
       const pts = fwd ? base.slice() : base.slice().reverse();
       const lanePts = offsetPolyline(pts, s.hw * 0.5);
-      LANES.push({ pts: lanePts, info: polylineInfo(lanePts), street: s, start: fwd ? s.ja : s.jb, end: fwd ? s.jb : s.ja, id: LANES.length, next: [] });
+      LANES.push({ pts: lanePts, info: polylineInfo(lanePts), street: s, start: fwd ? s.ja : s.jb, end: fwd ? s.jb : s.ja, id: LANES.length, next: [], rev: -1 });
     }
   }
+  // rev: the opposite-direction lane of the same street (ids are pushed in fwd/bwd pairs). A lane that reaches a dead
+  // end falls back onto it (U-turn) instead of picking a connector that does not exist.
+  for (let i = 0; i + 1 < LANES.length; i += 2) { LANES[i].rev = i + 1; LANES[i + 1].rev = i; }
   for (const J of JUNCTIONS.values()) {
     const inc = LANES.filter(l => l.end === J), outg = LANES.filter(l => l.start === J);
     for (const a of inc) for (const b of outg) {
@@ -413,43 +440,91 @@ function makeTraffic(n) {
   }
   return cars;
 }
+// ---- simulation error boundary (v1.5, P0-1)
+// The pure layer has no window/DOM, so faults are recorded here (bounded) and forwarded to `simErrorSink`, which the
+// app layer points at window.__demo.errors. Nothing is swallowed: the frame loop survives and the error is still logged.
+const SIM_ERRORS = [];
+let simErrorSink = null;
+function simError(kind, e, ctx) {
+  const stack = String(e && e.stack || '');
+  const msg = String(e && e.message || e);
+  const where = /(index\.html:\d+(?::\d+)?)/.exec(stack);
+  const rec = { kind, type: (e && e.name) || 'Error', msg, where: where ? where[1] : '', ctx: ctx || null };
+  if (SIM_ERRORS.length < 50) SIM_ERRORS.push(rec);
+  if (simErrorSink) { try { simErrorSink(rec); } catch (_) {} }
+  return rec;
+}
+// Recovery for an NPC whose lane state went bad: put it back on the lane closest to where it last was (sampled),
+// standing still, so it rejoins traffic instead of taking the whole loop down with it.
+function nearestLaneState(x, z) {
+  // Error path only, so an exact scan over every lane segment is fine (~2k segments): most lanes are two-point
+  // straights up to 160 m long, where a nearest-vertex search would be off by tens of metres.
+  let best = null, bd = Infinity;
+  for (const l of LANES) {
+    for (let i = 1; i < l.pts.length; i++) {
+      const a = l.pts[i - 1], b = l.pts[i], ex = b[0] - a[0], ez = b[1] - a[1], segL = Math.hypot(ex, ez), l2 = segL * segL || 1;
+      const t = clamp(((x - a[0]) * ex + (z - a[1]) * ez) / l2, 0, 1);
+      const d = (x - (a[0] + ex * t)) ** 2 + (z - (a[1] + ez * t)) ** 2;
+      if (d < bd) { bd = d; best = { lane: l, s: l.info.cum[i - 1] + segL * t }; }
+    }
+  }
+  return best;
+}
+function resetCarToLane(c) {
+  const r = Number.isFinite(c.x) && Number.isFinite(c.z) ? nearestLaneState(c.x, c.z) : null;
+  if (r) { c.seg = r.lane; c.isLane = true; c.s = clamp(r.s, 0, r.lane.info.L); }
+  else { c.seg = LANES[Math.floor(rnd() * LANES.length)]; c.isLane = true; c.s = 0.01; }   // position itself is corrupt: any lane will do
+  c.v = 0;
+  const p = polyAt(c.seg.pts, c.seg.info, c.s);
+  c.x = p.x; c.z = p.z; c.h = Math.atan2(p.dx, p.dz); c.y = surfaceH(c.x, c.z);
+}
+// Where a car goes after a lane: a connector leading to a different street when there is one (never straight back onto
+// the same street), else any connector. Both lists are filtered to connectors that really exist and really lead to a
+// lane — before v1.5 the Hill Rd lane had NO connectors at all, so pool[] was empty and pool[NaN] was undefined.
+function nextSegment(lane) {
+  const nx = lane.next || [];
+  const ok = id => CONNECTORS[id] && LANES[CONNECTORS[id].to];
+  const notBack = nx.filter(id => ok(id) && LANES[CONNECTORS[id].to].street !== lane.street);
+  const pool = notBack.length ? notBack : nx.filter(ok);
+  if (pool.length) return CONNECTORS[pool[Math.floor(rnd() * pool.length)]];
+  const rev = LANES[lane.rev];                        // dead end: U-turn onto the return lane at its start
+  return rev && rev !== lane ? rev : null;
+}
+function stepCar(c, cars, dt, player) {
+  let maxV = c.tv;
+  for (const o of cars) {
+    if (o === c || o.seg !== c.seg) continue;
+    const gap = o.s - c.s;
+    if (gap > 0 && gap < 16) maxV = Math.min(maxV, gap < 8 ? 0 : o.v * (gap - 8) / 8);
+  }
+  if (player && player.drive) {
+    const seg = c.seg;
+    for (let k = 3; k <= 18; k += 3) {
+      const q = polyAt(seg.pts, seg.info, c.s + k), d = Math.hypot(q.x - player.x, q.z - player.z);
+      if (d < 4.5) { maxV = Math.min(maxV, k < 7 ? 0 : c.v * 0.25); break; }
+    }
+  }
+  c.v += clamp(maxV - c.v, -10 * dt, 4 * dt);
+  if (c.v < 0) c.v = 0;
+  c.s += c.v * dt;
+  if (c.s >= c.seg.info.L) {
+    c.s -= c.seg.info.L;
+    const nxt = c.isLane ? nextSegment(c.seg) : LANES[c.seg.to];
+    if (nxt) { c.seg = nxt; c.isLane = !c.isLane; }
+    else { simError('traffic', new Error(`NPC reached the end of lane ${c.seg && c.seg.id} with no exit (next=[${c.seg && c.seg.next}], rev=${c.seg && c.seg.rev})`), { car: cars.indexOf(c), s: +c.s.toFixed(1) }); resetCarToLane(c); return; }   // graph defect (e.g. injected): degrade this car only
+  }
+  if (c.s < 0) c.s = 0;
+  const p = polyAt(c.seg.pts, c.seg.info, c.s);
+  c.x = p.x; c.z = p.z;
+  const th = Math.atan2(p.dx, p.dz);
+  let d = th - c.h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+  c.h += d * Math.min(1, dt * 7);
+  c.y = surfaceH(c.x, c.z);
+}
 function stepTraffic(cars, dt, player) {
   for (const c of cars) {
-    let maxV = c.tv;
-    for (const o of cars) {
-      if (o === c || o.seg !== c.seg) continue;
-      const gap = o.s - c.s;
-      if (gap > 0 && gap < 16) maxV = Math.min(maxV, gap < 8 ? 0 : o.v * (gap - 8) / 8);
-    }
-    if (player && player.drive) {
-      const seg = c.seg;
-      for (let k = 3; k <= 18; k += 3) {
-        const q = polyAt(seg.pts, seg.info, c.s + k), d = Math.hypot(q.x - player.x, q.z - player.z);
-        if (d < 4.5) { maxV = Math.min(maxV, k < 7 ? 0 : c.v * 0.25); break; }
-      }
-    }
-    c.v += clamp(maxV - c.v, -10 * dt, 4 * dt);
-    if (c.v < 0) c.v = 0;
-    c.s += c.v * dt;
-    if (c.s >= c.seg.info.L) {
-      if (c.isLane) {
-        const nx = c.seg.next;
-        let cid;
-        const notBack = nx.filter(id => CONNECTORS[id].to !== undefined && LANES[CONNECTORS[id].to].street !== c.seg.street);
-        const pool = notBack.length ? notBack : nx;
-        cid = pool[Math.floor(rnd() * pool.length)];
-        c.s -= c.seg.info.L; c.seg = CONNECTORS[cid]; c.isLane = false;
-      } else {
-        c.s -= c.seg.info.L; c.seg = LANES[c.seg.to]; c.isLane = true;
-      }
-      if (c.s < 0) c.s = 0;
-    }
-    const p = polyAt(c.seg.pts, c.seg.info, c.s);
-    c.x = p.x; c.z = p.z;
-    const th = Math.atan2(p.dx, p.dz);
-    let d = th - c.h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
-    c.h += d * Math.min(1, dt * 7);
-    c.y = surfaceH(c.x, c.z);
+    try { stepCar(c, cars, dt, player); }
+    catch (e) { simError('traffic', e, { car: cars.indexOf(c), seg: c.seg ? (c.seg.id !== undefined ? c.seg.id : '?') : String(c.seg), s: +((c.s || 0).toFixed(1)) }); resetCarToLane(c); }
   }
 }
 
@@ -517,6 +592,11 @@ function makePeds(n) {
 }
 function stepPeds(peds, dt) {
   for (const p of peds) {
+    try { stepPed(p, dt); }
+    catch (e) { simError('ped', e, { path: p.path ? p.path.id : String(p.path), s: +((p.s || 0).toFixed(1)) }); p.path = pickPath(); p.s = 0.01; p.dir = 1; }
+  }
+}
+function stepPed(p, dt) {
     p.s += p.dir * p.v * dt;
     const info = p.path.info;
     if (p.s >= info.L || p.s < 0) {
@@ -535,7 +615,6 @@ function stepPeds(peds, dt) {
     p.x = q.x - q.dz * p.jit * p.dir; p.z = q.z + q.dx * p.jit * p.dir;
     p.h = Math.atan2(q.dx * p.dir, q.dz * p.dir);
     p.y = p.path.yf(p.x, p.z);
-  }
 }
 
 // ---------------------------------------------------------------- districts / helpers
@@ -628,6 +707,14 @@ class Car {
 }
 function collideAt(px, pz, r, colliders) {
   for (const c of colliders) {
+    if (c.ax !== undefined) {                       // capsule: segment (ax,az)-(bx,bz) with radius r (v1.5: hill guardrails)
+      const ex = c.bx - c.ax, ez = c.bz - c.az, l2 = ex * ex + ez * ez;
+      const t = l2 > 1e-9 ? clamp(((px - c.ax) * ex + (pz - c.az) * ez) / l2, 0, 1) : 0;
+      const dx = px - (c.ax + ex * t), dz = pz - (c.az + ez * t), d = Math.hypot(dx, dz), rr2 = r + c.r;
+      if (d < rr2 && d > 1e-5) return { nx: dx / d, nz: dz / d, depth: rr2 - d };
+      if (d <= 1e-5) return { nx: -ez / Math.sqrt(l2 || 1), nz: ex / Math.sqrt(l2 || 1), depth: rr2 };
+      continue;
+    }
     if (c.r) {
       const dx = px - c.x, dz = pz - c.z, d = Math.hypot(dx, dz), rr2 = r + c.r;
       if (d < rr2 && d > 1e-5) return { nx: dx / d, nz: dz / d, depth: rr2 - d };
@@ -937,6 +1024,8 @@ const M = {
 // =====================================================================================
 //  Terrain
 // =====================================================================================
+let hillMeshY = null;                                 // set by buildTerrain: exact height of the drawn hill mesh
+let hillTerrain = null;                               // set by buildTerrain: { mesh, x0, x1, z0, z1, SX, SZ } of the hill patch
 (function buildTerrain() {
   function build(x0, x1, z0, z1, step) {
   const SX = Math.max(2, Math.round((x1 - x0) / step)), SZ = Math.max(2, Math.round((z1 - z0) / step));
@@ -960,18 +1049,38 @@ const M = {
   const mesh = new THREE.Mesh(tg, terrainMat);
   mesh.receiveShadow = true;
   scene.add(mesh);
+  return { mesh, x0, x1, z0, z1, SX, SZ };
   }
   const terrainMat = new THREE.MeshLambertMaterial({ vertexColors: true, map: Q.terrainNoise ? noiseTex : null });
   // fine patch over the hill (road cut needs resolution), coarse meshes over the flat city/beach/bay/island
-  build(-1250, -480, -1160, -380, Q.hillStep);
+  hillTerrain = build(-1250, -480, -1160, -380, Q.hillStep);
   build(-480, 1250, -1160, 700, Q.flatStep);
   build(-1250, -480, -380, 700, Q.flatStep);
+  // Height of the hill terrain MESH (linear interpolation over its real triangles) at a world point. The analytic
+  // terrainH is only sampled at the grid vertices; between them the drawn surface is a plane, and on a steep cut that
+  // plane can sit above the analytic height. The hill road ribbon is laid on this value so it can never sink below
+  // the visible terrain, whatever the tier's grid step is (4 m on GPU, 12 m on SwiftShader).
+  const HT = hillTerrain, hg = HT.mesh.geometry, hgx1 = HT.SX + 1, hsw = (HT.x1 - HT.x0) / HT.SX, hsh = (HT.z1 - HT.z0) / HT.SZ;
+  hillMeshY = (x, z) => {
+    const ix = clamp(Math.floor((x - HT.x0) / hsw), 0, HT.SX - 1), iz = clamp(Math.floor((z - HT.z0) / hsh), 0, HT.SZ - 1);
+    const P = hg.attributes.position, a = ix + hgx1 * iz, b = a + hgx1, d = a + 1, c = d + hgx1;
+    // PlaneGeometry splits each cell along the b–d diagonal: triangles (a,b,d) and (b,c,d)
+    const tri = (i1, i2, i3) => {
+      const x1 = P.getX(i1), y1 = P.getY(i1), z1 = P.getZ(i1), x2 = P.getX(i2), y2 = P.getY(i2), z2 = P.getZ(i2), x3 = P.getX(i3), y3 = P.getY(i3), z3 = P.getZ(i3);
+      const v0x = x2 - x1, v0z = z2 - z1, v1x = x3 - x1, v1z = z3 - z1, den = v0x * v1z - v1x * v0z;
+      if (Math.abs(den) < 1e-9) return null;
+      const v2x = x - x1, v2z = z - z1, u = (v2x * v1z - v1x * v2z) / den, v = (v0x * v2z - v2x * v0z) / den;
+      return (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) ? y1 + u * (y2 - y1) + v * (y3 - y1) : null;
+    };
+    return tri(a, b, d) ?? tri(b, c, d) ?? P.getY(a);
+  };
 })();
 
 // =====================================================================================
 //  Roads, junctions, sidewalks
 // =====================================================================================
 const colliders = buildingColliders();
+let hillRoadMesh = null;                              // the hill ribbon mesh (debug handle for the v1.5 ribbon/terrain check)
 function pushQuad(arr, ax, az, bx, bz, cx, cz, dx, dz, y, u0, v0, u1, v1) {
   // a(u0,v0) b(u1,v0) c(u1,v1) d(u0,v1) laid out as a strip on the XZ plane facing +y
   arr.push(ax, y, az, u0, v0, cx, y, cz, u1, v1, bx, y, bz, u1, v0, ax, y, az, u0, v0, dx, y, dz, u0, v1, cx, y, cz, u1, v1);
@@ -988,13 +1097,35 @@ function geomFromArr(arr) {
   for (const s of STREETS) {
     if (s.kind === 'bridge') continue;
     if (s.pts) {
-      // hill road ribbon
-      const arr = buckets.hill; let acc = 0;
-      for (let i = 1; i < s.pts.length; i++) {
-        const a = s.pts[i - 1], b = s.pts[i], dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1, nx = -dz / L * s.hw, nz = dx / L * s.hw;
-        const v0 = acc / 24, v1 = (acc + L) / 24; acc += L;
-        arr.push(a.x + nx, a.y + 0.1, a.z + nz, 0, v0, b.x + nx, b.y + 0.1, b.z + nz, 0, v1, b.x - nx, b.y + 0.1, b.z - nz, 1, v1);
-        arr.push(a.x + nx, a.y + 0.1, a.z + nz, 0, v0, b.x - nx, b.y + 0.1, b.z - nz, 1, v1, a.x - nx, a.y + 0.1, a.z - nz, 1, v0);
+      // Hill road ribbon (v1.5, P0-2). ONE continuous triangle strip: the centreline is resampled to ≤ 3 m, every
+      // sample gets mitered edge offsets (incoming/outgoing segment normals averaged) so both edge polylines stay
+      // continuous through the hairpins — the old per-segment quads left wedge gaps on the inside of tight bends — and
+      // each edge vertex is raised to the drawn terrain mesh wherever that is higher than the road (hillMeshY), so the
+      // grass can never cut through the asphalt again regardless of the tier's terrain grid step.
+      const arr = buckets.hill, hw = s.hw, P = s.pts, C = [];
+      const put = (x, z, y) => { const l = C[C.length - 1]; if (l && Math.hypot(l.x - x, l.z - z) < 0.05) return; C.push({ x, y, z }); };
+      for (let i = 1; i < P.length; i++) {
+        const a = P[i - 1], b = P[i], L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(L / 3));
+        for (let k = 0; k < n; k++) { const t = k / n; put(lerp(a.x, b.x, t), lerp(a.z, b.z, t), lerp(a.y, b.y, t)); }
+      }
+      put(P[P.length - 1].x, P[P.length - 1].z, P[P.length - 1].y);
+      const segN = (a, b) => { const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1; return [-dz / l, dx / l]; };
+      const E = []; let acc = 0;
+      for (let i = 0; i < C.length; i++) {
+        const p = C[i];
+        const n0 = i > 0 ? segN(C[i - 1], p) : null, n1 = i < C.length - 1 ? segN(p, C[i + 1]) : null;
+        const na = n0 || n1, nb = n1 || n0;
+        let mx = na[0] + nb[0], mz = na[1] + nb[1]; const ml = Math.hypot(mx, mz) || 1; mx /= ml; mz /= ml;   // miter direction
+        const m = hw / Math.max(0.5, mx * na[0] + mz * na[1]);                                                   // cos(half-angle), clamped: no spikes
+        if (i > 0) acc += Math.hypot(p.x - C[i - 1].x, p.z - C[i - 1].z);
+        const lx = p.x + mx * m, lz = p.z + mz * m, rx = p.x - mx * m, rz = p.z - mz * m;
+        const lift = (x, z) => Math.max(p.y, hillMeshY ? hillMeshY(x, z) : -Infinity) + 0.1;
+        E.push({ lx, lz, ly: lift(lx, lz), rx, rz, ry: lift(rx, rz), v: acc / 24 });
+      }
+      for (let i = 1; i < E.length; i++) {
+        const a = E[i - 1], b = E[i];
+        arr.push(a.lx, a.ly, a.lz, 0, a.v, b.lx, b.ly, b.lz, 0, b.v, b.rx, b.ry, b.rz, 1, b.v);
+        arr.push(a.lx, a.ly, a.lz, 0, a.v, b.rx, b.ry, b.rz, 1, b.v, a.rx, a.ry, a.rz, 1, a.v);
       }
       continue;
     }
@@ -1018,14 +1149,14 @@ function geomFromArr(arr) {
     }
   }
   for (const J of JUNCTIONS.values()) {
-    if (J.hw < 1) continue;
+    if (J.hw < 1 || J.noPad) continue;        // noPad: the hill road's summit dead end (v1.5) — no flat city pad up there
     const h = J.hw;
     junctions.push(...(() => { const a = []; pushQuad(a, J.x - h, J.z - h, J.x + h, J.z - h, J.x + h, J.z + h, J.x - h, J.z + h, 0.032, 0, 0, 1, 1); return a; })());
     for (const sx of [1, -1]) for (const sz of [1, -1]) {
       const g = new THREE.BoxGeometry(3.2, 0.13, 3.2); g.translate(J.x + sx * (h + 1.6), 0.065, J.z + sz * (h + 1.6)); walks.push(g);
     }
   }
-  for (const k of Object.keys(buckets)) if (buckets[k].length) { const m = new THREE.Mesh(geomFromArr(buckets[k]), M.road[k]); m.receiveShadow = true; scene.add(m); }
+  for (const k of Object.keys(buckets)) if (buckets[k].length) { const m = new THREE.Mesh(geomFromArr(buckets[k]), M.road[k]); m.receiveShadow = true; scene.add(m); if (k === 'hill') hillRoadMesh = m; }
   const jm = new THREE.Mesh(geomFromArr(junctions), M.junction); jm.receiveShadow = true; scene.add(jm);
   const swm = new THREE.Mesh(mergeGeometries(walks), M.sidewalk); swm.receiveShadow = true; swm.castShadow = false; scene.add(swm);
   // promenade paving (south of Beach Blvd) — boardwalk area is covered by the wooden deck
@@ -1383,6 +1514,7 @@ const yachts = [];
     if (prev) {
       const dx = x - prev[0], dz = z - prev[1], len = Math.hypot(dx, dz), ry = Math.atan2(dx, dz);
       const bar = new THREE.BoxGeometry(0.1, 0.22, len + 0.3); bar.rotateY(ry); bar.translate((x + prev[0]) / 2, (y + prev[2]) / 2 + 0.8, (z + prev[1]) / 2); rails.push(bar);
+      colliders.push({ ax: prev[0], az: prev[1], bx: x, bz: z, r: 0.3 });   // v1.5: the rail is a solid barrier (capsule per bar)
     }
     prev = [x, z, y];
   }
@@ -1467,6 +1599,23 @@ const CARMAT = {
   taillight: new THREE.MeshBasicMaterial({ color: HDR(1.9, 0.12, 0.1) }),
   mirror: new THREE.MeshStandardMaterial({ color: 0x9ab0c8, metalness: 0.95, roughness: 0.08, envMapIntensity: 1.0 })
 };
+// v1.5 (P0-3): the player car is excluded from the bloom pass. With the low sun straight ahead, the paint/glass
+// specular and the sun-lit dashboard reached HDR values far above the bloom threshold (0.85) and UnrealBloomPass turned
+// the whole car — and the cockpit's instrument area — into a white-orange blob (player shots 45/46). Every car
+// material except the head/tail lights clamps its output in the shader to a luminance just under the threshold: the
+// car still gets sun, reflections and tone mapping (so it stays a bright sunset-orange), but never a glow halo.
+// The lights keep their HDR colours because their small glow is intentional. The clamp uses the same luma weights as
+// UnrealBloomPass's luminosity high-pass (0.299/0.587/0.114), so no colour the car can take on reaches its threshold.
+const NO_BLOOM_LUMA = 0.78;
+function noBloom(mat) {
+  mat.onBeforeCompile = sh => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>
+  { float nbLum = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114)); if (nbLum > ${NO_BLOOM_LUMA}) gl_FragColor.rgb *= ${NO_BLOOM_LUMA} / nbLum; }`);
+  };
+  mat.customProgramCacheKey = () => 'noBloom';
+  return mat;
+}
+for (const k of ['paint', 'glass', 'cabin', 'dark', 'interior', 'wood', 'seat', 'chrome', 'tire', 'rim', 'mirror']) noBloom(CARMAT[k]);
 function profileSolid(points, depth) {
   const sh = new THREE.Shape(); sh.moveTo(points[0][0], points[0][1]);
   for (let i = 1; i < points.length; i++) sh.lineTo(points[i][0], points[i][1]);
@@ -1522,7 +1671,7 @@ let clusterCtx, clusterTex;
   // re-baked into ONE vertex-coloured Lambert mesh (lights keep their HDR colours in one basic mesh; glass stays a
   // transparent Lambert). Real GPUs keep the per-material PBR bags.
   const VC = !!Q.carMerge;
-  const CARVC = VC ? { lam: new THREE.MeshLambertMaterial({ vertexColors: true }), lit: new THREE.MeshBasicMaterial({ vertexColors: true }), glass: new THREE.MeshLambertMaterial({ color: 0x0d1a26, transparent: true, opacity: 0.4, side: THREE.DoubleSide }) } : null;
+  const CARVC = VC ? { lam: noBloom(new THREE.MeshLambertMaterial({ vertexColors: true })), lit: new THREE.MeshBasicMaterial({ vertexColors: true }), glass: noBloom(new THREE.MeshLambertMaterial({ color: 0x0d1a26, transparent: true, opacity: 0.4, side: THREE.DoubleSide })) } : null;
   if (VC) {
     const lam = [], lit = [], glassGeo = bags.get(CARMAT.glass);
     for (const [mat, list] of bags) {
@@ -1564,7 +1713,7 @@ let clusterCtx, clusterTex;
   // instrument cluster (live canvas)
   const cc = document.createElement('canvas'); cc.width = 256; cc.height = 128; clusterCtx = cc.getContext('2d');
   clusterTex = new THREE.CanvasTexture(cc); clusterTex.colorSpace = THREE.SRGBColorSpace;
-  const cluster = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.2), new THREE.MeshBasicMaterial({ map: clusterTex }));
+  const cluster = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.2), noBloom(new THREE.MeshBasicMaterial({ map: clusterTex })));   // v1.5: instruments never feed the bloom
   cluster.position.set(0.37, 0.95, 0.605);
   cluster.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.25).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI));
   cluster.renderOrder = 1; carGroup.add(cluster);
@@ -2131,7 +2280,7 @@ window.__demo.state = () => {
     mode: game.mode, camera: game.camera, speedKmh: +(drive ? c.speed() * 3.6 : 0).toFixed(1),
     pos: { x: +(drive ? c.x : game.walk.x).toFixed(2), y: +(drive ? c.y : surfaceH(game.walk.x, game.walk.z)).toFixed(2), z: +(drive ? c.z : game.walk.z).toFixed(2) },
     heading: +(drive ? c.h : game.look.yaw + Math.PI).toFixed(3), vel: { x: +c.vx.toFixed(2), z: +c.vz.toFixed(2) },
-    rpm: Math.round(game.rpm), radio: game.radio, muted: game.muted, fps: Math.round(game.fps), district: game.district,
+    rpm: Math.round(game.rpm), radio: game.radio, muted: game.muted, fps: Math.round(game.fps), district: game.district, frames: game.frames,
     drawCalls: r.calls, triangles: r.triangles, softRenderer: SOFT, renderer: rendererName, skidMarks: skid.count
   };
 };
@@ -2165,6 +2314,10 @@ window.__demo.debugInfo = () => ({
   cdn: [...performance.getEntriesByType('resource')].map(e => e.name).filter(n => /three/.test(n))
 });
 window.__demo._car = carGroup; window.__demo._scene = scene; window.__demo._camera = camera; window.__demo._composer = () => ({ composer, bloomPass, renderer });
+// v1.5 fault-injection handle for the acceptance test: `_traffic()[i].seg = undefined` simulates a corrupt AI state;
+// the per-car boundary must log it into __demo.errors and put that car back on a lane while the loop keeps running.
+window.__demo._traffic = () => traffic; window.__demo._simErrors = SIM_ERRORS;
+window.__demo._hillRoad = () => ({ road: hillRoadMesh, terrain: hillTerrain.mesh });
 
 // =====================================================================================
 //  Main loop
@@ -2175,6 +2328,19 @@ window.addEventListener('resize', () => {
 });
 const dynColliders = traffic.map(() => ({ x: 0, z: 0, r: 1.4 }));
 const allColliders = colliders.concat(dynColliders);
+// ---- frame-loop error boundary (v1.5, P0-1)
+// Before v1.5 one exception anywhere in the AI/physics step escaped the requestAnimationFrame callback, three.js never
+// re-armed the next frame and the picture froze for good. The frame body now runs inside try/catch; a failing physics
+// step recovers by resetting the car onto the nearest road (what the F key does), a failing NPC is repaired by the
+// per-agent boundaries in stepTraffic/stepPeds, and EVERY caught error is reported through window.__demo.errors in the
+// same shape as an uncaught one — nothing is swallowed, the loop just keeps running.
+simErrorSink = rec => {
+  const d = window.__demo;
+  d.errorCount = (d.errorCount || 0) + 1;
+  if (d.errors.length >= 100) { d.droppedErrors = (d.droppedErrors || 0) + 1; return; }   // bounded array; the count stays honest
+  d.errors.push(`[${rec.kind}] ${rec.type}: ${rec.msg}${rec.where ? ' @' + rec.where : ''}${rec.ctx ? ' ' + JSON.stringify(rec.ctx) : ''}`);
+};
+const reportRuntimeError = (where, e) => simError(where, e, { frames: game.frames });
 let last = performance.now();
 const stepPhysics = (dt) => {
   const inp = effectiveInput();
@@ -2184,16 +2350,19 @@ const stepPhysics = (dt) => {
     skid.step(game.car, inp, game.simT);
   } else stepWalk(dt, inp);
 };
-renderer.setAnimationLoop(() => {
+function frame() {
   const now = performance.now(); const rawDt = Math.max(0.0001, (now - last) / 1000); let dt = Math.min(0.1, rawDt); last = now;
   dtPed = dt;
   game.acc += dt; let n = 0;
   game.simT += dt; skid.mat.uniforms.uNow.value = game.simT; skid.tick(game.simT);
-  while (game.acc >= 1 / 60 && n < 7) { stepPhysics(1 / 60); game.acc -= 1 / 60; n++; }
+  while (game.acc >= 1 / 60 && n < 7) {
+    try { stepPhysics(1 / 60); } catch (e) { reportRuntimeError('physics', e); resetCar(); }
+    game.acc -= 1 / 60; n++;
+  }
   if (n === 7) game.acc = 0;
   const inp = effectiveInput();
-  stepTraffic(traffic, dt, game.mode === 'drive' ? { x: game.car.x, z: game.car.z, drive: true } : null);
-  stepPeds(peds, dt);
+  try { stepTraffic(traffic, dt, game.mode === 'drive' ? { x: game.car.x, z: game.car.z, drive: true } : null); } catch (e) { reportRuntimeError('traffic', e); }
+  try { stepPeds(peds, dt); } catch (e) { reportRuntimeError('peds', e); }
   updateTrafficMeshes(dt); updatePedMeshes();
   game.lastSteer = inp.steer;
   updateCarTransform(dt); updateCamera(dt, false);
@@ -2218,6 +2387,9 @@ renderer.setAnimationLoop(() => {
   game.frames++;
   game.fps = game.fps ? game.fps * 0.9 + (1 / rawDt) * 0.1 : 1 / rawDt;
   if (!window.__demo.ready) { window.__demo.ready = true; window.__demo.firstFrameMs = Date.now() - window.__demo._t0; }
+}
+renderer.setAnimationLoop(() => {
+  try { frame(); } catch (e) { reportRuntimeError('frame', e); }
 });
 game.lastSteer = 0;
 updateCarTransform(0.016); updateCamera(0.016, true);
