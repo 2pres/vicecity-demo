@@ -1,0 +1,55 @@
+[node] streets=69 lanes=138 connectors=466 junctions=44
+PASS graph: no lane with an empty next list — 0 dead-end lanes (v1.4 had 1: Hill Rd fwd)
+PASS graph: every lane has a valid reverse lane — 0 bad rev links
+PASS graph: no dangling connector — 0 dangling of 466
+PASS graph: hill road dead end is a junction with a U-turn connector onto the return lane — jb=(-848,-766) hw=4.5 noPad=true u-turn connectors=1 (136→137, 7.0 m)
+PASS graph: every lane has a connector exit (fallback U-turn not needed in normal traffic) — 0 lanes without connector exit
+PASS sim 30 min: zero simulation faults — SIM_ERRORS=0 sink=0
+PASS sim 30 min: every NPC car kept a valid segment/position — 0 bad samples over 3024000 car-frames
+PASS sim 30 min: cars use the summit U-turn and come back down the hill — 13 cars on the return lane, 589 frames on the U-turn connector (v1.4: impossible, crash instead)
+PASS sim 30 min: pedestrians valid — 52 peds
+PASS inject seg=undefined: fault recorded, car degraded onto a lane, loop continues — errors=1 TypeError: Cannot read properties of undefined (reading 'info') ctx={"car":7,"seg":"undefined","s":86.8} → seg=48 (was lane 48) moved=2.0m
+PASS inject bogus connector id: filtered without error — errors=0 seg=198
+PASS inject sweep: each corrupt state → logged+repaired, or handled by design; car always valid afterwards — seg=null:ok seg={}:ok info=null:ok pts=undefined (fake lane with no exit → logged as a graph defect, car reset):ok pos=NaN (self-heals on the next polyAt):ok next=undefined at lane end (graceful U-turn):ok
+PASS capsule collider: hits along the bar and at the end cap, misses beyond reach — hit={"nx":0,"nz":1,"depth":0.19999999999999996} miss=null cap={"nx":1,"nz":0,"depth":0.19999999999999996}
+PASS terrain: nearest-point height is continuous along the road (d≈0, y = interpolated) — max |Δ| = 0.0000 (v1.4 nearest-vertex error up to 0.332 m)
+PASS terrain: under the whole carriageway (±4 m) the terrain never rises above the road height — max above = 0.0123 m (one sharp bend dips 0.085 m below — harmless)
+PASS terrain: surfaceH on the hill centreline = road height — max |Δ| = 0.0000 m
+PASS ribbon builder: finite geometry, one continuous strip (shared mitered edge vertices, ≤3 m sections), no miter spikes — 1242 cross-sections → 2482 triangles, max half-width 6.61 m (hw 4.5), max section 2.99 m, v monotonic=true
+PASS ribbon builder: every edge vertex sits ≥ 0.1 m above the analytic terrain — min lift 0.100 m
+PASS ribbon builder: centreline ±4 m covered by the strip and ≥ 0.05 m above the terrain (analytic stand-in; the real-mesh check runs in the browser part) — 6990 samples, 0 off-strip, min gap 0.100 m
+[node] 19/19 passed
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+15:32:29 spawned C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe gpu=true port=9334 external=false shell=true
+15:32:29 open http://127.0.0.1:8765/vicecity/index.html on 9334
+15:32:33 ready {"renderer":"ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)","soft":false,"fps":65,"frames":49}
+PASS ribbon: hill road strip covers the whole centreline ±4 m (no sample falls off the strip) — 5139 samples on 2482 triangles, 0 off-strip null, terrain grid 194×196
+PASS ribbon: asphalt sits above the drawn terrain everywhere (no cut-through) — min gap 0.100 m at {"x":-842.7,"z":-756.9,"lat":-4,"ry":104.097,"my":103.998}, mean 0.196 m, max 0.849 m
+15:32:33 drive {"t":0,"s":35,"kmh":0,"y":0,"target":17,"gap":null,"frames":92,"errors":0}
+15:32:49 drive {"t":15,"s":257,"kmh":28.1,"y":0,"target":8,"gap":null,"frames":961,"errors":0}
+15:33:04 drive {"t":30,"s":467,"kmh":62.1,"y":0.06,"target":17,"gap":null,"frames":1831,"errors":0}
+15:33:19 drive {"t":45,"s":638,"kmh":62.2,"y":1.18,"target":17,"gap":null,"frames":2680,"errors":0}
+15:33:34 drive {"t":60,"s":880,"kmh":41.5,"y":0.99,"target":17,"gap":null,"frames":3420,"errors":0}
+15:33:49 drive {"t":75,"s":1100,"kmh":60.5,"y":1.15,"target":17,"gap":null,"frames":4282,"errors":0}
+15:34:04 drive {"t":90,"s":1356,"kmh":60,"y":4.56,"target":17,"gap":null,"frames":5103,"errors":0}
+15:34:19 drive {"t":105,"s":1611,"kmh":58.9,"y":10.49,"target":17,"gap":null,"frames":5986,"errors":0}
+15:34:34 drive {"t":120,"s":1861,"kmh":60.3,"y":19,"target":17,"gap":null,"frames":6837,"errors":0}
+15:34:49 drive {"t":135,"s":2104,"kmh":59.5,"y":30.12,"target":17,"gap":null,"frames":7699,"errors":0}
+15:35:04 drive {"t":150,"s":2358,"kmh":58.9,"y":43.84,"target":17,"gap":null,"frames":8454,"errors":0}
+15:35:19 drive {"t":165,"s":2609,"kmh":60.6,"y":60.22,"target":17,"gap":null,"frames":9339,"errors":0}
+15:35:34 drive {"t":180,"s":2853,"kmh":59.1,"y":78.64,"target":17,"gap":null,"frames":10171,"errors":0}
+PASS hill drive 190 s (real W/A/S/D, right-lane autopilot): frame counter never stalls — 1946 probes, frames 49→10693, min fps 53, max 65 km/h, distance driven 2974 m, maxY 90.6 m, top 0×, F-resets 0, forward jumps 0, max stall 1 probes
+PASS hill drive: __demo.errors stays empty (no TypeError, nothing caught either) — errors=[]
+PASS hill drive: the car really drove the hill (≥ 1.2 km along the road and climbed past y = 30 m) — driven 2974 m, maxY 90.6 m
+PASS shots: hill road at the three heights taken — v15-hill-y14-chase.png, v15-hill-y53-chase.png, v15-hill-y79-chase.png
+PASS shots: hilltop chase + cockpit taken — v15-hilltop-chase.png, v15-hilltop-cockpit.png
+PASS mixed stress 327 s (15 district rounds): frame counter never stalls — 2475 probes, min fps 58, max 105 km/h, mode=drive, max stall 0 probes
+PASS mixed stress: __demo.errors gains no entry — errors=[]
+PASS mixed stress: the car actually drove in the districts — max 105 km/h
+PASS inject: rendering loop keeps running after the fault — frames 30822 → 30973 in 2.5 s
+PASS inject: fault is recorded in __demo.errors (not swallowed) — "[traffic] TypeError: Cannot read properties of undefined (reading 'pts') @index.html:1222:28 {\"car\":25,\"seg\":\"undefined\",\"s\":2015.5}"
+PASS inject: that car was degraded onto a valid lane and keeps driving — car #25 was on seg 136(lane=true) → now lane 136, simErrors ctx={"car":25,"seg":"undefined","s":2015.5}
+PASS inject: recovered car moves again — moved 15.6 m in 1.5 s, v 10.0→10.3 m/s
+PASS browser: no pageerror / console.error / failed request in the whole run — []
+
+34/34 passed

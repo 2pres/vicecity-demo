@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-21T15:41:24.371Z",
+  "port": 9334,
+  "tier": "gpu (headless-shell --use-angle=d3d11)",
+  "bin": "C:\\Users\\Administrator\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1248\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+  "external": false,
+  "short": false,
+  "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "softRenderer": false,
+  "results": [
+    {
+      "name": "graph: no lane with an empty next list",
+      "pass": true,
+      "detail": "0 dead-end lanes (v1.4 had 1: Hill Rd fwd)"
+    },
+    {
+      "name": "graph: every lane has a valid reverse lane",
+      "pass": true,
+      "detail": "0 bad rev links"
+    },
+    {
+      "name": "graph: no dangling connector",
+      "pass": true,
+      "detail": "0 dangling of 466"
+    },
+    {
+      "name": "graph: hill road dead end is a junction with a U-turn connector onto the return lane",
+      "pass": true,
+      "detail": "jb=(-848,-766) hw=4.5 noPad=true u-turn connectors=1 (136→137, 7.0 m)"
+    },
+    {
+      "name": "graph: every lane has a connector exit (fallback U-turn not needed in normal traffic)",
+      "pass": true,
+      "detail": "0 lanes without connector exit"
+    },
+    {
+      "name": "sim 30 min: zero simulation faults",
+      "pass": true,
+      "detail": "SIM_ERRORS=0 sink=0"
+    },
+    {
+      "name": "sim 30 min: every NPC car kept a valid segment/position",
+      "pass": true,
+      "detail": "0 bad samples over 3024000 car-frames"
+    },
+    {
+      "name": "sim 30 min: cars use the summit U-turn and come back down the hill",
+      "pass": true,
+      "detail": "13 cars on the return lane, 589 frames on the U-turn connector (v1.4: impossible, crash instead)"
+    },
+    {
+      "name": "sim 30 min: pedestrians valid",
+      "pass": true,
+      "detail": "52 peds"
+    },
+    {
+      "name": "inject seg=undefined: fault recorded, car degraded onto a lane, loop continues",
+      "pass": true,
+      "detail": "errors=1 TypeError: Cannot read properties of undefined (reading 'info') ctx={\"car\":7,\"seg\":\"undefined\",\"s\":86.8} → seg=48 (was lane 48) moved=2.0m"
+    },
+    {
+      "name": "inject bogus connector id: filtered without error",
+      "pass": true,
+      "detail": "errors=0 seg=198"
+    },
+    {
+      "name": "inject sweep: each corrupt state → logged+repaired, or handled by design; car always valid afterwards",
+      "pass": true,
+      "detail": "seg=null:ok seg={}:ok info=null:ok pts=undefined (fake lane with no exit → logged as a graph defect, car reset):ok pos=NaN (self-heals on the next polyAt):ok next=undefined at lane end (graceful U-turn):ok"
+    },
+    {
+      "name": "capsule collider: hits along the bar and at the end cap, misses beyond reach",
+      "pass": true,
+      "detail": "hit={\"nx\":0,\"nz\":1,\"depth\":0.19999999999999996} miss=null cap={\"nx\":1,\"nz\":0,\"depth\":0.19999999999999996}"
+    },
+    {
+      "name": "terrain: nearest-point height is continuous along the road (d≈0, y = interpolated)",
+      "pass": true,
+      "detail": "max |Δ| = 0.0000 (v1.4 nearest-vertex error up to 0.332 m)"
+    },
+    {
+      "name": "terrain: under the whole carriageway (±4 m) the terrain never rises above the road height",
+      "pass": true,
+      "detail": "max above = 0.0123 m (one sharp bend dips 0.085 m below — harmless)"
+    },
+    {
+      "name": "terrain: surfaceH on the hill centreline = road height",
+      "pass": true,
+      "detail": "max |Δ| = 0.0000 m"
+    },
+    {
+      "name": "ribbon builder: finite geometry, one continuous strip (shared mitered edge vertices, ≤3 m sections), no miter spikes",
+      "pass": true,
+      "detail": "1242 cross-sections → 2482 triangles, max half-width 6.61 m (hw 4.5), max section 2.99 m, v monotonic=true"
+    },
+    {
+      "name": "ribbon builder: every edge vertex sits ≥ 0.1 m above the analytic terrain",
+      "pass": true,
+      "detail": "min lift 0.100 m"
+    },
+    {
+      "name": "ribbon builder: centreline ±4 m covered by the strip and ≥ 0.05 m above the terrain (analytic stand-in; the real-mesh check runs in the browser part)",
+      "pass": true,
+      "detail": "6990 samples, 0 off-strip, min gap 0.100 m"
+    },
+    {
+      "name": "ribbon: hill road strip covers the whole centreline ±4 m (no sample falls off the strip)",
+      "pass": true,
+      "detail": "5139 samples on 2482 triangles, 0 off-strip null, terrain grid 194×196"
+    },
+    {
+      "name": "ribbon: asphalt sits above the drawn terrain everywhere (no cut-through)",
+      "pass": true,
+      "detail": "min gap 0.100 m at {\"x\":-842.7,\"z\":-756.9,\"lat\":-4,\"ry\":104.097,\"my\":103.998}, mean 0.196 m, max 0.849 m"
+    },
+    {
+      "name": "hill drive 190 s (real W/A/S/D, right-lane autopilot): frame counter never stalls",
+      "pass": true,
+      "detail": "1946 probes, frames 49→10693, min fps 53, max 65 km/h, distance driven 2974 m, maxY 90.6 m, top 0×, F-resets 0, forward jumps 0, max stall 1 probes"
+    },
+    {
+      "name": "hill drive: __demo.errors stays empty (no TypeError, nothing caught either)",
+      "pass": true,
+      "detail": "errors=[]"
+    },
+    {
+      "name": "hill drive: the car really drove the hill (≥ 1.2 km along the road and climbed past y = 30 m)",
+      "pass": true,
+      "detail": "driven 2974 m, maxY 90.6 m"
+    },
+    {
+      "name": "shots: hill road at the three heights taken",
+      "pass": true,
+      "detail": "v15-hill-y14-chase.png, v15-hill-y53-chase.png, v15-hill-y79-chase.png"
+    },
+    {
+      "name": "shots: hilltop chase + cockpit taken",
+      "pass": true,
+      "detail": "v15-hilltop-chase.png, v15-hilltop-cockpit.png"
+    },
+    {
+      "name": "mixed stress 327 s (15 district rounds): frame counter never stalls",
+      "pass": true,
+      "detail": "2475 probes, min fps 58, max 105 km/h, mode=drive, max stall 0 probes"
+    },
+    {
+      "name": "mixed stress: __demo.errors gains no entry",
+      "pass": true,
+      "detail": "errors=[]"
+    },
+    {
+      "name": "mixed stress: the car actually drove in the districts",
+      "pass": true,
+      "detail": "max 105 km/h"
+    },
+    {
+      "name": "inject: rendering loop keeps running after the fault",
+      "pass": true,
+      "detail": "frames 30822 → 30973 in 2.5 s"
+    },
+    {
+      "name": "inject: fault is recorded in __demo.errors (not swallowed)",
+      "pass": true,
+      "detail": "\"[traffic] TypeError: Cannot read properties of undefined (reading 'pts') @index.html:1222:28 {\\\"car\\\":25,\\\"seg\\\":\\\"undefined\\\",\\\"s\\\":2015.5}\""
+    },
+    {
+      "name": "inject: that car was degraded onto a valid lane and keeps driving",
+      "pass": true,
+      "detail": "car #25 was on seg 136(lane=true) → now lane 136, simErrors ctx={\"car\":25,\"seg\":\"undefined\",\"s\":2015.5}"
+    },
+    {
+      "name": "inject: recovered car moves again",
+      "pass": true,
+      "detail": "moved 15.6 m in 1.5 s, v 10.0→10.3 m/s"
+    },
+    {
+      "name": "browser: no pageerror / console.error / failed request in the whole run",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

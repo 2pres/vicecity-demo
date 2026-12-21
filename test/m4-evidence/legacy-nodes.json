@@ -1,0 +1,66 @@
+{
+ "measuredAt": "2026-12-21T14:56:10.651Z",
+ "source": "git HEAD 1d18868 (v2-M3) test/_legacy_head.html, same headless-shell bench, #start -> 30 s idle with radio on",
+ "windowSec": 30,
+ "baseline": {
+  "c": {
+   "GainNode": 45,
+   "BiquadFilterNode": 34,
+   "OscillatorNode": 32,
+   "BufferSourceNode": 8,
+   "DelayNode": 1
+  },
+  "audio": {
+   "context": "running",
+   "pausedByUI": false,
+   "muted": false,
+   "radioOn": true,
+   "target": {
+    "master": 0.8,
+    "music": 0.7,
+    "engine": 0.8
+   },
+   "actual": {
+    "master": 0.8,
+    "music": 0.14,
+    "engine": 0.112
+   }
+  }
+ },
+ "end": {
+  "c": {
+   "GainNode": 623,
+   "BiquadFilterNode": 537,
+   "OscillatorNode": 485,
+   "BufferSourceNode": 133,
+   "DelayNode": 1
+  },
+  "audio": {
+   "context": "running",
+   "pausedByUI": false,
+   "muted": false,
+   "radioOn": true,
+   "target": {
+    "master": 0.8,
+    "music": 0.7,
+    "engine": 0.8
+   },
+   "actual": {
+    "master": 0.8,
+    "music": 0.14,
+    "engine": 0.112
+   }
+  },
+  "errors": [],
+  "frames": 784
+ },
+ "counts": {
+  "GainNode": 578,
+  "BiquadFilterNode": 503,
+  "OscillatorNode": 453,
+  "BufferSourceNode": 125,
+  "DelayNode": 0
+ },
+ "total": 1659,
+ "errors": []
+}

@@ -3128,7 +3128,7 @@ setParticleBudget(QUAL.cfg.particles);
 // and emits into the fixed pools. No simulation or allocation happens here beyond the fixed-stride writes on emit.
 function updateVehicleFX(dt, tSec) {
   FX.uTime = tSec; FX.smoke.mat.uniforms.uTime.value = tSec; FX.spark.mat.uniforms.uTime.value = tSec;
-  if (game.mode !== 'drive') { FX.smokeAcc = 0; game.car.impact = 0; return; }
+  if (game.mode !== 'drive') { FX.smokeAcc = 0; game.car.impact = 0; audio.driftTick(0, dt); audio._kmh = 0; audio._tireLoop(0, 0); audio.handbrakeHeld = false; return; }
   const c = game.car, inp = effectiveInput(), sp = c.speed(), fx = Math.sin(c.h), fz = Math.cos(c.h), rx = -fz, rz = fx, slide = Math.abs(c.vl);
   let heat = 0;
   if (sp > 4.5) {
@@ -3138,6 +3138,17 @@ function updateVehicleFX(dt, tSec) {
   // tyre smoke lingers briefly after the slide ends (hot rubber / spinning carcass), which also keeps the plume in
   // frame for a chase screenshot taken right after the drift
   if (heat > 0) FX.heatMem = 0.65; else { FX.heatMem = Math.max(0, FX.heatMem - dt); if (FX.heatMem > 0 && sp > 5) heat = Math.max(heat, 0.5 * FX.heatMem / 0.65); }
+  // v2-M4 audio hooks: handbrake ratchet/release, virtual gear shifts, pooled tyre-squeal loop, drift heat for the score state.
+  audio._kmh = sp * 3.6;
+  const hbNow = !!inp.handbrake;
+  if (hbNow !== !!audio.handbrakeHeld) { audio.handbrakeHeld = hbNow; audio.play(hbNow ? 'handbrake_up' : 'handbrake_release', { gain: 0.78 }); }
+  const gearIdx = sp < 1.67 ? 0 : sp < 10.55 ? 1 : sp < 18.89 ? 2 : sp < 28.33 ? 3 : sp < 38.89 ? 4 : 5;
+  if (gearIdx !== audio._gear) {
+    const jump = Math.abs(gearIdx - audio._gear); audio._gear = gearIdx;
+    if (jump === 1 && sp > 2.8) audio.play('gear_shift', { gain: 0.42 + Math.min(1, sp / 36) * 0.36, pitchSemitones: gearIdx >= 4 ? 0.35 : 0 });
+  }
+  audio.driftTick(heat, dt);
+  audio._tireLoop(heat, sp);
   const budget = FX.budget || 1;
   FX.smokeAcc += dt * heat * (SOFT ? 40 : 68) * budget;
   let guard = 0;
@@ -3150,6 +3161,7 @@ function updateVehicleFX(dt, tSec) {
   }
   if (c.impact > 3.5) {
     const n = Math.round(clamp(c.impact * 1.6, 8, 26) * budget), iy = surfaceH(c.hitX, c.hitZ) + 0.45;
+    try { audio.playImpact(c.impact, c.hitX, iy, c.hitZ); } catch (_) {}
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, hsp = 2.5 + Math.random() * 6.5; FX.emitSpark(c.hitX, iy + Math.random() * 0.3, c.hitZ, Math.cos(a) * hsp + c.vx * 0.2, 1.2 + Math.random() * 4.2, Math.sin(a) * hsp + c.vz * 0.2, tSec, 0.32 + Math.random() * 0.55, 0.085 + Math.random() * 0.05, 0.018); }
     c.impact = 0;
   }
@@ -3475,44 +3487,779 @@ applyRenderSize();
 await boot.stage('grade', '调和电影光色', 'CINEMA GRADE', 80);
 
 // =====================================================================================
-//  Procedural audio (WebAudio): engine + synthwave radio + sea/wind ambience
+//  Procedural audio (WebAudio, v2-M4): foley bank + adaptive layered score + mix bus
+//  - FOLEY: 32 named procedural cues, synthesized lazily into cached AudioBuffers from a seeded PRNG.
+//  - SCORE: one synthwave theme (100 BPM, Am-F-C-G) in six stem layers driven by a fixed voice pool.
+//  - MIX:   bus tree -> master DynamicsCompressor -> master fader -> analyser -> destination,
+//           with a procedural Convolver reverb send, SFX->music duck envelope and HRTF panners for world cues.
 // =====================================================================================
+const M4_SR = 44100, M4_TAU = Math.PI * 2;
+const M4_STEP = 60 / 100 / 4, M4_STEPS = 64;
+const M4_LAYERS = ['pad', 'bass', 'drums', 'arp', 'lead', 'pulse'];
+const M4_MIX = Object.freeze({
+  driveMusic: 0.2, walkMusic: 0.07,
+  compressor: { threshold: -16, knee: 20, ratio: 3.2, attack: 0.008, release: 0.24 },
+  reverb: { seconds: 1.5, decay: 4.4, return: 0.55, sendMusic: 0.2, sendSfx: 0.14, sendAmbient: 0.1 },
+  duck: { attack: 0.018, defaultHold: 0.14, defaultRelease: 0.18 },
+  layerSmooth: 0.12, filterSmooth: 0.18,
+  hrtf: { refDistance: 12, maxDistance: 220, rolloffFactor: 0.8 }
+});
+// Same theme, six stems. Numbers are layer gain targets (post-filter, pre music fader). cutoffs are Hz (lowpass).
+const M4_PROFILES = {
+  title:   { pad: 1.0,  bass: 0,    drums: 0,   arp: 0.22, lead: 0,    pulse: 0,   cutoff: { pad: 760,  bass: 420, arp: 1400, lead: 2200, pulse: 2600 } },
+  cruise:  { pad: 1.0,  bass: 1.0,  drums: 0.9, arp: 0.9,  lead: 0,    pulse: 0,   cutoff: { pad: 900,  bass: 480, arp: 2600, lead: 2600, pulse: 3000 } },
+  drift:   { pad: 0.95, bass: 1.0,  drums: 1.0, arp: 1.0,  lead: 1.0,  pulse: 0,   cutoff: { pad: 1100, bass: 520, arp: 4200, lead: 5200, pulse: 3000 } },
+  tension: { pad: 0.9,  bass: 1.0,  drums: 1.0, arp: 0.85, lead: 0.6,  pulse: 1.0, cutoff: { pad: 1050, bass: 560, arp: 3800, lead: 4200, pulse: 3400 } },
+  debrief: { pad: 1.0,  bass: 0.55, drums: 0,   arp: 0.8,  lead: 0.55, pulse: 0,   cutoff: { pad: 1100, bass: 520, arp: 3200, lead: 3800, pulse: 3000 } },
+  failed:  { pad: 0.8,  bass: 0.25, drums: 0,   arp: 0.12, lead: 0,    pulse: 0,   cutoff: { pad: 560,  bass: 300, arp: 900,  lead: 1200, pulse: 2400 } }
+};
+
+// ---- tiny deterministic DSP kit used only to bake foley buffers (no WebAudio nodes involved) ----
+function m4Seed(str) {
+  let h = 2166136261 >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  let a = h >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function m4Chans(dur, n = 1) { const len = Math.ceil(dur * M4_SR), out = []; for (let c = 0; c < n; c++) out.push(new Float32Array(len)); return out; }
+function m4Tone(chans, o) {
+  const sr = M4_SR, n = chans[0].length, at = o.at || 0, dur = o.dur, a = Math.min(o.a ?? 0.004, dur * 0.5);
+  const s0 = Math.max(0, Math.floor(at * sr)), s1 = Math.min(n, Math.floor((at + dur) * sr)), len = s1 - s0; if (len <= 0) return;
+  const f0 = o.f0, f1 = o.f1 === undefined ? o.f0 : o.f1, type = o.type || 'sine', peak = o.peak ?? 0.5, curve = o.curve ?? 2, tau = o.tau || 0;
+  const vib = o.vib || 0, vibRate = o.vibRate || 5, glide = o.glide ?? dur, pan = o.pan, ph0 = o.ph || 0;
+  const lc = pan === undefined ? 1 : Math.cos((pan + 1) * Math.PI / 4), rc = pan === undefined ? 1 : Math.sin((pan + 1) * Math.PI / 4);
+  let ph = ph0; const fl = Math.log(f1 / f0) / Math.max(0.0001, glide);
+  for (let i = 0; i < len; i++) {
+    const t = i / sr; let f = f0 * Math.exp(fl * Math.min(t, glide)); if (vib) f *= 1 + vib * Math.sin(M4_TAU * vibRate * t);
+    ph += M4_TAU * f / sr; const cyc = ph / M4_TAU - Math.floor(ph / M4_TAU); let w;
+    if (type === 'sine') w = Math.sin(ph); else if (type === 'tri') w = 4 * Math.abs(cyc - 0.5) - 1; else if (type === 'saw') w = 2 * cyc - 1;
+    else if (type === 'square') w = cyc < 0.5 ? 0.8 : -0.8; else if (type === 'pulse') w = cyc < (o.duty ?? 0.25) ? 0.9 : -0.6; else w = Math.sin(ph);
+    let e; if (t < a) e = t / a; else if (tau > 0) e = Math.exp(-(t - a) / tau); else e = Math.pow(Math.max(0, 1 - (t - a) / Math.max(0.0001, dur - a)), curve);
+    e *= Math.max(0, Math.min(1, (dur - t) / 0.002));
+    const v = w * peak * e;
+    if (chans.length === 1) chans[0][s0 + i] += v; else { chans[0][s0 + i] += v * lc; chans[1][s0 + i] += v * rc; for (let c = 2; c < chans.length; c++) chans[c][s0 + i] += v; }
+  }
+}
+function m4Noise(chans, o) {
+  const sr = M4_SR, n = chans[0].length, at = o.at || 0, dur = o.dur, a = Math.min(o.a ?? 0.003, dur * 0.6);
+  const s0 = Math.max(0, Math.floor(at * sr)), s1 = Math.min(n, Math.floor((at + dur) * sr)), len = s1 - s0; if (len <= 0) return;
+  const peak = o.peak ?? 0.5, curve = o.curve ?? 2, tau = o.tau || 0, color = o.color || 'white', f0 = o.f || 1000, f1 = o.f1 ?? f0, q = o.q ?? 1;
+  const rand = o.rand || Math.random, amRate = o.amRate || 0, amDepth = o.amDepth || 0;
+  for (let c = 0; c < chans.length; c++) {
+    let low = 0, band = 0; const b = chans[c];
+    for (let i = 0; i < len; i++) {
+      const t = i / sr, u = i / Math.max(1, len - 1), fcHz = f0 * Math.pow(f1 / f0, u), x = rand() * 2 - 1;
+      const aCoef = 1 - Math.exp(-M4_TAU * fcHz / sr); low += aCoef * (x - low); let y;
+      if (color === 'low') y = low; else if (color === 'high') y = x - low;
+      else if (color === 'band') { const fc = 2 * Math.sin(Math.PI * Math.min(0.2 * sr, fcHz) / sr), qd = 1 / Math.max(0.5, q); const high = x - low - qd * band; band += fc * high; low += fc * band; y = band; }
+      else y = x;
+      let e; if (t < a) e = t / a; else if (tau > 0) e = Math.exp(-(t - a) / tau); else e = Math.pow(Math.max(0, 1 - (t - a) / Math.max(0.0001, dur - a)), curve);
+      if (amRate) e *= 1 - amDepth + amDepth * (0.5 + 0.5 * Math.sin(M4_TAU * amRate * t));
+      e *= Math.max(0, Math.min(1, (dur - t) / 0.003));
+      b[s0 + i] += y * peak * e;
+    }
+  }
+}
+function m4Normalize(chans, peak) { let mx = 0; for (const b of chans) for (let i = 0; i < b.length; i++) { const v = Math.abs(b[i]); if (v > mx) mx = v; } if (!(mx > 1e-9)) return; const k = peak / mx; for (const b of chans) for (let i = 0; i < b.length; i++) b[i] *= k; }
+// fold the continuation tail of a periodic sound into its head so the buffer loops without a seam
+function m4FoldLoop(chans, dur, fade) {
+  const len = Math.ceil(dur * M4_SR), fl = Math.floor(fade * M4_SR);
+  return chans.map(b => { const o = b.slice(0, len); for (let i = 0; i < fl; i++) { const w = i / fl; o[i] = b[i] * w + b[len + i] * (1 - w); } return o; });
+}
+
+// ---- foley cue manifest (driving theme). pool: ui/tire = pre-warmed persistent looping voices (one per variant);
+//      world/spatial = fixed slot pools. Buffers are baked lazily on first use of a cue and cached forever. ----
+const FOLEY_SPEC = [
+  { name: 'door_open',        group: 'vehicle', durations: [0.55],             pool: 'world',   level: 0.80, pitch: 0.60, gainDb: 1.2 },
+  { name: 'door_close',       group: 'vehicle', durations: [0.45],             pool: 'world',   level: 0.90, pitch: 0.60, gainDb: 1.2 },
+  { name: 'gear_shift',       group: 'vehicle', durations: [0.30, 0.34],       pool: 'world',   level: 0.75, pitch: 0.80, gainDb: 1.5 },
+  { name: 'handbrake_up',     group: 'vehicle', durations: [0.52],             pool: 'world',   level: 0.72, pitch: 0.50, gainDb: 1.5 },
+  { name: 'handbrake_release',group: 'vehicle', durations: [0.30],             pool: 'world',   level: 0.82, pitch: 0.50, gainDb: 1.5 },
+  { name: 'tire_squeal',      group: 'vehicle', durations: [1.40],             pool: 'tire',    level: 0.62, pitch: 0.30, gainDb: 1.2, loop: true, attack: 0.05 },
+  { name: 'tire_chirp',       group: 'vehicle', durations: [0.32],             pool: 'tire',    level: 0.55, pitch: 0.70, gainDb: 1.5 },
+  { name: 'collision_light',  group: 'vehicle', durations: [0.24, 0.28, 0.22], pool: 'spatial', level: 0.85, pitch: 1.00, gainDb: 2.0, duck: { amount: 0.22, hold: 0.10, release: 0.16 } },
+  { name: 'collision_medium', group: 'vehicle', durations: [0.42, 0.46, 0.40], pool: 'spatial', level: 0.95, pitch: 1.00, gainDb: 2.0, duck: { amount: 0.42, hold: 0.14, release: 0.18 } },
+  { name: 'collision_heavy',  group: 'vehicle', durations: [0.78, 0.86, 0.72], pool: 'spatial', level: 1.00, pitch: 1.00, gainDb: 2.0, duck: { amount: 0.58, hold: 0.20, release: 0.22 } },
+  { name: 'backfire',         group: 'vehicle', durations: [0.28],             pool: 'world',   level: 0.65, pitch: 0.60, gainDb: 1.5 },
+  { name: 'horn_tap',         group: 'vehicle', durations: [0.32],             pool: 'world',   level: 0.55, pitch: 0.30, gainDb: 0.8 },
+  { name: 'shutter',          group: 'mission', durations: [0.42, 0.45],       pool: 'world',   level: 0.85, pitch: 0.50, gainDb: 1.2, duck: { amount: 0.18, hold: 0.08, release: 0.14 } },
+  { name: 'postcard',         group: 'mission', durations: [0.85],             pool: 'world',   level: 0.80, pitch: 0.30, gainDb: 1.0, duck: { amount: 0.14, hold: 0.10, release: 0.16 } },
+  { name: 'stage',            group: 'mission', durations: [0.66],             pool: 'world',   level: 0.80, pitch: 0.20, gainDb: 0.8, duck: { amount: 0.20, hold: 0.12, release: 0.18 } },
+  { name: 'complete',         group: 'mission', durations: [1.55],             pool: 'world',   level: 0.85, pitch: 0.08, gainDb: 0.5, duck: { amount: 0.34, hold: 0.22, release: 0.24 } },
+  { name: 'fail',             group: 'mission', durations: [1.15],             pool: 'world',   level: 0.85, pitch: 0.10, gainDb: 0.6, duck: { amount: 0.30, hold: 0.22, release: 0.24 } },
+  { name: 'ignition',         group: 'vehicle', durations: [0.44],             pool: 'world',   level: 0.80, pitch: 0.20, gainDb: 0.8 },
+  { name: 'countdown_warn',   group: 'mission', durations: [0.42],             pool: 'world',   level: 0.80, pitch: 0.10, gainDb: 0.5, duck: { amount: 0.12, hold: 0.08, release: 0.14 } },
+  { name: 'countdown_tick',   group: 'mission', durations: [0.10],             pool: 'world',   level: 0.70, pitch: 0.30, gainDb: 1.0 },
+  { name: 'tick',             group: 'ui',      durations: [0.07],             pool: 'ui',      level: 0.50, pitch: 0.30, gainDb: 1.0 },
+  { name: 'ui_click',         group: 'ui',      durations: [0.06, 0.07],       pool: 'ui',      level: 0.62, pitch: 0.40, gainDb: 1.0 },
+  { name: 'ui_hover',         group: 'ui',      durations: [0.05],             pool: 'ui',      level: 0.32, pitch: 0.40, gainDb: 1.2 },
+  { name: 'ui_toggle_on',     group: 'ui',      durations: [0.15],             pool: 'ui',      level: 0.58, pitch: 0.30, gainDb: 0.8 },
+  { name: 'ui_toggle_off',    group: 'ui',      durations: [0.15],             pool: 'ui',      level: 0.58, pitch: 0.30, gainDb: 0.8 },
+  { name: 'ui_open',          group: 'ui',      durations: [0.24],             pool: 'ui',      level: 0.55, pitch: 0.30, gainDb: 1.0 },
+  { name: 'ui_close',         group: 'ui',      durations: [0.22],             pool: 'ui',      level: 0.52, pitch: 0.30, gainDb: 1.0 },
+  { name: 'ui_deny',          group: 'ui',      durations: [0.22],             pool: 'ui',      level: 0.60, pitch: 0.20, gainDb: 0.6 },
+  { name: 'gull_cry',         group: 'ambient', durations: [0.68, 0.82, 0.60], pool: 'spatial', level: 0.60, pitch: 1.20, gainDb: 2.2 },
+  { name: 'wave_crash',       group: 'ambient', durations: [2.60],             pool: 'world',   level: 0.55, pitch: 0.30, gainDb: 1.2 },
+  { name: 'wind_gust',        group: 'ambient', durations: [2.30],             pool: 'world',   level: 0.50, pitch: 0.35, gainDb: 1.2 },
+  { name: 'palm_rustle',      group: 'ambient', durations: [1.40],             pool: 'world',   level: 0.45, pitch: 0.40, gainDb: 1.5 }
+];
+const M4_CUE_MAP = {}; for (const c of FOLEY_SPEC) M4_CUE_MAP[c.name] = c;
+const M4_PREWARM = c => c.pool === 'ui' || c.pool === 'tire';
+const M4_TOTAL_VARIANTS = FOLEY_SPEC.reduce((a, c) => a + c.durations.length, 0);
+const M4_PREWARM_VARIANTS = FOLEY_SPEC.filter(M4_PREWARM).reduce((a, c) => a + c.durations.length, 0);
+// Voice-pool capacities. ui/tire are dedicated persistent looping voices (one per baked variant, pre-warmed at init);
+// world/spatial are fixed slot pools (10 / 4 concurrent voices) whose slot GainNode is persistent and whose one-shot
+// AudioBufferSourceNode is renewed per trigger (WebAudio buffer sources are single-use by specification).
+const M4_POOL_CAP = Object.freeze({ world: 10, spatial: 4 });
+
+// Bake untouched, then normalise every variant to a single 0.92 full-scale ceiling so no cue can clip before the mix bus.
+function buildFoley(cue, vi) { const chans = buildFoleyRaw(cue, vi); m4Normalize(chans, 0.92); return chans; }
+// Bakes one variant into raw Float32Array channels. Deterministic for (name, variant).
+function buildFoleyRaw(cue, vi) {
+  const name = cue.name, d = cue.durations[vi], rand = m4Seed('vc-m4:' + name + ':' + vi), v = vi;
+  let b;
+  switch (name) {
+    case 'door_open':
+      b = m4Chans(d, 1);
+      m4Tone(b, { at: 0, dur: 0.13, f0: 120, f1: 62, type: 'sine', peak: 0.55, a: 0.002, tau: 0.05 });
+      m4Noise(b, { at: 0, dur: 0.06, peak: 0.40, a: 0.001, tau: 0.015, color: 'band', f: 1900, q: 1.4, rand });
+      m4Tone(b, { at: 0.06, dur: 0.42, f0: 230, f1: 155, type: 'saw', peak: 0.09, a: 0.05, curve: 1.4, vib: 0.035, vibRate: 21 });
+      m4Noise(b, { at: 0.07, dur: 0.36, peak: 0.16, a: 0.06, tau: 0.14, color: 'band', f: 640, q: 2.4, rand });
+      return b;
+    case 'door_close':
+      b = m4Chans(d, 1);
+      m4Tone(b, { at: 0, dur: 0.24, f0: 92, f1: 48, type: 'sine', peak: 0.72, a: 0.002, tau: 0.07 });
+      m4Noise(b, { at: 0, dur: 0.14, peak: 0.50, a: 0.001, tau: 0.03, color: 'low', f: 520, f1: 260, rand });
+      m4Noise(b, { at: 0, dur: 0.045, peak: 0.30, a: 0.001, tau: 0.012, color: 'band', f: 2600, q: 1.8, rand });
+      m4Noise(b, { at: 0.05, dur: 0.14, peak: 0.12, a: 0.004, tau: 0.045, color: 'band', f: 900, q: 2.2, rand });
+      return b;
+    case 'gear_shift':
+      b = m4Chans(d, 1);
+      m4Noise(b, { at: 0, dur: 0.04, peak: 0.36, a: 0.001, tau: 0.011, color: 'band', f: 2500 + v * 260, q: 2.2, rand });
+      m4Tone(b, { at: 0.012, dur: 0.17, f0: 150 + v * 14, f1: 74, type: 'sine', peak: 0.56, a: 0.002, tau: 0.045 });
+      m4Noise(b, { at: 0.018, dur: 0.19, peak: 0.19, a: 0.002, tau: 0.05, color: 'band', f: 1350 + v * 140, q: 3.0, rand });
+      m4Noise(b, { at: 0.12, dur: 0.035, peak: 0.22, a: 0.001, tau: 0.009, color: 'band', f: 3100 + v * 180, q: 2.4, rand });
+      return b;
+    case 'handbrake_up':
+      b = m4Chans(d, 1);
+      for (let k = 0; k < 7; k++) m4Noise(b, { at: k * 0.055, dur: 0.032, peak: 0.32 + k * 0.03, a: 0.001, tau: 0.007, color: 'band', f: 2400 + (k % 2) * 500, q: 3.2, rand });
+      m4Tone(b, { at: 0.05, dur: 0.44, f0: 170, f1: 265, type: 'saw', peak: 0.08, a: 0.09, curve: 1.1, vib: 0.02, vibRate: 31 });
+      m4Noise(b, { at: 0.05, dur: 0.42, peak: 0.09, a: 0.1, tau: 0.2, color: 'band', f: 900, q: 3.5, rand });
+      return b;
+    case 'handbrake_release':
+      b = m4Chans(d, 1);
+      m4Noise(b, { at: 0, dur: 0.04, peak: 0.30, a: 0.001, tau: 0.01, color: 'band', f: 3000, q: 2.0, rand });
+      m4Tone(b, { at: 0.004, dur: 0.21, f0: 170, f1: 70, type: 'sine', peak: 0.62, a: 0.002, tau: 0.05 });
+      m4Noise(b, { at: 0.004, dur: 0.2, peak: 0.26, a: 0.002, tau: 0.05, color: 'band', f: 1200, f1: 700, q: 1.8, rand });
+      return b;
+    case 'tire_squeal': {
+      const fb = m4Chans(d + 0.08, 1);
+      m4Tone(fb, { dur: d + 0.08, f0: 1180, f1: 1250, type: 'sine', peak: 0.34, a: 0.07, curve: 0.2, vib: 0.018, vibRate: 6.2 });
+      m4Tone(fb, { dur: d + 0.08, f0: 2350, f1: 2470, type: 'sine', peak: 0.12, a: 0.09, curve: 0.2, vib: 0.03, vibRate: 7.1 });
+      m4Tone(fb, { dur: d + 0.08, f0: 3520, f1: 3620, type: 'tri', peak: 0.05, a: 0.1, curve: 0.2, vib: 0.01, vibRate: 5.3 });
+      m4Noise(fb, { dur: d + 0.08, peak: 0.34, a: 0.05, curve: 0.2, color: 'band', f: 1650, q: 2.6, rand, amRate: 13, amDepth: 0.55 });
+      m4Noise(fb, { dur: d + 0.08, peak: 0.12, a: 0.06, curve: 0.2, color: 'band', f: 3100, q: 3.2, rand, amRate: 17, amDepth: 0.5 });
+      return m4FoldLoop(fb, d, 0.08);
+    }
+    case 'tire_chirp':
+      b = m4Chans(d, 1);
+      // steady-level chirp: the pooled looping voice may retrigger at any loop phase, so amplitude must not decay inside the buffer
+      m4Tone(b, { dur: d, f0: 1420, f1: 1180, type: 'sine', peak: 0.40, a: 0.012, curve: 0.15, vib: 0.02, vibRate: 9 });
+      m4Tone(b, { dur: d, f0: 2840, f1: 2360, type: 'sine', peak: 0.12, a: 0.014, curve: 0.15, vib: 0.025, vibRate: 11 });
+      m4Noise(b, { dur: d, peak: 0.46, a: 0.008, curve: 0.15, color: 'band', f: 2100, q: 3.0, rand, amRate: 24, amDepth: 0.4 });
+      return b;
+    case 'collision_light':
+      b = m4Chans(d, 1);
+      m4Noise(b, { dur: Math.min(d, 0.24), peak: 0.55, a: 0.001, tau: 0.03, color: 'band', f: 1100 + v * 180, q: 1.3, rand });
+      m4Noise(b, { dur: Math.min(d, 0.22), peak: 0.50, a: 0.001, tau: 0.035, color: 'low', f: 600 + v * 90, rand });
+      m4Tone(b, { dur: 0.22, f0: 520 + v * 47, f1: 420 + v * 30, type: 'tri', peak: 0.24, a: 0.001, tau: 0.05 });
+      m4Tone(b, { dur: 0.2, f0: 840 + v * 63, type: 'sine', peak: 0.13, a: 0.001, tau: 0.035 });
+      m4Noise(b, { at: 0.035, dur: 0.14, peak: 0.16, a: 0.001, tau: 0.03, color: 'band', f: 2400 + v * 200, q: 1.6, rand });
+      return b;
+    case 'collision_medium':
+      b = m4Chans(d, 1);
+      m4Tone(b, { dur: 0.3, f0: 95 + v * 8, f1: 52, type: 'sine', peak: 0.76, a: 0.001, tau: 0.06 });
+      m4Noise(b, { dur: Math.min(d, 0.42), peak: 0.66, a: 0.001, tau: 0.07, color: 'low', f: 1400 + v * 120, f1: 400, rand });
+      m4Noise(b, { at: 0.008, dur: 0.3, peak: 0.36, a: 0.001, tau: 0.05, color: 'band', f: 2100 + v * 170, q: 1.1, rand });
+      m4Tone(b, { at: 0.01, dur: 0.3, f0: 310 + v * 23, f1: 260, type: 'tri', peak: 0.22, a: 0.001, tau: 0.08 });
+      m4Tone(b, { at: 0.06, dur: 0.25, f0: 1900 + v * 110, type: 'sine', peak: 0.08, a: 0.001, tau: 0.06 });
+      m4Noise(b, { at: 0.09, dur: 0.2, peak: 0.17, a: 0.002, tau: 0.045, color: 'band', f: 900 + v * 80, q: 1.5, rand });
+      return b;
+    case 'collision_heavy':
+      b = m4Chans(d, 1);
+      m4Tone(b, { dur: 0.55, f0: 72, f1: 34, type: 'sine', peak: 0.86, a: 0.001, tau: 0.14 });
+      m4Noise(b, { dur: Math.min(d, 0.8), peak: 0.76, a: 0.001, tau: 0.13, color: 'low', f: 1800 + v * 150, f1: 260, rand });
+      m4Noise(b, { at: 0.005, dur: 0.5, peak: 0.42, a: 0.001, tau: 0.08, color: 'band', f: 700 + v * 70, q: 0.9, rand });
+      m4Tone(b, { at: 0.005, dur: 0.6, f0: 196 + v * 12, f1: 180, type: 'tri', peak: 0.24, a: 0.001, tau: 0.16 });
+      m4Tone(b, { at: 0.01, dur: 0.5, f0: 247 + v * 15, f1: 210, type: 'saw', peak: 0.13, a: 0.002, tau: 0.12 });
+      m4Noise(b, { at: 0.02, dur: 0.34, peak: 0.20, a: 0.001, tau: 0.05, color: 'band', f: 4200, q: 2.0, rand, amRate: 19, amDepth: 0.6 });
+      const debris = 4 + v;
+      for (let k = 0; k < debris; k++) m4Tone(b, { at: 0.08 + rand() * 0.4, dur: 0.1 + rand() * 0.14, f0: 1800 + rand() * 3600, type: 'tri', peak: 0.05 + rand() * 0.06, a: 0.001, tau: 0.03 + rand() * 0.04 });
+      return b;
+    case 'backfire':
+      b = m4Chans(d, 1);
+      m4Noise(b, { at: 0, dur: 0.2, peak: 0.70, a: 0.001, tau: 0.03, color: 'low', f: 1100, f1: 180, rand });
+      m4Noise(b, { at: 0, dur: 0.16, peak: 0.35, a: 0.001, tau: 0.025, color: 'band', f: 520, q: 0.8, rand });
+      m4Tone(b, { at: 0.005, dur: 0.2, f0: 85, f1: 45, type: 'sine', peak: 0.6, a: 0.001, tau: 0.04 });
+      m4Noise(b, { at: 0.07, dur: 0.16, peak: 0.25, a: 0.001, tau: 0.02, color: 'band', f: 320, q: 1.0, rand });
+      return b;
+    case 'horn_tap':
+      b = m4Chans(d, 1);
+      m4Tone(b, { dur: 0.3, f0: 392, type: 'saw', peak: 0.26, a: 0.01, curve: 0.5 });
+      m4Tone(b, { dur: 0.3, f0: 494, type: 'saw', peak: 0.22, a: 0.01, curve: 0.5 });
+      m4Tone(b, { dur: 0.3, f0: 392, type: 'sine', peak: 0.16, a: 0.008, curve: 0.4 });
+      m4Tone(b, { dur: 0.3, f0: 494, type: 'sine', peak: 0.14, a: 0.008, curve: 0.4 });
+      return b;
+    case 'shutter':
+      b = m4Chans(d, 1);
+      m4Noise(b, { at: 0, dur: 0.09, peak: 0.60, a: 0.001, tau: 0.018, color: 'high', f: 1900 + v * 150, rand });
+      m4Noise(b, { at: 0, dur: 0.07, peak: 0.30, a: 0.001, tau: 0.012, color: 'band', f: 5200, q: 1.4, rand });
+      m4Tone(b, { at: 0, dur: 0.05, f0: 2300 + v * 90, f1: 640, type: 'square', peak: 0.17, a: 0.001, tau: 0.016 });
+      m4Tone(b, { at: 0.075, dur: 0.055, f0: 1500, f1: 480, type: 'square', peak: 0.12, a: 0.001, tau: 0.018 });
+      m4Tone(b, { at: 0.14, dur: 0.24, f0: 360, f1: 540, type: 'saw', peak: 0.06, a: 0.02, curve: 1.2 });
+      return b;
+    case 'postcard':
+      b = m4Chans(d, 1);
+      m4Noise(b, { at: 0, dur: 0.14, peak: 0.18, a: 0.01, tau: 0.05, color: 'high', f: 4200, rand });
+      m4Tone(b, { at: 0.03, dur: 0.22, f0: 260, f1: 720, type: 'saw', peak: 0.07, a: 0.05, curve: 1.3 });
+      m4Noise(b, { at: 0.03, dur: 0.2, peak: 0.09, a: 0.04, tau: 0.06, color: 'band', f: 1500, q: 1.0, rand });
+      m4Tone(b, { at: 0.2, dur: 0.6, f0: 783.99, type: 'sine', peak: 0.24, a: 0.006, tau: 0.16 });
+      m4Tone(b, { at: 0.28, dur: 0.52, f0: 1046.5, type: 'tri', peak: 0.20, a: 0.006, tau: 0.14 });
+      m4Tone(b, { at: 0.36, dur: 0.44, f0: 1318.5, type: 'sine', peak: 0.13, a: 0.006, tau: 0.12 });
+      m4Tone(b, { at: 0.42, dur: 0.3, f0: 2093, type: 'sine', peak: 0.055, a: 0.004, tau: 0.06 });
+      return b;
+    case 'stage':
+      b = m4Chans(d, 1);
+      m4Tone(b, { at: 0, dur: 0.24, f0: 659.25, type: 'tri', peak: 0.30, a: 0.006, tau: 0.07 });
+      m4Tone(b, { at: 0.11, dur: 0.34, f0: 880, type: 'tri', peak: 0.28, a: 0.006, tau: 0.09 });
+      m4Tone(b, { at: 0.22, dur: 0.42, f0: 1318.5, type: 'sine', peak: 0.16, a: 0.006, tau: 0.12 });
+      m4Tone(b, { at: 0.16, dur: 0.3, f0: 987.77, type: 'sine', peak: 0.10, a: 0.006, tau: 0.08 });
+      return b;
+    case 'complete':
+      b = m4Chans(d, 1);
+      [523.25, 659.25, 783.99, 1046.5].forEach((f0, i) => m4Tone(b, { at: i * 0.12, dur: 0.48, f0, type: 'tri', peak: 0.30, a: 0.008, tau: 0.16 }));
+      m4Tone(b, { at: 0.52, dur: 0.95, f0: 1046.5, type: 'sine', peak: 0.16, a: 0.01, tau: 0.30 });
+      m4Tone(b, { at: 0.52, dur: 0.95, f0: 1318.5, type: 'sine', peak: 0.10, a: 0.01, tau: 0.28 });
+      m4Tone(b, { at: 0.58, dur: 0.9, f0: 1567.98, type: 'sine', peak: 0.08, a: 0.01, tau: 0.26 });
+      m4Tone(b, { at: 0.52, dur: 0.9, f0: 783.99, type: 'tri', peak: 0.06, a: 0.01, tau: 0.20 });
+      return b;
+    case 'fail':
+      b = m4Chans(d, 1);
+      m4Tone(b, { at: 0, dur: 0.85, f0: 196, f1: 68, type: 'saw', peak: 0.32, a: 0.01, tau: 0.30 });
+      m4Tone(b, { at: 0.12, dur: 0.95, f0: 146.8, f1: 55, type: 'tri', peak: 0.30, a: 0.02, tau: 0.32 });
+      m4Tone(b, { at: 0.05, dur: 0.8, f0: 98, f1: 48, type: 'sine', peak: 0.25, a: 0.02, tau: 0.30 });
+      m4Noise(b, { at: 0, dur: 0.6, peak: 0.15, a: 0.01, tau: 0.3, color: 'low', f: 180, rand });
+      return b;
+    case 'ignition':
+      b = m4Chans(d, 1);
+      m4Tone(b, { at: 0, dur: 0.26, f0: 110, f1: 220, type: 'saw', peak: 0.26, a: 0.006, tau: 0.12 });
+      m4Tone(b, { at: 0.1, dur: 0.22, f0: 440, f1: 660, type: 'square', peak: 0.10, a: 0.004, tau: 0.08 });
+      m4Noise(b, { at: 0, dur: 0.3, peak: 0.12, a: 0.01, tau: 0.06, color: 'low', f: 320, rand });
+      return b;
+    case 'countdown_warn':
+      b = m4Chans(d, 1);
+      m4Tone(b, { at: 0, dur: 0.1, f0: 880, type: 'square', peak: 0.30, a: 0.002, tau: 0.035 });
+      m4Tone(b, { at: 0.13, dur: 0.12, f0: 880, type: 'square', peak: 0.30, a: 0.002, tau: 0.04 });
+      m4Tone(b, { at: 0.13, dur: 0.08, f0: 1760, type: 'sine', peak: 0.08, a: 0.002, tau: 0.02 });
+      m4Tone(b, { at: 0.02, dur: 0.36, f0: 220, type: 'sine', peak: 0.20, a: 0.01, tau: 0.1 });
+      return b;
+    case 'countdown_tick':
+      b = m4Chans(d, 1);
+      m4Tone(b, { at: 0, dur: 0.08, f0: 1320, type: 'tri', peak: 0.42, a: 0.001, tau: 0.02 });
+      m4Noise(b, { at: 0, dur: 0.04, peak: 0.20, a: 0.001, tau: 0.008, color: 'band', f: 3200, q: 2.0, rand });
+      m4Tone(b, { at: 0, dur: 0.07, f0: 660, type: 'sine', peak: 0.16, a: 0.001, tau: 0.03 });
+      return b;
+    case 'tick':
+      b = m4Chans(d, 1);
+      // pooled UI voices are gated at play time (slot envelope); buffers are steady carriers with an integer number of
+      // cycles over the loop duration (1600*0.07=112, 2400*0.07=168) so retriggering at any loop phase is phase-continuous.
+      m4Tone(b, { at: 0, dur: d, f0: 1600, type: 'tri', peak: 0.42, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 2400, type: 'sine', peak: 0.16, a: 0.001, curve: 0.05 });
+      return b;
+    case 'ui_click':
+      b = m4Chans(d, 1);
+      // v0: 1800/2700 Hz over 0.06 s (108/162 cycles); v1: 2000/3000 Hz over 0.07 s (140/210 cycles)
+      m4Tone(b, { at: 0, dur: d, f0: v ? 2000 : 1800, type: 'tri', peak: 0.50, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: v ? 3000 : 2700, type: 'sine', peak: 0.18, a: 0.001, curve: 0.05 });
+      return b;
+    case 'ui_hover':
+      b = m4Chans(d, 1);
+      // 1320*0.05=66, 1980*0.05=99 cycles
+      m4Tone(b, { at: 0, dur: d, f0: 1320, type: 'sine', peak: 0.30, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 1980, type: 'sine', peak: 0.09, a: 0.001, curve: 0.05 });
+      return b;
+    case 'ui_toggle_on':
+      b = m4Chans(d, 1);
+      // 880*0.15=132, 1320*0.15=198, 1760*0.15=264 cycles: bright rising dyad, steady carrier
+      m4Tone(b, { at: 0, dur: d, f0: 880, type: 'tri', peak: 0.32, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 1320, type: 'tri', peak: 0.34, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 1760, type: 'sine', peak: 0.10, a: 0.001, curve: 0.05 });
+      return b;
+    case 'ui_toggle_off':
+      b = m4Chans(d, 1);
+      // 660*0.15=99, 440*0.15=66 cycles: darker falling dyad, steady carrier
+      m4Tone(b, { at: 0, dur: d, f0: 660, type: 'tri', peak: 0.34, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 440, type: 'tri', peak: 0.30, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 330, type: 'sine', peak: 0.10, a: 0.001, curve: 0.05 });
+      return b;
+    case 'ui_open':
+      b = m4Chans(d, 1);
+      // 750*0.24=180, 1125*0.24=270 cycles + bright airy band noise (steady, so any loop phase sounds the same)
+      m4Noise(b, { at: 0, dur: d, peak: 0.26, a: 0.001, curve: 0.05, color: 'band', f: 1700, q: 1.2, rand });
+      m4Tone(b, { at: 0, dur: d, f0: 750, type: 'tri', peak: 0.26, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 1125, type: 'sine', peak: 0.14, a: 0.001, curve: 0.05 });
+      return b;
+    case 'ui_close':
+      b = m4Chans(d, 1);
+      // 500*0.22=110, 750*0.22=165 cycles + darker band noise
+      m4Noise(b, { at: 0, dur: d, peak: 0.24, a: 0.001, curve: 0.05, color: 'band', f: 800, q: 1.2, rand });
+      m4Tone(b, { at: 0, dur: d, f0: 500, type: 'tri', peak: 0.26, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 750, type: 'sine', peak: 0.14, a: 0.001, curve: 0.05 });
+      return b;
+    case 'ui_deny':
+      b = m4Chans(d, 1);
+      // 190.909*0.22=42, 268.18*0.22=59 cycles: low dissonant buzz, steady carrier
+      m4Tone(b, { at: 0, dur: d, f0: 42 / d, type: 'square', peak: 0.30, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 59 / d, type: 'square', peak: 0.26, a: 0.001, curve: 0.05 });
+      m4Tone(b, { at: 0, dur: d, f0: 0.5 * 42 / d, type: 'sine', peak: 0.20, a: 0.001, curve: 0.05 });
+      return b;
+    case 'gull_cry': {
+      b = m4Chans(d, 1); const calls = v === 1 ? 3 : 2; const base = 1850 + v * 90;
+      for (let k = 0; k < calls; k++) {
+        const at = k * (d * 0.36), cd = d * (calls === 3 ? 0.26 : 0.42), f0 = base * (1 - k * 0.06) + (rand() - 0.5) * 120, f1 = f0 * 0.62;
+        m4Tone(b, { at, dur: cd, f0, f1, type: 'sine', peak: 0.55, a: 0.02, curve: 1.5, vib: 0.035, vibRate: 26 + k * 2 });
+        m4Tone(b, { at, dur: cd, f0: f0 * 2, f1: f1 * 2, type: 'tri', peak: 0.15, a: 0.02, curve: 2.0, vib: 0.02, vibRate: 18 });
+        m4Noise(b, { at: at + 0.01, dur: cd, peak: 0.08, a: 0.03, tau: 0.06, color: 'band', f: f0, q: 4.0, rand });
+      }
+      return b;
+    }
+    case 'wave_crash': {
+      b = m4Chans(d, 2);
+      for (let c = 0; c < 2; c++) {
+        m4Noise([b[c]], { at: 0, dur: d, peak: 0.60, a: 1.0, curve: 2.2, color: 'low', f: 760 + c * 140, f1: 240, q: 0.8, rand });
+        m4Noise([b[c]], { at: 0.25, dur: d - 0.25, peak: 0.22, a: 0.5, tau: 0.5, color: 'band', f: 1500 + c * 200, q: 1.0, rand });
+      }
+      return b;
+    }
+    case 'wind_gust': {
+      b = m4Chans(d, 2);
+      for (let c = 0; c < 2; c++) m4Noise([b[c]], { dur: d, peak: 0.60, a: 0.8, curve: 1.8, color: 'band', f: 360 + c * 90, f1: 900 + c * 120, q: 1.4, rand });
+      return b;
+    }
+    case 'palm_rustle': {
+      b = m4Chans(d, 2);
+      for (let c = 0; c < 2; c++) {
+        m4Noise([b[c]], { dur: d, peak: 0.60, a: 0.15, curve: 1.2, color: 'high', f: 3200 + c * 500, rand, amRate: 5.5 + c * 0.9, amDepth: 0.75 });
+        m4Noise([b[c]], { dur: d, peak: 0.15, a: 0.2, curve: 1.4, color: 'band', f: 2000 + c * 240, q: 1.2, rand });
+      }
+      return b;
+    }
+    default: b = m4Chans(d, 1); m4Tone(b, { dur: d, f0: 440, type: 'sine', peak: 0.5, a: 0.005, curve: 1.2 }); return b;
+  }
+}
+
+// ---- score event pattern: one theme, six stems. Both the live voice pool and the offline renderer read this. ----
+function scoreEventsAt(s) {
+  const bar = Math.floor(s / 16) % 4, i = s % 16, f = m => 440 * Math.pow(2, (m - 69) / 12);
+  const roots = [45, 41, 48, 43], chords = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]];
+  const root = roots[bar], chord = chords[bar], out = [];
+  if (i % 4 === 0) out.push({ layer: 'drums', kind: 'kick', voice: 0, peak: 0.90, dur: 0.32, a: 0.002, f0: 160, f1: 42, f1t: 0.12 });
+  if (i === 4 || i === 12) {
+    out.push({ layer: 'drums', kind: 'snare', voice: 1, peak: 0.50, dur: 0.18, a: 0.002 });
+    out.push({ layer: 'drums', kind: 'snareBody', voice: 2, peak: 0.30, dur: 0.10, a: 0.002, freq: 190 });
+  }
+  if (i % 2 === 0) out.push({ layer: 'drums', kind: 'hat', voice: (i / 2) % 2, peak: i % 4 === 2 ? 0.28 : 0.16, dur: 0.05, a: 0.002 });
+  if (i % 2 === 0) out.push({ layer: 'bass', voice: (i / 2) % 2, kind: 'bass', freq: f(root + (i === 14 ? 12 : 0)), peak: 0.50, dur: 0.26, a: 0.005 });
+  out.push({ layer: 'arp', voice: s % 3, kind: 'arp', freq: f(chord[i % 3] + ((i % 8) >= 4 ? 12 : 0)), peak: 0.11, dur: 0.13, a: 0.004 });
+  if (i === 0) for (let ni = 0; ni < 3; ni++) for (let di = 0; di < 2; di++) {
+    out.push({ layer: 'pad', voice: ni * 2 + di, kind: 'pad', freq: f(chord[ni]), det: di ? 7 : -7, peak: 0.05, a: 0.6, dur: 2.4 });
+  }
+  // lead hook (drift / tension): eighth notes on chord tones, two octaves up
+  if (i % 2 === 0) {
+    const pat = [[1, 1], [2, 1], [1, 1], [0, 2], [2, 1], [1, 2], [2, 1], [0, 2]][i / 2];
+    out.push({ layer: 'lead', voice: (i / 2) % 2, kind: 'lead', freq: f(chord[pat[0]] + 12 * pat[1]), peak: 0.105, a: 0.012, dur: 0.22 });
+  }
+  // pulse stabs (tension): driving sixteenth-note octave figures
+  if (i % 2 === 0) out.push({ layer: 'pulse', voice: (i / 2) % 2, kind: 'pulse', freq: f(chord[i % 4 === 0 ? 2 : 0] + (i % 4 === 0 ? 12 : 24)), peak: i % 4 === 0 ? 0.09 : 0.065, a: 0.006, dur: 0.085 });
+  return out;
+}
+// Pre-baked pattern table: the live scheduler reads these objects every tick instead of allocating per step (zero GC churn).
+const SCORE_PATTERN = Array.from({ length: M4_STEPS }, (_, s) => scoreEventsAt(s));
+function m4ReverbIR(sr) {
+  const sec = M4_MIX.reverb.seconds, len = Math.ceil(sec * sr), pre = Math.floor(0.012 * sr), rand = m4Seed('vc-m4:reverb-ir:v1');
+  const ir = new AudioBuffer({ numberOfChannels: 2, length: len, sampleRate: sr });
+  for (let c = 0; c < 2; c++) {
+    const d = ir.getChannelData(c); let lp = 0;
+    for (let i = pre; i < len; i++) {
+      const t = (i - pre) / Math.max(1, len - pre - 1), x = rand() * 2 - 1; lp += 0.34 * (x - lp);
+      d[i] = (x * 0.45 + lp * 0.55) * Math.exp(-t * M4_MIX.reverb.decay) * (1 - t) * 0.6;
+    }
+    for (const [ms, g] of [[11, 0.35], [19, 0.24], [31, 0.16]]) { const k = Math.floor(ms * sr / 1000) + c * 31; if (k < len) d[k] += g; }
+  }
+  return ir;
+}
+function m4StatsOf(rendered) {
+  let peak = 0, over = 0, nan = 0, sum = 0, n = 0;
+  for (let c = 0; c < rendered.numberOfChannels; c++) {
+    const d = rendered.getChannelData(c);
+    for (let i = 0; i < d.length; i++) { const v = d[i]; n++; if (!Number.isFinite(v)) { nan++; continue; } const a = Math.abs(v); if (a > peak) peak = a; if (a > 1) over++; sum += v * v; }
+  }
+  return { peak: +peak.toFixed(6), rms: +Math.sqrt(sum / Math.max(1, n)).toFixed(6), over, nan, duration: +rendered.duration.toFixed(4) };
+}
+const M4_V3 = new THREE.Vector3();
+
 class GameAudio {
-  constructor() { this.ctx = null; this.radioOn = true; this.muted = false; this.gesture = false; this.vol = { master: 0.8, music: 0.7, engine: 0.8 }; this.pausedByUI = false; }
+  constructor() {
+    this.ctx = null; this.radioOn = true; this.muted = false; this.gesture = false; this.pausedByUI = false;
+    this.vol = { master: 0.8, music: 0.7, engine: 0.8 };
+    this._state = 'title'; this._forced = null; this._driftHeat = 0; this._tireOn = false; this._tireLevel = 0; this._gear = 0; this._kmh = 0; this.handbrakeHeld = false;
+    this._buffers = new Map(); this._plays = []; this._lastByCue = {}; this._playCount = 0; this._nextAmbientAt = 0; this._ambientPick = 0; this._ambientSuppressUntil = 0; this._ambientCounts = { gulls: 0, waves: 0, gusts: 0, rustles: 0 };
+    this._nodes = { total: 0, sinceMark: 0, initTotal: 0, byType: {}, markAt: 0, markAtMs: 0 };
+    this._layerTarget = null; this._cutoffTarget = null; this._layerWasOn = {}; this._duckInfo = null;
+  }
+  _nowMs() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()); }
+  _claim(type, node) { this._nodes.total++; this._nodes.sinceMark++; this._nodes.byType[type] = (this._nodes.byType[type] || 0) + 1; return node; }
+  _mkGain(v) { const g = this._claim('GainNode', this.ctx.createGain()); g.gain.value = v; return g; }
+  _mkOsc(type, f) { const o = this._claim('OscillatorNode', this.ctx.createOscillator()); o.type = type; o.frequency.value = f; return o; }
+  _mkFilter(type, f, q) { const b = this._claim('BiquadFilterNode', this.ctx.createBiquadFilter()); b.type = type; b.frequency.value = f; if (q !== undefined) b.Q.value = q; return b; }
+  _mkSrc(buf) { const s = this._claim('BufferSourceNode', this.ctx.createBufferSource()); s.buffer = buf; return s; }
+
   init() {
     if (this.ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     const ctx = this.ctx = new AC();
-    this.master = ctx.createGain(); this.master.gain.value = this.muted ? 0 : this.vol.master; this.master.connect(ctx.destination);
-    this.engGain = ctx.createGain(); this.engGain.gain.value = 0;
-    this.engFilter = ctx.createBiquadFilter(); this.engFilter.type = 'lowpass'; this.engFilter.frequency.value = 500; this.engFilter.Q.value = 1.5;
-    this.engFilter.connect(this.engGain); this.engGain.connect(this.master);
+    const t0 = ctx.currentTime;
+    // ---- master chain: mixSum -> compressor -> master fader -> analyser -> destination ----
+    this.mixSum = this._mkGain(0.9);
+    this.masterComp = this._claim('DynamicsCompressorNode', ctx.createDynamicsCompressor());
+    const C = M4_MIX.compressor; this.masterComp.threshold.value = C.threshold; this.masterComp.knee.value = C.knee; this.masterComp.ratio.value = C.ratio; this.masterComp.attack.value = C.attack; this.masterComp.release.value = C.release;
+    this.master = this._mkGain(this.muted ? 0 : this.vol.master);
+    this.meterMaster = this._claim('AnalyserNode', ctx.createAnalyser()); this.meterMaster.fftSize = 2048;
+    this.mixerSink = this._mkGain(0); ctx.destination && this.mixerSink.connect(ctx.destination);
+    this.mixSum.connect(this.masterComp); this.masterComp.connect(this.master); this.master.connect(this.meterMaster); this.meterMaster.connect(ctx.destination);
+    // ---- deterministic noise bed for drums + engine/ambient texture ----
+    const nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 2), ctx.sampleRate), nd = nb.getChannelData(0), nr = m4Seed('vc-m4:live-noise:v1');
+    for (let i = 0; i < nd.length; i++) nd[i] = nr() * 2 - 1;
+    this.noiseBuf = nb;
+    // ---- engine (unchanged three-oscillator voice, now on its own bus) ----
+    this.engineBus = this._mkGain(1); this.engineBus.connect(this.mixSum);
+    this.engGain = this._mkGain(0);
+    this.engFilter = this._mkFilter('lowpass', 500, 1.5); this.engFilter.connect(this.engGain); this.engGain.connect(this.engineBus);
     this.osc = [];
     for (const [type, mult, det, vol] of [['sawtooth', 1, 0, 0.5], ['square', 0.5, 0, 0.35], ['sawtooth', 2, 8, 0.25]]) {
-      const o = ctx.createOscillator(); o.type = type; o.frequency.value = 80 * mult; o.detune.value = det;
-      const g = ctx.createGain(); g.gain.value = vol; o.connect(g); g.connect(this.engFilter); o.start(); this.osc.push({ o, mult });
+      const o = this._mkOsc(type, 80 * mult); o.detune.value = det; const g = this._mkGain(vol); o.connect(g); g.connect(this.engFilter); o.start(); this.osc.push({ o, mult });
     }
-    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    this.noiseBuf = buf;
-    const sea = ctx.createBufferSource(); sea.buffer = buf; sea.loop = true;
-    this.seaFilter = ctx.createBiquadFilter(); this.seaFilter.type = 'lowpass'; this.seaFilter.frequency.value = 420;
-    this.seaGain = ctx.createGain(); this.seaGain.gain.value = 0.03;
-    sea.connect(this.seaFilter); this.seaFilter.connect(this.seaGain); this.seaGain.connect(this.master); sea.start();
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.11; const lg = ctx.createGain(); lg.gain.value = 180; lfo.connect(lg); lg.connect(this.seaFilter.frequency); lfo.start();
-    this.radioGain = ctx.createGain(); this.radioGain.gain.value = 0;
-    this.radioFilter = ctx.createBiquadFilter(); this.radioFilter.type = 'lowpass'; this.radioFilter.frequency.value = 9000;
-    this.radioFilter.connect(this.radioGain); this.radioGain.connect(this.master);
-    this.delay = ctx.createDelay(1); this.delay.delayTime.value = 0.3; const fb = ctx.createGain(); fb.gain.value = 0.35; this.delay.connect(fb); fb.connect(this.delay);
-    const dOut = ctx.createGain(); dOut.gain.value = 0.35; this.delay.connect(dOut); dOut.connect(this.radioFilter);
-    this.nextStep = ctx.currentTime + 0.1; this.stepIdx = 0;
-    this.timer = setInterval(() => this.schedule(), 90);
+    // ---- ambient beds: sea (existing) + wind, on ambientBus ----
+    this.ambientBus = this._mkGain(1); this.ambientBus.connect(this.mixSum);
+    const sea = this._mkSrc(nb); sea.loop = true;
+    this.seaFilter = this._mkFilter('lowpass', 420); this.seaGain = this._mkGain(0.03);
+    sea.connect(this.seaFilter); this.seaFilter.connect(this.seaGain); this.seaGain.connect(this.ambientBus); sea.start();
+    const lfo = this._mkOsc('sine', 0.11); const lg = this._mkGain(180); lfo.connect(lg); lg.connect(this.seaFilter.frequency); lfo.start();
+    const wind = this._mkSrc(nb); wind.loop = true; wind.playbackRate.value = 0.73;
+    this.windFilter = this._mkFilter('bandpass', 520, 0.6); this.windGain = this._mkGain(0);
+    wind.connect(this.windFilter); this.windFilter.connect(this.windGain); this.windGain.connect(this.ambientBus); wind.start();
+    const wl = this._mkOsc('sine', 0.07); const wlg = this._mkGain(160); wl.connect(wlg); wlg.connect(this.windFilter.frequency); wl.start();
+    // ---- reverb send bus (procedural short stereo impulse) ----
+    this.reverbIn = this._mkGain(1);
+    this.reverbConvolver = this._claim('ConvolverNode', ctx.createConvolver()); this.reverbConvolver.buffer = m4ReverbIR(ctx.sampleRate);
+    this.reverbReturn = this._mkGain(M4_MIX.reverb.return);
+    this.reverbIn.connect(this.reverbConvolver); this.reverbConvolver.connect(this.reverbReturn); this.reverbReturn.connect(this.mixSum);
+    this.ambientSend = this._mkGain(M4_MIX.reverb.sendAmbient); this.ambientBus.connect(this.ambientSend); this.ambientSend.connect(this.reverbIn);
+    // ---- music bus: layers -> radioFilter -> radioGain (M2 fader) -> musicDuck -> mixSum ----
+    this.radioFilter = this._mkFilter('lowpass', 9000, 0.7);
+    this.radioGain = this._mkGain(0);
+    this.musicDuck = this._mkGain(1);
+    this.meterMusic = this._claim('AnalyserNode', ctx.createAnalyser()); this.meterMusic.fftSize = 1024; this.meterMusic.connect(this.mixerSink);
+    this.radioFilter.connect(this.radioGain); this.radioGain.connect(this.musicDuck); this.musicDuck.connect(this.mixSum); this.musicDuck.connect(this.meterMusic);
+    this.musicSend = this._mkGain(M4_MIX.reverb.sendMusic); this.radioGain.connect(this.musicSend); this.musicSend.connect(this.reverbIn);
+    this.delay = this._claim('DelayNode', ctx.createDelay(1)); this.delay.delayTime.value = 0.3;
+    const fb = this._mkGain(0.35); this.delay.connect(fb); fb.connect(this.delay);
+    this.delayOut = this._mkGain(0.35); this.delay.connect(this.delayOut);
+    this._buildScore(ctx);
+    // ---- sfx bus + HRTF panners + foley voice pools ----
+    this.sfxBus = this._mkGain(1); this.sfxBus.connect(this.mixSum);
+    this.sfxSend = this._mkGain(M4_MIX.reverb.sendSfx); this.sfxBus.connect(this.sfxSend); this.sfxSend.connect(this.reverbIn);
+    this.meterSfx = this._claim('AnalyserNode', ctx.createAnalyser()); this.meterSfx.fftSize = 1024; this.sfxBus.connect(this.meterSfx); this.meterSfx.connect(this.mixerSink);
+    this.delayOut.connect(this.layerGain.arp);
+    this._spatialBuses = [];
+    for (let i = 0; i < 2; i++) {
+      const p = this._claim('PannerNode', ctx.createPanner()); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = M4_MIX.hrtf.refDistance; p.maxDistance = M4_MIX.hrtf.maxDistance; p.rolloffFactor = M4_MIX.hrtf.rolloffFactor;
+      if (p.positionX) { p.positionX.value = 0; p.positionY.value = 1.2; p.positionZ.value = -8; } else p.setPosition(0, 1.2, -8);
+      p.connect(this.sfxBus); this._spatialBuses.push({ panner: p, used: 0 });
+    }
+    this._spatialNext = 0;
+    this.foley = { voices: new Map(), slots: [], pools: { ui: { capacity: 0, allocated: 0, plays: 0 }, tire: { capacity: 0, allocated: 0, plays: 0 }, world: { capacity: M4_POOL_CAP.world, allocated: 0, plays: 0 }, spatial: { capacity: M4_POOL_CAP.spatial, allocated: 0, plays: 0 } } };
+    for (const cue of FOLEY_SPEC) if (M4_PREWARM(cue)) { this.foley.pools[cue.pool].capacity += cue.durations.length; for (let vi = 0; vi < cue.durations.length; vi++) this._voiceFor(cue, vi); }
+    for (let i = 0; i < M4_POOL_CAP.world; i++) this._addSlot('world', -1);
+    for (let i = 0; i < M4_POOL_CAP.spatial; i++) this._addSlot('spatial', this._spatialNext++ % this._spatialBuses.length);
+    this.nextStep = t0 + 0.12; this.stepIdx = 0;
+    this._nodes.initTotal = this._nodes.total;
+    this._nextAmbientAt = this._nowMs() + 5200;
+    this.timer = setInterval(() => { try { this.schedule(); } catch (_) {} }, 120);
     this.applyRadio();
+    this.refreshMix(true);
     if (ctx.state === 'suspended' && this.gesture) ctx.resume().catch(() => {});
   }
+
+  // ---- score: fixed voice pool (persistent oscillators / looping noise, zero nodes per beat) ----
+  _buildScore(ctx) {
+    this._mvoices = [];
+    this.layerGain = {}; this.layerFilter = {};
+    const prof = M4_PROFILES[this._state] || M4_PROFILES.title;
+    for (const n of M4_LAYERS) { this.layerGain[n] = this._mkGain(prof[n]); this.layerGain[n].connect(this.radioFilter); }
+    for (const n of ['pad', 'bass', 'arp', 'lead', 'pulse']) {
+      const q = n === 'bass' ? 4 : n === 'lead' ? 1.2 : n === 'pad' ? 0.7 : 0.8;
+      this.layerFilter[n] = this._mkFilter('lowpass', prof.cutoff[n], q); this.layerFilter[n].connect(this.layerGain[n]);
+    }
+    const addOsc = (layer, type, f, det, dest) => { const o = this._mkOsc(type, f); o.detune.value = det || 0; const g = this._mkGain(0.0001); o.connect(g); g.connect(dest); o.start(); const v = { o, g, layer }; this._mvoices.push(v); return v; };
+    const addNoise = (layer, dest) => { const s = this._mkSrc(this.noiseBuf); s.loop = true; const g = this._mkGain(0.0001); s.connect(g); g.connect(dest); s.start(); const v = { s, g, layer }; this._mvoices.push(v); return v; };
+    const mv = this.mv = {};
+    mv.pad = []; for (let i = 0; i < 6; i++) mv.pad.push(addOsc('pad', 'sawtooth', 220, 0, this.layerFilter.pad));
+    mv.bass = []; for (let i = 0; i < 2; i++) mv.bass.push(addOsc('bass', 'sawtooth', 110, 0, this.layerFilter.bass));
+    mv.arp = []; for (let i = 0; i < 3; i++) { const v = addOsc('arp', 'square', 440, 0, this.layerFilter.arp); v.g.connect(this.delay); mv.arp.push(v); }
+    mv.lead = []; for (let i = 0; i < 2; i++) mv.lead.push(addOsc('lead', 'sawtooth', 440, i ? 6 : -6, this.layerFilter.lead));
+    mv.pulse = []; for (let i = 0; i < 2; i++) mv.pulse.push(addOsc('pulse', 'sawtooth', 440, 0, this.layerFilter.pulse));
+    mv.kick = addOsc('drums', 'sine', 120, 0, this.layerGain.drums);
+    mv.snareBody = addOsc('drums', 'triangle', 190, 0, this.layerGain.drums);
+    const snareFilter = this._mkFilter('bandpass', 1800, 0.8); snareFilter.connect(this.layerGain.drums);
+    mv.snare = [addNoise('drums', snareFilter)];
+    const hatHP = this._mkFilter('highpass', 7500, 0.7); hatHP.connect(this.layerGain.drums);
+    mv.hat = [addNoise('drums', hatHP), addNoise('drums', hatHP)];
+  }
+  _hold(param, t) { try { if (param.cancelAndHoldAtTime) { param.cancelAndHoldAtTime(t); return; } } catch (_) {} param.cancelScheduledValues(t); param.setValueAtTime(0.0001, t); }
+  _env(param, t, a, d, peak) { this._hold(param, t); param.linearRampToValueAtTime(Math.max(0.0002, peak), t + a); param.exponentialRampToValueAtTime(0.0001, t + a + d); }
+  _dispatchMusic(ev, t) {
+    if (!this._layerTarget || !(this._layerTarget[ev.layer] > 0.0005)) return;
+    const mv = this.mv; if (!mv) return;
+    const setF = (o, f) => { o.frequency.cancelScheduledValues(t); o.frequency.setValueAtTime(f, t); };
+    switch (ev.kind) {
+      case 'kick': { const v = mv.kick; v.o.frequency.cancelScheduledValues(t); v.o.frequency.setValueAtTime(ev.f0, t); v.o.frequency.exponentialRampToValueAtTime(ev.f1, t + ev.f1t); this._env(v.g.gain, t, ev.a, ev.dur, ev.peak); break; }
+      case 'snare': this._env(mv.snare[0].g.gain, t, ev.a, ev.dur, ev.peak); break;
+      case 'snareBody': { const v = mv.snareBody; setF(v.o, ev.freq); this._env(v.g.gain, t, ev.a, ev.dur, ev.peak); break; }
+      case 'hat': this._env(mv.hat[ev.voice].g.gain, t, ev.a, ev.dur, ev.peak); break;
+      case 'bass': { const v = mv.bass[ev.voice]; setF(v.o, ev.freq); this._env(v.g.gain, t, ev.a, ev.dur, ev.peak); break; }
+      case 'arp': { const v = mv.arp[ev.voice]; setF(v.o, ev.freq); this._env(v.g.gain, t, ev.a, ev.dur, ev.peak); break; }
+      case 'pad': { const v = mv.pad[ev.voice]; setF(v.o, ev.freq); this._env(v.g.gain, t, ev.a, ev.dur, ev.peak); break; }
+      case 'lead': { const v = mv.lead[ev.voice]; setF(v.o, ev.freq); this._env(v.g.gain, t, ev.a, ev.dur, ev.peak); break; }
+      case 'pulse': { const v = mv.pulse[ev.voice]; setF(v.o, ev.freq); this._env(v.g.gain, t, ev.a, ev.dur, ev.peak); break; }
+    }
+  }
+  _scheduleStep(s, t) {
+    const i = s % 16, padOn = this._layerTarget.pad > 0.0005; let forcePad = false;
+    if (padOn && !this._layerWasOn.pad) { forcePad = true; this._layerWasOn.pad = true; } else if (!padOn) this._layerWasOn.pad = false;
+    const evs = SCORE_PATTERN[s];
+    for (const ev of evs) if (ev.layer !== 'pad') this._dispatchMusic(ev, t);
+    if (padOn && (i === 0 || forcePad)) for (const ev of SCORE_PATTERN[s - i]) if (ev.layer === 'pad') this._dispatchMusic(ev, t);
+  }
+  schedule() {
+    const ctx = this.ctx; if (!ctx) return;
+    if (ctx.state !== 'running') { this.nextStep = ctx.currentTime + 0.12; return; }
+    while (this.nextStep < ctx.currentTime + 0.36) { this._scheduleStep(this.stepIdx, this.nextStep); this.stepIdx = (this.stepIdx + 1) % M4_STEPS; this.nextStep += M4_STEP; }
+  }
+
+  // ---- adaptive mix state ----
+  resolveState() {
+    if (this._forced) return this._forced;
+    const us = (typeof ui !== 'undefined' && ui) ? ui.state : 'boot';
+    if (us === 'playing') {
+      if (typeof mission !== 'undefined' && mission && mission.status === 'running' && mission.timeLeft <= 15) return 'tension';
+      if (this._driftHeat > 0.22 && typeof game !== 'undefined' && game && game.mode === 'drive') return 'drift';
+      return 'cruise';
+    }
+    if (us === 'outro' || us === 'debrief') return 'debrief';
+    if (us === 'failed') return 'failed';
+    if (us === 'paused') return this._state || 'cruise';
+    return 'title';
+  }
+  refreshMix(force) {
+    const st = this.resolveState(), prof = M4_PROFILES[st] || M4_PROFILES.title;
+    if (!this._layerTarget) {
+      this._layerTarget = {}; this._cutoffTarget = {}; this._state = st;
+      for (const n of M4_LAYERS) { this._layerTarget[n] = prof[n]; this._layerWasOn[n] = prof[n] > 0.001; }
+      for (const n of ['pad', 'bass', 'arp', 'lead', 'pulse']) this._cutoffTarget[n] = prof.cutoff[n];
+      if (this.layerGain) { for (const n of M4_LAYERS) this.layerGain[n].gain.value = prof[n]; for (const n of ['pad', 'bass', 'arp', 'lead', 'pulse']) this.layerFilter[n].frequency.value = prof.cutoff[n]; }
+      return st;
+    }
+    if (!force && st === this._state) return st;
+    this._state = st;
+    for (const n of M4_LAYERS) this._layerTarget[n] = prof[n];
+    for (const n of ['pad', 'bass', 'arp', 'lead', 'pulse']) this._cutoffTarget[n] = prof.cutoff[n];
+    if (this.ctx && this.layerGain) {
+      const t = this.ctx.currentTime;
+      for (const n of M4_LAYERS) { const g = this.layerGain[n].gain; this._hold(g, t); g.setTargetAtTime(prof[n], t, M4_MIX.layerSmooth); }
+      for (const n of ['pad', 'bass', 'arp', 'lead', 'pulse']) { const f = this.layerFilter[n].frequency; f.cancelScheduledValues(t); f.setTargetAtTime(prof.cutoff[n], t, M4_MIX.filterSmooth); }
+    }
+    return st;
+  }
+  forceState(name) { this._forced = (name && M4_PROFILES[name]) ? name : null; return this.refreshMix(true); }
+  driftTick(heat, dt) {
+    const h = clamp(+heat || 0, 0, 1), d = Math.max(0, +dt || 0);
+    if (h > 0.05) this._driftHeat = Math.max(h, this._driftHeat - d * 0.25); else this._driftHeat = Math.max(0, this._driftHeat - d * 1.9);
+    if (this._driftHeat < 0.001) this._driftHeat = 0;
+  }
+  _tireLoop(heat, speed) {
+    const on = heat > 0.12 && speed > 4.5 && this.ctx && this.ctx.state === 'running';
+    if (on) {
+      const lvl = clamp(0.25 + heat * 0.55, 0.25, 0.8);
+      if (!this._tireOn) { this._tireOn = true; this._tireLevel = lvl; const rec = this.play('tire_squeal', { gain: lvl, duck: false }); if (!rec || !rec.ok) this._tireOn = false; }
+      else { this._tireLevel = lvl; const v = this.foley.voices.get('tire_squeal#0'); if (v && v.looping) { v.gain.gain.setTargetAtTime(lvl, this.ctx.currentTime, 0.05); v.loopLevel = lvl; } }
+    } else if (this._tireOn) { this.stop('tire_squeal'); this._tireOn = false; this._tireLevel = 0; }
+  }
+
+  // ---- foley buffers + voice pools ----
+  _cueBuffer(cue, vi) {
+    const key = cue.name + '#' + vi; let b = this._buffers.get(key); if (b) return b;
+    const chans = buildFoley(cue, vi), len = chans[0].length, nch = chans.length;
+    b = new AudioBuffer({ numberOfChannels: nch, length: len, sampleRate: M4_SR });
+    for (let c = 0; c < nch; c++) b.copyToChannel(chans[c], c);
+    this._buffers.set(key, b); return b;
+  }
+  _voiceFor(cue, vi) {
+    const key = cue.name + '#' + vi; let v = this.foley.voices.get(key); if (v) return v;
+    const buf = this._cueBuffer(cue, vi);
+    const src = this._mkSrc(buf); src.loop = true; src.loopStart = 0; src.loopEnd = buf.duration; src.playbackRate.value = 1;
+    const g = this._mkGain(0.0001); src.connect(g); g.connect(this.sfxBus);
+    src.start();
+    v = { key, cue: cue.name, variant: vi, pool: cue.pool, spatial: false, src, gain: g, busyUntil: 0, looping: false, loopLevel: 0, startedAt: 0, plays: 0, dur: buf.duration };
+    this.foley.voices.set(key, v); this.foley.pools[cue.pool].allocated++;
+    return v;
+  }
+  _addSlot(pool, pannerIndex) {
+    const g = this._mkGain(0.0001);
+    if (pool === 'spatial') g.connect(this._spatialBuses[pannerIndex].panner); else g.connect(this.sfxBus);
+    const slot = { slot: pool + '-' + this.foley.slots.length, pool, pannerIndex, gain: g, source: null, busyUntil: 0, looping: false, startedAt: 0, plays: 0, cue: null, variant: 0, dur: 0, spatial: pool === 'spatial' };
+    this.foley.slots.push(slot); this.foley.pools[pool].allocated++;
+    return slot;
+  }
+  _pickSlot(pool) {
+    const now = this.ctx.currentTime; let free = null, oldest = null;
+    for (const s of this.foley.slots) {
+      if (s.pool !== pool) continue;
+      if (!(s.busyUntil > now)) { free = s; break; }
+      if (!oldest || s.busyUntil < oldest.busyUntil) oldest = s;
+    }
+    return free || oldest;   // fixed capacity: if every voice is busy the oldest tail is stolen, the pool never grows
+  }
+  _triggerSlot(cue, vi, durBuf, rate, t, d, a, gain) {
+    const slot = this._pickSlot(cue.pool); if (!slot) return null;
+    const old = slot.source;
+    if (old) { try { old.onended = null; old.disconnect(); } catch (_) {} slot.source = null; }
+    const src = this._mkSrc(this._cueBuffer(cue, vi)); src.loop = false; src.playbackRate.value = rate; src.connect(slot.gain);
+    this._env(slot.gain.gain, t, a, Math.max(0.01, d - a), gain);
+    src.start(t); src.stop(t + d + 0.08);
+    slot.source = src; slot.cue = cue.name; slot.variant = vi; slot.startedAt = t; slot.busyUntil = t + d + 0.01; slot.dur = d; slot.plays++;
+    return slot;
+  }
+  play(name, opts = {}) {
+    const cue = M4_CUE_MAP[name]; if (!cue) return { ok: false, cue: String(name), error: 'unknown-cue' };
+    const r1 = Math.random(), r2 = Math.random(), r3 = Math.random();
+    const vi = opts.variant !== undefined ? clamp(Math.floor(+opts.variant) || 0, 0, cue.durations.length - 1) : Math.floor(r3 * cue.durations.length) % cue.durations.length;
+    const durBuf = cue.durations[vi];
+    const base = (opts.gain !== undefined && Number.isFinite(+opts.gain)) ? +opts.gain : cue.level;
+    const pOpt = opts.pitch !== undefined ? opts.pitch : opts.pitchSemitones;
+    let pitch = (pOpt !== undefined && Number.isFinite(+pOpt)) ? +pOpt : +((r1 * 2 - 1) * cue.pitch).toFixed(3);
+    let jDb = +((r2 * 2 - 1) * cue.gainDb).toFixed(2);
+    const prev = this._lastByCue[cue.name];
+    if (prev && prev.pitch === pitch && prev.gainDb === jDb && prev.variant === vi) {   // never emit two identical rolls back to back
+      pitch = +(pitch + (pitch >= 0 ? -1 : 1) * Math.max(0.04, cue.pitch * 0.15)).toFixed(3);
+      jDb = +(jDb + (jDb >= 0 ? -1 : 1) * Math.max(0.04, cue.gainDb * 0.12)).toFixed(2);
+    }
+    this._lastByCue[cue.name] = { pitch, gainDb: jDb, variant: vi };
+    const rate = Math.pow(2, pitch / 12), gain = base * Math.pow(10, jDb / 20), delay = Math.max(0, +opts.delay || 0);
+    const persistent = M4_PREWARM(cue);
+    const rec = { ok: false, cue: cue.name, variant: vi, variants: cue.durations.length, pitchSemitones: pitch, pitchRatio: +rate.toFixed(5), gainDb: jDb, gain: +gain.toFixed(4), baseLevel: +base.toFixed(4), pool: cue.pool, spatial: cue.pool === 'spatial', loop: !!cue.loop, delay: +delay.toFixed(3), sourceMode: persistent ? 'persistent-pooled-voice' : 'pooled-slot+one-shot-buffersource' };
+    const ctx = this.ctx;
+    if (!ctx || ctx.state !== 'running' || !this.master || !this.foley) { this._plays.push({ ...rec, atMs: this._nowMs() }); this._trimPlays(); return rec; }
+    try {
+      const t = ctx.currentTime + delay;
+      const d = durBuf / rate, a = Math.min(cue.attack ?? 0.004, d * 0.5);
+      let voiceKey;
+      if (persistent) {
+        // ui/tire: dedicated persistent looping voice per variant, retriggered by its gain envelope + playbackRate
+        const voice = this._voiceFor(cue, vi);
+        voice.src.playbackRate.cancelScheduledValues(t); voice.src.playbackRate.setValueAtTime(rate, t);
+        if (cue.loop || opts.loop) { const pg = voice.gain.gain; this._hold(pg, t); pg.setTargetAtTime(gain, t, 0.03); voice.looping = true; voice.loopLevel = gain; voice.busyUntil = Infinity; }
+        else { this._env(voice.gain.gain, t, a, Math.max(0.01, d - a), gain); voice.looping = false; voice.busyUntil = t + d + 0.01; }
+        voice.plays++; voice.startedAt = t; voiceKey = voice.key;
+      } else {
+        // world/spatial: fixed slot pool; one fresh BufferSource per trigger (source nodes are single-use), persistent Gain/panner
+        const slot = this._triggerSlot(cue, vi, durBuf, rate, t, d, a, gain); if (!slot) throw new Error('no free foley slot');
+        voiceKey = slot.slot;
+        if (cue.pool === 'spatial') {
+          const bus = this._spatialBuses[slot.pannerIndex], p = bus.panner, lp = this._listenerPos;
+          const x = Number.isFinite(+opts.x) ? +opts.x : (lp ? lp.x : 0) + 4, y = Number.isFinite(+opts.y) ? +opts.y : (lp ? lp.y + 0.4 : 1.2), z = Number.isFinite(+opts.z) ? +opts.z : (lp ? lp.z : 0);
+          try { if (p.positionX) { p.positionX.setValueAtTime(x, t); p.positionY.setValueAtTime(y, t); p.positionZ.setValueAtTime(z, t); } else p.setPosition(x, y, z); } catch (_) {}
+          bus.used++;
+        }
+      }
+      this.foley.pools[cue.pool].plays++; this._playCount++;
+      rec.ok = true; rec.at = +t.toFixed(4); rec.voice = voiceKey; rec.duration = +d.toFixed(4);
+      const dk = opts.duck === false ? null : cue.duck; if (dk && delay < 0.02) this.duck(dk.amount, dk.hold, dk.release);
+      this._plays.push({ ...rec, atMs: this._nowMs() }); this._trimPlays();
+      return rec;
+    } catch (e) { rec.error = String((e && e.message) || e); this._plays.push({ ...rec, atMs: this._nowMs() }); this._trimPlays(); return rec; }
+  }
+  _trimPlays() { while (this._plays.length > 96) this._plays.shift(); }
+  playImpact(impact, x, y, z) {
+    const imp = Math.max(0, +impact || 0), name = imp >= 11 ? 'collision_heavy' : imp >= 6.5 ? 'collision_medium' : 'collision_light';
+    const level = clamp(0.55 + imp * 0.045, 0.55, 1.05);
+    return this.play(name, { x, y, z, gain: level });
+  }
+  stop(name) {
+    if (!this.ctx || !this.foley) return 0; let n = 0; const t = this.ctx.currentTime;
+    for (const v of this.foley.voices.values()) {
+      if (name && v.cue !== name) continue; if (!v.looping) continue;
+      const g = v.gain.gain; this._hold(g, t); g.setTargetAtTime(0.0001, t, 0.035); v.looping = false; v.loopLevel = 0; v.busyUntil = t + 0.22; n++;
+    }
+    if (name === 'tire_squeal') { this._tireOn = false; this._tireLevel = 0; }
+    return n;
+  }
+  stopAll() {
+    if (!this.ctx || !this.foley) return 0; let n = 0; const t = this.ctx.currentTime;
+    for (const v of this.foley.voices.values()) {
+      if (!(v.looping || v.busyUntil > t)) continue;
+      const g = v.gain.gain; this._hold(g, t); g.setTargetAtTime(0.0001, t, 0.012); v.looping = false; v.loopLevel = 0; v.busyUntil = t + 0.1; n++;
+    }
+    for (const s of this.foley.slots) {
+      if (!(s.busyUntil > t)) continue;
+      const g = s.gain.gain; this._hold(g, t); g.setTargetAtTime(0.0001, t, 0.012); s.busyUntil = t + 0.1; n++;
+    }
+    this._tireOn = false; this._tireLevel = 0; const nowM = this._nowMs(); this._ambientSuppressUntil = nowM + 1500; this._nextAmbientAt = nowM + 4200;
+    return n;
+  }
+  active() {
+    const ctx = this.ctx, out = []; if (!ctx || !this.foley) return out; const now = ctx.currentTime;
+    for (const v of this.foley.voices.values()) if (v.looping || v.busyUntil > now) out.push({ voice: v.key, cue: v.cue, variant: v.variant, pool: v.pool, looping: v.looping, remaining: v.looping ? null : +(v.busyUntil - now).toFixed(3), gain: +v.gain.gain.value.toFixed(4), startedAt: +v.startedAt.toFixed(3) });
+    for (const s of this.foley.slots) if (s.busyUntil > now) out.push({ voice: s.slot, cue: s.cue, variant: s.variant, pool: s.pool, looping: false, remaining: +(s.busyUntil - now).toFixed(3), gain: +s.gain.gain.value.toFixed(4), startedAt: +s.startedAt.toFixed(3), oneShotSource: true });
+    return out;
+  }
+  voiceStats() {
+    const pools = {}; for (const p of ['ui', 'tire', 'world', 'spatial']) pools[p] = { capacity: 0, allocated: 0, active: 0, looping: 0, plays: 0 };
+    let capacity = 0, allocated = 0;
+    if (this.foley) {
+      for (const p of Object.keys(pools)) { pools[p].capacity = this.foley.pools[p].capacity; pools[p].plays = this.foley.pools[p].plays; capacity += this.foley.pools[p].capacity;}
+      for (const v of this.foley.voices.values()) { allocated++; pools[v.pool].allocated++; }
+      for (const s of this.foley.slots) { allocated++; pools[s.pool].allocated++; }
+      for (const a of this.active()) { pools[a.pool].active++; if (a.looping) pools[a.pool].looping++; }
+    }
+    const act = this.active();
+    return { active: act.length, looping: act.filter(a => a.looping).length, allocated, capacity, pools, plays: this._playCount };
+  }
+  duck(amount = 0.4, hold = M4_MIX.duck.defaultHold, release = M4_MIX.duck.defaultRelease) {
+    const amt = clamp(+amount || 0, 0, 0.9), lvl = +(1 - amt).toFixed(3);
+    this._duckInfo = { amount: +amt.toFixed(3), level: lvl, hold: +(+hold).toFixed(3), release: +(+release).toFixed(3), count: (this._duckInfo ? this._duckInfo.count : 0) + 1, at: 0 };
+    if (!this.ctx || !this.musicDuck) return this._duckInfo;
+    const t = this.ctx.currentTime, g = this.musicDuck.gain; this._duckInfo.at = +t.toFixed(4);
+    try {
+      const cur = Math.max(0.0001, g.value); this._hold(g, t); g.setValueAtTime(cur, t); g.linearRampToValueAtTime(lvl, t + M4_MIX.duck.attack);
+      g.setTargetAtTime(1, t + M4_MIX.duck.attack + Math.max(0.01, +hold), Math.max(0.03, +release));
+    } catch (_) {}
+    return this._duckInfo;
+  }
+
+  // ---- radio / mute / volumes / pause (M2 contracts) ----
   applyRadio() {
     if (!this.ctx) return;
-    const v = this.radioOn && !this.muted ? (game.mode === 'walk' ? 0.07 : 0.2) * this.vol.music : 0;
+    const v = this.radioOn && !this.muted ? (game.mode === 'walk' ? M4_MIX.walkMusic : M4_MIX.driveMusic) * this.vol.music : 0;
     this.radioGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.15);
     this.radioFilter.frequency.setTargetAtTime(game.mode === 'walk' ? 1800 : 9000, this.ctx.currentTime, 0.2);
   }
@@ -3537,6 +4284,8 @@ class GameAudio {
       actual: ctx ? { master: +this.master.gain.value.toFixed(4), music: +this.radioGain.gain.value.toFixed(4), engine: +this.engGain.gain.value.toFixed(4) } : null
     };
   }
+
+  // ---- per-frame engine + ambience + listener ----
   update(rpmN, throttle, drive, shoreDist) {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const t = this.ctx.currentTime, f = 80 + rpmN * 220;
@@ -3544,74 +4293,176 @@ class GameAudio {
     this.engFilter.frequency.setTargetAtTime(350 + rpmN * 1400 + Math.abs(throttle) * 500, t, 0.08);
     this.engGain.gain.setTargetAtTime((drive ? 0.14 + Math.abs(throttle) * 0.16 + rpmN * 0.08 : 0) * this.vol.engine, t, 0.1);
     this.seaGain.gain.setTargetAtTime(0.012 + 0.07 * clamp(1 - shoreDist / 220, 0, 1), t, 0.4);
-  }
-  schedule() {
-    const ctx = this.ctx; if (ctx.state !== 'running') { this.nextStep = ctx.currentTime + 0.1; return; }
-    const stepDur = 60 / 100 / 4;
-    while (this.nextStep < ctx.currentTime + 0.3) { this.playStep(this.stepIdx, this.nextStep); this.stepIdx = (this.stepIdx + 1) % 64; this.nextStep += stepDur; }
-  }
-  env(g, t, a, d, peak) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
-  tone(type, freq, t, a, d, peak, filt, toDelay, det) {
-    const ctx = this.ctx, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = freq; if (det) o.detune.value = det;
-    this.env(g, t, a, d, peak); o.connect(g);
-    if (filt) { g.connect(filt); } else g.connect(this.radioFilter);
-    if (toDelay) g.connect(this.delay);
-    o.start(t); o.stop(t + a + d + 0.05);
-  }
-  noise(t, dur, filt, peak) {
-    const ctx = this.ctx, s = ctx.createBufferSource(); s.buffer = this.noiseBuf; const g = ctx.createGain(); this.env(g, t, 0.002, dur, peak);
-    s.connect(filt); filt.connect(g); g.connect(this.radioFilter); s.start(t); s.stop(t + dur + 0.05);
-  }
-  playStep(s, t) {
-    const bar = Math.floor(s / 16) % 4, i = s % 16, f = m => 440 * Math.pow(2, (m - 69) / 12);
-    const roots = [45, 41, 48, 43], chords = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]];
-    const root = roots[bar], chord = chords[bar];
-    if (i % 4 === 0) { const ctx = this.ctx, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12); this.env(g, t, 0.002, 0.3, 0.9); o.connect(g); g.connect(this.radioFilter); o.start(t); o.stop(t + 0.35); }
-    if (i === 4 || i === 12) { const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.8; this.noise(t, 0.18, bp, 0.5); this.tone('triangle', 190, t, 0.002, 0.1, 0.3, null, false); }
-    if (i % 2 === 0) { const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7500; this.noise(t, 0.05, hp, i % 4 === 2 ? 0.28 : 0.16); }
-    if (i % 2 === 0) { const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 480; lp.Q.value = 4; this.tone('sawtooth', f(root + (i === 14 ? 12 : 0)), t, 0.005, 0.26, 0.5, lp, false); }
-    { const lp2 = this.ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 2600; const note = chord[i % 3] + ((i % 8) >= 4 ? 12 : 0); this.tone('square', f(note), t, 0.004, 0.13, 0.11, lp2, true); }
-    if (i === 0) for (const n of chord) for (const det of [-7, 7]) { const lp3 = this.ctx.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.value = 900; this.tone('sawtooth', f(n), t, 0.6, 2.4, 0.05, lp3, false, det); }
-  }
-  // v2-M3 mission foley: camera shutter, stage-clear chime, completion arpeggio, timeout fall. Every cue is also
-  // logged in sfxLog (name + timestamp) even when the AudioContext is still suspended, so acceptance can assert it.
-  sfx(name) {
-    const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-    if (!this.sfxLog) this.sfxLog = { count: 0, history: [], last: null };
-    this.sfxLog.last = { name: String(name), at: Math.round(now) }; this.sfxLog.count++;
-    this.sfxLog.history.push(String(name)); if (this.sfxLog.history.length > 24) this.sfxLog.history.shift();
-    const ctx = this.ctx;
-    if (!ctx || ctx.state !== 'running' || !this.master || !this.noiseBuf) return false;
+    // Wind + listener are refreshed only when they actually move (parked frames cost zero AudioParam writes).
+    const windT = drive ? 0.008 + rpmN * 0.05 + Math.abs(throttle) * 0.012 : 0.006;
+    if (this._windLast === undefined || Math.abs(windT - this._windLast) > 0.0015) { this._windLast = windT; this.windGain.gain.setTargetAtTime(windT, t, 0.3); }
     try {
-      const t = ctx.currentTime;
-      const beep = (freq, at, dur, type, peak, glideTo) => {
-        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t + at);
-        if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + at + dur);
-        g.gain.setValueAtTime(0.0001, t + at); g.gain.linearRampToValueAtTime(peak, t + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + at + dur);
-        o.connect(g); g.connect(this.master); o.start(t + at); o.stop(t + at + dur + 0.03);
-      };
-      if (name === 'shutter') {
-        // mechanical shutter: bright noise slap + two quick square clicks (open / close) + soft film-advance whirr
-        const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500;
-        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.52, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
-        const s = ctx.createBufferSource(); s.buffer = this.noiseBuf; s.connect(hp); hp.connect(g); g.connect(this.master); s.start(t); s.stop(t + 0.1);
-        beep(2300, 0, 0.045, 'square', 0.16, 640);
-        beep(1500, 0.075, 0.05, 'square', 0.12, 480);
-        beep(360, 0.14, 0.2, 'sawtooth', 0.05, 520);
-      } else if (name === 'stage') {
-        beep(659.25, 0, 0.16, 'triangle', 0.2); beep(880, 0.11, 0.28, 'triangle', 0.2); beep(1318.5, 0.22, 0.3, 'sine', 0.08);
-      } else if (name === 'complete') {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, i * 0.12, 0.42, 'triangle', 0.19)); beep(1046.5, 0.52, 0.9, 'sine', 0.1); beep(1318.5, 0.52, 0.9, 'sine', 0.06);
-      } else if (name === 'fail') {
-        beep(196, 0, 0.85, 'sawtooth', 0.2, 68); beep(146.8, 0.12, 0.95, 'triangle', 0.16, 55);
-      } else if (name === 'ignition') {
-        beep(110, 0, 0.22, 'sawtooth', 0.16, 220); beep(440, 0.1, 0.2, 'square', 0.06, 660);
+      if (typeof camera !== 'undefined' && camera) {
+        const p = camera.position; this._listenerPos = { x: p.x, y: p.y, z: p.z };
+        const L = this.ctx.listener, ls = this._lisSeen;
+        camera.getWorldDirection(M4_V3);
+        const moved = !ls || Math.abs(p.x - ls.x) + Math.abs(p.z - ls.z) + Math.abs(M4_V3.x - ls.fx) + Math.abs(M4_V3.z - ls.fz) > 0.01;
+        if (L && L.positionX && moved && ((this._updN = (this._updN || 0) + 1) & 1) === 0) {
+          this._lisSeen = { x: p.x, z: p.z, fx: M4_V3.x, fz: M4_V3.z };
+          L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = M4_V3.x; L.forwardY.value = M4_V3.y; L.forwardZ.value = M4_V3.z; L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0;
+        }
       }
-    } catch (_) { return false; }
-    return true;
+    } catch (_) {}
+    const nowM = this._nowMs();
+    if (drive && rpmN > 0.04 && this.foley && nowM >= this._nextAmbientAt && nowM >= this._ambientSuppressUntil) {
+      const pick = ['gull_cry', 'wave_crash', 'gull_cry', 'wind_gust', 'palm_rustle', 'wind_gust'][this._ambientPick++ % 6];
+      this._nextAmbientAt = nowM + 6500 + Math.random() * 7000;
+      try {
+        if (pick === 'gull_cry') { const a = Math.random() * M4_TAU, d = 22 + Math.random() * 14, lp = this._listenerPos || { x: 0, z: 0 }; this.play('gull_cry', { x: lp.x + Math.cos(a) * d, y: 9 + Math.random() * 6, z: lp.z + Math.sin(a) * d }); this._ambientCounts.gulls++; }
+        else if (pick === 'wave_crash') { this.play('wave_crash'); this._ambientCounts.waves++; }
+        else if (pick === 'wind_gust') { this.play('wind_gust'); this._ambientCounts.gusts++; }
+        else { this.play('palm_rustle'); this._ambientCounts.rustles++; }
+      } catch (_) {}
+    }
+  }
+
+  // ---- M3 foley unified: same sfxLog contract (name + timestamp, logged even while the context is suspended) ----
+  sfx(name) {
+    const now = this._nowMs();
+    if (!this.sfxLog) this.sfxLog = { count: 0, history: [], last: null };
+    const key = String(name);
+    this.sfxLog.last = { name: key, at: Math.round(now) }; this.sfxLog.count++;
+    this.sfxLog.history.push(key); if (this.sfxLog.history.length > 24) this.sfxLog.history.shift();
+    const cue = M4_CUE_MAP[key] ? key : ({ shutter: 'shutter', stage: 'stage', complete: 'complete', fail: 'fail', ignition: 'ignition' })[key];
+    const ctx = this.ctx; if (!cue || !ctx || ctx.state !== 'running' || !this.master) return false;
+    try { const rec = this.play(cue); return !!(rec && rec.ok); } catch (_) { return false; }
   }
   sfxState() { return { last: this.sfxLog && this.sfxLog.last ? { ...this.sfxLog.last } : null, count: this.sfxLog ? this.sfxLog.count : 0, history: this.sfxLog ? [...this.sfxLog.history] : [], context: this.ctx ? this.ctx.state : 'uninitialized', pausedByUI: !!this.pausedByUI }; }
+  uiPanelSync(panel) {
+    const prev = this._panelSeen; this._panelSeen = panel || null; if (prev === undefined || (prev || null) === (panel || null)) return;
+    if (!prev && panel) this.play('ui_open'); else if (prev && !panel) this.play('ui_close');
+  }
+
+  // ---- introspection handles (all additive, used by m4_audio.mjs) ----
+  cues() {
+    return FOLEY_SPEC.map(cue => { const cached = cue.durations.map((_, i) => this._buffers.has(cue.name + '#' + i)); return {
+      name: cue.name, group: cue.group, variants: cue.durations.length, durations: cue.durations.slice(), loop: !!cue.loop, pool: cue.pool, spatial: cue.pool === 'spatial', level: cue.level,
+      jitter: { pitchSemitones: [-cue.pitch, cue.pitch], gainDb: [-cue.gainDb, cue.gainDb] }, duck: cue.duck ? cue.duck.amount : 0, buffersCached: cached.filter(Boolean).length, generated: cached.every(Boolean) }; });
+  }
+  lastPlays() { return this._plays.map(p => ({ ...p })); }
+  layers() {
+    const st = this._state || 'title', prof = M4_PROFILES[st] || M4_PROFILES.title, out = { state: st, forced: this._forced || null, names: M4_LAYERS.slice(), target: {}, actual: {}, cutoffTarget: {}, cutoffActual: {}, active: [] };
+    for (const n of M4_LAYERS) { out.target[n] = +prof[n].toFixed(3); out.actual[n] = this.ctx && this.layerGain && this.layerGain[n] ? +this.layerGain[n].gain.value.toFixed(4) : 0; if (prof[n] > 0.001) out.active.push(n); }
+    for (const n of ['pad', 'bass', 'arp', 'lead', 'pulse']) { out.cutoffTarget[n] = prof.cutoff[n]; out.cutoffActual[n] = this.ctx && this.layerFilter && this.layerFilter[n] ? Math.round(this.layerFilter[n].frequency.value) : 0; }
+    out.musicFilterCutoff = this.ctx && this.radioFilter ? Math.round(this.radioFilter.frequency.value) : 0;
+    out.musicBus = this.ctx && this.radioGain ? +this.radioGain.gain.value.toFixed(4) : 0;
+    out.duck = this.ctx && this.musicDuck ? +this.musicDuck.gain.value.toFixed(4) : 1;
+    return out;
+  }
+  nodeStats() {
+    return { total: this._nodes.total, sinceMark: this._nodes.sinceMark, initTotal: this._nodes.initTotal, runtimeCreated: Math.max(0, this._nodes.total - this._nodes.initTotal), byType: { ...this._nodes.byType }, markAt: this._nodes.markAt, markAtMs: this._nodes.markAtMs, buffersGenerated: this._buffers.size, buffersTotal: M4_TOTAL_VARIANTS, musicNodesPerBeat: 0, pooledVoiceNodesPerTrigger: 0, worldSlotSourceNodesPerTrigger: 1, poolCapacity: { world: M4_POOL_CAP.world, spatial: M4_POOL_CAP.spatial } };
+  }
+  mark() { const ctx = this.ctx; this._nodes.sinceMark = 0; this._nodes.markAt = ctx ? +ctx.currentTime.toFixed(3) : 0; this._nodes.markAtMs = this._nowMs(); return this.nodeStats(); }
+  meter() {
+    const read = an => { if (!an) return { peak: 0, rms: 0 }; const a = new Float32Array(an.fftSize); an.getFloatTimeDomainData(a); let pk = 0, s = 0; for (let i = 0; i < a.length; i++) { const v = a[i], ab = Math.abs(v); if (ab > pk) pk = ab; s += v * v; } return { peak: +pk.toFixed(5), rms: +Math.sqrt(s / a.length).toFixed(5) }; };
+    if (!this.ctx) return { t: 0, master: { peak: 0, rms: 0 }, music: { peak: 0, rms: 0 }, sfx: { peak: 0, rms: 0 } };
+    return { t: +this.ctx.currentTime.toFixed(3), master: read(this.meterMaster), music: read(this.meterMusic), sfx: read(this.meterSfx) };
+  }
+  mixStats() {
+    const lv = this.layers(), vs = this.voiceStats(), act = this.active(), ctx = this.ctx;
+    return {
+      version: 'm4', context: ctx ? ctx.state : 'uninitialized', pausedByUI: this.pausedByUI, muted: this.muted, radioOn: this.radioOn, state: lv.state, forced: lv.forced,
+      target: { master: +this.vol.master.toFixed(3), music: +this.vol.music.toFixed(3), engine: +this.vol.engine.toFixed(3) },
+      actual: ctx ? { master: +this.master.gain.value.toFixed(4), music: +this.radioGain.gain.value.toFixed(4), duck: +this.musicDuck.gain.value.toFixed(4), engine: +this.engGain.gain.value.toFixed(4), ambience: +this.seaGain.gain.value.toFixed(4), wind: +this.windGain.gain.value.toFixed(4) } : null,
+      layers: lv,
+      duck: { ...(this._duckInfo || { amount: 0, level: 1, count: 0, at: 0 }), actual: ctx ? +this.musicDuck.gain.value.toFixed(4) : 1 },
+      compressor: this.masterComp ? { kind: 'DynamicsCompressorNode', threshold: this.masterComp.threshold.value, knee: this.masterComp.knee.value, ratio: this.masterComp.ratio.value, attack: this.masterComp.attack.value, release: this.masterComp.release.value, reduction: +this.masterComp.reduction.toFixed(2) } : null,
+      reverb: this.reverbConvolver ? { kind: 'ConvolverNode', impulseSec: M4_MIX.reverb.seconds, channels: 2, return: this.reverbReturn.gain.value, send: { music: this.musicSend.gain.value, sfx: this.sfxSend.gain.value, ambient: this.ambientSend.gain.value } } : null,
+      panners: this._spatialBuses ? { kind: 'PannerNode', panningModel: this._spatialBuses[0].panner.panningModel, count: this._spatialBuses.length, used: this._spatialBuses.reduce((a, b) => a + b.used, 0) } : null,
+      nodes: this.nodeStats(), voices: vs, active: act, loops: { tire: { active: !!this._tireOn, level: +this._tireLevel.toFixed(3) } },
+      drive: { gear: this._gear, kmh: +this._kmh.toFixed(1), driftHeat: +this._driftHeat.toFixed(3), handbrake: !!this.handbrakeHeld },
+      ambient: { ...this._ambientCounts, nextAtMs: Math.round(this._nextAmbientAt) },
+      plays: this._playCount, buffers: { generated: this._buffers.size, totalVariants: M4_TOTAL_VARIANTS },
+      meters: this.meter()
+    };
+  }
+
+  // ---- offline waveform self-test: every foley variant + each score profile + each stem soloed, rendered with OfflineAudioContext ----
+  async selfTest() {
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) return { ok: false, error: 'OfflineAudioContext unavailable' };
+    if (this._selfTestPromise) return this._selfTestPromise;
+    this._selfTestPromise = this._runSelfTest(OAC).finally(() => { this._selfTestPromise = null; });
+    return this._selfTestPromise;
+  }
+  async _runSelfTest(OAC) {
+    const t0 = this._nowMs(), sr = M4_SR, cues = [];
+    for (const cue of FOLEY_SPEC) {
+      const variants = [];
+      for (let vi = 0; vi < cue.durations.length; vi++) {
+        const buf = this._cueBuffer(cue, vi), prev = this._buffers.get(cue.name + '#' + vi), len = Math.max(1, buf.length);
+        const oc = new OAC(2, len, sr), src = oc.createBufferSource(); src.buffer = prev || buf;
+        const g = oc.createGain(); g.gain.value = 1; src.connect(g); g.connect(oc.destination); src.start(0);
+        const rendered = await oc.startRendering();
+        variants.push({ index: vi, ...m4StatsOf(rendered) });
+      }
+      cues.push({ name: cue.name, group: cue.group, pool: cue.pool, loop: !!cue.loop, variantCount: variants.length, duration: Math.max(...variants.map(v => v.duration)), peak: Math.max(...variants.map(v => v.peak)), rms: +Math.sqrt(variants.reduce((a, v) => a + v.rms * v.rms, 0) / variants.length).toFixed(6), over: variants.reduce((a, v) => a + v.over, 0), nan: variants.reduce((a, v) => a + v.nan, 0), variants });
+    }
+    const score = { sampleRate: sr, stepSec: M4_STEP, profiles: [], layers: [] };
+    for (const name of ['title', 'cruise', 'drift', 'tension', 'debrief', 'failed']) {
+      const r = await this._renderScoreOffline(OAC, sr, name, M4_STEP * 32, null);
+      score.profiles.push({ state: name, ...r, active: M4_LAYERS.filter(n => M4_PROFILES[name][n] > 0.001), layerTarget: Object.fromEntries(M4_LAYERS.map(n => [n, M4_PROFILES[name][n]])), cutoff: { ...M4_PROFILES[name].cutoff } });
+    }
+    for (const layer of M4_LAYERS) {
+      const r = await this._renderScoreOffline(OAC, sr, 'drift', M4_STEP * 24, layer);
+      score.layers.push({ layer, solo: true, gain: 1, ...r });
+    }
+    const flat = cues.flatMap(c => c.variants), prof = score.profiles, solos = score.layers, all = [...prof, ...solos];
+    const summary = {
+      cues: cues.length, buffers: flat.length, prewarmedVariants: M4_PREWARM_VARIANTS, worldSpatialVariants: M4_TOTAL_VARIANTS - M4_PREWARM_VARIANTS, worldSlotSourceNodesPerTrigger: 1, poolCapacity: { world: M4_POOL_CAP.world, spatial: M4_POOL_CAP.spatial },
+      cuePeakMax: Math.max(...cues.map(c => c.peak)), cueRmsMin: Math.min(...cues.map(c => c.rms)), cueOver: cues.reduce((a, c) => a + c.over, 0), cueNan: cues.reduce((a, c) => a + c.nan, 0),
+      profilePeakMax: Math.max(...prof.map(p => p.peak)), profileRmsMin: Math.min(...prof.map(p => p.rms)), soloPeakMin: Math.min(...solos.map(p => p.peak)), soloRmsMin: Math.min(...solos.map(p => p.rms)),
+      scoreOver: all.reduce((a, p) => a + p.over, 0), scoreNan: all.reduce((a, p) => a + p.nan, 0)
+    };
+    const ok = cues.every(c => c.peak <= 1 && c.over === 0 && c.nan === 0 && c.rms > 0.0005) && prof.every(p => p.peak <= 1 && p.over === 0 && p.nan === 0 && p.rms > 0.0005) && solos.every(p => p.peak <= 1 && p.over === 0 && p.nan === 0 && p.rms > 0.0005);
+    return { ok, sampleRate: sr, cues, score, summary, renderMs: Math.round(this._nowMs() - t0), runs: (this._selfTestRuns = (this._selfTestRuns || 0) + 1) };
+  }
+  async _renderScoreOffline(OAC, sr, profileName, seconds, soloLayer) {
+    const prof = M4_PROFILES[profileName] || M4_PROFILES.cruise, len = Math.ceil(seconds * sr), oc = new OAC(2, len, sr), rand = m4Seed('vc-m4:offline-noise:v1');
+    const noise = oc.createBuffer(2, Math.ceil(sr * 2), sr); for (let c = 0; c < 2; c++) { const d = noise.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = rand() * 2 - 1; }
+    const C = M4_MIX.compressor, mix = oc.createGain(); mix.gain.value = 0.9;
+    const comp = oc.createDynamicsCompressor(); comp.threshold.value = C.threshold; comp.knee.value = C.knee; comp.ratio.value = C.ratio; comp.attack.value = C.attack; comp.release.value = C.release;
+    const master = oc.createGain(); master.gain.value = 0.8; mix.connect(comp); comp.connect(master); master.connect(oc.destination);
+    const musicBus = oc.createGain(); musicBus.gain.value = M4_MIX.driveMusic; musicBus.connect(mix);
+    const rev = oc.createConvolver(); rev.buffer = m4ReverbIR(sr); const rvIn = oc.createGain(); rvIn.gain.value = 1; rvIn.connect(rev); const rvOut = oc.createGain(); rvOut.gain.value = M4_MIX.reverb.return; rev.connect(rvOut); rvOut.connect(mix);
+    const mSend = oc.createGain(); mSend.gain.value = M4_MIX.reverb.sendMusic; musicBus.connect(mSend); mSend.connect(rvIn);
+    const delay = oc.createDelay(1); delay.delayTime.value = 0.3; const fb = oc.createGain(); fb.gain.value = 0.35; delay.connect(fb); fb.connect(delay); const dOut = oc.createGain(); dOut.gain.value = 0.35; delay.connect(dOut); dOut.connect(musicBus);
+    const lg = {}, lf = {}, gainOf = n => soloLayer ? (n === soloLayer ? 1 : 0) : prof[n];
+    for (const n of M4_LAYERS) {
+      lg[n] = oc.createGain(); lg[n].gain.value = gainOf(n); lg[n].connect(musicBus);
+      if (n !== 'drums') { const f = oc.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = prof.cutoff[n] ?? 2000; f.Q.value = n === 'bass' ? 4 : n === 'lead' ? 1.2 : n === 'pad' ? 0.7 : 0.8; f.connect(lg[n]); lf[n] = f; }
+    }
+    const env = (param, t, a, d, peak) => { param.setValueAtTime(0.0001, t); param.linearRampToValueAtTime(Math.max(0.0002, peak), t + a); param.exponentialRampToValueAtTime(0.0001, t + a + d); };
+    const totalSteps = Math.ceil(seconds / M4_STEP);
+    for (let s = 0; s < totalSteps; s++) {
+      const t = 0.02 + s * M4_STEP;
+      for (const ev of SCORE_PATTERN[s % M4_STEPS]) {
+        if (!(gainOf(ev.layer) > 0)) continue;
+        const a = ev.a ?? 0.004, d = ev.dur;
+        if (ev.kind === 'kick') {
+          const o = oc.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(ev.f0, t); o.frequency.exponentialRampToValueAtTime(ev.f1, t + ev.f1t);
+          const g = oc.createGain(); env(g.gain, t, a, d, ev.peak); o.connect(g); g.connect(lg.drums); o.start(t); o.stop(t + a + d + 0.05);
+        } else if (ev.kind === 'snareBody') {
+          const o = oc.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(ev.freq, t); const g = oc.createGain(); env(g.gain, t, a, d, ev.peak); o.connect(g); g.connect(lg.drums); o.start(t); o.stop(t + a + d + 0.05);
+        } else if (ev.kind === 'snare' || ev.kind === 'hat') {
+          const src = oc.createBufferSource(); src.buffer = noise; src.loop = true; const f = oc.createBiquadFilter(); f.type = ev.kind === 'snare' ? 'bandpass' : 'highpass'; f.frequency.value = ev.kind === 'snare' ? 1800 : 7500; f.Q.value = ev.kind === 'snare' ? 0.8 : 0.7; f.connect(lg.drums);
+          const g = oc.createGain(); env(g.gain, t, a, d, ev.peak); src.connect(g); g.connect(f); src.start(t, (s * 0.137) % 1.5); src.stop(t + a + d + 0.05);
+        } else {
+          const o = oc.createOscillator(); o.type = ev.kind === 'arp' ? 'square' : 'sawtooth'; o.frequency.setValueAtTime(ev.freq, t); if (ev.kind === 'pad') o.detune.value = ev.det; if (ev.kind === 'lead') o.detune.value = ev.voice % 2 ? 6 : -6;
+          const g = oc.createGain(); env(g.gain, t, a, d, ev.peak); o.connect(g); g.connect(lf[ev.layer]); if (ev.kind === 'arp') g.connect(delay); o.start(t); o.stop(t + a + d + 0.05);
+        }
+      }
+    }
+    const rendered = await oc.startRendering();
+    return m4StatsOf(rendered);
+  }
 }
+
 const audio = new GameAudio();
 await boot.stage('audio', '调校电台与声浪', 'RADIO & ENGINE', 88);
 
@@ -3669,7 +4520,7 @@ function effectiveInput() {
 }
 function clearKeys() { for (const k in game.keys) game.keys[k] = false; }
 function toggleCamera() { game.camera = game.camera === 'cockpit' ? 'chase' : 'cockpit'; }
-function toggleRadio() { game.radio = !game.radio; audio.radioOn = game.radio; audio.applyRadio(); }
+function toggleRadio() { game.radio = !game.radio; audio.radioOn = game.radio; audio.applyRadio(); try { audio.play(game.radio ? 'ui_toggle_on' : 'ui_toggle_off'); } catch (_) {} }
 function toggleMute() { game.muted = !game.muted; audio.setMuted(game.muted); }
 function resetCar() {
   const r = nearestRoad(game.car.x, game.car.z, game.car.h);
@@ -3681,12 +4532,14 @@ function exitCar() {
   let wx = c.x + lx * Math.cos(c.h), wz = c.z - lx * Math.sin(c.h);        // local +x (left door) rotated by heading
   if (collideAt(wx, wz, 0.4, colliders) || surfaceH(wx, wz) < WORLD.waterY + 0.05) { wx = c.x - lx * Math.cos(c.h); wz = c.z + lx * Math.sin(c.h); }
   game.walk.x = wx; game.walk.z = wz; game.mode = 'walk'; game.look.yaw = c.h + Math.PI; game.look.pitch = 0; audio.applyRadio();
+  audio.play('door_open');
 }
 function enterCar() {
   if (game.mode !== 'walk') return;
   const d = Math.hypot(game.walk.x - game.car.x, game.walk.z - game.car.z);
   if (d > 4.2) { showToast('离车太远 · 走近跑车再按 E', 'notice'); return; }
   game.mode = 'drive'; game.look.yaw = 0; game.look.pitch = 0; game.camInit = false; audio.applyRadio();
+  audio.play('door_close');
 }
 function doAction(a) {
   if (a === 'h') { toggleHelp(); return; }
@@ -3995,6 +4848,7 @@ function syncUI() {
   debriefEl.classList.toggle('on', debriefOn); debriefEl.inert = !debriefOn; debriefEl.setAttribute('aria-hidden', debriefOn ? 'false' : 'true');
   failEl.classList.toggle('on', failOn); failEl.inert = !failOn; failEl.setAttribute('aria-hidden', failOn ? 'false' : 'true');
   document.body.classList.toggle('sim-paused', !!game.paused);
+  audio.uiPanelSync(ui.panel || null);
 }
 function openHelpFromPlay() {
   if (ui.state !== 'playing' || game.paused) return;
@@ -4350,6 +5204,7 @@ function sayMission(which, interrupt, tag) {
 function beginMissionStage(afterClear) {
   const idx = mission.stageIndex, st = MISSION_STAGES[idx];
   mission.stageElapsed = 0; mission.timeLeft = st.timeLimit; mission.stageWarned = false; mission.holdProgress = 0; mission.holdActive = false;
+  mission._tickAt = 0; mission._warnSec = 99;
   mission.driftActive = false; mission.driftRate = 0; mission.inDriftZone = false; mission.inZone = false; mission.stageFlashAt = performance.now();
   mdom.tracker.classList.remove('flash'); void mdom.tracker.offsetWidth; mdom.tracker.classList.add('flash');
   if (afterClear) sayMission('s' + (idx + 1), false, 'stage:' + st.id);
@@ -4358,6 +5213,7 @@ function takePostcard() {
   const st = MISSION_STAGES[mission.stageIndex];
   mission.postcards++; mission.holdProgress = 0; mission.holdActive = false;
   audio.sfx('shutter'); triggerFlash();
+  audio.play('postcard', { delay: 0.16, gain: 0.75 });   // printed-postcard chime rides after the shutter; sfxLog.last stays 'shutter'
   mission.feedback.last = 'postcard'; mission.feedback.shutterCount++; mission.feedback.flashCount++;
   pushFeed('明信片 +1 · ' + mission.postcards + '/' + MISSION_TOTAL_POSTCARDS, 'good');
   showMissionCard('photo', 'POSTCARD ' + String(mission.postcards).padStart(2, '0') + ' / ' + String(MISSION_TOTAL_POSTCARDS).padStart(2, '0') + ' · ' + st.zh, st.en, st.zh + ' · 黄金时刻 19:42', 'PALMETTO COAST PICTURE · 今日冲印', 2400);
@@ -4456,8 +5312,12 @@ function updateMission(dt) {
   mission.inZone = drive && mission.distance <= st.r; mission.stopped = speed <= MISSION_RULES.STOP_SPEED;
   if (st.kind === 'postcard') {
     const holding = !!game.keys.use && mission.inZone && mission.stopped;
-    if (holding) { mission.holdActive = true; mission.holdProgress = Math.min(MISSION_RULES.HOLD_SEC, mission.holdProgress + dt); }
-    else { mission.holdActive = false; mission.holdProgress = 0; }          // release / leave zone / roll too fast -> zero
+    if (holding) {
+      mission.holdActive = true; mission.holdProgress = Math.min(MISSION_RULES.HOLD_SEC, mission.holdProgress + dt);
+      const tk = Math.floor(mission.holdProgress / (MISSION_RULES.HOLD_SEC / 10));   // pooled progress ticks, 10 per capture
+      if (tk > (mission._tickAt || 0)) { mission._tickAt = tk; audio.play('tick', { gain: 0.5 + 0.035 * tk }); }
+    }
+    else { mission.holdActive = false; mission.holdProgress = 0; mission._tickAt = 0; }          // release / leave zone / roll too fast -> zero
     if (mission.holdProgress >= MISSION_RULES.HOLD_SEC - 1e-6) { takePostcard(); return; }
   } else if (st.kind === 'drift') {
     const z = st.zone, inDz = drive && c.x >= z.x0 && c.x <= z.x1 && c.z >= z.z0 && c.z <= z.z1, slip = Math.abs(c.slip);
@@ -4466,7 +5326,11 @@ function updateMission(dt) {
     if (drifting) mission.driftScore += mission.driftRate * dt;
     if (mission.driftScore >= st.target) { mission.driftScore = Math.max(mission.driftScore, st.target); clearDriftStage(); return; }
   }
-  if (mission.status === 'running' && mission.timeLeft <= 10 && !mission.stageWarned) { mission.stageWarned = true; pushFeed('落日将至 · 剩余 10 秒', 'urgent'); }
+  if (mission.status === 'running' && mission.timeLeft <= 10 && !mission.stageWarned) { mission.stageWarned = true; pushFeed('落日将至 · 剩余 10 秒', 'urgent'); audio.play('countdown_warn'); }
+  if (mission.status === 'running' && mission.timeLeft > 0 && mission.timeLeft <= 10) {
+    const secLeft = Math.ceil(mission.timeLeft);
+    if (secLeft < 10 && secLeft !== mission._warnSec) { mission._warnSec = secLeft; audio.play('countdown_tick', { gain: 0.5 + 0.04 * (10 - secLeft) }); }
+  }
   if (mission.status === 'running' && mission.timeLeft <= 0) failMission('timeout');
 }
 function updateMissionAmbient(dt) {
@@ -4704,6 +5568,27 @@ function finishTitleBoot() {
   el('setFullscreen').addEventListener('click', () => { setSetting('fullscreen', !document.fullscreenElement); });
   for (const b of el('qualitySeg').querySelectorAll('button')) b.addEventListener('click', () => { setSetting('quality', b.dataset.quality); });
 })();
+// v2-M4: UI foley via one delegated listener set. Clicks/toggles/hover/slider ticks all go through the pooled cue pipeline;
+// before the first user gesture the AudioContext does not exist yet, so these calls are silent no-ops (autoplay-safe).
+(function initM4UIAudio() {
+  const clickable = t => (t && t.closest) ? t.closest('button,[role="button"],input[type="range"]') : null;
+  document.addEventListener('click', e => {
+    const b = clickable(e.target); if (!b) return;
+    const role = b.getAttribute('role');
+    const cue = (b.id === 'setInvertY' || b.id === 'setFullscreen' || role === 'switch' || role === 'radio')
+      ? ((b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true') ? 'ui_toggle_off' : 'ui_toggle_on') : 'ui_click';
+    audio.play(cue);
+  }, true);
+  const hover = e => {
+    const b = clickable(e.target); if (!b) return; if (e.relatedTarget && b.contains && b.contains(e.relatedTarget)) return;
+    const now = performance.now(); if (now - (audio._hoverAt || 0) < 45) return; audio._hoverAt = now; audio.play('ui_hover');
+  };
+  document.addEventListener('pointerover', hover, true); document.addEventListener('mouseover', hover, true);
+  document.addEventListener('input', e => {
+    const t = e.target; if (!t || t.type !== 'range') return;
+    const now = performance.now(); if (now - (audio._tickAt || 0) < 50) return; audio._tickAt = now; audio.play('tick', { gain: 0.5 });
+  }, true);
+})();
 await boot.stage('interface', '接入霓虹界面', 'INTERFACE READY', 94);
 
 // ---- debug / acceptance API
@@ -4814,6 +5699,15 @@ window.__demo.mission = {
 };
 window.__demo.compass = () => compassSnapshot();
 window.__demo.sfxState = () => audio.sfxState();
+// v2-M4 additive audio handle: foley bank, adaptive layer gains, mix statistics, offline self-test. Existing handles untouched.
+window.__demo.audio = {
+  cues: () => audio.cues(), cueNames: () => FOLEY_SPEC.map(c => c.name), profiles: () => JSON.parse(JSON.stringify(M4_PROFILES)),
+  play: (name, opts) => audio.play(name, opts), stop: name => audio.stop(name), stopAll: () => audio.stopAll(), active: () => audio.active(),
+  duck: (amount, holdMs, releaseMs) => audio.duck(amount, (holdMs === undefined ? 140 : +holdMs) / 1000, (releaseMs === undefined ? 180 : +releaseMs) / 1000),
+  layers: () => audio.layers(), mixStats: () => audio.mixStats(), nodeStats: () => audio.nodeStats(), mark: () => audio.mark(),
+  meter: () => audio.meter(), lastPlays: () => audio.lastPlays(), forceState: name => audio.forceState(name), selfTest: () => audio.selfTest(), voiceStats: () => audio.voiceStats(),
+  playImpact: (impact, x, y, z) => audio.playImpact(impact, x, y, z)
+};
 window.__demo.subtitle = () => subtitleSnapshot();
 
 // =====================================================================================
@@ -4903,6 +5797,8 @@ function frame() {
   // Subtitles + outro-to-debrief hand-off animate on wall-clock time while the world itself stays frozen on result cards.
   try { updateMissionAmbient((ui.state === 'outro' || ui.state === 'debrief' || ui.state === 'failed') ? Math.min(0.1, rawDt) : simDt); }
   catch (e) { reportRuntimeError('missionAmbient', e); }
+  // v2-M4 adaptive score: state -> layer gain vectors + filter cutoffs (covers title / cruise / drift / tension / debrief / failed).
+  try { audio.refreshMix(); } catch (e) { reportRuntimeError('audioMix', e); }
   // Soft tier: the shadow map is refreshed only when the snapped sun rig jumps (every caster in it is static).
   if (SOFT) {
     if (game.sunX !== game.shadowX || game.sunY !== game.shadowY || game.sunZ !== game.shadowZ) {

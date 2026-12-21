@@ -1,0 +1,46 @@
+[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS W1 boot stages — {"recorded":["4% IGNITION","14% RENDERER ONLINE","27% SKY & SEA","42% CITYSCAPE","55% MACHINE & CABIN","68% STREETS ALIVE","80% CINEMA GRADE","88% RADIO & ENGINE","94% INTERFACE READY","100% GOLDEN HOUR READY"],"domSeen":["4% IGNITION@112ms","14% RENDERER ONLINE@262ms","27% SKY & SEA@566ms","42% CITYSCAPE@860ms","55% MACHINE & CABIN@1014ms","68% STREETS ALIVE@1168ms","80% CINEMA GRADE@1323ms","88% RADIO & ENGINE@1481ms","94% INTERFACE READY@1639ms","100% GOLDEN HOUR READY@2087ms"]}
+PASS W1 boot fade + readiness — {"readyColdMs":2359,"readyWarmMs":2415,"firstFrameMs":2064,"fcpMs":240,"fadeEnd":{"opacity":0,"visibility":"hidden","ui":"title"}}
+PASS W6 font roles loaded — {"status":"loaded","loaded":["Bebas Neue","Josefin Sans","Space Mono"],"checks":{"display":true,"label":true,"mono":true}}
+PASS W2 live 3D title — {"framesDelta":119,"camDelta":2.47,"camBefore":{"x":-112.18,"y":5.37,"z":505.6},"camAfter":{"x":-114.17,"y":5.58,"z":507.05}}
+PASS W2 desktop title hierarchy — {"start":{"x":64,"y":440.9,"w":340,"h":58,"visible":true},"settings":{"x":416,"y":440.9,"w":138,"h":58,"visible":true},"controls":{"x":566,"y":440.9,"w":138,"h":58,"visible":true},"mean":53.78}
+PASS W2 390x844 no horizontal overflow — {"title":{"scrollWidth":390,"innerWidth":390,"start":{"x":18,"y":439.1,"w":354,"h":58},"settings":{"x":18,"y":507.1,"w":172,"h":48},"controls":{"x":200,"y":507.1,"w":172,"h":48},"logo":{"x":0,"y":0,"w":390,"h":844}},"settingsScroll":390}
+PASS W5 mobile settings wrap — {"label":{"x":31,"y":658.4,"w":328,"h":31},"seg":{"x":31,"y":697.4,"w":328}}
+PASS W3 Deploy <=3s + card + toast — {"deployMs":385,"pos":{"x":-200,"y":0.03,"z":505.5},"heading":1.571,"zh":"海滨大道","en":"BEACH BOULEVARD","toast":"Beach Boulevard 海滨大道"}
+PASS W6 HUD keeps all readouts — {"speed":69,"stateSpeed":69.1,"gear":"D","driftOpacity":"1","mapColors":156,"toast":"Beach Boulevard 海滨大道","toastOn":true}
+PASS W4 pause freezes car + NPC + physics + audio — {"pos":{"x":-1025.31,"y":0.15,"z":527.96},"speed":83.2,"npcMaxDelta":0,"framesDelta":65,"audio":"suspended"}
+PASS W4 resume continues + Esc pauses — {"pausedAt":83.2,"resumedAt":103.4,"escPaused":true}
+PASS W4 pointer-lock loss auto pauses — {"lockHeld":{"locked":true,"ui":{"state":"playing","panel":null,"helpOpen":false,"paused":false,"ready":true,"reducedMotion":false,"deployVisible":false,"pauseReason":null}},"lockLost":{"state":"paused","panel":"pause","helpOpen":false,"paused":true,"ready":true,"reducedMotion":false,"deployVisible":false,"pauseReason":"pointerlock"}}
+PASS W5 settings panel opens only one layer + keyboard accessible — {"settingsOpen":{"ui":{"state":"paused","panel":"settings","helpOpen":false,"paused":true,"ready":true,"reducedMotion":false,"deployVisible":false,"pauseReason":"pointerlock"},"settingsDisplay":"flex","pauseDisplay":"none","active":"settingsClose"},"focus":{"count":14,"allTabbable":true,"wrapped":true,"active":"settingsClose","focusVisible":true,"outlineStyle":"solid","outlineWidth":"2px"}}
+PASS W5/W6 controls manual shared with title legend — {"panel":"controls","rows":17,"groups":3,"titleRows":8,"active":"helpClose"}
+PASS W5 sensitivity / Y-invert / FOV instant — {"sens":{"sensitivity":2.3,"coefficient":0.00506,"invertY":true},"fov":88,"outputs":{"sens":"2.30×","fov":"88°","master":"35%","music":"40%","engine":"25%","invert":"true"},"mouse":{"dyaw":-0.506,"dpitch":0.253}}
+PASS W5 quality connects to M1 renderer config — {"distinctShadows":4,"distinctPR":3,"distinctParts":4,"low":{"shadow":1024,"pr":0.7,"bloom":false,"ao":false,"particles":0.4},"medium":{"shadow":1536,"pr":0.9,"canvas":[1152,648]},"high":{"shadow":2048,"pr":1,"ao":true},"ultra":{"shadow":3072,"pr":1,"particles":1.5},"final":"medium"}
+PASS W5 audio gains (master/music/engine) — {"context":"running","pausedByUI":false,"muted":false,"radioOn":true,"target":{"master":0.35,"music":0.4,"engine":0.25},"actual":{"master":0.35,"music":0.0807,"engine":0.0447}}
+PASS W5 fullscreen API real on/off — {"on":{"actual":true,"state":true,"aria":"true"},"off":{"actual":false,"state":false,"aria":"false"}}
+PASS W5 localStorage survives reload + applies — {"stored":{"sensitivity":2.3,"invertY":true,"master":35,"music":40,"engine":25,"fov":88,"quality":"medium","fullscreen":false},"fov":88,"quality":"medium","ui":{"sens":"2.30×","fov":"88°","master":"35%","invert":"true","quality":["medium"],"active":"start"},"audio":{"context":"running","pausedByUI":false,"muted":false,"radioOn":true,"target":{"master":0.35,"music":0.4,"engine":0.25},"actual":{"master":0.35,"music":0.0798,"engine":0.035}}}
+PASS W6 design tokens + copy — {"tokens":["#0d0519","#ffb347","#ff3d8d","'Bebas Neue','Bahnschrift SemiCondensed','Impact','Microsoft YaHei','PingFang SC',sans-serif","'Josefin Sans','Bahnschrift','Microsoft YaHei','PingFang SC',sans-serif","'Space Mono','Cascadia Mono','Consolas','Microsoft YaHei',monospace"],"premiseChars":53}
+PASS W6 prefers-reduced-motion — {"ui0":true,"title0":{"time":0,"camera":{"x":-112,"y":5.27,"z":505}},"title1":{"time":0,"camera":{"x":-112,"y":5.27,"z":505}},"framesDelta":55,"css":{"dur":"1e-05s","eq":"none","display":"flex"}}
+PASS errors zero — {"demoErrors":[],"severeLogs":[]}
+
+{
+ "allPass": true,
+ "pass": 22,
+ "total": 22,
+ "failed": [],
+ "readyColdMs": 2359,
+ "readyWarmMs": 2415,
+ "fonts": {
+  "status": "loaded",
+  "loaded": [
+   "Bebas Neue",
+   "Josefin Sans",
+   "Space Mono"
+  ],
+  "checks": {
+   "display": true,
+   "label": true,
+   "mono": true
+  }
+ },
+ "exception": null
+}

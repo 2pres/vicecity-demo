@@ -1,0 +1,5251 @@
+{
+ "startedAt": "2026-12-21T15:23:18.521Z",
+ "gpu": false,
+ "port": 9395,
+ "profile": "m4-audio",
+ "note": "headless shell: no sound card, all audio evidence is objective WebAudio graph state / OfflineAudioContext waveforms / AnalyserNode RMS",
+ "pre": {
+  "version": "1.0.0",
+  "api": [
+   "_camera",
+   "_car",
+   "_composer",
+   "_fx",
+   "_hillRoad",
+   "_scene",
+   "_simErrors",
+   "_stress",
+   "_t0",
+   "_traffic",
+   "audio",
+   "audioState",
+   "boot",
+   "bootDone",
+   "bootState",
+   "compass",
+   "cycleQuality",
+   "debugInfo",
+   "deployState",
+   "errors",
+   "firstFrameAt",
+   "firstFrameMs",
+   "getQuality",
+   "getRenderConfig",
+   "getSettings",
+   "lookState",
+   "mission",
+   "missionKey",
+   "npcs",
+   "pause",
+   "postLog",
+   "pressKey",
+   "ready",
+   "readyAt",
+   "readyMs",
+   "restart",
+   "resume",
+   "setHandbrake",
+   "setPost",
+   "setQuality",
+   "setScale",
+   "setSetting",
+   "setSteer",
+   "setThrottle",
+   "settingsKey",
+   "sfxState",
+   "state",
+   "subtitle",
+   "teleport",
+   "togglePause",
+   "uiState",
+   "version",
+   "view"
+  ],
+  "audioKeys": [
+   "active",
+   "cueNames",
+   "cues",
+   "duck",
+   "forceState",
+   "lastPlays",
+   "layers",
+   "mark",
+   "meter",
+   "mixStats",
+   "nodeStats",
+   "play",
+   "playImpact",
+   "profiles",
+   "selfTest",
+   "stop",
+   "stopAll",
+   "voiceStats"
+  ],
+  "layers": {
+   "state": "title",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 1,
+    "bass": 0,
+    "drums": 0,
+    "arp": 0.22,
+    "lead": 0,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 0,
+    "bass": 0,
+    "drums": 0,
+    "arp": 0,
+    "lead": 0,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 760,
+    "bass": 420,
+    "arp": 1400,
+    "lead": 2200,
+    "pulse": 2600
+   },
+   "cutoffActual": {
+    "pad": 0,
+    "bass": 0,
+    "arp": 0,
+    "lead": 0,
+    "pulse": 0
+   },
+   "active": [
+    "pad",
+    "arp"
+   ],
+   "musicFilterCutoff": 0,
+   "musicBus": 0,
+   "duck": 1
+  },
+  "nodes": {
+   "total": 0,
+   "sinceMark": 0,
+   "initTotal": 0,
+   "runtimeCreated": 0,
+   "byType": {},
+   "markAt": 0,
+   "markAtMs": 0,
+   "buffersGenerated": 0,
+   "buffersTotal": 43,
+   "musicNodesPerBeat": 0,
+   "pooledVoiceNodesPerTrigger": 0,
+   "worldSlotSourceNodesPerTrigger": 1,
+   "poolCapacity": {
+    "world": 10,
+    "spatial": 4
+   }
+  },
+  "errors": []
+ },
+ "postStart": {
+  "state": {
+   "context": "running",
+   "pausedByUI": false,
+   "muted": false,
+   "radioOn": true,
+   "target": {
+    "master": 0.8,
+    "music": 0.7,
+    "engine": 0.8
+   },
+   "actual": {
+    "master": 0.8,
+    "music": 0.14,
+    "engine": 0.112
+   }
+  },
+  "nodes": {
+   "total": 131,
+   "sinceMark": 131,
+   "initTotal": 131,
+   "runtimeCreated": 0,
+   "byType": {
+    "GainNode": 74,
+    "DynamicsCompressorNode": 1,
+    "AnalyserNode": 3,
+    "BiquadFilterNode": 11,
+    "OscillatorNode": 22,
+    "BufferSourceNode": 16,
+    "ConvolverNode": 1,
+    "DelayNode": 1,
+    "PannerNode": 2
+   },
+   "markAt": 0,
+   "markAtMs": 0,
+   "buffersGenerated": 11,
+   "buffersTotal": 43,
+   "musicNodesPerBeat": 0,
+   "pooledVoiceNodesPerTrigger": 0,
+   "worldSlotSourceNodesPerTrigger": 1,
+   "poolCapacity": {
+    "world": 10,
+    "spatial": 4
+   }
+  },
+  "voices": {
+   "active": 0,
+   "looping": 0,
+   "allocated": 25,
+   "capacity": 25,
+   "pools": {
+    "ui": {
+     "capacity": 9,
+     "allocated": 9,
+     "active": 0,
+     "looping": 0,
+     "plays": 0
+    },
+    "tire": {
+     "capacity": 2,
+     "allocated": 2,
+     "active": 0,
+     "looping": 0,
+     "plays": 0
+    },
+    "world": {
+     "capacity": 10,
+     "allocated": 10,
+     "active": 0,
+     "looping": 0,
+     "plays": 0
+    },
+    "spatial": {
+     "capacity": 4,
+     "allocated": 4,
+     "active": 0,
+     "looping": 0,
+     "plays": 0
+    }
+   },
+   "plays": 0
+  },
+  "layers": {
+   "state": "cruise",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 1,
+    "bass": 1,
+    "drums": 0.9,
+    "arp": 0.9,
+    "lead": 0,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 1,
+    "bass": 1,
+    "drums": 0.9,
+    "arp": 0.9,
+    "lead": 0,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 900,
+    "bass": 480,
+    "arp": 2600,
+    "lead": 2600,
+    "pulse": 3000
+   },
+   "cutoffActual": {
+    "pad": 900,
+    "bass": 480,
+    "arp": 2600,
+    "lead": 2600,
+    "pulse": 3000
+   },
+   "active": [
+    "pad",
+    "bass",
+    "drums",
+    "arp"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 1
+  },
+  "buffersGenerated": {
+   "generated": 11,
+   "totalVariants": 43
+  }
+ },
+ "samplePlays": [
+  {
+   "name": "ui_click",
+   "rec": {
+    "ok": true,
+    "cue": "ui_click",
+    "variant": 0,
+    "variants": 2,
+    "pitchSemitones": -0.233,
+    "pitchRatio": 0.98663,
+    "gainDb": 0.13,
+    "gain": 0.6293,
+    "baseLevel": 0.62,
+    "pool": "ui",
+    "spatial": false,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "persistent-pooled-voice",
+    "at": 1.4613,
+    "voice": "ui_click#0",
+    "duration": 0.0608
+   },
+   "peakSfx": 0.54579,
+   "peakMaster": 0.48963,
+   "activeMax": 1,
+   "activeNow": 1,
+   "seenVoice": true,
+   "nodesDelta": 0,
+   "buffersCached": 2
+  },
+  {
+   "name": "door_close",
+   "rec": {
+    "ok": true,
+    "cue": "door_close",
+    "variant": 0,
+    "variants": 1,
+    "pitchSemitones": -0.097,
+    "pitchRatio": 0.99441,
+    "gainDb": 0.14,
+    "gain": 0.9146,
+    "baseLevel": 0.9,
+    "pool": "world",
+    "spatial": false,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "pooled-slot+one-shot-buffersource",
+    "at": 1.7013,
+    "voice": "world-0",
+    "duration": 0.4525
+   },
+   "peakSfx": 0.84069,
+   "peakMaster": 0.65477,
+   "activeMax": 1,
+   "activeNow": 1,
+   "seenVoice": true,
+   "nodesDelta": 1,
+   "buffersCached": 1
+  },
+  {
+   "name": "gear_shift",
+   "rec": {
+    "ok": true,
+    "cue": "gear_shift",
+    "variant": 0,
+    "variants": 2,
+    "pitchSemitones": 0.336,
+    "pitchRatio": 1.0196,
+    "gainDb": -0.13,
+    "gain": 0.7389,
+    "baseLevel": 0.75,
+    "pool": "world",
+    "spatial": false,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "pooled-slot+one-shot-buffersource",
+    "at": 2.1307,
+    "voice": "world-1",
+    "duration": 0.2942
+   },
+   "peakSfx": 0.43264,
+   "peakMaster": 0.46375,
+   "activeMax": 2,
+   "activeNow": 1,
+   "seenVoice": true,
+   "nodesDelta": 1,
+   "buffersCached": 1
+  },
+  {
+   "name": "handbrake_up",
+   "rec": {
+    "ok": true,
+    "cue": "handbrake_up",
+    "variant": 0,
+    "variants": 1,
+    "pitchSemitones": -0.045,
+    "pitchRatio": 0.9974,
+    "gainDb": -0.89,
+    "gain": 0.6499,
+    "baseLevel": 0.72,
+    "pool": "world",
+    "spatial": false,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "pooled-slot+one-shot-buffersource",
+    "at": 2.4773,
+    "voice": "world-0",
+    "duration": 0.5214
+   },
+   "peakSfx": 0.34523,
+   "peakMaster": 0.3884,
+   "activeMax": 1,
+   "activeNow": 1,
+   "seenVoice": true,
+   "nodesDelta": 1,
+   "buffersCached": 1
+  },
+  {
+   "name": "shutter",
+   "rec": {
+    "ok": true,
+    "cue": "shutter",
+    "variant": 0,
+    "variants": 2,
+    "pitchSemitones": -0.286,
+    "pitchRatio": 0.98362,
+    "gainDb": -0.53,
+    "gain": 0.7997,
+    "baseLevel": 0.85,
+    "pool": "world",
+    "spatial": false,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "pooled-slot+one-shot-buffersource",
+    "at": 2.952,
+    "voice": "world-1",
+    "duration": 0.427
+   },
+   "peakSfx": 0.5956,
+   "peakMaster": 0.53609,
+   "activeMax": 2,
+   "activeNow": 1,
+   "seenVoice": true,
+   "nodesDelta": 1,
+   "buffersCached": 1
+  },
+  {
+   "name": "collision_heavy",
+   "rec": {
+    "ok": true,
+    "cue": "collision_heavy",
+    "variant": 1,
+    "variants": 3,
+    "pitchSemitones": -0.459,
+    "pitchRatio": 0.97384,
+    "gainDb": -0.11,
+    "gain": 0.9874,
+    "baseLevel": 1,
+    "pool": "spatial",
+    "spatial": true,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "pooled-slot+one-shot-buffersource",
+    "at": 3.3787,
+    "voice": "spatial-10",
+    "duration": 0.8831
+   },
+   "peakSfx": 0.90441,
+   "peakMaster": 0.60055,
+   "activeMax": 1,
+   "activeNow": 1,
+   "seenVoice": true,
+   "nodesDelta": 1,
+   "buffersCached": 1
+  },
+  {
+   "name": "complete",
+   "rec": {
+    "ok": true,
+    "cue": "complete",
+    "variant": 0,
+    "variants": 1,
+    "pitchSemitones": -0.019,
+    "pitchRatio": 0.9989,
+    "gainDb": 0.1,
+    "gain": 0.8598,
+    "baseLevel": 0.85,
+    "pool": "world",
+    "spatial": false,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "pooled-slot+one-shot-buffersource",
+    "at": 3.9813,
+    "voice": "world-0",
+    "duration": 1.5517
+   },
+   "peakSfx": 0.47295,
+   "peakMaster": 0.42242,
+   "activeMax": 2,
+   "activeNow": 1,
+   "seenVoice": true,
+   "nodesDelta": 1,
+   "buffersCached": 1
+  },
+  {
+   "name": "tire_squeal",
+   "rec": {
+    "ok": true,
+    "cue": "tire_squeal",
+    "variant": 0,
+    "variants": 1,
+    "pitchSemitones": -0.096,
+    "pitchRatio": 0.99447,
+    "gainDb": 0.85,
+    "gain": 0.6837,
+    "baseLevel": 0.62,
+    "pool": "tire",
+    "spatial": false,
+    "loop": true,
+    "delay": 0,
+    "sourceMode": "persistent-pooled-voice",
+    "at": 4.592,
+    "voice": "tire_squeal#0",
+    "duration": 1.4078
+   },
+   "peakSfx": 0.56763,
+   "peakMaster": 0.54225,
+   "activeMax": 2,
+   "activeNow": 2,
+   "seenVoice": true,
+   "nodesDelta": 0,
+   "buffersCached": 1,
+   "stopped": 1
+  }
+ ],
+ "jitter": {
+  "collision_heavy": {
+   "a": {
+    "variant": 1,
+    "pitch": 0.916,
+    "gainDb": -0.86,
+    "gain": 0.9057
+   },
+   "b": {
+    "variant": 0,
+    "pitch": -0.06,
+    "gainDb": 0.76,
+    "gain": 1.0914
+   }
+  },
+  "ui_click": {
+   "a": {
+    "variant": 0,
+    "pitch": -0.274,
+    "gainDb": -0.96,
+    "gain": 0.5551
+   },
+   "b": {
+    "variant": 1,
+    "pitch": 0.301,
+    "gainDb": 0.78,
+    "gain": 0.6783
+   }
+  },
+  "gear_shift": {
+   "a": {
+    "variant": 0,
+    "pitch": -0.444,
+    "gainDb": 1.34,
+    "gain": 0.8751
+   },
+   "b": {
+    "variant": 1,
+    "pitch": 0.453,
+    "gainDb": -0.1,
+    "gain": 0.7414
+   }
+  },
+  "gull_cry": {
+   "a": {
+    "variant": 2,
+    "pitch": 0.754,
+    "gainDb": -2.07,
+    "gain": 0.4728
+   },
+   "b": {
+    "variant": 1,
+    "pitch": 0.869,
+    "gainDb": -0.58,
+    "gain": 0.5612
+   }
+  }
+ },
+ "poolReuse": {
+  "before": {
+   "total": 143,
+   "sinceMark": 0,
+   "initTotal": 131,
+   "runtimeCreated": 12,
+   "byType": {
+    "GainNode": 74,
+    "DynamicsCompressorNode": 1,
+    "AnalyserNode": 3,
+    "BiquadFilterNode": 11,
+    "OscillatorNode": 22,
+    "BufferSourceNode": 28,
+    "ConvolverNode": 1,
+    "DelayNode": 1,
+    "PannerNode": 2
+   },
+   "markAt": 5.861,
+   "markAtMs": 10339.800000011921,
+   "buffersGenerated": 21,
+   "buffersTotal": 43,
+   "musicNodesPerBeat": 0,
+   "pooledVoiceNodesPerTrigger": 0,
+   "worldSlotSourceNodesPerTrigger": 1,
+   "poolCapacity": {
+    "world": 10,
+    "spatial": 4
+   }
+  },
+  "after": {
+   "total": 143,
+   "sinceMark": 0,
+   "initTotal": 131,
+   "runtimeCreated": 12,
+   "byType": {
+    "GainNode": 74,
+    "DynamicsCompressorNode": 1,
+    "AnalyserNode": 3,
+    "BiquadFilterNode": 11,
+    "OscillatorNode": 22,
+    "BufferSourceNode": 28,
+    "ConvolverNode": 1,
+    "DelayNode": 1,
+    "PannerNode": 2
+   },
+   "markAt": 5.861,
+   "markAtMs": 10339.800000011921,
+   "buffersGenerated": 21,
+   "buffersTotal": 43,
+   "musicNodesPerBeat": 0,
+   "pooledVoiceNodesPerTrigger": 0,
+   "worldSlotSourceNodesPerTrigger": 1,
+   "poolCapacity": {
+    "world": 10,
+    "spatial": 4
+   }
+  },
+  "sinceMark": 0,
+  "totalDelta": 0,
+  "allocBefore": 25,
+  "allocAfter": 25
+ },
+ "selfTest": {
+  "summary": {
+   "cues": 32,
+   "buffers": 43,
+   "prewarmedVariants": 11,
+   "worldSpatialVariants": 32,
+   "worldSlotSourceNodesPerTrigger": 1,
+   "poolCapacity": {
+    "world": 10,
+    "spatial": 4
+   },
+   "cuePeakMax": 0.92,
+   "cueRmsMin": 0.067249,
+   "cueOver": 0,
+   "cueNan": 0,
+   "profilePeakMax": 0.302821,
+   "profileRmsMin": 0.004998,
+   "soloPeakMin": 0.016418,
+   "soloRmsMin": 0.001134,
+   "scoreOver": 0,
+   "scoreNan": 0
+  },
+  "secondSummary": {
+   "cues": 32,
+   "buffers": 43,
+   "prewarmedVariants": 11,
+   "worldSpatialVariants": 32,
+   "worldSlotSourceNodesPerTrigger": 1,
+   "poolCapacity": {
+    "world": 10,
+    "spatial": 4
+   },
+   "cuePeakMax": 0.92,
+   "cueRmsMin": 0.067249,
+   "cueOver": 0,
+   "cueNan": 0,
+   "profilePeakMax": 0.302821,
+   "profileRmsMin": 0.004998,
+   "soloPeakMin": 0.016418,
+   "soloRmsMin": 0.001134,
+   "scoreOver": 0,
+   "scoreNan": 0
+  },
+  "repeatMaxDiff": 0,
+  "repeatMaxAt": "",
+  "renderMs": [
+   5646,
+   5438
+  ],
+  "cues": [
+   {
+    "name": "door_open",
+    "peak": 0.92,
+    "rms": 0.124918,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.55,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.124918,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.55
+     }
+    ]
+   },
+   {
+    "name": "door_close",
+    "peak": 0.92,
+    "rms": 0.162599,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.45,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.162599,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.45
+     }
+    ]
+   },
+   {
+    "name": "gear_shift",
+    "peak": 0.92,
+    "rms": 0.179666,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.34,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.184723,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.3
+     },
+     {
+      "index": 1,
+      "peak": 0.92,
+      "rms": 0.174463,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.34
+     }
+    ]
+   },
+   {
+    "name": "handbrake_up",
+    "peak": 0.92,
+    "rms": 0.133531,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.52,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.133531,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.52
+     }
+    ]
+   },
+   {
+    "name": "handbrake_release",
+    "peak": 0.92,
+    "rms": 0.185096,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.3,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.185096,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.3
+     }
+    ]
+   },
+   {
+    "name": "tire_squeal",
+    "peak": 0.92,
+    "rms": 0.333219,
+    "over": 0,
+    "nan": 0,
+    "duration": 1.4,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.333219,
+      "over": 0,
+      "nan": 0,
+      "duration": 1.4
+     }
+    ]
+   },
+   {
+    "name": "tire_chirp",
+    "peak": 0.92,
+    "rms": 0.351283,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.32,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.351283,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.32
+     }
+    ]
+   },
+   {
+    "name": "collision_light",
+    "peak": 0.92,
+    "rms": 0.101893,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.28,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.104605,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.24
+     },
+     {
+      "index": 1,
+      "peak": 0.92,
+      "rms": 0.089653,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.28
+     },
+     {
+      "index": 2,
+      "peak": 0.92,
+      "rms": 0.110304,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.22
+     }
+    ]
+   },
+   {
+    "name": "collision_medium",
+    "peak": 0.92,
+    "rms": 0.140507,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.46,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.136367,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.42
+     },
+     {
+      "index": 1,
+      "peak": 0.92,
+      "rms": 0.128144,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.46
+     },
+     {
+      "index": 2,
+      "peak": 0.92,
+      "rms": 0.155595,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.4
+     }
+    ]
+   },
+   {
+    "name": "collision_heavy",
+    "peak": 0.92,
+    "rms": 0.144788,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.86,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.147674,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.78
+     },
+     {
+      "index": 1,
+      "peak": 0.92,
+      "rms": 0.139794,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.86
+     },
+     {
+      "index": 2,
+      "peak": 0.92,
+      "rms": 0.146769,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.72
+     }
+    ]
+   },
+   {
+    "name": "backfire",
+    "peak": 0.92,
+    "rms": 0.136079,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.28,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.136079,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.28
+     }
+    ]
+   },
+   {
+    "name": "horn_tap",
+    "peak": 0.92,
+    "rms": 0.181378,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.32,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.181378,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.32
+     }
+    ]
+   },
+   {
+    "name": "shutter",
+    "peak": 0.92,
+    "rms": 0.067249,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.45,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.067162,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.42
+     },
+     {
+      "index": 1,
+      "peak": 0.92,
+      "rms": 0.067336,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.45
+     }
+    ]
+   },
+   {
+    "name": "postcard",
+    "peak": 0.92,
+    "rms": 0.193988,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.85,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.193988,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.85
+     }
+    ]
+   },
+   {
+    "name": "stage",
+    "peak": 0.92,
+    "rms": 0.199505,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.66,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.199505,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.66
+     }
+    ]
+   },
+   {
+    "name": "complete",
+    "peak": 0.92,
+    "rms": 0.175792,
+    "over": 0,
+    "nan": 0,
+    "duration": 1.55,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.175792,
+      "over": 0,
+      "nan": 0,
+      "duration": 1.55
+     }
+    ]
+   },
+   {
+    "name": "fail",
+    "peak": 0.92,
+    "rms": 0.195504,
+    "over": 0,
+    "nan": 0,
+    "duration": 1.15,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.195504,
+      "over": 0,
+      "nan": 0,
+      "duration": 1.15
+     }
+    ]
+   },
+   {
+    "name": "ignition",
+    "peak": 0.92,
+    "rms": 0.216323,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.44,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.216323,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.44
+     }
+    ]
+   },
+   {
+    "name": "countdown_warn",
+    "peak": 0.92,
+    "rms": 0.214619,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.42,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.214619,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.42
+     }
+    ]
+   },
+   {
+    "name": "countdown_tick",
+    "peak": 0.92,
+    "rms": 0.147678,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.1,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.147678,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.1
+     }
+    ]
+   },
+   {
+    "name": "tick",
+    "peak": 0.92,
+    "rms": 0.401849,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.07,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.401849,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.07
+     }
+    ]
+   },
+   {
+    "name": "ui_click",
+    "peak": 0.92,
+    "rms": 0.410787,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.07,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.414873,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.06
+     },
+     {
+      "index": 1,
+      "peak": 0.92,
+      "rms": 0.40666,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.07
+     }
+    ]
+   },
+   {
+    "name": "ui_hover",
+    "peak": 0.92,
+    "rms": 0.511997,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.05,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.511997,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.05
+     }
+    ]
+   },
+   {
+    "name": "ui_toggle_on",
+    "peak": 0.92,
+    "rms": 0.371415,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.15,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.371415,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.15
+     }
+    ]
+   },
+   {
+    "name": "ui_toggle_off",
+    "peak": 0.92,
+    "rms": 0.37044,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.15,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.37044,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.15
+     }
+    ]
+   },
+   {
+    "name": "ui_open",
+    "peak": 0.92,
+    "rms": 0.341594,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.24,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.341594,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.24
+     }
+    ]
+   },
+   {
+    "name": "ui_close",
+    "peak": 0.92,
+    "rms": 0.355338,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.22,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.355338,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.22
+     }
+    ]
+   },
+   {
+    "name": "ui_deny",
+    "peak": 0.92,
+    "rms": 0.468234,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.22,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.468234,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.22
+     }
+    ]
+   },
+   {
+    "name": "gull_cry",
+    "peak": 0.92,
+    "rms": 0.241611,
+    "over": 0,
+    "nan": 0,
+    "duration": 0.82,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.243377,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.68
+     },
+     {
+      "index": 1,
+      "peak": 0.92,
+      "rms": 0.234659,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.82
+     },
+     {
+      "index": 2,
+      "peak": 0.92,
+      "rms": 0.246638,
+      "over": 0,
+      "nan": 0,
+      "duration": 0.6
+     }
+    ]
+   },
+   {
+    "name": "wave_crash",
+    "peak": 0.92,
+    "rms": 0.126111,
+    "over": 0,
+    "nan": 0,
+    "duration": 2.6,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.126111,
+      "over": 0,
+      "nan": 0,
+      "duration": 2.6
+     }
+    ]
+   },
+   {
+    "name": "wind_gust",
+    "peak": 0.92,
+    "rms": 0.135888,
+    "over": 0,
+    "nan": 0,
+    "duration": 2.3,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.135888,
+      "over": 0,
+      "nan": 0,
+      "duration": 2.3
+     }
+    ]
+   },
+   {
+    "name": "palm_rustle",
+    "peak": 0.92,
+    "rms": 0.140636,
+    "over": 0,
+    "nan": 0,
+    "duration": 1.4,
+    "variants": [
+     {
+      "index": 0,
+      "peak": 0.92,
+      "rms": 0.140636,
+      "over": 0,
+      "nan": 0,
+      "duration": 1.4
+     }
+    ]
+   }
+  ],
+  "profiles": [
+   {
+    "state": "title",
+    "peak": 0.03446,
+    "rms": 0.005005,
+    "over": 0,
+    "nan": 0,
+    "duration": 4.8,
+    "active": [
+     "pad",
+     "arp"
+    ],
+    "layerTarget": {
+     "pad": 1,
+     "bass": 0,
+     "drums": 0,
+     "arp": 0.22,
+     "lead": 0,
+     "pulse": 0
+    }
+   },
+   {
+    "state": "cruise",
+    "peak": 0.2755,
+    "rms": 0.021085,
+    "over": 0,
+    "nan": 0,
+    "duration": 4.8,
+    "active": [
+     "pad",
+     "bass",
+     "drums",
+     "arp"
+    ],
+    "layerTarget": {
+     "pad": 1,
+     "bass": 1,
+     "drums": 0.9,
+     "arp": 0.9,
+     "lead": 0,
+     "pulse": 0
+    }
+   },
+   {
+    "state": "drift",
+    "peak": 0.302821,
+    "rms": 0.022837,
+    "over": 0,
+    "nan": 0,
+    "duration": 4.8,
+    "active": [
+     "pad",
+     "bass",
+     "drums",
+     "arp",
+     "lead"
+    ],
+    "layerTarget": {
+     "pad": 0.95,
+     "bass": 1,
+     "drums": 1,
+     "arp": 1,
+     "lead": 1,
+     "pulse": 0
+    }
+   },
+   {
+    "state": "tension",
+    "peak": 0.30267,
+    "rms": 0.02262,
+    "over": 0,
+    "nan": 0,
+    "duration": 4.8,
+    "active": [
+     "pad",
+     "bass",
+     "drums",
+     "arp",
+     "lead",
+     "pulse"
+    ],
+    "layerTarget": {
+     "pad": 0.9,
+     "bass": 1,
+     "drums": 1,
+     "arp": 0.85,
+     "lead": 0.6,
+     "pulse": 1
+    }
+   },
+   {
+    "state": "debrief",
+    "peak": 0.082729,
+    "rms": 0.008694,
+    "over": 0,
+    "nan": 0,
+    "duration": 4.8,
+    "active": [
+     "pad",
+     "bass",
+     "arp",
+     "lead"
+    ],
+    "layerTarget": {
+     "pad": 1,
+     "bass": 0.55,
+     "drums": 0,
+     "arp": 0.8,
+     "lead": 0.55,
+     "pulse": 0
+    }
+   },
+   {
+    "state": "failed",
+    "peak": 0.037569,
+    "rms": 0.004998,
+    "over": 0,
+    "nan": 0,
+    "duration": 4.8,
+    "active": [
+     "pad",
+     "bass",
+     "arp"
+    ],
+    "layerTarget": {
+     "pad": 0.8,
+     "bass": 0.25,
+     "drums": 0,
+     "arp": 0.12,
+     "lead": 0,
+     "pulse": 0
+    }
+   }
+  ],
+  "layers": [
+   {
+    "layer": "pad",
+    "peak": 0.035117,
+    "rms": 0.005368,
+    "over": 0,
+    "nan": 0,
+    "duration": 3.6
+   },
+   {
+    "layer": "bass",
+    "peak": 0.112118,
+    "rms": 0.011106,
+    "over": 0,
+    "nan": 0,
+    "duration": 3.6
+   },
+   {
+    "layer": "drums",
+    "peak": 0.265848,
+    "rms": 0.019763,
+    "over": 0,
+    "nan": 0,
+    "duration": 3.6
+   },
+   {
+    "layer": "arp",
+    "peak": 0.03072,
+    "rms": 0.00463,
+    "over": 0,
+    "nan": 0,
+    "duration": 3.6
+   },
+   {
+    "layer": "lead",
+    "peak": 0.022182,
+    "rms": 0.002377,
+    "over": 0,
+    "nan": 0,
+    "duration": 3.6
+   },
+   {
+    "layer": "pulse",
+    "peak": 0.016418,
+    "rms": 0.001134,
+    "over": 0,
+    "nan": 0,
+    "duration": 3.6
+   }
+  ],
+  "errors": []
+ },
+ "layers": {
+  "cruise": {
+   "state": "cruise",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 1,
+    "bass": 1,
+    "drums": 0.9,
+    "arp": 0.9,
+    "lead": 0,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 1,
+    "bass": 1,
+    "drums": 0.9,
+    "arp": 0.9,
+    "lead": 0,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 900,
+    "bass": 480,
+    "arp": 2600,
+    "lead": 2600,
+    "pulse": 3000
+   },
+   "cutoffActual": {
+    "pad": 900,
+    "bass": 480,
+    "arp": 2600,
+    "lead": 2600,
+    "pulse": 3000
+   },
+   "active": [
+    "pad",
+    "bass",
+    "drums",
+    "arp"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 1
+  },
+  "drift": {
+   "state": "drift",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 0.95,
+    "bass": 1,
+    "drums": 1,
+    "arp": 1,
+    "lead": 1,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 0.9529,
+    "bass": 1,
+    "drums": 0.9942,
+    "arp": 0.9942,
+    "lead": 0.9418,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 1100,
+    "bass": 520,
+    "arp": 4200,
+    "lead": 5200,
+    "pulse": 3000
+   },
+   "cutoffActual": {
+    "pad": 1070,
+    "bass": 514,
+    "arp": 3960,
+    "lead": 4810,
+    "pulse": 3000
+   },
+   "active": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 1
+  },
+  "driftStats": {
+   "state": "drift",
+   "forced": null,
+   "actual": {
+    "master": 0.8,
+    "music": 0.14,
+    "duck": 1,
+    "engine": 0.2652,
+    "ambience": 0.012,
+    "wind": 0.0379
+   },
+   "duck": {
+    "amount": 0.58,
+    "level": 0.42,
+    "hold": 0.2,
+    "release": 0.22,
+    "count": 5,
+    "at": 5.5867,
+    "actual": 1
+   },
+   "loops": {
+    "tire": {
+     "active": true,
+     "level": 0.679
+    }
+   },
+   "drive": {
+    "gear": 3,
+    "kmh": 78.2,
+    "driftHeat": 0.779,
+    "handbrake": true
+   },
+   "buffers": {
+    "generated": 43,
+    "totalVariants": 43
+   },
+   "ambient": {
+    "gulls": 1,
+    "waves": 0,
+    "gusts": 0,
+    "rustles": 0,
+    "nextAtMs": 35982
+   }
+  },
+  "driftRelease": {
+   "state": "cruise",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 1,
+    "bass": 1,
+    "drums": 0.9,
+    "arp": 0.9,
+    "lead": 0,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 0.9984,
+    "bass": 1,
+    "drums": 0.9031,
+    "arp": 0.9032,
+    "lead": 0.0312,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 900,
+    "bass": 480,
+    "arp": 2600,
+    "lead": 2600,
+    "pulse": 3000
+   },
+   "cutoffActual": {
+    "pad": 920,
+    "bass": 484,
+    "arp": 2761,
+    "lead": 2857,
+    "pulse": 3000
+   },
+   "active": [
+    "pad",
+    "bass",
+    "drums",
+    "arp"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 1
+  },
+  "tension": {
+   "state": "tension",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 0.9,
+    "bass": 1,
+    "drums": 1,
+    "arp": 0.85,
+    "lead": 0.6,
+    "pulse": 1
+   },
+   "actual": {
+    "pad": 0.9,
+    "bass": 1,
+    "drums": 1,
+    "arp": 0.85,
+    "lead": 0.5998,
+    "pulse": 0.9997
+   },
+   "cutoffTarget": {
+    "pad": 1050,
+    "bass": 560,
+    "arp": 3800,
+    "lead": 4200,
+    "pulse": 3400
+   },
+   "cutoffActual": {
+    "pad": 1049,
+    "bass": 560,
+    "arp": 3794,
+    "lead": 4192,
+    "pulse": 3398
+   },
+   "active": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 1
+  },
+  "duringMissionDrift": {
+   "layers": {
+    "state": "drift",
+    "forced": null,
+    "names": [
+     "pad",
+     "bass",
+     "drums",
+     "arp",
+     "lead",
+     "pulse"
+    ],
+    "target": {
+     "pad": 0.95,
+     "bass": 1,
+     "drums": 1,
+     "arp": 1,
+     "lead": 1,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 0.9909,
+     "bass": 1,
+     "drums": 0.9163,
+     "arp": 0.9181,
+     "lead": 0.1627,
+     "pulse": 0
+    },
+    "cutoffTarget": {
+     "pad": 1100,
+     "bass": 520,
+     "arp": 4200,
+     "lead": 5200,
+     "pulse": 3000
+    },
+    "cutoffActual": {
+     "pad": 925,
+     "bass": 484,
+     "arp": 2800,
+     "lead": 2890,
+     "pulse": 3000
+    },
+    "active": [
+     "pad",
+     "bass",
+     "drums",
+     "arp",
+     "lead"
+    ],
+    "musicFilterCutoff": 9000,
+    "musicBus": 0.14,
+    "duck": 1
+   },
+   "loops": {
+    "tire": {
+     "active": true,
+     "level": 0.565
+    }
+   },
+   "kmh": 60.5,
+   "driftScore": 0
+  },
+  "outro": {
+   "state": "debrief",
+   "layers": {
+    "state": "debrief",
+    "forced": null,
+    "names": [
+     "pad",
+     "bass",
+     "drums",
+     "arp",
+     "lead",
+     "pulse"
+    ],
+    "target": {
+     "pad": 1,
+     "bass": 0.55,
+     "drums": 0,
+     "arp": 0.8,
+     "lead": 0.55,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 1,
+     "bass": 0.8725,
+     "drums": 0.645,
+     "arp": 0.8717,
+     "lead": 0.1558,
+     "pulse": 0
+    },
+    "cutoffTarget": {
+     "pad": 1100,
+     "bass": 520,
+     "arp": 3200,
+     "lead": 3800,
+     "pulse": 3000
+    },
+    "cutoffActual": {
+     "pad": 940,
+     "bass": 488,
+     "arp": 2720,
+     "lead": 2839,
+     "pulse": 3000
+    },
+    "active": [
+     "pad",
+     "bass",
+     "arp",
+     "lead"
+    ],
+    "musicFilterCutoff": 9000,
+    "musicBus": 0.14,
+    "duck": 0.66
+   },
+   "mission": "outro"
+  },
+  "debrief": {
+   "state": "debrief",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 1,
+    "bass": 0.55,
+    "drums": 0,
+    "arp": 0.8,
+    "lead": 0.55,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 1,
+    "bass": 0.55,
+    "drums": 0,
+    "arp": 0.8,
+    "lead": 0.55,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 1100,
+    "bass": 520,
+    "arp": 3200,
+    "lead": 3800,
+    "pulse": 3000
+   },
+   "cutoffActual": {
+    "pad": 1100,
+    "bass": 520,
+    "arp": 3200,
+    "lead": 3800,
+    "pulse": 3000
+   },
+   "active": [
+    "pad",
+    "bass",
+    "arp",
+    "lead"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 1
+  },
+  "failed": {
+   "state": "failed",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 0.8,
+    "bass": 0.25,
+    "drums": 0,
+    "arp": 0.12,
+    "lead": 0,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 0.8001,
+    "bass": 0.2502,
+    "drums": 0.0002,
+    "arp": 0.1202,
+    "lead": 0,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 560,
+    "bass": 300,
+    "arp": 900,
+    "lead": 1200,
+    "pulse": 2400
+   },
+   "cutoffActual": {
+    "pad": 562,
+    "bass": 301,
+    "arp": 908,
+    "lead": 1207,
+    "pulse": 2403
+   },
+   "active": [
+    "pad",
+    "bass",
+    "arp"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 0.9863
+  },
+  "title": {
+   "state": "title",
+   "forced": null,
+   "names": [
+    "pad",
+    "bass",
+    "drums",
+    "arp",
+    "lead",
+    "pulse"
+   ],
+   "target": {
+    "pad": 1,
+    "bass": 0,
+    "drums": 0,
+    "arp": 0.22,
+    "lead": 0,
+    "pulse": 0
+   },
+   "actual": {
+    "pad": 0.9999,
+    "bass": 0.0001,
+    "drums": 0,
+    "arp": 0.22,
+    "lead": 0,
+    "pulse": 0
+   },
+   "cutoffTarget": {
+    "pad": 760,
+    "bass": 420,
+    "arp": 1400,
+    "lead": 2200,
+    "pulse": 2600
+   },
+   "cutoffActual": {
+    "pad": 759,
+    "bass": 419,
+    "arp": 1398,
+    "lead": 2195,
+    "pulse": 2599
+   },
+   "active": [
+    "pad",
+    "arp"
+   ],
+   "musicFilterCutoff": 9000,
+   "musicBus": 0.14,
+   "duck": 0.9998
+  }
+ },
+ "semantics": {
+  "before": {
+   "st": true,
+   "mu": false,
+   "bus": 0.14,
+   "context": "running"
+  },
+  "rOff": {
+   "radio": false,
+   "radioOn": false,
+   "bus": 0.0012
+  },
+  "rOn": {
+   "radio": true,
+   "radioOn": true,
+   "bus": 0.1388
+  },
+  "music30": {
+   "target": 0.3,
+   "bus": 0.0607
+  },
+  "music70": {
+   "target": 0.7,
+   "bus": 0.1393
+  },
+  "muted": {
+   "muted": true,
+   "master": 0,
+   "context": "running"
+  },
+  "unmuted": {
+   "muted": false,
+   "master": 0.8,
+   "bus": 0.1378
+  }
+ },
+ "missionSfx": {
+  "afterPostcard1": {
+   "last": {
+    "name": "shutter",
+    "at": 35649
+   },
+   "lastPlays": [
+    "ui_toggle_on",
+    "ignition",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "shutter",
+    "postcard"
+   ]
+  },
+  "afterDriftStage": {
+   "last": {
+    "name": "stage",
+    "at": 38323
+   },
+   "driftScore": 545
+  }
+ },
+ "debrief": {
+  "reached": true,
+  "result": {
+   "grade": "S",
+   "score": 4806
+  },
+  "lastSfx": {
+   "name": "complete",
+   "at": 44271
+  },
+  "ui": "debrief"
+ },
+ "mix": {
+  "chain": {
+   "compressor": {
+    "kind": "DynamicsCompressorNode",
+    "threshold": -16,
+    "knee": 20,
+    "ratio": 3.200000047683716,
+    "attack": 0.00800000037997961,
+    "release": 0.23999999463558197,
+    "reduction": -0.05
+   },
+   "reverb": {
+    "kind": "ConvolverNode",
+    "impulseSec": 1.5,
+    "channels": 2,
+    "return": 0.550000011920929,
+    "send": {
+     "music": 0.20000000298023224,
+     "sfx": 0.14000000059604645,
+     "ambient": 0.10000000149011612
+    }
+   },
+   "panners": {
+    "kind": "PannerNode",
+    "panningModel": "HRTF",
+    "count": 2,
+    "used": 8
+   },
+   "voices": {
+    "active": 0,
+    "looping": 0,
+    "allocated": 25,
+    "capacity": 25,
+    "pools": {
+     "ui": {
+      "capacity": 9,
+      "allocated": 9,
+      "active": 0,
+      "looping": 0,
+      "plays": 96
+     },
+     "tire": {
+      "capacity": 2,
+      "allocated": 2,
+      "active": 0,
+      "looping": 0,
+      "plays": 6
+     },
+     "world": {
+      "capacity": 10,
+      "allocated": 10,
+      "active": 0,
+      "looping": 0,
+      "plays": 31
+     },
+     "spatial": {
+      "capacity": 4,
+      "allocated": 4,
+      "active": 0,
+      "looping": 0,
+      "plays": 8
+     }
+    },
+    "plays": 141
+   }
+  },
+  "duck": {
+   "idleMeter": {
+    "masterPeak": 0.20308,
+    "musicPeak": 0.21578,
+    "musicRmsMax": 0.09132,
+    "sfxPeak": 0.00046
+   },
+   "before": {
+    "amount": 0.3,
+    "level": 0.7,
+    "hold": 0.22,
+    "release": 0.24,
+    "count": 14,
+    "at": 43.2613,
+    "actual": 1
+   },
+   "rec": {
+    "ok": true,
+    "cue": "collision_heavy",
+    "variant": 0,
+    "variants": 3,
+    "pitchSemitones": 0.181,
+    "pitchRatio": 1.01051,
+    "gainDb": 0.1,
+    "gain": 1.0116,
+    "baseLevel": 1,
+    "pool": "spatial",
+    "spatial": true,
+    "loop": false,
+    "delay": 0,
+    "sourceMode": "pooled-slot+one-shot-buffersource",
+    "at": 46.808,
+    "voice": "spatial-10",
+    "duration": 0.7719
+   },
+   "minDuck": 0.42,
+   "maxSfxDuringDuck": 0.61802,
+   "after": {
+    "amount": 0.58,
+    "level": 0.42,
+    "hold": 0.2,
+    "release": 0.22,
+    "count": 15,
+    "at": 46.8107,
+    "actual": 0.9993
+   },
+   "samples": [
+    {
+     "t": 0,
+     "duck": 1,
+     "sfxPeak": 0.00033,
+     "musicPeak": 0.10699,
+     "musicRms": 0.04829
+    },
+    {
+     "t": 45,
+     "duck": 0.42,
+     "sfxPeak": 0.61802,
+     "musicPeak": 0.06395,
+     "musicRms": 0.02785
+    },
+    {
+     "t": 91,
+     "duck": 0.42,
+     "sfxPeak": 0.20425,
+     "musicPeak": 0.07757,
+     "musicRms": 0.03318
+    },
+    {
+     "t": 137,
+     "duck": 0.42,
+     "sfxPeak": 0.10581,
+     "musicPeak": 0.05649,
+     "musicRms": 0.02821
+    },
+    {
+     "t": 185,
+     "duck": 0.42,
+     "sfxPeak": 0.0375,
+     "musicPeak": 0.02466,
+     "musicRms": 0.00803
+    },
+    {
+     "t": 232,
+     "duck": 0.4491,
+     "sfxPeak": 0.0157,
+     "musicPeak": 0.02601,
+     "musicRms": 0.00927
+    },
+    {
+     "t": 279,
+     "duck": 0.5624,
+     "sfxPeak": 0.00611,
+     "musicPeak": 0.04512,
+     "musicRms": 0.01606
+    },
+    {
+     "t": 325,
+     "duck": 0.6352,
+     "sfxPeak": 0.00269,
+     "musicPeak": 0.05703,
+     "musicRms": 0.01809
+    },
+    {
+     "t": 372,
+     "duck": 0.7102,
+     "sfxPeak": 0.00132,
+     "musicPeak": 0.06079,
+     "musicRms": 0.02291
+    },
+    {
+     "t": 419,
+     "duck": 0.7613,
+     "sfxPeak": 0.00063,
+     "musicPeak": 0.08492,
+     "musicRms": 0.03196
+    },
+    {
+     "t": 464,
+     "duck": 0.8081,
+     "sfxPeak": 0.00047,
+     "musicPeak": 0.05397,
+     "musicRms": 0.02282
+    }
+   ]
+  },
+  "duckApi": {
+   "b": 0.9993,
+   "info": {
+    "amount": 0.5,
+    "level": 0.5,
+    "hold": 0.24,
+    "release": 0.16,
+    "count": 16,
+    "at": 48.512
+   },
+   "mid": {
+    "amount": 0.5,
+    "level": 0.5,
+    "hold": 0.24,
+    "release": 0.16,
+    "count": 16,
+    "at": 48.512,
+    "actual": 0.5
+   },
+   "end": {
+    "amount": 0.5,
+    "level": 0.5,
+    "hold": 0.24,
+    "release": 0.16,
+    "count": 16,
+    "at": 48.512,
+    "actual": 0.9983
+   }
+  }
+ },
+ "pauseResume": {
+  "cmd": true,
+  "paused": {
+   "audio": {
+    "context": "suspended",
+    "pausedByUI": true,
+    "muted": false,
+    "radioOn": true,
+    "target": {
+     "master": 0.8,
+     "music": 0.7,
+     "engine": 0.8
+    },
+    "actual": {
+     "master": 0.8,
+     "music": 0.14,
+     "engine": 0.112
+    }
+   },
+   "ctx": "suspended",
+   "layers": {
+    "state": "cruise",
+    "forced": null,
+    "names": [
+     "pad",
+     "bass",
+     "drums",
+     "arp",
+     "lead",
+     "pulse"
+    ],
+    "target": {
+     "pad": 1,
+     "bass": 1,
+     "drums": 0.9,
+     "arp": 0.9,
+     "lead": 0,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 1,
+     "bass": 1,
+     "drums": 0.9,
+     "arp": 0.9,
+     "lead": 0,
+     "pulse": 0
+    },
+    "cutoffTarget": {
+     "pad": 900,
+     "bass": 480,
+     "arp": 2600,
+     "lead": 2600,
+     "pulse": 3000
+    },
+    "cutoffActual": {
+     "pad": 900,
+     "bass": 480,
+     "arp": 2600,
+     "lead": 2600,
+     "pulse": 3000
+    },
+    "active": [
+     "pad",
+     "bass",
+     "drums",
+     "arp"
+    ],
+    "musicFilterCutoff": 9000,
+    "musicBus": 0.14,
+    "duck": 0.9984
+   },
+   "metres": {
+    "t": 49.691,
+    "master": {
+     "peak": 0.10118,
+     "rms": 0.04095
+    },
+    "music": {
+     "peak": 0.08212,
+     "rms": 0.02587
+    },
+    "sfx": {
+     "peak": 0.00051,
+     "rms": 0.00015
+    }
+   }
+  },
+  "resumeCmd": true,
+  "resumed": {
+   "audio": {
+    "context": "running",
+    "pausedByUI": false,
+    "muted": false,
+    "radioOn": true,
+    "target": {
+     "master": 0.8,
+     "music": 0.7,
+     "engine": 0.8
+    },
+    "actual": {
+     "master": 0.8,
+     "music": 0.14,
+     "engine": 0.112
+    }
+   },
+   "ctx": "running",
+   "layers": {
+    "state": "cruise",
+    "forced": null,
+    "names": [
+     "pad",
+     "bass",
+     "drums",
+     "arp",
+     "lead",
+     "pulse"
+    ],
+    "target": {
+     "pad": 1,
+     "bass": 1,
+     "drums": 0.9,
+     "arp": 0.9,
+     "lead": 0,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 1,
+     "bass": 1,
+     "drums": 0.9,
+     "arp": 0.9,
+     "lead": 0,
+     "pulse": 0
+    },
+    "cutoffTarget": {
+     "pad": 900,
+     "bass": 480,
+     "arp": 2600,
+     "lead": 2600,
+     "pulse": 3000
+    },
+    "cutoffActual": {
+     "pad": 900,
+     "bass": 480,
+     "arp": 2600,
+     "lead": 2600,
+     "pulse": 3000
+    },
+    "active": [
+     "pad",
+     "bass",
+     "drums",
+     "arp"
+    ],
+    "musicFilterCutoff": 9000,
+    "musicBus": 0.14,
+    "duck": 1
+   }
+  }
+ },
+ "nodes": {
+  "window30s": {
+   "base": {
+    "total": 171,
+    "sinceMark": 0,
+    "initTotal": 131,
+    "runtimeCreated": 40,
+    "byType": {
+     "GainNode": 74,
+     "DynamicsCompressorNode": 1,
+     "AnalyserNode": 3,
+     "BiquadFilterNode": 11,
+     "OscillatorNode": 22,
+     "BufferSourceNode": 56,
+     "ConvolverNode": 1,
+     "DelayNode": 1,
+     "PannerNode": 2
+    },
+    "markAt": 50.931,
+    "markAtMs": 55970.200000047684,
+    "buffersGenerated": 43,
+    "buffersTotal": 43,
+    "musicNodesPerBeat": 0,
+    "pooledVoiceNodesPerTrigger": 0,
+    "worldSlotSourceNodesPerTrigger": 1,
+    "poolCapacity": {
+     "world": 10,
+     "spatial": 4
+    }
+   },
+   "end": {
+    "total": 178,
+    "sinceMark": 7,
+    "initTotal": 131,
+    "runtimeCreated": 47,
+    "byType": {
+     "GainNode": 74,
+     "DynamicsCompressorNode": 1,
+     "AnalyserNode": 3,
+     "BiquadFilterNode": 11,
+     "OscillatorNode": 22,
+     "BufferSourceNode": 63,
+     "ConvolverNode": 1,
+     "DelayNode": 1,
+     "PannerNode": 2
+    },
+    "markAt": 50.931,
+    "markAtMs": 55970.200000047684,
+    "buffersGenerated": 43,
+    "buffersTotal": 43,
+    "musicNodesPerBeat": 0,
+    "pooledVoiceNodesPerTrigger": 0,
+    "worldSlotSourceNodesPerTrigger": 1,
+    "poolCapacity": {
+     "world": 10,
+     "spatial": 4
+    }
+   },
+   "globalDelta": {
+    "GainNode": 0,
+    "DynamicsCompressorNode": 0,
+    "AnalyserNode": 0,
+    "BiquadFilterNode": 0,
+    "OscillatorNode": 0,
+    "BufferSourceNode": 7,
+    "ConvolverNode": 0,
+    "DelayNode": 0,
+    "PannerNode": 0
+   },
+   "globalDeltaTotal": 7,
+   "maxKmh": 198,
+   "maxGear": 5,
+   "statesSeen": [
+    "cruise"
+   ],
+   "cuesPlayed": [
+    "gear_shift",
+    "gull_cry",
+    "wind_gust",
+    "palm_rustle"
+   ],
+   "plays": 7,
+   "maxMusicPeak": 0.2682,
+   "maxMasterPeak": 0.42805,
+   "maxSfxPeak": 0.17957,
+   "samples": [
+    {
+     "t": 0.41,
+     "kmh": 15.4,
+     "state": "cruise",
+     "gear": 1,
+     "plays": 0,
+     "runtimeCreated": 40,
+     "sinceMark": 0,
+     "active": 0,
+     "masterPeak": 0.24477,
+     "musicPeak": 0.10006,
+     "sfxPeak": 0.00044,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 0.8,
+     "kmh": 34.7,
+     "state": "cruise",
+     "gear": 1,
+     "plays": 0,
+     "runtimeCreated": 40,
+     "sinceMark": 0,
+     "active": 0,
+     "masterPeak": 0.25462,
+     "musicPeak": 0.11373,
+     "sfxPeak": 0.00051,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 1.2,
+     "kmh": 49.5,
+     "state": "cruise",
+     "gear": 2,
+     "plays": 1,
+     "runtimeCreated": 41,
+     "sinceMark": 1,
+     "active": 1,
+     "masterPeak": 0.30278,
+     "musicPeak": 0.20796,
+     "sfxPeak": 0.00086,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 1.6,
+     "kmh": 65.1,
+     "state": "cruise",
+     "gear": 2,
+     "plays": 1,
+     "runtimeCreated": 41,
+     "sinceMark": 1,
+     "active": 0,
+     "masterPeak": 0.28754,
+     "musicPeak": 0.09124,
+     "sfxPeak": 0.00043,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 2.03,
+     "kmh": 81.2,
+     "state": "cruise",
+     "gear": 3,
+     "plays": 2,
+     "runtimeCreated": 42,
+     "sinceMark": 2,
+     "active": 0,
+     "masterPeak": 0.26058,
+     "musicPeak": 0.1217,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 2.43,
+     "kmh": 95,
+     "state": "cruise",
+     "gear": 3,
+     "plays": 2,
+     "runtimeCreated": 42,
+     "sinceMark": 2,
+     "active": 0,
+     "masterPeak": 0.31364,
+     "musicPeak": 0.21257,
+     "sfxPeak": 0.0005,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 2.83,
+     "kmh": 108.9,
+     "state": "cruise",
+     "gear": 4,
+     "plays": 3,
+     "runtimeCreated": 43,
+     "sinceMark": 3,
+     "active": 1,
+     "masterPeak": 0.33761,
+     "musicPeak": 0.11315,
+     "sfxPeak": 0.04112,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 3.21,
+     "kmh": 120,
+     "state": "cruise",
+     "gear": 4,
+     "plays": 3,
+     "runtimeCreated": 43,
+     "sinceMark": 3,
+     "active": 0,
+     "masterPeak": 0.29747,
+     "musicPeak": 0.11455,
+     "sfxPeak": 0.00044,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 3.63,
+     "kmh": 130.9,
+     "state": "cruise",
+     "gear": 4,
+     "plays": 3,
+     "runtimeCreated": 43,
+     "sinceMark": 3,
+     "active": 0,
+     "masterPeak": 0.34657,
+     "musicPeak": 0.22038,
+     "sfxPeak": 0.00042,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 4.05,
+     "kmh": 140.3,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 2,
+     "masterPeak": 0.26883,
+     "musicPeak": 0.14221,
+     "sfxPeak": 0.17957,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 4.47,
+     "kmh": 148.9,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.29104,
+     "musicPeak": 0.09734,
+     "sfxPeak": 0.0005,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 4.87,
+     "kmh": 156.1,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.35605,
+     "musicPeak": 0.16011,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 5.26,
+     "kmh": 162.2,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.31165,
+     "musicPeak": 0.1545,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 5.65,
+     "kmh": 167.4,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.35821,
+     "musicPeak": 0.11048,
+     "sfxPeak": 0.00049,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 6.06,
+     "kmh": 172,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.38982,
+     "musicPeak": 0.18014,
+     "sfxPeak": 0.00053,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 6.46,
+     "kmh": 176.2,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.35001,
+     "musicPeak": 0.13294,
+     "sfxPeak": 0.00044,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 6.87,
+     "kmh": 179.7,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.34156,
+     "musicPeak": 0.13593,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 7.26,
+     "kmh": 182.7,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.38396,
+     "musicPeak": 0.21155,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 7.66,
+     "kmh": 185.2,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.33195,
+     "musicPeak": 0.14307,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 8.05,
+     "kmh": 187.1,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.30698,
+     "musicPeak": 0.11756,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 8.43,
+     "kmh": 188.8,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.37904,
+     "musicPeak": 0.21488,
+     "sfxPeak": 0.00043,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 8.81,
+     "kmh": 190.3,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.30448,
+     "musicPeak": 0.11276,
+     "sfxPeak": 0.00054,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 9.22,
+     "kmh": 191.7,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.298,
+     "musicPeak": 0.08537,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 9.61,
+     "kmh": 192.7,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.33597,
+     "musicPeak": 0.22112,
+     "sfxPeak": 0.00043,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 9.99,
+     "kmh": 193.5,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.2742,
+     "musicPeak": 0.11167,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 10.38,
+     "kmh": 194.2,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.2619,
+     "musicPeak": 0.09076,
+     "sfxPeak": 0.00041,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 10.76,
+     "kmh": 194.8,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.32778,
+     "musicPeak": 0.18297,
+     "sfxPeak": 0.00051,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 11.15,
+     "kmh": 195.3,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.28072,
+     "musicPeak": 0.11179,
+     "sfxPeak": 0.00043,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 11.54,
+     "kmh": 195.8,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 5,
+     "runtimeCreated": 45,
+     "sinceMark": 5,
+     "active": 0,
+     "masterPeak": 0.28113,
+     "musicPeak": 0.07436,
+     "sfxPeak": 0.00044,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 11.94,
+     "kmh": 196.1,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 1,
+     "masterPeak": 0.36345,
+     "musicPeak": 0.1964,
+     "sfxPeak": 0.0242,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 12.34,
+     "kmh": 196.4,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 1,
+     "masterPeak": 0.31134,
+     "musicPeak": 0.10266,
+     "sfxPeak": 0.03414,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 12.74,
+     "kmh": 196.7,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 1,
+     "masterPeak": 0.33764,
+     "musicPeak": 0.09054,
+     "sfxPeak": 0.01706,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 13.15,
+     "kmh": 197,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 1,
+     "masterPeak": 0.38264,
+     "musicPeak": 0.21734,
+     "sfxPeak": 0.00258,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 13.53,
+     "kmh": 197.1,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 1,
+     "masterPeak": 0.37033,
+     "musicPeak": 0.10667,
+     "sfxPeak": 0.00047,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 13.95,
+     "kmh": 197.3,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 1,
+     "masterPeak": 0.31972,
+     "musicPeak": 0.07865,
+     "sfxPeak": 0.00048,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 14.37,
+     "kmh": 197.4,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.35545,
+     "musicPeak": 0.20373,
+     "sfxPeak": 0.00041,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 14.77,
+     "kmh": 197.5,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.29328,
+     "musicPeak": 0.12436,
+     "sfxPeak": 0.0005,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 15.18,
+     "kmh": 197.6,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.28536,
+     "musicPeak": 0.09557,
+     "sfxPeak": 0.00044,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 15.58,
+     "kmh": 197.7,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.37048,
+     "musicPeak": 0.20278,
+     "sfxPeak": 0.00048,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 15.97,
+     "kmh": 197.7,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.34447,
+     "musicPeak": 0.12223,
+     "sfxPeak": 0.0005,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 16.36,
+     "kmh": 197.8,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.32755,
+     "musicPeak": 0.10027,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 16.75,
+     "kmh": 197.8,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.39475,
+     "musicPeak": 0.17919,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 17.15,
+     "kmh": 197.9,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.33933,
+     "musicPeak": 0.10616,
+     "sfxPeak": 0.00047,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 17.54,
+     "kmh": 197.9,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.32308,
+     "musicPeak": 0.08466,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 17.95,
+     "kmh": 197.9,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.37757,
+     "musicPeak": 0.21516,
+     "sfxPeak": 0.00043,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 18.33,
+     "kmh": 197.9,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.32407,
+     "musicPeak": 0.10758,
+     "sfxPeak": 0.0005,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 18.73,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.32226,
+     "musicPeak": 0.0754,
+     "sfxPeak": 0.00043,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 19.16,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.36943,
+     "musicPeak": 0.22208,
+     "sfxPeak": 0.00049,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 19.61,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 6,
+     "runtimeCreated": 46,
+     "sinceMark": 6,
+     "active": 0,
+     "masterPeak": 0.34578,
+     "musicPeak": 0.10629,
+     "sfxPeak": 0.00047,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 20.03,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 1,
+     "masterPeak": 0.34993,
+     "musicPeak": 0.12646,
+     "sfxPeak": 0.07566,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 20.45,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 1,
+     "masterPeak": 0.42805,
+     "musicPeak": 0.20574,
+     "sfxPeak": 0.00382,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 20.86,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 1,
+     "masterPeak": 0.34102,
+     "musicPeak": 0.15966,
+     "sfxPeak": 0.00047,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 21.28,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.29983,
+     "musicPeak": 0.11429,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 21.7,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.37932,
+     "musicPeak": 0.2682,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 22.12,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.34974,
+     "musicPeak": 0.16184,
+     "sfxPeak": 0.00049,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 22.51,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.34065,
+     "musicPeak": 0.11273,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 22.9,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.32925,
+     "musicPeak": 0.09196,
+     "sfxPeak": 0.00047,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 23.32,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.35893,
+     "musicPeak": 0.20217,
+     "sfxPeak": 0.00049,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 23.7,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.36032,
+     "musicPeak": 0.11046,
+     "sfxPeak": 0.00045,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 24.12,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.35057,
+     "musicPeak": 0.14004,
+     "sfxPeak": 0.00056,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 24.53,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.32868,
+     "musicPeak": 0.17072,
+     "sfxPeak": 0.00047,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 24.94,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.28187,
+     "musicPeak": 0.10368,
+     "sfxPeak": 0.0005,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 25.35,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.28754,
+     "musicPeak": 0.09548,
+     "sfxPeak": 0.00049,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 25.75,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.3645,
+     "musicPeak": 0.19804,
+     "sfxPeak": 0.00039,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 26.17,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.34143,
+     "musicPeak": 0.13172,
+     "sfxPeak": 0.00048,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 26.56,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.35841,
+     "musicPeak": 0.08728,
+     "sfxPeak": 0.00051,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 26.98,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.38921,
+     "musicPeak": 0.20216,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 27.38,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.36122,
+     "musicPeak": 0.09574,
+     "sfxPeak": 0.00052,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 27.79,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.29501,
+     "musicPeak": 0.10245,
+     "sfxPeak": 0.00042,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 28.19,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.3231,
+     "musicPeak": 0.22312,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 28.61,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.32434,
+     "musicPeak": 0.15592,
+     "sfxPeak": 0.00044,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 29.01,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.29748,
+     "musicPeak": 0.1091,
+     "sfxPeak": 0.00043,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 29.43,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.33867,
+     "musicPeak": 0.19715,
+     "sfxPeak": 0.00057,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 29.83,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.35541,
+     "musicPeak": 0.13307,
+     "sfxPeak": 0.00046,
+     "duck": 1,
+     "driftHeat": 0
+    },
+    {
+     "t": 30.21,
+     "kmh": 198,
+     "state": "cruise",
+     "gear": 5,
+     "plays": 7,
+     "runtimeCreated": 47,
+     "sinceMark": 7,
+     "active": 0,
+     "masterPeak": 0.32817,
+     "musicPeak": 0.09898,
+     "sfxPeak": 0.00047,
+     "duck": 1,
+     "driftHeat": 0
+    }
+   ]
+  },
+  "legacyComparison": {
+   "measuredOld": {
+    "GainNode": 578,
+    "BiquadFilterNode": 503,
+    "OscillatorNode": 453,
+    "BufferSourceNode": 125,
+    "DelayNode": 0
+   },
+   "measuredOldTotal": 1659,
+   "playerReportOld": {
+    "gain": 604,
+    "biquad": 519,
+    "osc": 469,
+    "total": 1592
+   },
+   "newTotal": 7,
+   "deltaByType": {
+    "GainNode": 0,
+    "DynamicsCompressorNode": 0,
+    "AnalyserNode": 0,
+    "BiquadFilterNode": 0,
+    "OscillatorNode": 0,
+    "BufferSourceNode": 7,
+    "ConvolverNode": 0,
+    "DelayNode": 0,
+    "PannerNode": 0
+   },
+   "ratioVsMeasuredOld": 237
+  },
+  "warm": {
+   "afterWarm": {
+    "total": 212,
+    "sinceMark": 41,
+    "initTotal": 131,
+    "runtimeCreated": 81,
+    "byType": {
+     "GainNode": 74,
+     "DynamicsCompressorNode": 1,
+     "AnalyserNode": 3,
+     "BiquadFilterNode": 11,
+     "OscillatorNode": 22,
+     "BufferSourceNode": 97,
+     "ConvolverNode": 1,
+     "DelayNode": 1,
+     "PannerNode": 2
+    },
+    "markAt": 50.931,
+    "markAtMs": 55970.200000047684,
+    "buffersGenerated": 43,
+    "buffersTotal": 43,
+    "musicNodesPerBeat": 0,
+    "pooledVoiceNodesPerTrigger": 0,
+    "worldSlotSourceNodesPerTrigger": 1,
+    "poolCapacity": {
+     "world": 10,
+     "spatial": 4
+    }
+   },
+   "alloc": {
+    "active": 0,
+    "looping": 0,
+    "allocated": 25,
+    "capacity": 25,
+    "pools": {
+     "ui": {
+      "capacity": 9,
+      "allocated": 9,
+      "active": 0,
+      "looping": 0,
+      "plays": 105
+     },
+     "tire": {
+      "capacity": 2,
+      "allocated": 2,
+      "active": 0,
+      "looping": 0,
+      "plays": 9
+     },
+     "world": {
+      "capacity": 10,
+      "allocated": 10,
+      "active": 0,
+      "looping": 0,
+      "plays": 58
+     },
+     "spatial": {
+      "capacity": 4,
+      "allocated": 4,
+      "active": 0,
+      "looping": 0,
+      "plays": 23
+     }
+    },
+    "plays": 195
+   },
+   "afterRepeat": {
+    "total": 244,
+    "sinceMark": 32,
+    "initTotal": 131,
+    "runtimeCreated": 113,
+    "byType": {
+     "GainNode": 74,
+     "DynamicsCompressorNode": 1,
+     "AnalyserNode": 3,
+     "BiquadFilterNode": 11,
+     "OscillatorNode": 22,
+     "BufferSourceNode": 129,
+     "ConvolverNode": 1,
+     "DelayNode": 1,
+     "PannerNode": 2
+    },
+    "markAt": 84.261,
+    "markAtMs": 89294.60000002384,
+    "buffersGenerated": 43,
+    "buffersTotal": 43,
+    "musicNodesPerBeat": 0,
+    "pooledVoiceNodesPerTrigger": 0,
+    "worldSlotSourceNodesPerTrigger": 1,
+    "poolCapacity": {
+     "world": 10,
+     "spatial": 4
+    }
+   },
+   "afterDrive": {
+    "total": 248,
+    "sinceMark": 36,
+    "initTotal": 131,
+    "runtimeCreated": 117,
+    "byType": {
+     "GainNode": 74,
+     "DynamicsCompressorNode": 1,
+     "AnalyserNode": 3,
+     "BiquadFilterNode": 11,
+     "OscillatorNode": 22,
+     "BufferSourceNode": 133,
+     "ConvolverNode": 1,
+     "DelayNode": 1,
+     "PannerNode": 2
+    },
+    "markAt": 84.261,
+    "markAtMs": 89294.60000002384,
+    "buffersGenerated": 43,
+    "buffersTotal": 43,
+    "musicNodesPerBeat": 0,
+    "pooledVoiceNodesPerTrigger": 0,
+    "worldSlotSourceNodesPerTrigger": 1,
+    "poolCapacity": {
+     "world": 10,
+     "spatial": 4
+    }
+   },
+   "repeatSlotPlays": 32,
+   "repeatPersistentPlays": 11,
+   "totalSlotPlays": 36,
+   "totalPersistentPlays": 11,
+   "ring": 96,
+   "buffers": 43
+  },
+  "leak": {
+   "before": {
+    "total": 248,
+    "sinceMark": 36,
+    "initTotal": 131,
+    "runtimeCreated": 117,
+    "byType": {
+     "GainNode": 74,
+     "DynamicsCompressorNode": 1,
+     "AnalyserNode": 3,
+     "BiquadFilterNode": 11,
+     "OscillatorNode": 22,
+     "BufferSourceNode": 133,
+     "ConvolverNode": 1,
+     "DelayNode": 1,
+     "PannerNode": 2
+    },
+    "markAt": 84.261,
+    "markAtMs": 89294.60000002384,
+    "buffersGenerated": 43,
+    "buffersTotal": 43,
+    "musicNodesPerBeat": 0,
+    "pooledVoiceNodesPerTrigger": 0,
+    "worldSlotSourceNodesPerTrigger": 1,
+    "poolCapacity": {
+     "world": 10,
+     "spatial": 4
+    }
+   },
+   "mid": {
+    "active": 7,
+    "looping": 1,
+    "voices": {
+     "active": 7,
+     "looping": 1,
+     "allocated": 25,
+     "capacity": 25,
+     "pools": {
+      "ui": {
+       "capacity": 9,
+       "allocated": 9,
+       "active": 0,
+       "looping": 0,
+       "plays": 114
+      },
+      "tire": {
+       "capacity": 2,
+       "allocated": 2,
+       "active": 1,
+       "looping": 1,
+       "plays": 12
+      },
+      "world": {
+       "capacity": 10,
+       "allocated": 10,
+       "active": 4,
+       "looping": 0,
+       "plays": 85
+      },
+      "spatial": {
+       "capacity": 4,
+       "allocated": 4,
+       "active": 2,
+       "looping": 0,
+       "plays": 38
+      }
+     },
+     "plays": 249
+    }
+   },
+   "stopped": 7,
+   "after": {
+    "active": [],
+    "voices": {
+     "active": 0,
+     "looping": 0,
+     "allocated": 25,
+     "capacity": 25,
+     "pools": {
+      "ui": {
+       "capacity": 9,
+       "allocated": 9,
+       "active": 0,
+       "looping": 0,
+       "plays": 114
+      },
+      "tire": {
+       "capacity": 2,
+       "allocated": 2,
+       "active": 0,
+       "looping": 0,
+       "plays": 12
+      },
+      "world": {
+       "capacity": 10,
+       "allocated": 10,
+       "active": 0,
+       "looping": 0,
+       "plays": 85
+      },
+      "spatial": {
+       "capacity": 4,
+       "allocated": 4,
+       "active": 0,
+       "looping": 0,
+       "plays": 38
+      }
+     },
+     "plays": 249
+    },
+    "nodes": {
+     "total": 254,
+     "sinceMark": 42,
+     "initTotal": 131,
+     "runtimeCreated": 123,
+     "byType": {
+      "GainNode": 74,
+      "DynamicsCompressorNode": 1,
+      "AnalyserNode": 3,
+      "BiquadFilterNode": 11,
+      "OscillatorNode": 22,
+      "BufferSourceNode": 139,
+      "ConvolverNode": 1,
+      "DelayNode": 1,
+      "PannerNode": 2
+     },
+     "markAt": 84.261,
+     "markAtMs": 89294.60000002384,
+     "buffersGenerated": 43,
+     "buffersTotal": 43,
+     "musicNodesPerBeat": 0,
+     "pooledVoiceNodesPerTrigger": 0,
+     "worldSlotSourceNodesPerTrigger": 1,
+     "poolCapacity": {
+      "world": 10,
+      "spatial": 4
+     }
+    }
+   }
+  }
+ },
+ "end": {
+  "errors": [],
+  "sfx": {
+   "last": {
+    "name": "fail",
+    "at": 47742
+   },
+   "count": 8,
+   "history": [
+    "ignition",
+    "shutter",
+    "stage",
+    "shutter",
+    "shutter",
+    "complete",
+    "ignition",
+    "fail"
+   ],
+   "context": "running",
+   "pausedByUI": false
+  },
+  "version": "1.0.0",
+  "uid": {
+   "state": "playing",
+   "panel": null,
+   "helpOpen": false,
+   "paused": false,
+   "ready": true,
+   "reducedMotion": false,
+   "deployVisible": false,
+   "pauseReason": null
+  },
+  "state": {
+   "radio": true,
+   "muted": false,
+   "rpm": 3961
+  }
+ },
+ "pageLogs": [],
+ "checks": {
+  "A1a cue bank >=20 named cues, unique, driving theme complete": {
+   "pass": true,
+   "detail": {
+    "count": 32,
+    "unique": 32,
+    "missing": [],
+    "groups": [
+     "vehicle",
+     "mission",
+     "ui",
+     "ambient"
+    ]
+   }
+  },
+  "A1b collision light/medium/heavy each have >=2 baked variants; tire_squeal is a loop": {
+   "pass": true,
+   "detail": {
+    "collision_light": 3,
+    "collision_medium": 3,
+    "collision_heavy": 3,
+    "tire_squeal": {
+     "loop": true,
+     "duration": [
+      1.4
+     ]
+    }
+   }
+  },
+  "A1c every cue declares pitch/gain jitter; high-frequency cues live in ui/tire pools": {
+   "pass": true,
+   "detail": {
+    "jitterSample": {
+     "collision_heavy": {
+      "pitchSemitones": [
+       -1,
+       1
+      ],
+      "gainDb": [
+       -2,
+       2
+      ]
+     },
+     "ui_click": {
+      "pitchSemitones": [
+       -0.4,
+       0.4
+      ],
+      "gainDb": [
+       -1,
+       1
+      ]
+     },
+     "tire_squeal": {
+      "pitchSemitones": [
+       -0.3,
+       0.3
+      ],
+      "gainDb": [
+       -1.2,
+       1.2
+      ]
+     }
+    },
+    "pools": {
+     "door_open": "world",
+     "door_close": "world",
+     "gear_shift": "world",
+     "handbrake_up": "world",
+     "handbrake_release": "world",
+     "tire_squeal": "tire",
+     "tire_chirp": "tire",
+     "collision_light": "spatial",
+     "collision_medium": "spatial",
+     "collision_heavy": "spatial",
+     "backfire": "world",
+     "horn_tap": "world",
+     "shutter": "world",
+     "postcard": "world",
+     "stage": "world",
+     "complete": "world",
+     "fail": "world",
+     "ignition": "world",
+     "countdown_warn": "world",
+     "countdown_tick": "world",
+     "tick": "ui",
+     "ui_click": "ui",
+     "ui_hover": "ui",
+     "ui_toggle_on": "ui",
+     "ui_toggle_off": "ui",
+     "ui_open": "ui",
+     "ui_close": "ui",
+     "ui_deny": "ui",
+     "gull_cry": "spatial",
+     "wave_crash": "world",
+     "wind_gust": "world",
+     "palm_rustle": "world"
+    }
+   }
+  },
+  "A1d lazy bank: before first gesture no AudioContext exists, no buffers baked yet": {
+   "pass": true,
+   "detail": {
+    "nodes": 0,
+    "buffersPre": 0
+   }
+  },
+  "A1e gesture starts AudioContext; UI/tire persistent voices (9+2) + fixed world/spatial slot pools (10+4) pre-allocated": {
+   "pass": true,
+   "detail": {
+    "context": "running",
+    "initNodes": 131,
+    "prewarmedBuffers": 11,
+    "voices": {
+     "ui": {
+      "capacity": 9,
+      "allocated": 9,
+      "active": 0,
+      "looping": 0,
+      "plays": 0
+     },
+     "tire": {
+      "capacity": 2,
+      "allocated": 2,
+      "active": 0,
+      "looping": 0,
+      "plays": 0
+     },
+     "world": {
+      "capacity": 10,
+      "allocated": 10,
+      "active": 0,
+      "looping": 0,
+      "plays": 0
+     },
+     "spatial": {
+      "capacity": 4,
+      "allocated": 4,
+      "active": 0,
+      "looping": 0,
+      "plays": 0
+     }
+    }
+   }
+  },
+  "A1f existing debug contract intact (version 1.0.0, state().radio/muted/rpm, sfxState, additive audio handles)": {
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "st": {
+     "radio": true,
+     "muted": false,
+     "rpm": 900,
+     "ui": "title"
+    },
+    "version": "1.0.0",
+    "audioKeys": [
+     "active",
+     "cueNames",
+     "cues",
+     "duck",
+     "forceState",
+     "lastPlays",
+     "layers",
+     "mark",
+     "meter",
+     "mixStats",
+     "nodeStats",
+     "play",
+     "playImpact",
+     "profiles",
+     "selfTest",
+     "stop",
+     "stopAll",
+     "voiceStats"
+    ]
+   }
+  },
+  "A1g >=5 sampled cues schedule and produce audible signal on sfx + master analysers": {
+   "pass": true,
+   "detail": [
+    {
+     "cue": "ui_click",
+     "ok": true,
+     "voice": "ui_click#0",
+     "pool": "ui",
+     "gain": 0.6293,
+     "pitch": -0.233,
+     "peakSfx": 0.54579,
+     "peakMaster": 0.48963,
+     "activeMax": 1
+    },
+    {
+     "cue": "door_close",
+     "ok": true,
+     "voice": "world-0",
+     "pool": "world",
+     "gain": 0.9146,
+     "pitch": -0.097,
+     "peakSfx": 0.84069,
+     "peakMaster": 0.65477,
+     "activeMax": 1
+    },
+    {
+     "cue": "gear_shift",
+     "ok": true,
+     "voice": "world-1",
+     "pool": "world",
+     "gain": 0.7389,
+     "pitch": 0.336,
+     "peakSfx": 0.43264,
+     "peakMaster": 0.46375,
+     "activeMax": 2
+    },
+    {
+     "cue": "handbrake_up",
+     "ok": true,
+     "voice": "world-0",
+     "pool": "world",
+     "gain": 0.6499,
+     "pitch": -0.045,
+     "peakSfx": 0.34523,
+     "peakMaster": 0.3884,
+     "activeMax": 1
+    },
+    {
+     "cue": "shutter",
+     "ok": true,
+     "voice": "world-1",
+     "pool": "world",
+     "gain": 0.7997,
+     "pitch": -0.286,
+     "peakSfx": 0.5956,
+     "peakMaster": 0.53609,
+     "activeMax": 2
+    },
+    {
+     "cue": "collision_heavy",
+     "ok": true,
+     "voice": "spatial-10",
+     "pool": "spatial",
+     "gain": 0.9874,
+     "pitch": -0.459,
+     "peakSfx": 0.90441,
+     "peakMaster": 0.60055,
+     "activeMax": 1
+    },
+    {
+     "cue": "complete",
+     "ok": true,
+     "voice": "world-0",
+     "pool": "world",
+     "gain": 0.8598,
+     "pitch": -0.019,
+     "peakSfx": 0.47295,
+     "peakMaster": 0.42242,
+     "activeMax": 2
+    },
+    {
+     "cue": "tire_squeal",
+     "ok": true,
+     "voice": "tire_squeal#0",
+     "pool": "tire",
+     "gain": 0.6837,
+     "pitch": -0.096,
+     "peakSfx": 0.56763,
+     "peakMaster": 0.54225,
+     "activeMax": 2
+    }
+   ]
+  },
+  "A1h pooled voices: UI/tire triggers create 0 nodes; world/spatial slot triggers create exactly 1 one-shot BufferSource (Gain/panner reused)": {
+   "pass": true,
+   "detail": [
+    {
+     "cue": "ui_click",
+     "nodesDelta": 0,
+     "pool": "ui",
+     "mode": "persistent-pooled-voice"
+    },
+    {
+     "cue": "door_close",
+     "nodesDelta": 1,
+     "pool": "world",
+     "mode": "pooled-slot+one-shot-buffersource"
+    },
+    {
+     "cue": "gear_shift",
+     "nodesDelta": 1,
+     "pool": "world",
+     "mode": "pooled-slot+one-shot-buffersource"
+    },
+    {
+     "cue": "handbrake_up",
+     "nodesDelta": 1,
+     "pool": "world",
+     "mode": "pooled-slot+one-shot-buffersource"
+    },
+    {
+     "cue": "shutter",
+     "nodesDelta": 1,
+     "pool": "world",
+     "mode": "pooled-slot+one-shot-buffersource"
+    },
+    {
+     "cue": "collision_heavy",
+     "nodesDelta": 1,
+     "pool": "spatial",
+     "mode": "pooled-slot+one-shot-buffersource"
+    },
+    {
+     "cue": "complete",
+     "nodesDelta": 1,
+     "pool": "world",
+     "mode": "pooled-slot+one-shot-buffersource"
+    },
+    {
+     "cue": "tire_squeal",
+     "nodesDelta": 0,
+     "pool": "tire",
+     "mode": "persistent-pooled-voice"
+    }
+   ]
+  },
+  "A1i same cue played twice rolls different pitch/gain (within declared jitter)": {
+   "pass": true,
+   "detail": {
+    "collision_heavy": {
+     "a": {
+      "variant": 1,
+      "pitch": 0.916,
+      "gainDb": -0.86,
+      "gain": 0.9057
+     },
+     "b": {
+      "variant": 0,
+      "pitch": -0.06,
+      "gainDb": 0.76,
+      "gain": 1.0914
+     }
+    },
+    "ui_click": {
+     "a": {
+      "variant": 0,
+      "pitch": -0.274,
+      "gainDb": -0.96,
+      "gain": 0.5551
+     },
+     "b": {
+      "variant": 1,
+      "pitch": 0.301,
+      "gainDb": 0.78,
+      "gain": 0.6783
+     }
+    },
+    "gear_shift": {
+     "a": {
+      "variant": 0,
+      "pitch": -0.444,
+      "gainDb": 1.34,
+      "gain": 0.8751
+     },
+     "b": {
+      "variant": 1,
+      "pitch": 0.453,
+      "gainDb": -0.1,
+      "gain": 0.7414
+     }
+    },
+    "gull_cry": {
+     "a": {
+      "variant": 2,
+      "pitch": 0.754,
+      "gainDb": -2.07,
+      "gain": 0.4728
+     },
+     "b": {
+      "variant": 1,
+      "pitch": 0.869,
+      "gainDb": -0.58,
+      "gain": 0.5612
+     }
+    }
+   }
+  },
+  "A1j 60 pooled UI/tick plays + 3 tire loop restarts create ZERO new AudioNodes and allocate no new voices": {
+   "pass": true,
+   "detail": {
+    "before": 143,
+    "after": 143,
+    "allocBefore": 25,
+    "allocAfter": 25
+   }
+  },
+  "A2a selfTest() ok: every cue variant peak<=1, over=0, nan=0, non-silent": {
+   "pass": true,
+   "detail": {
+    "summary": {
+     "cues": 32,
+     "buffers": 43,
+     "prewarmedVariants": 11,
+     "worldSpatialVariants": 32,
+     "worldSlotSourceNodesPerTrigger": 1,
+     "poolCapacity": {
+      "world": 10,
+      "spatial": 4
+     },
+     "cuePeakMax": 0.92,
+     "cueRmsMin": 0.067249,
+     "cueOver": 0,
+     "cueNan": 0,
+     "profilePeakMax": 0.302821,
+     "profileRmsMin": 0.004998,
+     "soloPeakMin": 0.016418,
+     "soloRmsMin": 0.001134,
+     "scoreOver": 0,
+     "scoreNan": 0
+    }
+   }
+  },
+  "A2b score offline render ok: 6 state profiles + 6 solo stems all peak<=1, over=0, nan=0, non-silent": {
+   "pass": true,
+   "detail": {
+    "profiles": [
+     {
+      "state": "title",
+      "peak": 0.03446,
+      "rms": 0.005005,
+      "active": 2
+     },
+     {
+      "state": "cruise",
+      "peak": 0.2755,
+      "rms": 0.021085,
+      "active": 4
+     },
+     {
+      "state": "drift",
+      "peak": 0.302821,
+      "rms": 0.022837,
+      "active": 5
+     },
+     {
+      "state": "tension",
+      "peak": 0.30267,
+      "rms": 0.02262,
+      "active": 6
+     },
+     {
+      "state": "debrief",
+      "peak": 0.082729,
+      "rms": 0.008694,
+      "active": 4
+     },
+     {
+      "state": "failed",
+      "peak": 0.037569,
+      "rms": 0.004998,
+      "active": 3
+     }
+    ],
+    "solos": [
+     {
+      "layer": "pad",
+      "peak": 0.035117,
+      "rms": 0.005368
+     },
+     {
+      "layer": "bass",
+      "peak": 0.112118,
+      "rms": 0.011106
+     },
+     {
+      "layer": "drums",
+      "peak": 0.265848,
+      "rms": 0.019763
+     },
+     {
+      "layer": "arp",
+      "peak": 0.03072,
+      "rms": 0.00463
+     },
+     {
+      "layer": "lead",
+      "peak": 0.022182,
+      "rms": 0.002377
+     },
+     {
+      "layer": "pulse",
+      "peak": 0.016418,
+      "rms": 0.001134
+     }
+    ]
+   }
+  },
+  "A2c two consecutive selfTest runs are identical within tolerance (<=1e-4)": {
+   "pass": true,
+   "detail": {
+    "maxDiff": 0,
+    "maxAt": "",
+    "runs": 1,
+    "renderMs": [
+     5646,
+     5438
+    ]
+   }
+  },
+  "A3a cruise state: pad+bass+drums+arp audible, lead+pulse muted (targets & live node gains)": {
+   "pass": true,
+   "detail": {
+    "target": {
+     "pad": 1,
+     "bass": 1,
+     "drums": 0.9,
+     "arp": 0.9,
+     "lead": 0,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 1,
+     "bass": 1,
+     "drums": 0.9,
+     "arp": 0.9,
+     "lead": 0,
+     "pulse": 0
+    },
+    "active": [
+     "pad",
+     "bass",
+     "drums",
+     "arp"
+    ]
+   }
+  },
+  "A3b real handbrake drift: state=drift, lead layer fades in (target 1) and lead/arp filters open (5200/4200 Hz)": {
+   "pass": true,
+   "detail": {
+    "state": "drift",
+    "target": {
+     "pad": 0.95,
+     "bass": 1,
+     "drums": 1,
+     "arp": 1,
+     "lead": 1,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 0.9529,
+     "bass": 1,
+     "drums": 0.9942,
+     "arp": 0.9942,
+     "lead": 0.9418,
+     "pulse": 0
+    },
+    "cutoffTarget": {
+     "pad": 1100,
+     "bass": 520,
+     "arp": 4200,
+     "lead": 5200,
+     "pulse": 3000
+    },
+    "cutoffActual": {
+     "pad": 1070,
+     "bass": 514,
+     "arp": 3960,
+     "lead": 4810,
+     "pulse": 3000
+    },
+    "drive": {
+     "gear": 3,
+     "kmh": 78.2,
+     "driftHeat": 0.779,
+     "handbrake": true
+    },
+    "loops": {
+     "tire": {
+      "active": true,
+      "level": 0.679
+     }
+    }
+   }
+  },
+  "A3c releasing the drift crossfades back to cruise: lead returns to 0, pad/bass/drums/arp remain": {
+   "pass": true,
+   "detail": {
+    "state": "cruise",
+    "actual": {
+     "pad": 0.9984,
+     "bass": 1,
+     "drums": 0.9031,
+     "arp": 0.9032,
+     "lead": 0.0312,
+     "pulse": 0
+    },
+    "cutoffActual": {
+     "pad": 920,
+     "bass": 484,
+     "arp": 2761,
+     "lead": 2857,
+     "pulse": 3000
+    }
+   }
+  },
+  "A3d R still toggles radio and silences/restores the music bus (0.2*musicVol = 0.14 at 70%)": {
+   "pass": true,
+   "detail": {
+    "before": {
+     "st": true,
+     "mu": false,
+     "bus": 0.14,
+     "context": "running"
+    },
+    "rOff": {
+     "radio": false,
+     "radioOn": false,
+     "bus": 0.0012
+    },
+    "rOn": {
+     "radio": true,
+     "radioOn": true,
+     "bus": 0.1388
+    },
+    "music30": {
+     "target": 0.3,
+     "bus": 0.0607
+    },
+    "music70": {
+     "target": 0.7,
+     "bus": 0.1393
+    },
+    "muted": {
+     "muted": true,
+     "master": 0,
+     "context": "running"
+    },
+    "unmuted": {
+     "muted": false,
+     "master": 0.8,
+     "bus": 0.1378
+    }
+   }
+  },
+  "A3e music volume still scales the real music bus (30% -> 0.06, 70% -> 0.14)": {
+   "pass": true,
+   "detail": {
+    "music30": {
+     "target": 0.3,
+     "bus": 0.0607
+    },
+    "music70": {
+     "target": 0.7,
+     "bus": 0.1393
+    }
+   }
+  },
+  "A3f M still mutes/unmutes the master gain (muted = 0, unmuted = 0.8)": {
+   "pass": true,
+   "detail": {
+    "muted": {
+     "muted": true,
+     "master": 0,
+     "context": "running"
+    },
+    "unmuted": {
+     "muted": false,
+     "master": 0.8,
+     "bus": 0.1378
+    }
+   }
+  },
+  "A3g mission tense: running with <=15 s adds the pulse layer (+ lead), all six stems target/actual agree": {
+   "pass": true,
+   "detail": {
+    "state": "tension",
+    "target": {
+     "pad": 0.9,
+     "bass": 1,
+     "drums": 1,
+     "arp": 0.85,
+     "lead": 0.6,
+     "pulse": 1
+    },
+    "actual": {
+     "pad": 0.9,
+     "bass": 1,
+     "drums": 1,
+     "arp": 0.85,
+     "lead": 0.5998,
+     "pulse": 0.9997
+    },
+    "cutoffTarget": {
+     "pad": 1050,
+     "bass": 560,
+     "arp": 3800,
+     "lead": 4200,
+     "pulse": 3400
+    },
+    "cutoffActual": {
+     "pad": 1049,
+     "bass": 560,
+     "arp": 3794,
+     "lead": 4192,
+     "pulse": 3398
+    }
+   }
+  },
+  "A3h M3 sfx contract through the cue pipeline: full hold logs shutter (lastSfx=shutter), ticks+postcard chime use the same bank": {
+   "pass": true,
+   "detail": {
+    "lastSfx": {
+     "name": "shutter",
+     "at": 35649
+    },
+    "recent": [
+     "ui_toggle_on",
+     "ignition",
+     "tick",
+     "shutter",
+     "postcard"
+    ],
+    "ticks": 10
+   }
+  },
+  "A3i real Old Town drift in mission: audio switches to drift during the slide and stage clear logs sfx=stage": {
+   "pass": true,
+   "detail": {
+    "audioDuringDrift": {
+     "state": "drift",
+     "target": {
+      "pad": 0.95,
+      "bass": 1,
+      "drums": 1,
+      "arp": 1,
+      "lead": 1,
+      "pulse": 0
+     },
+     "loops": {
+      "tire": {
+       "active": true,
+       "level": 0.565
+      }
+     },
+     "kmh": 60.5,
+     "driftScore": 0
+    },
+    "stageClear": {
+     "stageIndex": 2,
+     "driftScore": 545,
+     "lastSfx": {
+      "name": "stage",
+      "at": 38323
+     }
+    }
+   }
+  },
+  "A3j real mission completion -> outro/debrief (结算) drops drums+pulse: pad 1.0, bass 0.55, arp 0.8, lead 0.55": {
+   "pass": true,
+   "detail": {
+    "outro": "debrief",
+    "target": {
+     "pad": 1,
+     "bass": 0.55,
+     "drums": 0,
+     "arp": 0.8,
+     "lead": 0.55,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 1,
+     "bass": 0.55,
+     "drums": 0,
+     "arp": 0.8,
+     "lead": 0.55,
+     "pulse": 0
+    },
+    "active": [
+     "pad",
+     "bass",
+     "arp",
+     "lead"
+    ],
+    "activeCutoffs": {
+     "pad": 1100,
+     "bass": 520,
+     "arp": 3200,
+     "lead": 3800,
+     "pulse": 3000
+    },
+    "result": {
+     "grade": "S",
+     "score": 4806
+    },
+    "lastSfx": {
+     "name": "complete",
+     "at": 44271
+    }
+   }
+  },
+  "A3k timeout failure drops to pad+bass(+soft arp): drums/lead/pulse off, lastSfx=fail": {
+   "pass": true,
+   "detail": {
+    "state": "failed",
+    "target": {
+     "pad": 0.8,
+     "bass": 0.25,
+     "drums": 0,
+     "arp": 0.12,
+     "lead": 0,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 0.8001,
+     "bass": 0.2502,
+     "drums": 0.0002,
+     "arp": 0.1202,
+     "lead": 0,
+     "pulse": 0
+    },
+    "lastSfx": {
+     "name": "fail",
+     "at": 47742
+    }
+   }
+  },
+  "A3l title profile: pad 1.0 + soft arp 0.22, no bass/drums/lead/pulse": {
+   "pass": true,
+   "detail": {
+    "state": "title",
+    "target": {
+     "pad": 1,
+     "bass": 0,
+     "drums": 0,
+     "arp": 0.22,
+     "lead": 0,
+     "pulse": 0
+    },
+    "actual": {
+     "pad": 0.9999,
+     "bass": 0.0001,
+     "drums": 0,
+     "arp": 0.22,
+     "lead": 0,
+     "pulse": 0
+    }
+   }
+  },
+  "A3m six distinct state vectors (>=4 stems on cruise/drift/tension)": {
+   "pass": true,
+   "detail": {
+    "distinct": 6,
+    "vectors": {
+     "title": {
+      "pad": 1,
+      "bass": 0,
+      "drums": 0,
+      "arp": 0.22,
+      "lead": 0,
+      "pulse": 0
+     },
+     "cruise": {
+      "pad": 1,
+      "bass": 1,
+      "drums": 0.9,
+      "arp": 0.9,
+      "lead": 0,
+      "pulse": 0
+     },
+     "drift": {
+      "pad": 0.95,
+      "bass": 1,
+      "drums": 1,
+      "arp": 1,
+      "lead": 1,
+      "pulse": 0
+     },
+     "tension": {
+      "pad": 0.9,
+      "bass": 1,
+      "drums": 1,
+      "arp": 0.85,
+      "lead": 0.6,
+      "pulse": 1
+     },
+     "debrief": {
+      "pad": 1,
+      "bass": 0.55,
+      "drums": 0,
+      "arp": 0.8,
+      "lead": 0.55,
+      "pulse": 0
+     },
+     "failed": {
+      "pad": 0.8,
+      "bass": 0.25,
+      "drums": 0,
+      "arp": 0.12,
+      "lead": 0,
+      "pulse": 0
+     }
+    }
+   }
+  },
+  "A4a master DynamicsCompressor is in the graph with production settings": {
+   "pass": true,
+   "detail": {
+    "kind": "DynamicsCompressorNode",
+    "threshold": -16,
+    "knee": 20,
+    "ratio": 3.200000047683716,
+    "attack": 0.00800000037997961,
+    "release": 0.23999999463558197,
+    "reduction": -0.05
+   }
+  },
+  "A4b ConvolverNode reverb send exists (procedural 1.5 s stereo impulse; music/sfx/ambient sends > 0)": {
+   "pass": true,
+   "detail": {
+    "kind": "ConvolverNode",
+    "impulseSec": 1.5,
+    "channels": 2,
+    "return": 0.550000011920929,
+    "send": {
+     "music": 0.20000000298023224,
+     "sfx": 0.14000000059604645,
+     "ambient": 0.10000000149011612
+    }
+   }
+  },
+  "A4c HRTF PannerNode bank present for world cues (collisions / gulls)": {
+   "pass": true,
+   "detail": {
+    "kind": "PannerNode",
+    "panningModel": "HRTF",
+    "count": 2,
+    "used": 8
+   }
+  },
+  "A4d SFX duck: collision_heavy envelope pulls music duck gain from 1.0 down to <=0.50 then recovers >=0.95": {
+   "pass": true,
+   "detail": {
+    "before": {
+     "amount": 0.3,
+     "level": 0.7,
+     "hold": 0.22,
+     "release": 0.24,
+     "count": 14,
+     "at": 43.2613,
+     "actual": 1
+    },
+    "minDuck": 0.42,
+    "maxSfxDuringDuck": 0.61802,
+    "after": {
+     "amount": 0.58,
+     "level": 0.42,
+     "hold": 0.2,
+     "release": 0.22,
+     "count": 15,
+     "at": 46.8107,
+     "actual": 0.9993
+    },
+    "idleMeter": {
+     "masterPeak": 0.20308,
+     "musicPeak": 0.21578,
+     "musicRmsMax": 0.09132,
+     "sfxPeak": 0.00046
+    }
+   }
+  },
+  "A4e manual duck(0.5, 240ms) is measurable on the same music-duck node and releases": {
+   "pass": true,
+   "detail": {
+    "b": 0.9993,
+    "info": {
+     "amount": 0.5,
+     "level": 0.5,
+     "hold": 0.24,
+     "release": 0.16,
+     "count": 16,
+     "at": 48.512
+    },
+    "mid": {
+     "amount": 0.5,
+     "level": 0.5,
+     "hold": 0.24,
+     "release": 0.16,
+     "count": 16,
+     "at": 48.512,
+     "actual": 0.5
+    },
+    "end": {
+     "amount": 0.5,
+     "level": 0.5,
+     "hold": 0.24,
+     "release": 0.16,
+     "count": 16,
+     "at": 48.512,
+     "actual": 0.9983
+    }
+   }
+  },
+  "A4f pause suspends the AudioContext (M2), resume re-enters running with the same layer state and live music": {
+   "pass": true,
+   "detail": {
+    "paused": {
+     "context": "suspended",
+     "pausedByUI": true,
+     "state": "cruise"
+    },
+    "resumed": {
+     "context": "running",
+     "state": "cruise",
+     "actual": {
+      "pad": 1,
+      "bass": 1,
+      "drums": 0.9,
+      "arp": 0.9,
+      "lead": 0,
+      "pulse": 0
+     }
+    }
+   }
+  },
+  "A5a 30 s of real driving + score: music creates 0 nodes per beat; only one-shot BufferSources for world/spatial foley (<=64 total, >=25x below old engine)": {
+   "pass": true,
+   "detail": {
+    "maxKmh": 198,
+    "maxGear": 5,
+    "statesSeen": [
+     "cruise"
+    ],
+    "cuesPlayed": [
+     "gear_shift",
+     "gull_cry",
+     "wind_gust",
+     "palm_rustle"
+    ],
+    "plays": 7,
+    "globalDelta": {
+     "GainNode": 0,
+     "DynamicsCompressorNode": 0,
+     "AnalyserNode": 0,
+     "BiquadFilterNode": 0,
+     "OscillatorNode": 0,
+     "BufferSourceNode": 7,
+     "ConvolverNode": 0,
+     "DelayNode": 0,
+     "PannerNode": 0
+    },
+    "globalDeltaTotal": 7,
+    "internalSinceMark": 7,
+    "initNodes": 131,
+    "musicNodesPerBeat": 0,
+    "measuredOldTotal": 1659,
+    "ratioVsMeasuredOld": 237,
+    "maxMusicPeak": 0.2682
+   }
+  },
+  "A5b after warming every cue: UI/tire repeats create 0 nodes; each world/spatial trigger creates exactly 1 BufferSource (no Gain/Osc/Biquad), including 3 s driving; 43/43 variants cached": {
+   "pass": true,
+   "detail": {
+    "afterWarm": {
+     "total": 212,
+     "runtimeCreated": 81,
+     "buffers": 43
+    },
+    "repeat": {
+     "persistentPlays": 11,
+     "slotPlays": 32,
+     "sinceMark": 32,
+     "bufferDelta": 32,
+     "gainDelta": 0
+    },
+    "drive3s": {
+     "totalSlotPlays": 36,
+     "persistentPlays": 11,
+     "sinceMark": 36,
+     "bufferDelta": 36,
+     "gainDelta": 0
+    },
+    "pools": {
+     "ui": {
+      "capacity": 9,
+      "allocated": 9,
+      "active": 0,
+      "looping": 0,
+      "plays": 105
+     },
+     "tire": {
+      "capacity": 2,
+      "allocated": 2,
+      "active": 0,
+      "looping": 0,
+      "plays": 9
+     },
+     "world": {
+      "capacity": 10,
+      "allocated": 10,
+      "active": 0,
+      "looping": 0,
+      "plays": 58
+     },
+     "spatial": {
+      "capacity": 4,
+      "allocated": 4,
+      "active": 0,
+      "looping": 0,
+      "plays": 23
+     }
+    },
+    "ring": 96
+   }
+  },
+  "A5c stopAll() releases every pooled voice: active=0, looping=0, pools stay at fixed 25/25 capacity (no growth/leak); the 6 world/spatial cues added only 6 BufferSources": {
+   "pass": true,
+   "detail": {
+    "mid": {
+     "active": 7,
+     "looping": 1
+    },
+    "stopped": 7,
+    "after": {
+     "active": 0,
+     "loops": 0,
+     "allocated": 25,
+     "capacity": 25,
+     "pools": {
+      "ui": {
+       "capacity": 9,
+       "allocated": 9,
+       "active": 0,
+       "looping": 0,
+       "plays": 114
+      },
+      "tire": {
+       "capacity": 2,
+       "allocated": 2,
+       "active": 0,
+       "looping": 0,
+       "plays": 12
+      },
+      "world": {
+       "capacity": 10,
+       "allocated": 10,
+       "active": 0,
+       "looping": 0,
+       "plays": 85
+      },
+      "spatial": {
+       "capacity": 4,
+       "allocated": 4,
+       "active": 0,
+       "looping": 0,
+       "plays": 38
+      }
+     },
+     "bufferSourceDelta": 6,
+     "gainDelta": 0
+    }
+   }
+  },
+  "A6-pre zero new runtime errors / console errors across the M4 bench": {
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "logs": []
+   }
+  }
+ },
+ "summary": {
+  "passed": 36,
+  "total": 36,
+  "allPass": true
+ }
+}

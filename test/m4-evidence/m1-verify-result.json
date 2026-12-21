@@ -1,0 +1,2504 @@
+{
+ "tag": "m1",
+ "startedAt": "2026-12-21T15:26:53.442Z",
+ "gpu": true,
+ "checks": {
+  "tiers": {
+   "distinctShadowRes": 4,
+   "distinctPixelRatioCap": 3,
+   "distinctParticleBudget": 4,
+   "lowBloom": false,
+   "highBloom": true,
+   "highExposure": true,
+   "highAO": true,
+   "lowAO": false,
+   "autoResolved": "high",
+   "pass": true
+  },
+  "postFallback": {
+   "failMode": "fallback",
+   "failFramesAdvanced": 60,
+   "failErrors": 0,
+   "offMode": "fallback",
+   "offFramesAdvanced": 60,
+   "restored": "gpu-full",
+   "restoredFramesAdvanced": 60,
+   "pass": true
+  },
+  "urlFallback": {
+   "pass": true,
+   "mode": "fallback",
+   "framesAdvanced": 53,
+   "fps": 60,
+   "errors": [],
+   "rendered": true
+  },
+  "adaptive": {
+   "startScale": 1,
+   "minScale": 0.6,
+   "endScale": 0.63,
+   "dropped": true,
+   "recovered": true,
+   "floorHeld": true,
+   "pass": true
+  },
+  "cruise": {
+   "medianFps": 59.8,
+   "maxCalls": 115,
+   "maxTris": 599027,
+   "budget": [
+    115,
+    599027
+   ],
+   "pass": true
+  },
+  "drift": {
+   "medianFps": 60.9,
+   "medianStateFps": 60,
+   "smokeAlivePeak": 220,
+   "fxEmitted": {
+    "smoke": 232,
+    "spark": 156
+   },
+   "maxCalls": 112,
+   "maxTris": 673807,
+   "pass": true
+  },
+  "noErrors": {
+   "pass": true,
+   "errors": [],
+   "consoleErrors": []
+  }
+ },
+ "tiers": {
+  "low": {
+   "cfg": {
+    "requested": "low",
+    "quality": "low",
+    "tier": "gpu",
+    "softRenderer": false,
+    "scale": 0.73,
+    "manualScale": false,
+    "pixelRatio": 0.7,
+    "canvas": [
+     896,
+     503
+    ],
+    "internal": [
+     654,
+     368
+    ],
+    "shadowRes": 1024,
+    "shadowType": 2,
+    "bloom": false,
+    "bloomStrength": 0,
+    "bloomRadius": 0.45,
+    "bloomThreshold": 1.05,
+    "exposure": false,
+    "exposureValue": 1,
+    "grade": true,
+    "ao": false,
+    "particles": 0.4,
+    "post": "gpu-full"
+   },
+   "fx": {
+    "smokeAlive": 0,
+    "sparkAlive": 0,
+    "smokeCapacity": 560,
+    "sparkCapacity": 180,
+    "budget": 0.4,
+    "emitted": {
+     "smoke": 0,
+     "spark": 0
+    },
+    "drawCalls": 2
+   },
+   "state": {
+    "mode": "drive",
+    "camera": "cockpit",
+    "speedKmh": 0,
+    "pos": {
+     "x": -200,
+     "y": 0.03,
+     "z": 505.5
+    },
+    "heading": 1.571,
+    "vel": {
+     "x": 0,
+     "z": 0
+    },
+    "rpm": 900,
+    "radio": true,
+    "muted": false,
+    "fps": 60,
+    "district": "Beach Boulevard 海滨大道",
+    "frames": 132,
+    "drawCalls": 88,
+    "triangles": 565251,
+    "softRenderer": false,
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "skidMarks": 0,
+    "quality": "low",
+    "qualityRequested": "low",
+    "scale": 0.73,
+    "pixelRatio": 0.7,
+    "internalSize": [
+     654,
+     368
+    ],
+    "post": "gpu-full",
+    "exposure": 1,
+    "ao": false,
+    "particles": 0,
+    "paused": false,
+    "ui": "playing",
+    "panel": null,
+    "helpOpen": false,
+    "started": true,
+    "fov": 70,
+    "sensitivity": 1,
+    "invertY": false,
+    "look": {
+     "sensitivity": 1,
+     "coefficient": 0.0022,
+     "invertY": false
+    },
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "audioMix": {
+     "context": "running",
+     "pausedByUI": false,
+     "muted": false,
+     "radioOn": true,
+     "target": {
+      "master": 0.8,
+      "music": 0.7,
+      "engine": 0.8
+     },
+     "actual": {
+      "master": 0.8,
+      "music": 0.14,
+      "engine": 0.112
+     }
+    },
+    "fullscreen": false,
+    "settings": {
+     "sensitivity": 1,
+     "invertY": false,
+     "master": 80,
+     "music": 70,
+     "engine": 80,
+     "fov": 70,
+     "quality": "low",
+     "fullscreen": false,
+     "fullscreenPreferred": false,
+     "lookFactor": 0.0022,
+     "storageKey": "vicecity.sunset.settings.v2"
+    },
+    "reducedMotion": false,
+    "title": {
+     "time": 0.053,
+     "camera": {
+      "x": -200.06,
+      "y": 1.14,
+      "z": 505.13
+     }
+    },
+    "deploy": {
+     "visible": false,
+     "zh": "海滨大道",
+     "en": "BEACH BOULEVARD"
+    },
+    "boot": {
+     "stage": "ready",
+     "zh": "黄金时刻 · 准备就绪",
+     "en": "GOLDEN HOUR READY",
+     "pct": 100,
+     "stages": 10
+    },
+    "mission": {
+     "status": "idle",
+     "active": false,
+     "attempt": 0,
+     "retries": 0,
+     "stageIndex": 0,
+     "stageNumber": 1,
+     "stageCount": 4,
+     "stageId": null,
+     "stageKind": null,
+     "code": null,
+     "label": null,
+     "labelZh": null,
+     "objectiveTitle": null,
+     "hint": null,
+     "stageElapsed": 0,
+     "timeLimit": 0,
+     "timeLeft": 0,
+     "totalTime": 0,
+     "totalTimeSec": 0,
+     "totalTimeLimit": 360,
+     "objective": null,
+     "distance": 0,
+     "inZone": false,
+     "stopped": false,
+     "driving": true,
+     "speedKmh": 0,
+     "pos": {
+      "x": -200,
+      "z": 505.5,
+      "heading": 1.571
+     },
+     "holdActive": false,
+     "holdProgress": 0,
+     "holdSeconds": 0,
+     "holdRequired": 2.2,
+     "holdingE": false,
+     "postcards": 0,
+     "postcardsTotal": 3,
+     "driftScore": 0,
+     "driftRaw": 0,
+     "driftTarget": 500,
+     "driftRate": 0,
+     "driftActive": false,
+     "inDriftZone": false,
+     "collisions": 0,
+     "bearing": 90,
+     "subtitle": {
+      "active": false,
+      "speaker": "",
+      "tag": "",
+      "full": "",
+      "text": "",
+      "shown": 0,
+      "chars": 0,
+      "done": false,
+      "typed": false,
+      "queued": 0,
+      "queue": [],
+      "spoken": 0,
+      "history": [],
+      "cps": 30,
+      "reducedMotion": false
+     },
+     "feedback": {
+      "last": "",
+      "lastSfx": null,
+      "sfxCount": 0,
+      "shutterCount": 0,
+      "flashCount": 0,
+      "stageClearCount": 0,
+      "feedCount": 0,
+      "cardCount": 0,
+      "card": null,
+      "flashActive": false,
+      "feed": [],
+      "promptVisible": false,
+      "promptProgress": 0,
+      "ringDashoffset": 163.36,
+      "markerVisible": false,
+      "markerEdge": false,
+      "markerX": 0,
+      "markerY": 0
+     },
+     "cardVisible": false,
+     "result": null,
+     "fail": null,
+     "best": null,
+     "rules": {
+      "HOLD_SEC": 2.2,
+      "STOP_SPEED": 2,
+      "DRIFT_K": 600,
+      "DRIFT_MIN_SPEED": 6,
+      "DRIFT_MIN_SLIP": 0.15,
+      "BASE": 2400,
+      "POSTCARD_PTS": 400,
+      "DRIFT_CAP": 1200,
+      "TIME_PAR": 900,
+      "TIME_DECAY": 3,
+      "COLLISION_PENALTY": 200,
+      "S": 4800,
+      "A": 4200,
+      "B": 3600,
+      "OUTRO_MS": 2000,
+      "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+     },
+     "storageKey": "vicecity.sunset.mission.v1"
+    }
+   }
+  },
+  "medium": {
+   "cfg": {
+    "requested": "medium",
+    "quality": "medium",
+    "tier": "gpu",
+    "softRenderer": false,
+    "scale": 0.78,
+    "manualScale": false,
+    "pixelRatio": 0.9,
+    "canvas": [
+     1152,
+     648
+    ],
+    "internal": [
+     899,
+     505
+    ],
+    "shadowRes": 1536,
+    "shadowType": 2,
+    "bloom": true,
+    "bloomStrength": 0.28,
+    "bloomRadius": 0.46,
+    "bloomThreshold": 1.04,
+    "exposure": true,
+    "exposureValue": 1.165,
+    "grade": true,
+    "ao": false,
+    "particles": 0.7,
+    "post": "gpu-full"
+   },
+   "fx": {
+    "smokeAlive": 0,
+    "sparkAlive": 0,
+    "smokeCapacity": 560,
+    "sparkCapacity": 180,
+    "budget": 0.7,
+    "emitted": {
+     "smoke": 0,
+     "spark": 0
+    },
+    "drawCalls": 2
+   },
+   "state": {
+    "mode": "drive",
+    "camera": "cockpit",
+    "speedKmh": 0,
+    "pos": {
+     "x": -200,
+     "y": 0.03,
+     "z": 505.5
+    },
+    "heading": 1.571,
+    "vel": {
+     "x": 0,
+     "z": 0
+    },
+    "rpm": 900,
+    "radio": true,
+    "muted": false,
+    "fps": 65,
+    "district": "Beach Boulevard 海滨大道",
+    "frames": 188,
+    "drawCalls": 102,
+    "triangles": 565265,
+    "softRenderer": false,
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "skidMarks": 0,
+    "quality": "medium",
+    "qualityRequested": "medium",
+    "scale": 0.78,
+    "pixelRatio": 0.9,
+    "internalSize": [
+     899,
+     505
+    ],
+    "post": "gpu-full",
+    "exposure": 1.168,
+    "ao": false,
+    "particles": 0,
+    "paused": false,
+    "ui": "playing",
+    "panel": null,
+    "helpOpen": false,
+    "started": true,
+    "fov": 70,
+    "sensitivity": 1,
+    "invertY": false,
+    "look": {
+     "sensitivity": 1,
+     "coefficient": 0.0022,
+     "invertY": false
+    },
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "audioMix": {
+     "context": "running",
+     "pausedByUI": false,
+     "muted": false,
+     "radioOn": true,
+     "target": {
+      "master": 0.8,
+      "music": 0.7,
+      "engine": 0.8
+     },
+     "actual": {
+      "master": 0.8,
+      "music": 0.14,
+      "engine": 0.112
+     }
+    },
+    "fullscreen": false,
+    "settings": {
+     "sensitivity": 1,
+     "invertY": false,
+     "master": 80,
+     "music": 70,
+     "engine": 80,
+     "fov": 70,
+     "quality": "medium",
+     "fullscreen": false,
+     "fullscreenPreferred": false,
+     "lookFactor": 0.0022,
+     "storageKey": "vicecity.sunset.settings.v2"
+    },
+    "reducedMotion": false,
+    "title": {
+     "time": 0.053,
+     "camera": {
+      "x": -200.06,
+      "y": 1.14,
+      "z": 505.13
+     }
+    },
+    "deploy": {
+     "visible": false,
+     "zh": "海滨大道",
+     "en": "BEACH BOULEVARD"
+    },
+    "boot": {
+     "stage": "ready",
+     "zh": "黄金时刻 · 准备就绪",
+     "en": "GOLDEN HOUR READY",
+     "pct": 100,
+     "stages": 10
+    },
+    "mission": {
+     "status": "idle",
+     "active": false,
+     "attempt": 0,
+     "retries": 0,
+     "stageIndex": 0,
+     "stageNumber": 1,
+     "stageCount": 4,
+     "stageId": null,
+     "stageKind": null,
+     "code": null,
+     "label": null,
+     "labelZh": null,
+     "objectiveTitle": null,
+     "hint": null,
+     "stageElapsed": 0,
+     "timeLimit": 0,
+     "timeLeft": 0,
+     "totalTime": 0,
+     "totalTimeSec": 0,
+     "totalTimeLimit": 360,
+     "objective": null,
+     "distance": 0,
+     "inZone": false,
+     "stopped": false,
+     "driving": true,
+     "speedKmh": 0,
+     "pos": {
+      "x": -200,
+      "z": 505.5,
+      "heading": 1.571
+     },
+     "holdActive": false,
+     "holdProgress": 0,
+     "holdSeconds": 0,
+     "holdRequired": 2.2,
+     "holdingE": false,
+     "postcards": 0,
+     "postcardsTotal": 3,
+     "driftScore": 0,
+     "driftRaw": 0,
+     "driftTarget": 500,
+     "driftRate": 0,
+     "driftActive": false,
+     "inDriftZone": false,
+     "collisions": 0,
+     "bearing": 90,
+     "subtitle": {
+      "active": false,
+      "speaker": "",
+      "tag": "",
+      "full": "",
+      "text": "",
+      "shown": 0,
+      "chars": 0,
+      "done": false,
+      "typed": false,
+      "queued": 0,
+      "queue": [],
+      "spoken": 0,
+      "history": [],
+      "cps": 30,
+      "reducedMotion": false
+     },
+     "feedback": {
+      "last": "",
+      "lastSfx": null,
+      "sfxCount": 0,
+      "shutterCount": 0,
+      "flashCount": 0,
+      "stageClearCount": 0,
+      "feedCount": 0,
+      "cardCount": 0,
+      "card": null,
+      "flashActive": false,
+      "feed": [],
+      "promptVisible": false,
+      "promptProgress": 0,
+      "ringDashoffset": 163.36,
+      "markerVisible": false,
+      "markerEdge": false,
+      "markerX": 0,
+      "markerY": 0
+     },
+     "cardVisible": false,
+     "result": null,
+     "fail": null,
+     "best": null,
+     "rules": {
+      "HOLD_SEC": 2.2,
+      "STOP_SPEED": 2,
+      "DRIFT_K": 600,
+      "DRIFT_MIN_SPEED": 6,
+      "DRIFT_MIN_SLIP": 0.15,
+      "BASE": 2400,
+      "POSTCARD_PTS": 400,
+      "DRIFT_CAP": 1200,
+      "TIME_PAR": 900,
+      "TIME_DECAY": 3,
+      "COLLISION_PENALTY": 200,
+      "S": 4800,
+      "A": 4200,
+      "B": 3600,
+      "OUTRO_MS": 2000,
+      "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+     },
+     "storageKey": "vicecity.sunset.mission.v1"
+    }
+   }
+  },
+  "high": {
+   "cfg": {
+    "requested": "high",
+    "quality": "high",
+    "tier": "gpu",
+    "softRenderer": false,
+    "scale": 0.78,
+    "manualScale": false,
+    "pixelRatio": 1,
+    "canvas": [
+     1280,
+     720
+    ],
+    "internal": [
+     998,
+     562
+    ],
+    "shadowRes": 2048,
+    "shadowType": 2,
+    "bloom": true,
+    "bloomStrength": 0.3,
+    "bloomRadius": 0.48,
+    "bloomThreshold": 1.02,
+    "exposure": true,
+    "exposureValue": 1.207,
+    "grade": true,
+    "ao": true,
+    "particles": 1,
+    "post": "gpu-full"
+   },
+   "fx": {
+    "smokeAlive": 0,
+    "sparkAlive": 0,
+    "smokeCapacity": 560,
+    "sparkCapacity": 180,
+    "budget": 1,
+    "emitted": {
+     "smoke": 0,
+     "spark": 0
+    },
+    "drawCalls": 2
+   },
+   "state": {
+    "mode": "drive",
+    "camera": "cockpit",
+    "speedKmh": 0,
+    "pos": {
+     "x": -200,
+     "y": 0.03,
+     "z": 505.5
+    },
+    "heading": 1.571,
+    "vel": {
+     "x": 0,
+     "z": 0
+    },
+    "rpm": 900,
+    "radio": true,
+    "muted": false,
+    "fps": 68,
+    "district": "Beach Boulevard 海滨大道",
+    "frames": 240,
+    "drawCalls": 103,
+    "triangles": 565427,
+    "softRenderer": false,
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "skidMarks": 0,
+    "quality": "high",
+    "qualityRequested": "high",
+    "scale": 0.78,
+    "pixelRatio": 1,
+    "internalSize": [
+     998,
+     562
+    ],
+    "post": "gpu-full",
+    "exposure": 1.207,
+    "ao": true,
+    "particles": 0,
+    "paused": false,
+    "ui": "playing",
+    "panel": null,
+    "helpOpen": false,
+    "started": true,
+    "fov": 70,
+    "sensitivity": 1,
+    "invertY": false,
+    "look": {
+     "sensitivity": 1,
+     "coefficient": 0.0022,
+     "invertY": false
+    },
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "audioMix": {
+     "context": "running",
+     "pausedByUI": false,
+     "muted": false,
+     "radioOn": true,
+     "target": {
+      "master": 0.8,
+      "music": 0.7,
+      "engine": 0.8
+     },
+     "actual": {
+      "master": 0.8,
+      "music": 0.14,
+      "engine": 0.112
+     }
+    },
+    "fullscreen": false,
+    "settings": {
+     "sensitivity": 1,
+     "invertY": false,
+     "master": 80,
+     "music": 70,
+     "engine": 80,
+     "fov": 70,
+     "quality": "high",
+     "fullscreen": false,
+     "fullscreenPreferred": false,
+     "lookFactor": 0.0022,
+     "storageKey": "vicecity.sunset.settings.v2"
+    },
+    "reducedMotion": false,
+    "title": {
+     "time": 0.053,
+     "camera": {
+      "x": -200.06,
+      "y": 1.14,
+      "z": 505.13
+     }
+    },
+    "deploy": {
+     "visible": false,
+     "zh": "海滨大道",
+     "en": "BEACH BOULEVARD"
+    },
+    "boot": {
+     "stage": "ready",
+     "zh": "黄金时刻 · 准备就绪",
+     "en": "GOLDEN HOUR READY",
+     "pct": 100,
+     "stages": 10
+    },
+    "mission": {
+     "status": "idle",
+     "active": false,
+     "attempt": 0,
+     "retries": 0,
+     "stageIndex": 0,
+     "stageNumber": 1,
+     "stageCount": 4,
+     "stageId": null,
+     "stageKind": null,
+     "code": null,
+     "label": null,
+     "labelZh": null,
+     "objectiveTitle": null,
+     "hint": null,
+     "stageElapsed": 0,
+     "timeLimit": 0,
+     "timeLeft": 0,
+     "totalTime": 0,
+     "totalTimeSec": 0,
+     "totalTimeLimit": 360,
+     "objective": null,
+     "distance": 0,
+     "inZone": false,
+     "stopped": false,
+     "driving": true,
+     "speedKmh": 0,
+     "pos": {
+      "x": -200,
+      "z": 505.5,
+      "heading": 1.571
+     },
+     "holdActive": false,
+     "holdProgress": 0,
+     "holdSeconds": 0,
+     "holdRequired": 2.2,
+     "holdingE": false,
+     "postcards": 0,
+     "postcardsTotal": 3,
+     "driftScore": 0,
+     "driftRaw": 0,
+     "driftTarget": 500,
+     "driftRate": 0,
+     "driftActive": false,
+     "inDriftZone": false,
+     "collisions": 0,
+     "bearing": 90,
+     "subtitle": {
+      "active": false,
+      "speaker": "",
+      "tag": "",
+      "full": "",
+      "text": "",
+      "shown": 0,
+      "chars": 0,
+      "done": false,
+      "typed": false,
+      "queued": 0,
+      "queue": [],
+      "spoken": 0,
+      "history": [],
+      "cps": 30,
+      "reducedMotion": false
+     },
+     "feedback": {
+      "last": "",
+      "lastSfx": null,
+      "sfxCount": 0,
+      "shutterCount": 0,
+      "flashCount": 0,
+      "stageClearCount": 0,
+      "feedCount": 0,
+      "cardCount": 0,
+      "card": null,
+      "flashActive": false,
+      "feed": [],
+      "promptVisible": false,
+      "promptProgress": 0,
+      "ringDashoffset": 163.36,
+      "markerVisible": false,
+      "markerEdge": false,
+      "markerX": 0,
+      "markerY": 0
+     },
+     "cardVisible": false,
+     "result": null,
+     "fail": null,
+     "best": null,
+     "rules": {
+      "HOLD_SEC": 2.2,
+      "STOP_SPEED": 2,
+      "DRIFT_K": 600,
+      "DRIFT_MIN_SPEED": 6,
+      "DRIFT_MIN_SLIP": 0.15,
+      "BASE": 2400,
+      "POSTCARD_PTS": 400,
+      "DRIFT_CAP": 1200,
+      "TIME_PAR": 900,
+      "TIME_DECAY": 3,
+      "COLLISION_PENALTY": 200,
+      "S": 4800,
+      "A": 4200,
+      "B": 3600,
+      "OUTRO_MS": 2000,
+      "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+     },
+     "storageKey": "vicecity.sunset.mission.v1"
+    }
+   }
+  },
+  "ultra": {
+   "cfg": {
+    "requested": "ultra",
+    "quality": "ultra",
+    "tier": "gpu",
+    "softRenderer": false,
+    "scale": 0.78,
+    "manualScale": false,
+    "pixelRatio": 1,
+    "canvas": [
+     1280,
+     720
+    ],
+    "internal": [
+     998,
+     562
+    ],
+    "shadowRes": 3072,
+    "shadowType": 2,
+    "bloom": true,
+    "bloomStrength": 0.34,
+    "bloomRadius": 0.54,
+    "bloomThreshold": 0.98,
+    "exposure": true,
+    "exposureValue": 1.217,
+    "grade": true,
+    "ao": true,
+    "particles": 1.5,
+    "post": "gpu-full"
+   },
+   "fx": {
+    "smokeAlive": 0,
+    "sparkAlive": 0,
+    "smokeCapacity": 560,
+    "sparkCapacity": 180,
+    "budget": 1.5,
+    "emitted": {
+     "smoke": 0,
+     "spark": 0
+    },
+    "drawCalls": 2
+   },
+   "state": {
+    "mode": "drive",
+    "camera": "cockpit",
+    "speedKmh": 0,
+    "pos": {
+     "x": -200,
+     "y": 0.03,
+     "z": 505.5
+    },
+    "heading": 1.571,
+    "vel": {
+     "x": 0,
+     "z": 0
+    },
+    "rpm": 900,
+    "radio": true,
+    "muted": false,
+    "fps": 71,
+    "district": "Beach Boulevard 海滨大道",
+    "frames": 293,
+    "drawCalls": 103,
+    "triangles": 565427,
+    "softRenderer": false,
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "skidMarks": 0,
+    "quality": "ultra",
+    "qualityRequested": "ultra",
+    "scale": 0.78,
+    "pixelRatio": 1,
+    "internalSize": [
+     998,
+     562
+    ],
+    "post": "gpu-full",
+    "exposure": 1.217,
+    "ao": true,
+    "particles": 0,
+    "paused": false,
+    "ui": "playing",
+    "panel": null,
+    "helpOpen": false,
+    "started": true,
+    "fov": 70,
+    "sensitivity": 1,
+    "invertY": false,
+    "look": {
+     "sensitivity": 1,
+     "coefficient": 0.0022,
+     "invertY": false
+    },
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "audioMix": {
+     "context": "running",
+     "pausedByUI": false,
+     "muted": false,
+     "radioOn": true,
+     "target": {
+      "master": 0.8,
+      "music": 0.7,
+      "engine": 0.8
+     },
+     "actual": {
+      "master": 0.8,
+      "music": 0.14,
+      "engine": 0.112
+     }
+    },
+    "fullscreen": false,
+    "settings": {
+     "sensitivity": 1,
+     "invertY": false,
+     "master": 80,
+     "music": 70,
+     "engine": 80,
+     "fov": 70,
+     "quality": "ultra",
+     "fullscreen": false,
+     "fullscreenPreferred": false,
+     "lookFactor": 0.0022,
+     "storageKey": "vicecity.sunset.settings.v2"
+    },
+    "reducedMotion": false,
+    "title": {
+     "time": 0.053,
+     "camera": {
+      "x": -200.06,
+      "y": 1.14,
+      "z": 505.13
+     }
+    },
+    "deploy": {
+     "visible": false,
+     "zh": "海滨大道",
+     "en": "BEACH BOULEVARD"
+    },
+    "boot": {
+     "stage": "ready",
+     "zh": "黄金时刻 · 准备就绪",
+     "en": "GOLDEN HOUR READY",
+     "pct": 100,
+     "stages": 10
+    },
+    "mission": {
+     "status": "idle",
+     "active": false,
+     "attempt": 0,
+     "retries": 0,
+     "stageIndex": 0,
+     "stageNumber": 1,
+     "stageCount": 4,
+     "stageId": null,
+     "stageKind": null,
+     "code": null,
+     "label": null,
+     "labelZh": null,
+     "objectiveTitle": null,
+     "hint": null,
+     "stageElapsed": 0,
+     "timeLimit": 0,
+     "timeLeft": 0,
+     "totalTime": 0,
+     "totalTimeSec": 0,
+     "totalTimeLimit": 360,
+     "objective": null,
+     "distance": 0,
+     "inZone": false,
+     "stopped": false,
+     "driving": true,
+     "speedKmh": 0,
+     "pos": {
+      "x": -200,
+      "z": 505.5,
+      "heading": 1.571
+     },
+     "holdActive": false,
+     "holdProgress": 0,
+     "holdSeconds": 0,
+     "holdRequired": 2.2,
+     "holdingE": false,
+     "postcards": 0,
+     "postcardsTotal": 3,
+     "driftScore": 0,
+     "driftRaw": 0,
+     "driftTarget": 500,
+     "driftRate": 0,
+     "driftActive": false,
+     "inDriftZone": false,
+     "collisions": 0,
+     "bearing": 90,
+     "subtitle": {
+      "active": false,
+      "speaker": "",
+      "tag": "",
+      "full": "",
+      "text": "",
+      "shown": 0,
+      "chars": 0,
+      "done": false,
+      "typed": false,
+      "queued": 0,
+      "queue": [],
+      "spoken": 0,
+      "history": [],
+      "cps": 30,
+      "reducedMotion": false
+     },
+     "feedback": {
+      "last": "",
+      "lastSfx": null,
+      "sfxCount": 0,
+      "shutterCount": 0,
+      "flashCount": 0,
+      "stageClearCount": 0,
+      "feedCount": 0,
+      "cardCount": 0,
+      "card": null,
+      "flashActive": false,
+      "feed": [],
+      "promptVisible": false,
+      "promptProgress": 0,
+      "ringDashoffset": 163.36,
+      "markerVisible": false,
+      "markerEdge": false,
+      "markerX": 0,
+      "markerY": 0
+     },
+     "cardVisible": false,
+     "result": null,
+     "fail": null,
+     "best": null,
+     "rules": {
+      "HOLD_SEC": 2.2,
+      "STOP_SPEED": 2,
+      "DRIFT_K": 600,
+      "DRIFT_MIN_SPEED": 6,
+      "DRIFT_MIN_SLIP": 0.15,
+      "BASE": 2400,
+      "POSTCARD_PTS": 400,
+      "DRIFT_CAP": 1200,
+      "TIME_PAR": 900,
+      "TIME_DECAY": 3,
+      "COLLISION_PENALTY": 200,
+      "S": 4800,
+      "A": 4200,
+      "B": 3600,
+      "OUTRO_MS": 2000,
+      "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+     },
+     "storageKey": "vicecity.sunset.mission.v1"
+    }
+   }
+  },
+  "auto": {
+   "cfg": {
+    "requested": "auto",
+    "quality": "high",
+    "tier": "gpu",
+    "softRenderer": false,
+    "scale": 0.83,
+    "manualScale": false,
+    "pixelRatio": 1,
+    "canvas": [
+     1280,
+     720
+    ],
+    "internal": [
+     1062,
+     598
+    ],
+    "shadowRes": 2048,
+    "shadowType": 2,
+    "bloom": true,
+    "bloomStrength": 0.3,
+    "bloomRadius": 0.48,
+    "bloomThreshold": 1.02,
+    "exposure": true,
+    "exposureValue": 1.219,
+    "grade": true,
+    "ao": true,
+    "particles": 1,
+    "post": "gpu-full"
+   },
+   "fx": {
+    "smokeAlive": 0,
+    "sparkAlive": 0,
+    "smokeCapacity": 560,
+    "sparkCapacity": 180,
+    "budget": 1,
+    "emitted": {
+     "smoke": 0,
+     "spark": 0
+    },
+    "drawCalls": 2
+   },
+   "state": {
+    "mode": "drive",
+    "camera": "cockpit",
+    "speedKmh": 0,
+    "pos": {
+     "x": -200,
+     "y": 0.03,
+     "z": 505.5
+    },
+    "heading": 1.571,
+    "vel": {
+     "x": 0,
+     "z": 0
+    },
+    "rpm": 900,
+    "radio": true,
+    "muted": false,
+    "fps": 69,
+    "district": "Beach Boulevard 海滨大道",
+    "frames": 348,
+    "drawCalls": 103,
+    "triangles": 565427,
+    "softRenderer": false,
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "skidMarks": 0,
+    "quality": "high",
+    "qualityRequested": "auto",
+    "scale": 0.83,
+    "pixelRatio": 1,
+    "internalSize": [
+     1062,
+     598
+    ],
+    "post": "gpu-full",
+    "exposure": 1.219,
+    "ao": true,
+    "particles": 0,
+    "paused": false,
+    "ui": "playing",
+    "panel": null,
+    "helpOpen": false,
+    "started": true,
+    "fov": 70,
+    "sensitivity": 1,
+    "invertY": false,
+    "look": {
+     "sensitivity": 1,
+     "coefficient": 0.0022,
+     "invertY": false
+    },
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "audioMix": {
+     "context": "running",
+     "pausedByUI": false,
+     "muted": false,
+     "radioOn": true,
+     "target": {
+      "master": 0.8,
+      "music": 0.7,
+      "engine": 0.8
+     },
+     "actual": {
+      "master": 0.8,
+      "music": 0.14,
+      "engine": 0.112
+     }
+    },
+    "fullscreen": false,
+    "settings": {
+     "sensitivity": 1,
+     "invertY": false,
+     "master": 80,
+     "music": 70,
+     "engine": 80,
+     "fov": 70,
+     "quality": "auto",
+     "fullscreen": false,
+     "fullscreenPreferred": false,
+     "lookFactor": 0.0022,
+     "storageKey": "vicecity.sunset.settings.v2"
+    },
+    "reducedMotion": false,
+    "title": {
+     "time": 0.053,
+     "camera": {
+      "x": -200.06,
+      "y": 1.14,
+      "z": 505.13
+     }
+    },
+    "deploy": {
+     "visible": false,
+     "zh": "海滨大道",
+     "en": "BEACH BOULEVARD"
+    },
+    "boot": {
+     "stage": "ready",
+     "zh": "黄金时刻 · 准备就绪",
+     "en": "GOLDEN HOUR READY",
+     "pct": 100,
+     "stages": 10
+    },
+    "mission": {
+     "status": "idle",
+     "active": false,
+     "attempt": 0,
+     "retries": 0,
+     "stageIndex": 0,
+     "stageNumber": 1,
+     "stageCount": 4,
+     "stageId": null,
+     "stageKind": null,
+     "code": null,
+     "label": null,
+     "labelZh": null,
+     "objectiveTitle": null,
+     "hint": null,
+     "stageElapsed": 0,
+     "timeLimit": 0,
+     "timeLeft": 0,
+     "totalTime": 0,
+     "totalTimeSec": 0,
+     "totalTimeLimit": 360,
+     "objective": null,
+     "distance": 0,
+     "inZone": false,
+     "stopped": false,
+     "driving": true,
+     "speedKmh": 0,
+     "pos": {
+      "x": -200,
+      "z": 505.5,
+      "heading": 1.571
+     },
+     "holdActive": false,
+     "holdProgress": 0,
+     "holdSeconds": 0,
+     "holdRequired": 2.2,
+     "holdingE": false,
+     "postcards": 0,
+     "postcardsTotal": 3,
+     "driftScore": 0,
+     "driftRaw": 0,
+     "driftTarget": 500,
+     "driftRate": 0,
+     "driftActive": false,
+     "inDriftZone": false,
+     "collisions": 0,
+     "bearing": 90,
+     "subtitle": {
+      "active": false,
+      "speaker": "",
+      "tag": "",
+      "full": "",
+      "text": "",
+      "shown": 0,
+      "chars": 0,
+      "done": false,
+      "typed": false,
+      "queued": 0,
+      "queue": [],
+      "spoken": 0,
+      "history": [],
+      "cps": 30,
+      "reducedMotion": false
+     },
+     "feedback": {
+      "last": "",
+      "lastSfx": null,
+      "sfxCount": 0,
+      "shutterCount": 0,
+      "flashCount": 0,
+      "stageClearCount": 0,
+      "feedCount": 0,
+      "cardCount": 0,
+      "card": null,
+      "flashActive": false,
+      "feed": [],
+      "promptVisible": false,
+      "promptProgress": 0,
+      "ringDashoffset": 163.36,
+      "markerVisible": false,
+      "markerEdge": false,
+      "markerX": 0,
+      "markerY": 0
+     },
+     "cardVisible": false,
+     "result": null,
+     "fail": null,
+     "best": null,
+     "rules": {
+      "HOLD_SEC": 2.2,
+      "STOP_SPEED": 2,
+      "DRIFT_K": 600,
+      "DRIFT_MIN_SPEED": 6,
+      "DRIFT_MIN_SLIP": 0.15,
+      "BASE": 2400,
+      "POSTCARD_PTS": 400,
+      "DRIFT_CAP": 1200,
+      "TIME_PAR": 900,
+      "TIME_DECAY": 3,
+      "COLLISION_PENALTY": 200,
+      "S": 4800,
+      "A": 4200,
+      "B": 3600,
+      "OUTRO_MS": 2000,
+      "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+     },
+     "storageKey": "vicecity.sunset.mission.v1"
+    }
+   }
+  },
+  "afterKeyQ": {
+   "requested": "ultra",
+   "quality": "ultra",
+   "tier": "gpu",
+   "softRenderer": false,
+   "scale": 0.88,
+   "manualScale": false,
+   "pixelRatio": 1,
+   "canvas": [
+    1280,
+    720
+   ],
+   "internal": [
+    1126,
+    634
+   ],
+   "shadowRes": 3072,
+   "shadowType": 2,
+   "bloom": true,
+   "bloomStrength": 0.34,
+   "bloomRadius": 0.54,
+   "bloomThreshold": 0.98,
+   "exposure": true,
+   "exposureValue": 1.219,
+   "grade": true,
+   "ao": true,
+   "particles": 1.5,
+   "post": "gpu-full"
+  }
+ },
+ "adaptive": {
+  "start": {
+   "scale": 1,
+   "fps": 91
+  },
+  "underLoad": [
+   {
+    "t": 0.77,
+    "frames": 1059,
+    "fps": 48,
+    "scale": 0.92,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 1.54,
+    "frames": 1091,
+    "fps": 46,
+    "scale": 0.76,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 2.32,
+    "frames": 1125,
+    "fps": 48,
+    "scale": 0.68,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 3.1,
+    "frames": 1158,
+    "fps": 47,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 3.87,
+    "frames": 1189,
+    "fps": 48,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 4.64,
+    "frames": 1220,
+    "fps": 45,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 5.42,
+    "frames": 1249,
+    "fps": 47,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 6.21,
+    "frames": 1276,
+    "fps": 44,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 6.98,
+    "frames": 1300,
+    "fps": 43,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 7.77,
+    "frames": 1324,
+    "fps": 44,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 8.58,
+    "frames": 1348,
+    "fps": 44,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 9.37,
+    "frames": 1372,
+    "fps": 44,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   }
+  ],
+  "afterLoad": [
+   {
+    "t": 1.05,
+    "frames": 1414,
+    "fps": 78,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 2.09,
+    "frames": 1459,
+    "fps": 86,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 3.11,
+    "frames": 1515,
+    "fps": 87,
+    "scale": 0.6,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 4.12,
+    "frames": 1575,
+    "fps": 69,
+    "scale": 0.65,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 5.13,
+    "frames": 1635,
+    "fps": 89,
+    "scale": 0.7,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 6.15,
+    "frames": 1696,
+    "fps": 71,
+    "scale": 0.75,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 7.16,
+    "frames": 1757,
+    "fps": 106,
+    "scale": 0.8,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 8.18,
+    "frames": 1816,
+    "fps": 66,
+    "scale": 0.85,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 9.19,
+    "frames": 1876,
+    "fps": 88,
+    "scale": 0.85,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 10.19,
+    "frames": 1935,
+    "fps": 72,
+    "scale": 0.9,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 11.2,
+    "frames": 1992,
+    "fps": 84,
+    "scale": 0.87,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 12.25,
+    "frames": 2050,
+    "fps": 70,
+    "scale": 0.87,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 13.26,
+    "frames": 2104,
+    "fps": 80,
+    "scale": 0.71,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   },
+   {
+    "t": 14.28,
+    "frames": 2157,
+    "fps": 84,
+    "scale": 0.63,
+    "calls": 103,
+    "tris": 565427,
+    "parts": 0
+   }
+  ]
+ },
+ "cruise": {
+  "samples": [
+   {
+    "t": 1.01,
+    "frames": 2303,
+    "fps": 60,
+    "scale": 0.65,
+    "calls": 114,
+    "tris": 598991,
+    "parts": 0
+   },
+   {
+    "t": 2.02,
+    "frames": 2364,
+    "fps": 64,
+    "scale": 0.7,
+    "calls": 114,
+    "tris": 598991,
+    "parts": 0
+   },
+   {
+    "t": 3.06,
+    "frames": 2425,
+    "fps": 60,
+    "scale": 0.75,
+    "calls": 114,
+    "tris": 598991,
+    "parts": 0
+   },
+   {
+    "t": 4.06,
+    "frames": 2485,
+    "fps": 59,
+    "scale": 0.8,
+    "calls": 114,
+    "tris": 598991,
+    "parts": 0
+   },
+   {
+    "t": 5.08,
+    "frames": 2546,
+    "fps": 59,
+    "scale": 0.85,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 0
+   },
+   {
+    "t": 6.09,
+    "frames": 2607,
+    "fps": 60,
+    "scale": 0.9,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 0
+   },
+   {
+    "t": 7.12,
+    "frames": 2668,
+    "fps": 63,
+    "scale": 0.95,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 0
+   },
+   {
+    "t": 8.14,
+    "frames": 2724,
+    "fps": 71,
+    "scale": 0.87,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 23
+   },
+   {
+    "t": 9.14,
+    "frames": 2784,
+    "fps": 60,
+    "scale": 0.92,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 0
+   },
+   {
+    "t": 10.15,
+    "frames": 2843,
+    "fps": 58,
+    "scale": 0.97,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 0
+   },
+   {
+    "t": 11.15,
+    "frames": 2904,
+    "fps": 64,
+    "scale": 1,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 25
+   },
+   {
+    "t": 12.18,
+    "frames": 2965,
+    "fps": 62,
+    "scale": 1,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 0
+   },
+   {
+    "t": 13.2,
+    "frames": 3026,
+    "fps": 66,
+    "scale": 1,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 0
+   },
+   {
+    "t": 14.21,
+    "frames": 3087,
+    "fps": 61,
+    "scale": 1,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 13
+   },
+   {
+    "t": 15.23,
+    "frames": 3148,
+    "fps": 62,
+    "scale": 1,
+    "calls": 115,
+    "tris": 599027,
+    "parts": 1
+   },
+   {
+    "t": 16.24,
+    "frames": 3209,
+    "fps": 60,
+    "scale": 1,
+    "calls": 113,
+    "tris": 596855,
+    "parts": 1
+   },
+   {
+    "t": 17.25,
+    "frames": 3269,
+    "fps": 60,
+    "scale": 1,
+    "calls": 113,
+    "tris": 596855,
+    "parts": 0
+   },
+   {
+    "t": 18.27,
+    "frames": 3330,
+    "fps": 61,
+    "scale": 1,
+    "calls": 110,
+    "tris": 596135,
+    "parts": 0
+   },
+   {
+    "t": 19.29,
+    "frames": 3391,
+    "fps": 86,
+    "scale": 1,
+    "calls": 108,
+    "tris": 591779,
+    "parts": 41
+   },
+   {
+    "t": 20.31,
+    "frames": 3453,
+    "fps": 60,
+    "scale": 1,
+    "calls": 108,
+    "tris": 591779,
+    "parts": 24
+   }
+  ],
+  "stateFps": [
+   60,
+   64,
+   60,
+   59,
+   59,
+   60,
+   63,
+   71,
+   60,
+   58,
+   64,
+   62,
+   66,
+   61,
+   62,
+   60,
+   60,
+   61,
+   86,
+   60
+  ],
+  "wallFpsPerSec": [
+   60.4,
+   58.7,
+   60,
+   59.8,
+   60.4,
+   59.2,
+   54.9,
+   60,
+   58.4,
+   61,
+   59.2,
+   59.8,
+   60.4,
+   59.8,
+   60.4,
+   59.4,
+   59.8,
+   59.8,
+   60.8
+  ],
+  "medianStateFps": 61,
+  "medianWallFps": 59.8,
+  "minWallFps": 54.9,
+  "maxCalls": 115,
+  "maxTris": 599027,
+  "maxScale": 1,
+  "minScale": 0.65,
+  "endState": {
+   "mode": "drive",
+   "camera": "chase",
+   "speedKmh": 74.6,
+   "pos": {
+    "x": -608.15,
+    "y": 0.03,
+    "z": 502.59
+   },
+   "heading": 1.571,
+   "vel": {
+    "x": 20.72,
+    "z": 0
+   },
+   "rpm": 3163,
+   "radio": true,
+   "muted": false,
+   "fps": 60,
+   "district": "Marina 游艇码头",
+   "frames": 3453,
+   "drawCalls": 108,
+   "triangles": 591779,
+   "softRenderer": false,
+   "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "skidMarks": 6,
+   "quality": "high",
+   "qualityRequested": "high",
+   "scale": 1,
+   "pixelRatio": 1,
+   "internalSize": [
+    1280,
+    720
+   ],
+   "post": "gpu-full",
+   "exposure": 1.149,
+   "ao": true,
+   "particles": 24,
+   "paused": false,
+   "ui": "playing",
+   "panel": null,
+   "helpOpen": false,
+   "started": true,
+   "fov": 70,
+   "sensitivity": 1,
+   "invertY": false,
+   "look": {
+    "sensitivity": 1,
+    "coefficient": 0.0022,
+    "invertY": false
+   },
+   "lookYaw": 0,
+   "lookPitch": 0,
+   "audioMix": {
+    "context": "running",
+    "pausedByUI": false,
+    "muted": false,
+    "radioOn": true,
+    "target": {
+     "master": 0.8,
+     "music": 0.7,
+     "engine": 0.8
+    },
+    "actual": {
+     "master": 0.8,
+     "music": 0.14,
+     "engine": 0.2626
+    }
+   },
+   "fullscreen": false,
+   "settings": {
+    "sensitivity": 1,
+    "invertY": false,
+    "master": 80,
+    "music": 70,
+    "engine": 80,
+    "fov": 70,
+    "quality": "high",
+    "fullscreen": false,
+    "fullscreenPreferred": false,
+    "lookFactor": 0.0022,
+    "storageKey": "vicecity.sunset.settings.v2"
+   },
+   "reducedMotion": false,
+   "title": {
+    "time": 0.053,
+    "camera": {
+     "x": -618.91,
+     "y": 2.63,
+     "z": 502.59
+    }
+   },
+   "deploy": {
+    "visible": false,
+    "zh": "海滨大道",
+    "en": "BEACH BOULEVARD"
+   },
+   "boot": {
+    "stage": "ready",
+    "zh": "黄金时刻 · 准备就绪",
+    "en": "GOLDEN HOUR READY",
+    "pct": 100,
+    "stages": 10
+   },
+   "mission": {
+    "status": "idle",
+    "active": false,
+    "attempt": 0,
+    "retries": 0,
+    "stageIndex": 0,
+    "stageNumber": 1,
+    "stageCount": 4,
+    "stageId": null,
+    "stageKind": null,
+    "code": null,
+    "label": null,
+    "labelZh": null,
+    "objectiveTitle": null,
+    "hint": null,
+    "stageElapsed": 0,
+    "timeLimit": 0,
+    "timeLeft": 0,
+    "totalTime": 0,
+    "totalTimeSec": 0,
+    "totalTimeLimit": 360,
+    "objective": null,
+    "distance": 0,
+    "inZone": false,
+    "stopped": false,
+    "driving": true,
+    "speedKmh": 74.6,
+    "pos": {
+     "x": -608.15,
+     "z": 502.59,
+     "heading": 1.571
+    },
+    "holdActive": false,
+    "holdProgress": 0,
+    "holdSeconds": 0,
+    "holdRequired": 2.2,
+    "holdingE": false,
+    "postcards": 0,
+    "postcardsTotal": 3,
+    "driftScore": 0,
+    "driftRaw": 0,
+    "driftTarget": 500,
+    "driftRate": 0,
+    "driftActive": false,
+    "inDriftZone": false,
+    "collisions": 0,
+    "bearing": 90,
+    "subtitle": {
+     "active": false,
+     "speaker": "",
+     "tag": "",
+     "full": "",
+     "text": "",
+     "shown": 0,
+     "chars": 0,
+     "done": false,
+     "typed": false,
+     "queued": 0,
+     "queue": [],
+     "spoken": 0,
+     "history": [],
+     "cps": 30,
+     "reducedMotion": false
+    },
+    "feedback": {
+     "last": "",
+     "lastSfx": null,
+     "sfxCount": 0,
+     "shutterCount": 0,
+     "flashCount": 0,
+     "stageClearCount": 0,
+     "feedCount": 0,
+     "cardCount": 0,
+     "card": null,
+     "flashActive": false,
+     "feed": [],
+     "promptVisible": false,
+     "promptProgress": 0,
+     "ringDashoffset": 163.36,
+     "markerVisible": false,
+     "markerEdge": false,
+     "markerX": 0,
+     "markerY": 0
+    },
+    "cardVisible": false,
+    "result": null,
+    "fail": null,
+    "best": null,
+    "rules": {
+     "HOLD_SEC": 2.2,
+     "STOP_SPEED": 2,
+     "DRIFT_K": 600,
+     "DRIFT_MIN_SPEED": 6,
+     "DRIFT_MIN_SLIP": 0.15,
+     "BASE": 2400,
+     "POSTCARD_PTS": 400,
+     "DRIFT_CAP": 1200,
+     "TIME_PAR": 900,
+     "TIME_DECAY": 3,
+     "COLLISION_PENALTY": 200,
+     "S": 4800,
+     "A": 4200,
+     "B": 3600,
+     "OUTRO_MS": 2000,
+     "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+    },
+    "storageKey": "vicecity.sunset.mission.v1"
+   }
+  }
+ },
+ "drift": {
+  "startKmh": 92.2,
+  "rows": [
+   {
+    "t": 0.23,
+    "frames": 3644,
+    "fps": 59,
+    "parts": 9,
+    "calls": 107,
+    "tris": 591767,
+    "kmh": 94.6,
+    "scale": 1
+   },
+   {
+    "t": 0.47,
+    "frames": 3658,
+    "fps": 60,
+    "parts": 22,
+    "calls": 107,
+    "tris": 591767,
+    "kmh": 96.9,
+    "scale": 1
+   },
+   {
+    "t": 0.7,
+    "frames": 3672,
+    "fps": 60,
+    "parts": 38,
+    "calls": 105,
+    "tris": 591559,
+    "kmh": 99.2,
+    "scale": 1
+   },
+   {
+    "t": 0.93,
+    "frames": 3686,
+    "fps": 60,
+    "parts": 54,
+    "calls": 98,
+    "tris": 585543,
+    "kmh": 101.3,
+    "scale": 1
+   },
+   {
+    "t": 1.16,
+    "frames": 3700,
+    "fps": 61,
+    "parts": 70,
+    "calls": 102,
+    "tris": 592755,
+    "kmh": 103.2,
+    "scale": 1
+   },
+   {
+    "t": 1.4,
+    "frames": 3714,
+    "fps": 61,
+    "parts": 85,
+    "calls": 102,
+    "tris": 592755,
+    "kmh": 104.9,
+    "scale": 1
+   },
+   {
+    "t": 1.63,
+    "frames": 3728,
+    "fps": 60,
+    "parts": 101,
+    "calls": 105,
+    "tris": 592791,
+    "kmh": 106.5,
+    "scale": 1
+   },
+   {
+    "t": 2.47,
+    "frames": 3779,
+    "fps": 61,
+    "parts": 158,
+    "calls": 112,
+    "tris": 673807,
+    "kmh": 111.2,
+    "scale": 1
+   },
+   {
+    "t": 2.71,
+    "frames": 3793,
+    "fps": 60,
+    "parts": 173,
+    "calls": 106,
+    "tris": 668719,
+    "kmh": 112.3,
+    "scale": 1
+   },
+   {
+    "t": 2.94,
+    "frames": 3807,
+    "fps": 60,
+    "parts": 187,
+    "calls": 106,
+    "tris": 668719,
+    "kmh": 113.3,
+    "scale": 1
+   },
+   {
+    "t": 3.17,
+    "frames": 3821,
+    "fps": 61,
+    "parts": 220,
+    "calls": 106,
+    "tris": 668719,
+    "kmh": 22.4,
+    "scale": 1
+   }
+  ],
+  "wallFps": [
+   58.3,
+   60.9,
+   60.9,
+   60.9,
+   58.3,
+   60.9,
+   60.7,
+   58.3,
+   60.9,
+   60.9
+  ],
+  "medianWallFps": 60.9,
+  "medianStateFps": 60,
+  "endState": {
+   "mode": "drive",
+   "camera": "chase",
+   "speedKmh": 22.4,
+   "pos": {
+    "x": -405.03,
+    "y": 0.15,
+    "z": 517.3
+   },
+   "heading": -3.739,
+   "vel": {
+    "x": 5.54,
+    "z": 2.84
+   },
+   "rpm": 2655,
+   "radio": true,
+   "muted": false,
+   "fps": 61,
+   "district": "Beach Boulevard 海滨大道",
+   "frames": 3821,
+   "drawCalls": 106,
+   "triangles": 668719,
+   "softRenderer": false,
+   "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "skidMarks": 351,
+   "quality": "high",
+   "qualityRequested": "high",
+   "scale": 1,
+   "pixelRatio": 1,
+   "internalSize": [
+    1280,
+    720
+   ],
+   "post": "gpu-full",
+   "exposure": 0.803,
+   "ao": true,
+   "particles": 220,
+   "paused": false,
+   "ui": "playing",
+   "panel": null,
+   "helpOpen": false,
+   "started": true,
+   "fov": 70,
+   "sensitivity": 1,
+   "invertY": false,
+   "look": {
+    "sensitivity": 1,
+    "coefficient": 0.0022,
+    "invertY": false
+   },
+   "lookYaw": 0,
+   "lookPitch": 0,
+   "audioMix": {
+    "context": "running",
+    "pausedByUI": false,
+    "muted": false,
+    "radioOn": true,
+    "target": {
+     "master": 0.8,
+     "music": 0.7,
+     "engine": 0.8
+    },
+    "actual": {
+     "master": 0.8,
+     "music": 0.14,
+     "engine": 0.2485
+    }
+   },
+   "fullscreen": false,
+   "settings": {
+    "sensitivity": 1,
+    "invertY": false,
+    "master": 80,
+    "music": 70,
+    "engine": 80,
+    "fov": 70,
+    "quality": "high",
+    "fullscreen": false,
+    "fullscreenPreferred": false,
+    "lookFactor": 0.0022,
+    "storageKey": "vicecity.sunset.settings.v2"
+   },
+   "reducedMotion": false,
+   "title": {
+    "time": 0.053,
+    "camera": {
+     "x": -408.3,
+     "y": 2.75,
+     "z": 526.68
+    }
+   },
+   "deploy": {
+    "visible": false,
+    "zh": "海滨大道",
+    "en": "BEACH BOULEVARD"
+   },
+   "boot": {
+    "stage": "ready",
+    "zh": "黄金时刻 · 准备就绪",
+    "en": "GOLDEN HOUR READY",
+    "pct": 100,
+    "stages": 10
+   },
+   "mission": {
+    "status": "idle",
+    "active": false,
+    "attempt": 0,
+    "retries": 0,
+    "stageIndex": 0,
+    "stageNumber": 1,
+    "stageCount": 4,
+    "stageId": null,
+    "stageKind": null,
+    "code": null,
+    "label": null,
+    "labelZh": null,
+    "objectiveTitle": null,
+    "hint": null,
+    "stageElapsed": 0,
+    "timeLimit": 0,
+    "timeLeft": 0,
+    "totalTime": 0,
+    "totalTimeSec": 0,
+    "totalTimeLimit": 360,
+    "objective": null,
+    "distance": 0,
+    "inZone": false,
+    "stopped": false,
+    "driving": true,
+    "speedKmh": 22.4,
+    "pos": {
+     "x": -405.03,
+     "z": 517.3,
+     "heading": -3.739
+    },
+    "holdActive": false,
+    "holdProgress": 0,
+    "holdSeconds": 0,
+    "holdRequired": 2.2,
+    "holdingE": false,
+    "postcards": 0,
+    "postcardsTotal": 3,
+    "driftScore": 0,
+    "driftRaw": 0,
+    "driftTarget": 500,
+    "driftRate": 0,
+    "driftActive": false,
+    "inDriftZone": false,
+    "collisions": 0,
+    "bearing": 34.24,
+    "subtitle": {
+     "active": false,
+     "speaker": "",
+     "tag": "",
+     "full": "",
+     "text": "",
+     "shown": 0,
+     "chars": 0,
+     "done": false,
+     "typed": false,
+     "queued": 0,
+     "queue": [],
+     "spoken": 0,
+     "history": [],
+     "cps": 30,
+     "reducedMotion": false
+    },
+    "feedback": {
+     "last": "",
+     "lastSfx": null,
+     "sfxCount": 0,
+     "shutterCount": 0,
+     "flashCount": 0,
+     "stageClearCount": 0,
+     "feedCount": 0,
+     "cardCount": 0,
+     "card": null,
+     "flashActive": false,
+     "feed": [],
+     "promptVisible": false,
+     "promptProgress": 0,
+     "ringDashoffset": 163.36,
+     "markerVisible": false,
+     "markerEdge": false,
+     "markerX": 0,
+     "markerY": 0
+    },
+    "cardVisible": false,
+    "result": null,
+    "fail": null,
+    "best": null,
+    "rules": {
+     "HOLD_SEC": 2.2,
+     "STOP_SPEED": 2,
+     "DRIFT_K": 600,
+     "DRIFT_MIN_SPEED": 6,
+     "DRIFT_MIN_SLIP": 0.15,
+     "BASE": 2400,
+     "POSTCARD_PTS": 400,
+     "DRIFT_CAP": 1200,
+     "TIME_PAR": 900,
+     "TIME_DECAY": 3,
+     "COLLISION_PENALTY": 200,
+     "S": 4800,
+     "A": 4200,
+     "B": 3600,
+     "OUTRO_MS": 2000,
+     "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+    },
+    "storageKey": "vicecity.sunset.mission.v1"
+   }
+  },
+  "fx": {
+   "smokeAlive": 194,
+   "sparkAlive": 26,
+   "smokeCapacity": 560,
+   "sparkCapacity": 180,
+   "budget": 1,
+   "emitted": {
+    "smoke": 232,
+    "spark": 156
+   },
+   "drawCalls": 2
+  },
+  "smokeShotAt": {
+   "parts": 143,
+   "fx": {
+    "smokeAlive": 143,
+    "sparkAlive": 0,
+    "smokeCapacity": 560,
+    "sparkCapacity": 180,
+    "budget": 1,
+    "emitted": {
+     "smoke": 168,
+     "spark": 130
+    },
+    "drawCalls": 2
+   },
+   "calls": 113,
+   "tris": 675967
+  },
+  "shots": [
+   "shots/m1-drift-smoke.png",
+   "shots/m1-drift-after.png"
+  ]
+ },
+ "fallback": {
+  "fail": {
+   "req": {
+    "requested": "fail",
+    "mode": "fallback",
+    "log": [
+     "simulated post-stack failure (debug injection) -> forward ACES fallback"
+    ]
+   },
+   "mode": "fallback",
+   "warmupSec": 0.47,
+   "framesAdvanced": 60,
+   "wallSec": 1,
+   "fps": 60,
+   "errors": [],
+   "postLog": [
+    "simulated post-stack failure (debug injection) -> forward ACES fallback"
+   ],
+   "shot": "shots/m1-post-fallback.png",
+   "shotBytes": 332062
+  },
+  "off": {
+   "req": {
+    "requested": "off",
+    "mode": "fallback",
+    "log": []
+   },
+   "mode": "fallback",
+   "warmupSec": 0.32,
+   "framesAdvanced": 60,
+   "wallSec": 1.01,
+   "fps": 60,
+   "errors": [],
+   "postLog": []
+  },
+  "auto": {
+   "req": {
+    "requested": "auto",
+    "mode": "gpu-full",
+    "log": []
+   },
+   "mode": "gpu-full",
+   "warmupSec": 0.41,
+   "framesAdvanced": 60,
+   "wallSec": 1.02,
+   "fps": 63,
+   "errors": [],
+   "postLog": []
+  },
+  "urlPost0": {
+   "mode": "fallback",
+   "framesAdvanced": 53,
+   "fps": 60,
+   "errors": [],
+   "rendered": true
+  }
+ },
+ "errors": [],
+ "consoleErrors": [],
+ "allPass": true,
+ "finishedAt": "2026-12-21T15:28:09.246Z"
+}
