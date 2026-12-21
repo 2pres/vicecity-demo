@@ -307,6 +307,216 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .on-air-dot,.equalizer i{animation:none!important}
 }
+
+/* ───────────────────────────── v2-M3 · SUNSET RUN mission layer ───────────────────────────── */
+/* Title entry: a sunset ticket under the untouched M2 Deploy row. #start still means free drive. */
+.mission-entry{pointer-events:auto;position:relative;display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:14px;width:min(720px,100%);min-height:56px;margin-top:12px;padding:0 18px;border:1px solid var(--vc-line-strong);border-left:3px solid var(--vc-flamingo);border-radius:var(--r-xs);background:linear-gradient(100deg,rgba(255,61,141,.2),rgba(19,8,32,.72) 42%,rgba(255,179,71,.14));color:var(--vc-cream);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(4,1,10,.34);transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast),box-shadow var(--dur-fast),background var(--dur-fast)}
+.mission-entry:hover{transform:translateY(-2px);border-color:var(--vc-gold);border-left-color:var(--vc-gold);box-shadow:0 16px 38px rgba(4,1,10,.42),var(--shadow-gold)}
+.title-screen.ready .mission-entry{animation:titleRise .8s .32s var(--ease-out) both}
+.me-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;background:var(--vc-flamingo);color:#fff7ee;font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.2em}
+.me-main{display:inline-flex;align-items:baseline;gap:9px;white-space:nowrap}
+.me-main b{font-family:var(--font-display);font-weight:400;font-size:27px;letter-spacing:.06em;line-height:1;color:var(--vc-gold)}
+.me-main i{font-style:normal;font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--vc-cream)}
+.me-note{font-size:11px;letter-spacing:.08em;color:var(--vc-cream-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-best{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:var(--vc-sand);white-space:nowrap}
+.me-arrow{font-family:var(--font-mono);font-size:17px;font-weight:700;color:var(--vc-gold);transition:transform var(--dur-fast) var(--ease-out)}
+.mission-entry:hover .me-arrow{transform:translateX(4px)}
+
+/* SL-HUD-01 compass tape: top-centre, fading mask, fixed amber needle, scrolling ticks + objective diamond. */
+#compass{left:50%;top:14px;width:min(560px,calc(100vw - 48px));transform:translateX(-50%);pointer-events:none;opacity:1;visibility:visible}
+#compass.off{opacity:0;visibility:hidden}
+.compass-head{display:flex;justify-content:space-between;align-items:center;padding:0 8px 4px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:rgba(255,244,223,.6);text-transform:uppercase}
+.compass-head b{color:var(--vc-gold);font-weight:700;font-size:10px;letter-spacing:.12em}
+.compass-window{position:relative;height:54px;overflow:hidden;background:linear-gradient(90deg,transparent,rgba(13,5,25,.54) 14%,rgba(13,5,25,.66) 50%,rgba(13,5,25,.54) 86%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%)}
+.compass-window::before,.compass-window::after{content:'';position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,217,160,.34),transparent);z-index:2;pointer-events:none}
+.compass-window::before{top:0}.compass-window::after{bottom:0}
+#compassTicks{position:absolute;inset:0}
+.c-tick{position:absolute;left:50%;top:0;height:100%;width:0;will-change:transform;transition:opacity .12s linear}
+.c-tick .t-deg{position:absolute;left:0;top:4px;transform:translateX(-50%);font-family:var(--font-mono);font-size:8px;letter-spacing:.06em;color:rgba(255,244,223,.48)}
+.c-tick .t-mark{position:absolute;left:-.5px;top:19px;width:1px;height:6px;background:rgba(255,244,223,.36)}
+.c-tick.major .t-mark{top:17px;height:9px;width:1.5px;left:-.75px;background:var(--vc-gold);box-shadow:0 0 8px rgba(255,179,71,.5)}
+.c-tick .t-card{position:absolute;left:0;top:30px;transform:translateX(-50%);font-family:var(--font-label);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--vc-cream)}
+.c-tick.major .t-deg{top:3px;color:rgba(255,217,160,.72)}
+.compass-needle{position:absolute;left:50%;top:0;bottom:0;width:0;z-index:3;pointer-events:none}
+.compass-needle::before{content:'';position:absolute;left:-5px;top:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--vc-gold);filter:drop-shadow(0 0 6px rgba(255,179,71,.8))}
+.compass-needle::after{content:'';position:absolute;left:-.75px;top:10px;bottom:5px;width:1.5px;background:linear-gradient(180deg,var(--vc-gold),rgba(255,179,71,0))}
+.compass-marker{position:absolute;left:50%;top:7px;height:40px;z-index:4;opacity:0;will-change:transform;transition:opacity .15s linear}
+.compass-marker.on{opacity:1}
+.compass-marker i{position:absolute;left:-4px;top:8px;width:8px;height:8px;transform:rotate(45deg);background:var(--vc-gold);box-shadow:0 0 10px rgba(255,179,71,.85)}
+.compass-marker .cm-label{position:absolute;left:0;top:20px;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-mono);font-size:8px;line-height:1.3;letter-spacing:.06em;display:flex;gap:4px;align-items:baseline}
+.compass-marker .cm-label b{color:var(--vc-gold);font-weight:700}
+.compass-marker .cm-label em{font-style:normal;color:var(--vc-cream)}
+.compass-marker.edge i{border-radius:50%;background:transparent;border:1.5px solid var(--vc-gold)}
+
+/* SL-HUD-02 objective tracker: 2px amber rule, dynamic sentence, segmented pips, timer, drift progress. */
+#missionTracker{left:var(--sp-5);top:246px;width:min(336px,calc(100vw - 48px));padding:2px 0 10px 14px;border-left:2px solid var(--vc-gold);opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity var(--dur-mid) var(--ease-out),transform var(--dur-mid) var(--ease-out),visibility var(--dur-mid);text-shadow:0 2px 12px rgba(5,2,12,.85)}
+#missionTracker.on{opacity:1;visibility:visible;transform:none}
+.mt-kicker{display:flex;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:var(--vc-gold);text-transform:uppercase}
+.mt-kicker span:last-child{color:var(--vc-cream-faint)}
+#mtTitle{margin-top:5px;font-weight:600;font-size:17px;line-height:1.45;letter-spacing:.04em;color:var(--vc-cream);text-shadow:0 2px 14px rgba(5,2,12,.92)}
+.mt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;margin-top:8px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--vc-sand)}
+#mtPips{color:var(--vc-gold);letter-spacing:.2em}
+#mtTimer{color:var(--vc-cream);padding:2px 7px;border:1px solid rgba(255,217,160,.3);background:rgba(16,7,28,.55)}
+#mtTimer.urgent{color:#fff;border-color:var(--vc-coral);background:rgba(255,98,98,.26);animation:urgentPulse .7s ease-in-out infinite}
+@keyframes urgentPulse{0%,100%{box-shadow:0 0 0 rgba(255,98,98,0)}50%{box-shadow:0 0 16px rgba(255,98,98,.6)}}
+#mtDist{color:var(--vc-cream-dim);font-weight:400}
+.mt-bar{position:relative;height:3px;margin-top:9px;background:rgba(255,244,223,.16);overflow:hidden;display:none}
+.mt-bar.drift{display:block}
+.mt-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--vc-flamingo),var(--vc-gold));box-shadow:0 0 10px rgba(255,179,71,.6)}
+#mtHint{margin-top:7px;font-size:11px;line-height:1.5;letter-spacing:.05em;color:var(--vc-cream-dim)}
+#missionTracker.flash #mtTitle{animation:objFlash .9s var(--ease-out)}
+@keyframes objFlash{0%{color:#fff;text-shadow:0 0 22px rgba(255,179,71,.95)}30%{color:var(--vc-gold)}100%{color:var(--vc-cream);text-shadow:0 2px 14px rgba(5,2,12,.92)}}
+
+/* SL-HUD-08 layered short messages (distinct from the bottom narration subtitle). */
+#missionFeed{right:var(--sp-5);top:84px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:330px}
+.feed-item{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-right:2px solid var(--vc-gold);background:linear-gradient(270deg,rgba(16,7,28,.86),rgba(16,7,28,.5));font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--vc-cream);white-space:nowrap;animation:feedIn .3s var(--ease-out) both;transition:opacity .4s}
+.feed-item::before{content:'';width:6px;height:6px;transform:rotate(45deg);background:var(--vc-gold);flex:none}
+.feed-item.good{border-right-color:var(--vc-aqua)}.feed-item.good::before{background:var(--vc-aqua)}
+.feed-item.warn{border-right-color:var(--vc-amber)}.feed-item.warn::before{background:var(--vc-amber)}
+.feed-item.bad{border-right-color:var(--vc-coral)}.feed-item.bad::before{background:var(--vc-coral)}
+.feed-item.gold{border-right-color:var(--vc-gold);color:var(--vc-gold)}
+.feed-item.urgent{border-right-color:var(--vc-coral);color:#fff;background:linear-gradient(270deg,rgba(255,98,98,.32),rgba(16,7,28,.5))}
+.feed-item.out{opacity:0}
+@keyframes feedIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+
+/* SL-HUD-03 world-space diamond + short code + metres; same element becomes the screen-edge arrow when off-axis. */
+#worldMarker{position:fixed;left:0;top:0;width:0;height:0;z-index:6;opacity:0;transition:opacity .16s linear;will-change:transform}
+#worldMarker.on{opacity:1}
+.wm-diamond{position:absolute;left:-7px;top:-7px;width:14px;height:14px;transform:rotate(45deg);border:1.5px solid var(--vc-gold);background:rgba(16,7,28,.5);box-shadow:0 0 0 3px rgba(16,7,28,.32),0 0 16px rgba(255,179,71,.35)}
+.wm-code{position:absolute;left:0;top:12px;transform:translateX(-50%);font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--vc-gold);white-space:nowrap;text-shadow:0 1px 6px rgba(5,2,12,.95)}
+.wm-dist{position:absolute;left:0;top:24px;transform:translateX(-50%);font-family:var(--font-mono);font-size:9px;letter-spacing:.06em;color:var(--vc-cream);white-space:nowrap;text-shadow:0 1px 6px rgba(5,2,12,.95)}
+.wm-arrow{position:absolute;left:-6px;top:-6px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--vc-gold);transform-origin:6px 6px;display:none;filter:drop-shadow(0 0 5px rgba(255,179,71,.8))}
+#worldMarker.edge .wm-arrow{display:block}
+#worldMarker.edge .wm-diamond{background:rgba(255,179,71,.22)}
+
+/* SL-HUD-06 hold-to-capture prompt with circular progress (2.2 s, release/exit resets). */
+#interactPrompt{position:fixed;left:50%;top:59%;transform:translate(-50%,-50%) scale(.96);z-index:7;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;border:1px solid rgba(255,217,160,.32);border-left:2px solid var(--vc-gold);background:linear-gradient(90deg,rgba(13,5,25,.86),rgba(13,5,25,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s var(--ease-out),transform .16s var(--ease-out),visibility .16s}
+#interactPrompt.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.ip-ring{position:relative;width:58px;height:58px;flex:none}
+.ip-ring svg{display:block;width:58px;height:58px;transform:rotate(-90deg)}
+.ip-ring circle{fill:none;stroke-width:4}
+.ip-track{stroke:rgba(255,244,223,.2)}
+.ip-fill{stroke:var(--vc-gold);stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(255,179,71,.8))}
+.ip-key{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--vc-gold)}
+#interactPrompt.holding{border-color:rgba(255,179,71,.7);box-shadow:0 0 30px rgba(255,179,71,.18)}
+#interactPrompt.holding .ip-key{color:var(--vc-cream)}
+#interactPrompt.slow{border-left-color:var(--vc-cream-faint)}
+#interactPrompt.slow .ip-fill{stroke:var(--vc-cream-faint)}
+.ip-copy b{display:block;font-weight:600;font-size:15px;letter-spacing:.1em;color:var(--vc-cream);white-space:nowrap}
+.ip-copy span{display:block;margin-top:4px;font-family:var(--font-mono);font-size:8px;letter-spacing:.18em;color:var(--vc-gold);white-space:nowrap}
+#interactPrompt.slow .ip-copy span{color:var(--vc-cream-faint)}
+
+/* Mission stage / postcard flash cards: dark stage ribbon vs. warm printed postcard. */
+#missionCard{position:fixed;left:50%;top:94px;z-index:9;display:flex;align-items:center;gap:18px;width:max-content;max-width:min(640px,calc(100vw - 32px));padding:14px 22px 14px 20px;transform:translateX(-50%) translateY(-10px);opacity:0;visibility:hidden;pointer-events:none;border:1px solid var(--vc-line-strong);border-left:3px solid var(--vc-gold);background:linear-gradient(100deg,rgba(37,16,53,.95),rgba(13,6,25,.9));box-shadow:0 22px 60px rgba(4,1,10,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#missionCard.on{visibility:visible;animation:mcStage 2.4s var(--ease-out) both}
+#missionCard.mc-photo.on{animation-name:mcPhoto}
+@keyframes mcStage{0%{opacity:0;transform:translateX(-50%) translateY(-10px);clip-path:inset(0 100% 0 0)}9%{opacity:1;transform:translateX(-50%) translateY(0);clip-path:inset(0 0 0 0)}82%{opacity:1;transform:translateX(-50%) translateY(0);clip-path:inset(0 0 0 0)}100%{opacity:0;transform:translateX(-50%) translateY(-6px);clip-path:inset(0 0 0 0)}}
+@keyframes mcPhoto{0%{opacity:0;transform:translateX(-50%) translateY(14px) rotate(-3deg) scale(.94)}9%{opacity:1;transform:translateX(-50%) translateY(0) rotate(-1.2deg) scale(1)}84%{opacity:1;transform:translateX(-50%) translateY(0) rotate(-1.2deg) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-8px) rotate(-.4deg) scale(1)}}
+.mc-body{min-width:0}
+.mc-kicker{font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;color:var(--vc-gold);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-big{margin-top:4px;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.2vw,54px);line-height:.92;letter-spacing:.045em;color:var(--vc-cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-zh{margin-top:6px;font-weight:600;font-size:14px;letter-spacing:.1em;color:var(--vc-cream)}
+.mc-note{margin-top:4px;font-family:var(--font-mono);font-size:8px;letter-spacing:.18em;color:var(--vc-cream-faint);text-transform:uppercase}
+.mc-stamp{display:none;flex:none;width:74px;height:86px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed rgba(190,70,50,.72);color:#a8352b;transform:rotate(4deg);font-family:var(--font-mono);text-transform:uppercase}
+.mc-stamp span{font-size:8px;letter-spacing:.22em}.mc-stamp b{font-size:15px;letter-spacing:.04em}.mc-stamp small{font-size:8px;letter-spacing:.3em}
+#missionCard.mc-photo{background:linear-gradient(155deg,#fff6e2 0%,#ffe7bd 56%,#ffd49a 100%);border-color:rgba(255,255,255,.7);border-left:3px solid var(--vc-coral);color:var(--vc-ink);box-shadow:0 26px 64px rgba(4,1,10,.62),0 0 0 6px rgba(255,246,226,.92)}
+#missionCard.mc-photo .mc-stamp{display:flex}
+#missionCard.mc-photo .mc-kicker{color:#9c2f2a}
+#missionCard.mc-photo .mc-big{color:#2a1020;text-shadow:1.5px 1.5px 0 rgba(255,98,98,.32)}
+#missionCard.mc-photo .mc-zh{color:#3c1a2a}
+#missionCard.mc-photo .mc-note{color:rgba(60,26,42,.62)}
+
+/* Camera shutter flash (screen-space, above HUD, below menus). */
+#cameraFlash{position:fixed;inset:0;z-index:18;background:radial-gradient(ellipse at 50% 45%,#fffdf2 0%,#fff3d6 46%,#ffe2b0 100%);opacity:0;pointer-events:none}
+#cameraFlash.fire{animation:flashFire .62s var(--ease-out) both}
+@keyframes flashFire{0%{opacity:0}6%{opacity:.95}18%{opacity:.62}38%{opacity:.2}100%{opacity:0}}
+
+/* SL-HUD-07 radio narration subtitle: typewriter (26 chars/s), speaker label, queueable, above result cards. */
+#subtitle{position:fixed;left:50%;bottom:84px;z-index:44;width:min(760px,calc(100vw - 48px));transform:translateX(-50%) translateY(6px);text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),visibility .25s}
+#subtitle.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sub-speaker{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.26em;color:var(--vc-gold);text-shadow:0 1px 8px rgba(5,2,12,.95)}
+.sub-speaker::before,.sub-speaker::after{content:'';width:18px;height:1px;background:linear-gradient(90deg,transparent,var(--vc-gold))}
+.sub-speaker::after{transform:scaleX(-1)}
+#subText{display:inline-block;padding:9px 20px 10px;background:linear-gradient(90deg,rgba(13,5,25,.3),rgba(13,5,25,.86) 12%,rgba(13,5,25,.9) 50%,rgba(13,5,25,.86) 88%,rgba(13,5,25,.3));font-weight:600;font-size:clamp(15px,1.5vw,19px);line-height:1.6;letter-spacing:.06em;color:var(--vc-cream);text-shadow:0 2px 10px rgba(5,2,12,.95)}
+#subText:empty{display:none}
+#subText::after{content:'▌';display:inline-block;margin-left:2px;color:var(--vc-gold);animation:subCaret .7s steps(2) infinite}
+#subtitle.done #subText::after{animation:none;opacity:.25}
+@keyframes subCaret{0%,100%{opacity:1}50%{opacity:0}}
+
+/* SL-GAM-06/07 branded debrief + failure cards, built from the M2 tokens. */
+html[data-ui="outro"] #compass,html[data-ui="outro"] #missionTracker,html[data-ui="outro"] #worldMarker,html[data-ui="outro"] #interactPrompt,html[data-ui="outro"] #missionFeed,
+html[data-ui="failed"] #compass,html[data-ui="failed"] #missionTracker,html[data-ui="failed"] #worldMarker,html[data-ui="failed"] #interactPrompt,html[data-ui="failed"] #missionFeed,
+html[data-ui="debrief"] #compass,html[data-ui="debrief"] #missionTracker,html[data-ui="debrief"] #worldMarker,html[data-ui="debrief"] #interactPrompt,html[data-ui="debrief"] #missionFeed{opacity:0!important;visibility:hidden!important}
+#app{transition:filter .7s var(--ease-out)}
+html[data-ui="outro"] #app{filter:saturate(.55) brightness(.76)}
+html[data-ui="failed"] #app{filter:saturate(.16) contrast(1.08) brightness(.7)}
+html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
+#failOverlay,#debriefOverlay{z-index:38;padding:10px 20px 126px;background:radial-gradient(ellipse at 50% 42%,rgba(255,140,66,.14),transparent 56%),rgba(8,3,16,.64);-webkit-backdrop-filter:blur(7px) saturate(.82);backdrop-filter:blur(7px) saturate(.82)}
+#failOverlay{background:radial-gradient(ellipse at 50% 38%,rgba(255,98,98,.16),transparent 58%),rgba(10,3,14,.7);-webkit-backdrop-filter:blur(7px) saturate(.6);backdrop-filter:blur(7px) saturate(.6)}
+#failOverlay.on,#debriefOverlay.on{animation:veilIn .42s var(--ease-out) both}
+.result-card{position:relative;width:min(640px,100%);max-height:calc(100vh - 140px);overflow:auto;padding:clamp(14px,2vw,22px) clamp(18px,3vw,32px) clamp(11px,1.5vw,17px);border:1px solid var(--vc-line);border-radius:var(--r-md);background:linear-gradient(150deg,rgba(41,18,57,.97),rgba(13,6,25,.98) 62%,rgba(30,10,30,.98));box-shadow:var(--shadow-window);animation:resultCardIn .5s var(--ease-out) both}
+.result-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--vc-gold),var(--vc-coral) 40%,var(--vc-flamingo) 70%,transparent)}
+@keyframes resultCardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.result-badge{font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.18em;color:var(--vc-gold);padding:4px 9px;border:1px solid rgba(255,179,71,.5);background:rgba(255,179,71,.08);white-space:nowrap}
+.fail-card .result-badge{color:var(--vc-coral);border-color:rgba(255,98,98,.55);background:rgba(255,98,98,.1)}
+.result-title{margin:8px 0 0;line-height:.9}
+.result-title .rt-en{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(46px,6vw,70px);letter-spacing:.035em;color:var(--vc-gold);filter:drop-shadow(3px 3px 0 rgba(255,61,141,.38))}
+.fail-card .result-title .rt-en{color:var(--vc-coral);filter:drop-shadow(3px 3px 0 rgba(255,61,141,.3))}
+.result-title .rt-zh{display:block;margin-top:4px;font-weight:600;font-size:13px;letter-spacing:.32em;color:var(--vc-sand)}
+.result-lead{margin:8px 0 0;font-size:12px;line-height:1.7;letter-spacing:.045em;color:var(--vc-cream-dim)}
+.result-rows{margin-top:9px;border-top:1px solid var(--vc-line)}
+.result-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px solid rgba(255,217,160,.12)}
+.result-row .k{font-size:12px;letter-spacing:.12em;color:var(--vc-cream-dim);white-space:nowrap}
+.result-row .k small{font-family:var(--font-mono);font-size:8px;letter-spacing:.18em;color:var(--vc-cream-faint);margin-left:8px}
+.result-row .v{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--vc-cream);white-space:nowrap}
+.result-row .v em{font-style:normal;font-weight:400;color:var(--vc-cream-faint);font-size:11px}
+.rating-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:7px}
+.rating-row .rlabel{font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;color:var(--vc-cream-faint);padding-bottom:4px}
+.rating-row .rlabel b{display:block;margin-top:6px;font-size:10px;letter-spacing:.12em;color:var(--vc-cream-dim)}
+.rating-score{display:flex;align-items:baseline;gap:12px}
+#debriefScore{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--vc-cream)}
+#debriefScore small{font-size:9px;letter-spacing:.18em;color:var(--vc-cream-faint);margin-left:4px}
+#debriefGrade{font-family:var(--font-display);font-weight:400;font-size:clamp(54px,6.4vw,80px);line-height:.78;color:var(--vc-gold);filter:drop-shadow(3px 3px 0 rgba(255,61,141,.42));min-width:58px;text-align:right}
+#debriefGrade.grade-A{color:var(--vc-sand)}#debriefGrade.grade-B{color:var(--vc-aqua)}#debriefGrade.grade-C{color:var(--vc-cream-dim)}
+.result-bonus{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:7px;font-family:var(--font-mono);font-size:9px;letter-spacing:.06em;color:var(--vc-cream-dim)}
+.result-bonus b{color:var(--vc-sand);font-weight:700}
+.result-formula{margin-top:7px;padding:7px 10px;border-left:2px solid var(--vc-gold);background:rgba(255,179,71,.07);font-family:var(--font-mono);font-size:9px;line-height:1.7;letter-spacing:.01em;color:var(--vc-sand);word-break:break-word;user-select:text;-webkit-user-select:text}
+.result-formula small{display:block;margin-top:2px;font-size:7.5px;line-height:1.65;letter-spacing:.04em;color:var(--vc-cream-faint)}
+.result-best{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--vc-gold)}
+.result-best.new #debriefBest{color:#fff;text-shadow:0 0 14px rgba(255,179,71,.8)}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
+.result-actions .btn{flex:1 1 180px;justify-content:space-between;min-height:46px;padding:0 18px}
+.result-actions .btn .en{font-family:var(--font-mono);font-size:9px;font-weight:400;letter-spacing:.16em;opacity:.62}
+.result-foot{margin-top:6px;font-family:var(--font-mono);font-size:7.5px;letter-spacing:.08em;line-height:1.55;color:var(--vc-cream-faint);text-align:center}
+.mission-rules-note{margin-top:0}
+
+@media (max-width:760px){
+  .me-note{display:none}
+  .mission-entry{grid-template-columns:auto 1fr auto auto;gap:10px;padding:0 14px}
+  #compass{top:8px;width:calc(100vw - 24px)}
+  #missionTracker{top:158px;left:12px;width:min(300px,calc(100vw - 24px))}
+  #missionTracker #mtTitle{font-size:15px}
+  #missionFeed{top:auto;bottom:132px;right:10px;max-width:64vw}
+  #missionCard{top:82px;padding:12px 14px;gap:12px}
+  .mc-stamp{width:58px;height:68px}
+  .mc-stamp b{font-size:12px}
+  #subtitle{bottom:64px;width:calc(100vw - 20px)}
+  #subText{padding:8px 12px;font-size:14px}
+  #interactPrompt{top:52%;padding:8px 14px 8px 10px}
+  .ip-ring,.ip-ring svg{width:50px;height:50px}
+  .ip-copy b{font-size:13px}
+  #failOverlay,#debriefOverlay{padding:10px 12px 100px}
+  .result-card{padding:18px 16px}
+  .result-actions .btn{flex:1 1 100%}
+}
+@media (max-width:420px){ .me-main i{display:none} .me-best{font-size:8px} }
+@media (prefers-reduced-motion:reduce){
+  #missionCard.on{animation:none!important;opacity:1!important;visibility:visible!important;transform:translateX(-50%)!important}
+  #cameraFlash.fire{animation:none!important;opacity:0!important}
+  #mtTimer.urgent{animation:none!important}
+  .result-card{animation:none!important}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -343,6 +553,40 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 <div id="hints" class="hud"><b>H</b> 驾驶手册 <i>·</i> <b>P</b> 暂停</div>
 <div id="toast" class="hud" role="status" aria-live="polite"></div>
 
+<!-- v2-M3 mission layer: compass tape, objective tracker, layered feed, world marker, hold-E prompt, cards, flash, narration. -->
+<div id="compass" class="hud off" aria-hidden="true">
+  <div class="compass-head"><span>Neon Tide Nav · 航向</span><b id="compassBearing">090° · 东</b></div>
+  <div class="compass-window">
+    <div id="compassTicks"></div>
+    <div class="compass-needle"></div>
+    <div id="compassMarker" class="compass-marker"><i></i><span class="cm-label"><b id="compassMarkerCode">P1</b><em id="compassMarkerDist">0m</em></span></div>
+  </div>
+</div>
+<div id="missionTracker" class="hud" aria-live="polite">
+  <div class="mt-kicker"><span id="mtMode">Objective · 当前目标</span><span id="mtStage">STAGE 01 / 04</span></div>
+  <div id="mtTitle">—</div>
+  <div class="mt-meta"><span id="mtPips">□□□</span><span id="mtCounter">明信片 0/3</span><span id="mtTimer">T− 00:00</span><span id="mtDist">0 M</span></div>
+  <div class="mt-bar" id="mtBar"><i id="mtFill"></i></div>
+  <div id="mtHint">—</div>
+</div>
+<div id="missionFeed" class="hud" aria-live="polite"></div>
+<div id="worldMarker" class="hud" aria-hidden="true">
+  <i class="wm-diamond"></i><span class="wm-arrow" id="wmArrow"></span><span class="wm-code" id="wmCode">P1</span><span class="wm-dist" id="wmDist">0m</span>
+</div>
+<div id="interactPrompt" aria-hidden="true">
+  <span class="ip-ring">
+    <svg viewBox="0 0 64 64"><circle class="ip-track" cx="32" cy="32" r="26"/><circle class="ip-fill" id="ringFill" cx="32" cy="32" r="26"/></svg>
+    <span class="ip-key">E</span>
+  </span>
+  <span class="ip-copy"><b id="ipTitle">按住 E · 拍明信片</b><span id="ipSub">HOLD E TO CAPTURE · 松开取消</span></span>
+</div>
+<div id="missionCard" aria-hidden="true">
+  <div class="mc-stamp"><span>SUNSET</span><b>19:42</b><small>POST</small></div>
+  <div class="mc-body"><div class="mc-kicker" id="mcKicker"></div><div class="mc-big" id="mcBig"></div><div class="mc-zh" id="mcZh"></div><div class="mc-note" id="mcNote"></div></div>
+</div>
+<div id="cameraFlash" aria-hidden="true"></div>
+<div id="subtitle" role="status" aria-live="polite"><div class="sub-speaker" id="subSpeaker"></div><div id="subText"></div></div>
+
 <!-- Live cinematic title: the real city renders behind this transparent scrim. #start stays the single deploy hook. -->
 <div id="startOverlay" class="overlay title-screen hidden" aria-label="Vice City Sunset Drive 标题菜单">
   <div class="title-shell">
@@ -357,6 +601,13 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
       <button id="btnTitleSettings" class="btn btn-ghost" type="button">设置 <small>SETTINGS</small></button>
       <button id="btnTitleControls" class="btn btn-ghost" type="button">操作说明 <small>CONTROLS</small></button>
     </div>
+    <button id="btnTitleMission" class="mission-entry" type="button" aria-label="进入任务模式 SUNSET RUN 日落速递：四阶段，三张明信片">
+      <span class="me-badge">STORY</span>
+      <span class="me-main"><b>SUNSET RUN</b><i>日落速递</i></span>
+      <span class="me-note">4 阶段 · 3 张明信片 · 1 场日落</span>
+      <span class="me-best" id="missionBest">BEST —</span>
+      <span class="me-arrow" aria-hidden="true">→</span>
+    </button>
     <div class="title-meta"><span>六区自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span></div>
   </div>
   <aside class="title-notes" aria-label="电台与快捷操作">
@@ -433,7 +684,48 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
     </header>
     <div id="helpControls" class="manual-grid"></div>
     <div class="manual-note"><span><b>鼠标环视：</b>游玩时点击画面捕获鼠标，Esc 释放并自动暂停。</span><span><b>H：</b>随时翻开或合上本手册。</span><span><b>区间：</b>摇杆触控驾驶将在后续版本登场。</span></div>
+    <div class="manual-note mission-rules-note"><span><b>SUNSET RUN · 日落速递：</b>标题页进入四阶段任务。在目标区停稳车后按住 E 2.2 秒拍明信片（松开、离开或超速都会清零进度）；老街内漂移累计 500 分达标（每秒 = 车速 m/s × |滑移角| rad × 600）；每阶段限时，超时即日落失约。</span><span><b>评级公式：</b>SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)；S ≥ 4800，A ≥ 4200，B ≥ 3600，其余 C。</span></div>
     <footer class="sheet-foot"><span>键盘 + 鼠标 · 全键位文档</span><button id="helpDone" class="btn btn-primary" type="button">返回 · BACK</button></footer>
+  </div>
+</div>
+
+<!-- v2-M3 sunset debrief (rated) and failure (retry) cards: same tokens as pause/settings, one main action each. -->
+<div id="debriefOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="debriefHeading">
+  <div class="result-card debrief-card">
+    <div class="result-top"><span class="kicker">Palmetto Coast Picture · 今日冲印</span><span class="result-badge" id="debriefBadge">SUNSET RUN · DEBRIEF</span></div>
+    <h2 class="result-title" id="debriefHeading"><span class="rt-en">SUNSET DELIVERED</span><span class="rt-zh">日落已签收 · 三张明信片全部寄出</span></h2>
+    <div class="rating-row">
+      <div class="rlabel">FINAL RATING · 最终评级<b id="debriefSub">SUNSET RUN · 4 / 4 STAGES</b></div>
+      <div class="rating-score"><span id="debriefScore">0<small>PTS</small></span><span id="debriefGrade" aria-label="评级">S</span></div>
+    </div>
+    <div class="result-rows">
+      <div class="result-row"><span class="k">总用时 <small>TOTAL TIME</small></span><span class="v" id="debriefTime">00:00</span></div>
+      <div class="result-row"><span class="k">明信片 <small>POSTCARDS</small></span><span class="v" id="debriefPostcards">3 / 3</span></div>
+      <div class="result-row"><span class="k">漂移分 <small>DRIFT SCORE</small></span><span class="v" id="debriefDrift">0</span></div>
+      <div class="result-row"><span class="k">碰撞次数 <small>COLLISIONS</small></span><span class="v" id="debriefCollisions">0</span></div>
+    </div>
+    <div class="result-bonus"><span>时间奖励 <b id="debriefTimeBonus">+0</b></span><span>碰撞扣分 <b id="debriefPenalty">−0</b></span><span>总分 <b id="debriefRawTotal">0</b></span></div>
+    <div class="result-formula"><span id="debriefFormula">SCORE = 0</span><small id="debriefRules">S ≥ 4800 · A ≥ 4200 · B ≥ 3600 · C &lt; 3600</small></div>
+    <div class="result-best" id="debriefBestRow"><span id="debriefBest">BEST —</span><span>NEON TIDE 98.6 · 薇拉的晚安曲</span></div>
+    <div class="result-actions">
+      <button id="debriefRedeploy" class="btn btn-primary" type="button">再跑一场日落 <span class="en">REDEPLOY</span></button>
+      <button id="debriefTitle" class="btn btn-ghost" type="button">返回标题 <span class="en">TITLE</span></button>
+    </div>
+    <div class="result-foot">成绩已存入本机最佳纪录 · REDEPLOY 从海滨大道重新出发</div>
+  </div>
+</div>
+
+<div id="failOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="failHeading">
+  <div class="result-card fail-card">
+    <div class="result-top"><span class="kicker">Signal lost · 信号中断</span><span class="result-badge" id="failBadge">TIMEOUT · 限时耗尽</span></div>
+    <h2 class="result-title" id="failHeading"><span class="rt-en">SUNSET LOST</span><span class="rt-zh">日落失约 · 太阳没有等你</span></h2>
+    <p class="result-lead" id="failLead">倒计时归零，最后一缕金色沉进了海湾。电台里只剩沙沙的潮声——但维斯的夜晚才刚开始。</p>
+    <div class="result-rows" id="failRows"></div>
+    <div class="result-actions">
+      <button id="failRetry" class="btn btn-primary" type="button">重新追逐日落 <span class="en">RETRY</span></button>
+      <button id="failTitle" class="btn btn-ghost" type="button">返回标题 <span class="en">TITLE</span></button>
+    </div>
+    <div class="result-foot">RETRY 会清空本局明信片、漂移分、碰撞与计时，并让跑车回到海滨大道起点</div>
   </div>
 </div>
 <div id="err"></div>
@@ -3281,6 +3573,44 @@ class GameAudio {
     { const lp2 = this.ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 2600; const note = chord[i % 3] + ((i % 8) >= 4 ? 12 : 0); this.tone('square', f(note), t, 0.004, 0.13, 0.11, lp2, true); }
     if (i === 0) for (const n of chord) for (const det of [-7, 7]) { const lp3 = this.ctx.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.value = 900; this.tone('sawtooth', f(n), t, 0.6, 2.4, 0.05, lp3, false, det); }
   }
+  // v2-M3 mission foley: camera shutter, stage-clear chime, completion arpeggio, timeout fall. Every cue is also
+  // logged in sfxLog (name + timestamp) even when the AudioContext is still suspended, so acceptance can assert it.
+  sfx(name) {
+    const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (!this.sfxLog) this.sfxLog = { count: 0, history: [], last: null };
+    this.sfxLog.last = { name: String(name), at: Math.round(now) }; this.sfxLog.count++;
+    this.sfxLog.history.push(String(name)); if (this.sfxLog.history.length > 24) this.sfxLog.history.shift();
+    const ctx = this.ctx;
+    if (!ctx || ctx.state !== 'running' || !this.master || !this.noiseBuf) return false;
+    try {
+      const t = ctx.currentTime;
+      const beep = (freq, at, dur, type, peak, glideTo) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t + at);
+        if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + at + dur);
+        g.gain.setValueAtTime(0.0001, t + at); g.gain.linearRampToValueAtTime(peak, t + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + at + dur);
+        o.connect(g); g.connect(this.master); o.start(t + at); o.stop(t + at + dur + 0.03);
+      };
+      if (name === 'shutter') {
+        // mechanical shutter: bright noise slap + two quick square clicks (open / close) + soft film-advance whirr
+        const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.52, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+        const s = ctx.createBufferSource(); s.buffer = this.noiseBuf; s.connect(hp); hp.connect(g); g.connect(this.master); s.start(t); s.stop(t + 0.1);
+        beep(2300, 0, 0.045, 'square', 0.16, 640);
+        beep(1500, 0.075, 0.05, 'square', 0.12, 480);
+        beep(360, 0.14, 0.2, 'sawtooth', 0.05, 520);
+      } else if (name === 'stage') {
+        beep(659.25, 0, 0.16, 'triangle', 0.2); beep(880, 0.11, 0.28, 'triangle', 0.2); beep(1318.5, 0.22, 0.3, 'sine', 0.08);
+      } else if (name === 'complete') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, i * 0.12, 0.42, 'triangle', 0.19)); beep(1046.5, 0.52, 0.9, 'sine', 0.1); beep(1318.5, 0.52, 0.9, 'sine', 0.06);
+      } else if (name === 'fail') {
+        beep(196, 0, 0.85, 'sawtooth', 0.2, 68); beep(146.8, 0.12, 0.95, 'triangle', 0.16, 55);
+      } else if (name === 'ignition') {
+        beep(110, 0, 0.22, 'sawtooth', 0.16, 220); beep(440, 0.1, 0.2, 'square', 0.06, 660);
+      }
+    } catch (_) { return false; }
+    return true;
+  }
+  sfxState() { return { last: this.sfxLog && this.sfxLog.last ? { ...this.sfxLog.last } : null, count: this.sfxLog ? this.sfxLog.count : 0, history: this.sfxLog ? [...this.sfxLog.history] : [], context: this.ctx ? this.ctx.state : 'uninitialized', pausedByUI: !!this.pausedByUI }; }
 }
 const audio = new GameAudio();
 await boot.stage('audio', '调校电台与声浪', 'RADIO & ENGINE', 88);
@@ -3330,7 +3660,7 @@ if (reduceMotionQuery) { const onMotionPref = e => { ui.reducedMotion = !!e.matc
 // Pose the player's car as a sunset hero prop while the title camera glides; Deploy resets to the exact original driving start.
 game.car.x = -215; game.car.z = 505; game.car.h = -Math.PI / 2 + 0.24; game.car.y = surfaceH(game.car.x, game.car.z);
 
-const KEYMAP = { KeyW: 'fwd', ArrowUp: 'fwd', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hb', ShiftLeft: 'run', ShiftRight: 'run' };
+const KEYMAP = { KeyW: 'fwd', ArrowUp: 'fwd', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hb', ShiftLeft: 'run', ShiftRight: 'run', KeyE: 'use' };
 const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: 'f', KeyQ: 'q', KeyP: 'p' };
 function effectiveInput() {
   const k = game.keys, a = game.api;
@@ -3363,7 +3693,12 @@ function doAction(a) {
   if (a === 'p') { togglePause(); return; }
   if (ui.state !== 'playing' || game.paused) return;
   if (a === 'c') toggleCamera();
-  else if (a === 'e') { if (game.mode === 'drive') exitCar(); else enterCar(); }
+  else if (a === 'e') {
+    // v2-M3 E semantics: inside a SUNSET RUN postcard zone (driving) E is reserved for the hold-to-capture ring,
+    // so a tap starts/aborts the ring instead of stepping out. Everywhere else E keeps M1/M2 exit/enter-car meaning.
+    if (missionInterceptsE()) return;
+    if (game.mode === 'drive') exitCar(); else enterCar();
+  }
   else if (a === 'r') { audio.init(); toggleRadio(); }
   else if (a === 'm') { audio.init(); toggleMute(); }
   else if (a === 'f') resetCar();
@@ -3373,7 +3708,14 @@ function doAction(a) {
     showToast('画质 ' + cfg.quality + ' · ' + cfg.shadowRes + ' 阴影' + (cfg.bloom ? ' · Bloom' : ' · 无 Bloom') + (cfg.exposure ? ' · 自动曝光' : ''), 'notice');
   }
 }
-function activeModal() { return ui.panel === 'settings' ? el('settingsOverlay') : (ui.panel === 'controls' || ui.panel === 'help') ? el('help') : (ui.state === 'paused' && ui.panel === 'pause') ? el('pauseOverlay') : null; }
+function activeModal() {
+  if (ui.panel === 'settings') return el('settingsOverlay');
+  if (ui.panel === 'controls' || ui.panel === 'help') return el('help');
+  if (ui.state === 'paused' && ui.panel === 'pause') return el('pauseOverlay');
+  if (ui.state === 'debrief') return el('debriefOverlay');
+  if (ui.state === 'failed') return el('failOverlay');
+  return null;
+}
 function trapFocus(e, modal) {
   const nodes = [...modal.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n => n.getClientRects().length && !n.inert);
   if (!nodes.length) return;
@@ -3567,7 +3909,11 @@ function updateHUD(dt) {
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) hud.toast.classList.remove('on'); }
   if (game.frames % Q.hudEvery === 0) drawMinimap();
   const d = districtAt(px(drive), pz(drive), drive ? c.y : surfaceH(game.walk.x, game.walk.z));
-  if (d !== game.district) { game.district = d; showToast(d, 'location'); }
+  if (d !== game.district) {
+    game.district = d;
+    // In SUNSET RUN the mission cards + tracker own location callouts; the free-drive district toast stays untouched.
+    if (!(mission.status === 'running' || mission.status === 'outro')) showToast(d, 'location');
+  }
   function px(dr) { return dr ? c.x : game.walk.x; } function pz(dr) { return dr ? c.z : game.walk.z; }
   if ((game.frames & 7) === 0) drawCluster(kmh, (game.rpm - 900) / 6100, hud.gear.textContent);
 }
@@ -3644,6 +3990,10 @@ function syncUI() {
   settingsEl.classList.toggle('on', settingsOn); settingsEl.inert = !settingsOn; settingsEl.setAttribute('aria-hidden', settingsOn ? 'false' : 'true');
   const helpOn = ui.panel === 'controls' || ui.panel === 'help';
   helpEl.classList.toggle('on', helpOn); helpEl.inert = !helpOn; helpEl.setAttribute('aria-hidden', helpOn ? 'false' : 'true');
+  const debriefEl = el('debriefOverlay'), failEl = el('failOverlay');
+  const debriefOn = ui.state === 'debrief', failOn = ui.state === 'failed';
+  debriefEl.classList.toggle('on', debriefOn); debriefEl.inert = !debriefOn; debriefEl.setAttribute('aria-hidden', debriefOn ? 'false' : 'true');
+  failEl.classList.toggle('on', failOn); failEl.inert = !failOn; failEl.setAttribute('aria-hidden', failOn ? 'false' : 'true');
   document.body.classList.toggle('sim-paused', !!game.paused);
 }
 function openHelpFromPlay() {
@@ -3736,6 +4086,7 @@ function placeAtStartPose() {
 }
 function startDeploy() {
   if (ui.state !== 'title' || !ui.ready) return false;
+  clearMissionForFreeDrive();
   ui.state = 'playing'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false; ui.returnFocus = null;
   game.started = true; game.paused = false; game.helpOpen = false; clearKeys();
   placeAtStartPose();
@@ -3753,6 +4104,7 @@ function startDeploy() {
 }
 function restartDrive(opts = {}) {
   if (ui.state === 'boot' || ui.state === 'title') return false;
+  clearMissionForFreeDrive();
   ui.state = 'playing'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false; ui.helpHadLock = false; ui.helpFreezes = false; ui.returnFocus = null;
   game.started = true; game.paused = false; game.helpOpen = false; clearKeys();
   game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
@@ -3765,6 +4117,546 @@ function restartDrive(opts = {}) {
   if (!opts || opts.requestLock !== false) requestLock();
   return true;
 }
+// =====================================================================================
+//  v2-M3 · SUNSET RUN — a four-stage sunset mission chain laid on top of the M1/M2 city.
+//  Everything here is additive: free drive, #start, HUD readouts and the debug API keep their meaning.
+// =====================================================================================
+const MISSION_KEY = 'vicecity.sunset.mission.v1';
+const MISSION_STAGES = [
+  { id: 'postcard-beach', code: 'P1', kind: 'postcard', en: 'OCEAN DRIVE', zh: '海滨大道', title: '沿海滨大道向东，在海滨长廊的棕榈灯下停稳车，拍下第一张明信片', hint: '停稳车 · 按住 E 2.2 秒拍照', x: 170, z: 519.5, r: 11, h: Math.PI / 2, timeLimit: 75 },
+  { id: 'drift-oldtown', code: 'D2', kind: 'drift', en: 'OLD TOWN SLIDE', zh: '老街漂移', title: '在老街的弯道里漂移，累计 500 漂移分', hint: 'W 油门 + A/D 转向 + Space 手刹 · 仅老街区计分', x: -640, z: 360, r: 26, h: Math.PI / 2, timeLimit: 90, target: 500, zone: { x0: -940, x1: -390, z0: 285, z1: 465 } },
+  { id: 'postcard-bay', code: 'P3', kind: 'postcard', en: 'BAY ISLAND PIER', zh: '海湾岛码头', title: '冲过跨海大桥，到海湾岛码头旁停稳车，拍下第二张明信片', hint: '停稳车 · 按住 E 2.2 秒拍照', x: 1008, z: 513, r: 12, h: Math.PI / 2, timeLimit: 75 },
+  { id: 'postcard-hill', code: 'P4', kind: 'postcard', en: 'HILLTOP OVERLOOK', zh: '山顶观景台', title: '沿盘山路登顶，在山顶观景台为日落拍下最后一张明信片', hint: '停稳车 · 按住 E 2.2 秒拍照', x: OVERLOOK.x - 8, z: OVERLOOK.z - 2, r: 14, h: -0.6, timeLimit: 120 }
+];
+const MISSION_TOTAL_POSTCARDS = MISSION_STAGES.filter(s => s.kind === 'postcard').length;
+const MISSION_RULES = Object.freeze({
+  HOLD_SEC: 2.2, STOP_SPEED: 2.0, DRIFT_K: 600, DRIFT_MIN_SPEED: 6, DRIFT_MIN_SLIP: 0.15,
+  BASE: 2400, POSTCARD_PTS: 400, DRIFT_CAP: 1200, TIME_PAR: 900, TIME_DECAY: 3, COLLISION_PENALTY: 200,
+  S: 4800, A: 4200, B: 3600, OUTRO_MS: 2000
+});
+const MISSION_FORMULA = 'SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)';
+const MISSION_SPEAKER = 'NEON TIDE 98.6 · DJ 薇拉';
+const MISSION_LINES = {
+  start: '黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？',
+  s1: '第一站，海滨大道。把车停稳在海滨长廊的棕榈灯下，替我跟日落拍张合影。',
+  s1clear: '咔嚓——完美！第一张到手，老街那边已经传来轮胎的尖叫了。',
+  s2: '下一站，老街。别急着赶路，让后轮在弯里多唱一会儿，甩够五百分。',
+  s2clear: '听见了吗？整条老街都在为你打拍子。现在，冲过跨海大桥！',
+  s3: '穿过海湾大桥去岛上码头。日落可不等人，亲爱的。',
+  s3clear: '第二张！海风捎来消息，山顶的观景台已经亮灯了。',
+  s4: '最后一站，山顶观景台。把最后一张明信片，寄给今天的日落。',
+  s4clear: '三张明信片，一张不少。晚安，维斯——明天，太阳照常落下。',
+  fail: '信号沙沙作响……太阳沉下去了。没关系，维斯的夜晚才刚开始——再来一次？'
+};
+function loadMissionBest() {
+  try {
+    const raw = localStorage.getItem(MISSION_KEY); if (!raw) return null;
+    const o = JSON.parse(raw), b = o && o.best;
+    if (!b || !Number.isFinite(+b.score)) return null;
+    return { score: Math.round(+b.score), grade: String(b.grade || 'C'), timeSec: Math.max(0, Math.round(+b.timeSec || 0)), postcards: Math.round(+b.postcards || 0), drift: Math.round(+b.drift || 0), collisions: Math.max(0, Math.round(+b.collisions || 0)), at: String(b.at || '') };
+  } catch (_) { return null; }
+}
+function saveMissionBest(b) { try { localStorage.setItem(MISSION_KEY, JSON.stringify({ v: 1, best: b })); return true; } catch (_) { return false; } }
+const mission = {
+  status: 'idle', stageIndex: 0, stageElapsed: 0, timeLeft: 0, elapsed: 0, postcards: 0, driftScore: 0, driftActive: false, driftRate: 0, inDriftZone: false,
+  collisions: 0, impactCooldown: 0, holdProgress: 0, holdActive: false, inZone: false, stopped: false, distance: 0, bearing: 0, targetBearing: 0,
+  best: loadMissionBest(), result: null, fail: null, outroAt: 0, stageWarned: false, stageFlashAt: 0, retries: 0, attempt: 0,
+  feedback: { last: '', shutterCount: 0, flashCount: 0, stageClearCount: 0, feedCount: 0, cardCount: 0, card: null }
+};
+ui.missionCardVisible = false;
+const mdom = {
+  compass: el('compass'), bearing: el('compassBearing'), ticks: el('compassTicks'), cmark: el('compassMarker'), cmarkCode: el('compassMarkerCode'), cmarkDist: el('compassMarkerDist'),
+  tracker: el('missionTracker'), mode: el('mtMode'), stage: el('mtStage'), title: el('mtTitle'), pips: el('mtPips'), counter: el('mtCounter'), timer: el('mtTimer'), dist: el('mtDist'), bar: el('mtBar'), fill: el('mtFill'), hint: el('mtHint'),
+  marker: el('worldMarker'), wmCode: el('wmCode'), wmDist: el('wmDist'), wmArrow: el('wmArrow'),
+  prompt: el('interactPrompt'), ring: el('ringFill'), ipTitle: el('ipTitle'), ipSub: el('ipSub'),
+  card: el('missionCard'), mcKicker: el('mcKicker'), mcBig: el('mcBig'), mcZh: el('mcZh'), mcNote: el('mcNote'), flash: el('cameraFlash'),
+  sub: el('subtitle'), subSpeaker: el('subSpeaker'), subText: el('subText'), feed: el('missionFeed'),
+  fail: el('failOverlay'), failLead: el('failLead'), failRows: el('failRows'), failBadge: el('failBadge'),
+  debrief: el('debriefOverlay'), dGrade: el('debriefGrade'), dScore: el('debriefScore'), dTime: el('debriefTime'), dPostcards: el('debriefPostcards'), dDrift: el('debriefDrift'), dCollisions: el('debriefCollisions'),
+  dTimeBonus: el('debriefTimeBonus'), dPenalty: el('debriefPenalty'), dRawTotal: el('debriefRawTotal'), dFormula: el('debriefFormula'), dRules: el('debriefRules'), dBest: el('debriefBest'), dBestRow: el('debriefBestRow'), dSub: el('debriefSub')
+};
+const RING_C = 2 * Math.PI * 26;
+mdom.ring.style.strokeDasharray = RING_C.toFixed(3); mdom.ring.style.strokeDashoffset = RING_C.toFixed(3);
+
+// ---- compass tape model (DOM built once; per-frame work is transform-only and skips unchanged bearings)
+const COMPASS = { ppd: 3.0, half: 250, bearing: 0, force: true, degs: [] };
+(function buildCompassTape() {
+  const cards = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
+  const frag = document.createDocumentFragment();
+  for (let d = 0; d < 360; d += 15) {
+    const t = document.createElement('div'); t.className = 'c-tick' + (cards[d] ? ' major' : ''); t.dataset.deg = String(d);
+    const deg = document.createElement('span'); deg.className = 't-deg'; deg.textContent = String(d).padStart(3, '0'); t.appendChild(deg);
+    const mark = document.createElement('i'); mark.className = 't-mark'; t.appendChild(mark);
+    if (cards[d]) { const cd = document.createElement('span'); cd.className = 't-card'; cd.textContent = cards[d]; t.appendChild(cd); }
+    frag.appendChild(t); COMPASS.degs.push({ deg: d, el: t, x: null, vis: null });
+  }
+  mdom.ticks.appendChild(frag);
+})();
+const compassCardinals = ['北', '东北', '东', '东南', '南', '西南', '西', '西北'];
+function compassBearingNow() {
+  if (game.mode === 'drive') { const h = game.car.h; return ((Math.atan2(Math.sin(h), -Math.cos(h)) * 180 / Math.PI) + 360) % 360; }
+  const y = game.look.yaw; return ((Math.atan2(-Math.sin(y), Math.cos(y)) * 180 / Math.PI) + 360) % 360;
+}
+function wrapDeg(d) { return ((d + 540) % 360) - 180; }
+function updateCompass() {
+  const show = ui.state === 'playing' && game.mode === 'drive' && !game.helpOpen;
+  mdom.compass.classList.toggle('off', !show);
+  if (!show) return;
+  const bearing = compassBearingNow(); mission.bearing = bearing;
+  if (COMPASS.force || Math.abs(wrapDeg(bearing - COMPASS.bearing)) > 0.02) {
+    COMPASS.bearing = bearing; COMPASS.force = false;
+    setText(mdom.bearing, String(Math.round(bearing) % 360).padStart(3, '0') + '° · ' + compassCardinals[Math.round(bearing / 45) % 8]);
+    for (const t of COMPASS.degs) {
+      const x = wrapDeg(t.deg - bearing) * COMPASS.ppd; t.x = x;
+      const vis = Math.abs(x) <= COMPASS.half + 16;
+      if (vis !== t.vis) { t.vis = vis; t.el.style.opacity = vis ? '' : '0'; }
+      if (vis) { t.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; t.el.dataset.x = x.toFixed(1); }
+    }
+  }
+  const st = mission.status === 'running' ? MISSION_STAGES[mission.stageIndex] : null;
+  if (st) {
+    const dx = st.x - game.car.x, dz = st.z - game.car.z; mission.distance = Math.hypot(dx, dz);
+    const tb = ((Math.atan2(dx, -dz) * 180 / Math.PI) + 360) % 360; mission.targetBearing = tb;
+    const rel = wrapDeg(tb - bearing), raw = rel * COMPASS.ppd, lim = COMPASS.half - 26;
+    const x = clamp(raw, -lim, lim), edge = Math.abs(raw) > lim;
+    mdom.cmark.classList.add('on'); mdom.cmark.classList.toggle('edge', edge);
+    mdom.cmark.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; mdom.cmark.dataset.x = x.toFixed(1); mdom.cmark.dataset.rel = rel.toFixed(1); mdom.cmark.dataset.edge = edge ? '1' : '0';
+    setText(mdom.cmarkCode, st.code); setText(mdom.cmarkDist, Math.round(mission.distance) + 'm');
+  } else { mdom.cmark.classList.remove('on', 'edge'); mdom.cmark.dataset.rel = ''; mdom.cmark.dataset.edge = '0'; }
+  mdom.compass.dataset.bearing = bearing.toFixed(2);
+}
+function compassSnapshot() {
+  const st = mission.status === 'running' ? MISSION_STAGES[mission.stageIndex] : null;
+  return {
+    bearing: +COMPASS.bearing.toFixed(3), visible: !mdom.compass.classList.contains('off') && ui.state === 'playing' && game.mode === 'drive', ppd: COMPASS.ppd, half: COMPASS.half,
+    ticks: COMPASS.degs.map(t => ({ deg: t.deg, x: t.x === null ? null : +t.x.toFixed(2), visible: Math.abs(t.x === null ? 999 : t.x) <= COMPASS.half + 16 })),
+    marker: st ? { on: mdom.cmark.classList.contains('on'), code: st.code, distance: Math.round(mission.distance), rel: +wrapDeg(mission.targetBearing - COMPASS.bearing).toFixed(2), x: +(mdom.cmark.dataset.x || 0), edge: mdom.cmark.dataset.edge === '1', targetBearing: +mission.targetBearing.toFixed(2) } : { on: false },
+    text: mdom.bearing.textContent, targetBearing: st ? +mission.targetBearing.toFixed(2) : null
+  };
+}
+
+// ---- SL-HUD-07 narration: queueable typewriter subtitles (26 chars/s), speaker label, wall-clock driven so the
+// failure / completion lines keep typing over the branded cards while the world is frozen.
+const SUBS = { current: null, queue: [], history: [], cps: 30, seq: 0, shownChars: -1 };
+function say(speaker, text, opts = {}) {
+  const item = { id: ++SUBS.seq, speaker, text: String(text), chars: String(text).length, shown: 0, hold: opts.hold !== undefined ? opts.hold : (1.7 + String(text).length * 0.045), holdLeft: undefined, tag: opts.tag || '', critical: !!opts.interrupt };
+  // Interrupts replace the line on screen immediately but keep already-queued lines, so fast drivers never lose narration.
+  if (opts.interrupt) { SUBS.current = item; beginSub(item); }
+  else SUBS.queue.push(item);
+  return item.id;
+}
+function beginSub(item) {
+  SUBS.current = item; item.shown = 0; item.holdLeft = undefined; SUBS.shownChars = -1;
+  SUBS.history.push({ id: item.id, tag: item.tag, speaker: item.speaker, text: item.text, at: Math.round(performance.now()) });
+  if (SUBS.history.length > 48) SUBS.history.shift();
+  mdom.sub.classList.add('on'); mdom.sub.classList.remove('done'); setText(mdom.subSpeaker, item.speaker);
+}
+function updateSubtitles(dt) {
+  if (!SUBS.current) {
+    if (SUBS.queue.length) beginSub(SUBS.queue.shift());
+    else { if (mdom.sub.classList.contains('on')) mdom.sub.classList.remove('on'); return; }
+  }
+  const cur = SUBS.current;
+  if (cur.shown < cur.chars) {
+    cur.shown = ui.reducedMotion ? cur.chars : Math.min(cur.chars, cur.shown + dt * SUBS.cps);
+    const n = Math.floor(cur.shown);
+    if (n !== SUBS.shownChars) {
+      SUBS.shownChars = n; mdom.subText.textContent = cur.text.slice(0, n);
+      mdom.sub.dataset.shown = String(n); mdom.sub.dataset.chars = String(cur.chars); mdom.sub.dataset.id = String(cur.id); mdom.sub.dataset.speaker = cur.speaker;
+      if (n >= cur.chars) mdom.sub.classList.add('done');
+    }
+    return;
+  }
+  if (cur.holdLeft === undefined) cur.holdLeft = cur.hold;
+  cur.holdLeft -= dt;
+  if (cur.holdLeft <= 0) { SUBS.current = null; mdom.sub.classList.remove('on'); }
+}
+function subtitleReset() {
+  SUBS.current = null; SUBS.queue.length = 0; SUBS.history.length = 0; SUBS.shownChars = -1;
+  mdom.sub.classList.remove('on', 'done'); mdom.subText.textContent = ''; mdom.subSpeaker.textContent = '';
+  delete mdom.sub.dataset.shown; delete mdom.sub.dataset.chars; delete mdom.sub.dataset.id; delete mdom.sub.dataset.speaker;
+}
+function subtitleSnapshot() {
+  const c = SUBS.current;
+  return {
+    active: !!c && mdom.sub.classList.contains('on'), speaker: c ? c.speaker : (mdom.sub.dataset.speaker || ''), tag: c ? c.tag : '', full: c ? c.text : '', text: c ? c.text.slice(0, Math.floor(c.shown)) : '',
+    shown: c ? Math.min(c.chars, Math.floor(c.shown)) : 0, chars: c ? c.chars : 0, done: !!c && Math.floor(c.shown) >= c.chars, typed: !!c && Math.floor(c.shown) > 0 && Math.floor(c.shown) < c.chars,
+    queued: SUBS.queue.length, queue: SUBS.queue.map(q => ({ id: q.id, tag: q.tag, speaker: q.speaker, text: q.text })), spoken: SUBS.history.length, history: SUBS.history.map(h => ({ id: h.id, tag: h.tag, speaker: h.speaker, text: h.text })), cps: SUBS.cps, reducedMotion: !!ui.reducedMotion
+  };
+}
+
+// ---- layered short-message feed (SL-HUD-08)
+function pushFeed(text, kind = 'info') {
+  mission.feedback.feedCount++;
+  const item = document.createElement('div'); item.className = 'feed-item ' + kind; item.textContent = text; mdom.feed.appendChild(item);
+  while (mdom.feed.children.length > 4) mdom.feed.removeChild(mdom.feed.firstChild);
+  setTimeout(() => { if (!item.parentNode) return; item.classList.add('out'); setTimeout(() => { if (item.parentNode) item.parentNode.removeChild(item); }, 420); }, 2600);
+}
+
+// ---- mission cards (stage ribbon / printed postcard) + shutter flash
+let missionCardTimer = 0;
+function showMissionCard(kind, kicker, big, zh, note, ms = 2400) {
+  clearTimeout(missionCardTimer);
+  mdom.card.className = 'mc-' + kind; mdom.card.classList.remove('on'); void mdom.card.offsetWidth;
+  mdom.mcKicker.textContent = kicker; mdom.mcBig.textContent = big; mdom.mcZh.textContent = zh; mdom.mcNote.textContent = note;
+  mdom.card.classList.add('on');
+  mission.feedback.card = { kind, kicker, big, zh, at: Math.round(performance.now()) }; mission.feedback.cardCount++;
+  ui.missionCardVisible = true;
+  missionCardTimer = setTimeout(() => { mdom.card.classList.remove('on'); ui.missionCardVisible = false; }, ms);
+}
+function hideMissionCard() { clearTimeout(missionCardTimer); mdom.card.classList.remove('on'); ui.missionCardVisible = false; }
+function triggerFlash() { mdom.flash.classList.remove('fire'); void mdom.flash.offsetWidth; mdom.flash.classList.add('fire'); }
+
+// ---- mission rules / helpers
+function currentMissionStage() { return mission.status === 'running' ? MISSION_STAGES[mission.stageIndex] : null; }
+function missionInterceptsE() {
+  if (mission.status !== 'running' || ui.state !== 'playing' || game.mode !== 'drive') return false;
+  const st = currentMissionStage(); if (!st || st.kind !== 'postcard') return false;
+  return Math.hypot(game.car.x - st.x, game.car.z - st.z) <= st.r;
+}
+function fmtMissionTime(sec) { const s = Math.max(0, Math.floor(sec)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function refreshMissionBestLabel() { const n = el('missionBest'); if (n) setText(n, mission.best ? 'BEST ' + mission.best.grade + ' · ' + mission.best.score : 'BEST —'); }
+function computeMissionResult() {
+  const R = MISSION_RULES, T = Math.floor(mission.elapsed), postcards = mission.postcards, drift = Math.floor(mission.driftScore), collisions = mission.collisions;
+  const timeBonus = Math.max(0, R.TIME_PAR - R.TIME_DECAY * T), driftPts = Math.min(R.DRIFT_CAP, drift), postcardPts = R.POSTCARD_PTS * postcards, penalty = R.COLLISION_PENALTY * collisions;
+  const raw = R.BASE + postcardPts + driftPts + timeBonus - penalty, score = Math.max(0, raw);
+  const grade = score >= R.S ? 'S' : score >= R.A ? 'A' : score >= R.B ? 'B' : 'C';
+  const prev = mission.best;
+  const isBest = !prev || score > prev.score || (score === prev.score && T < prev.timeSec);
+  const at = new Date().toISOString();
+  const best = isBest ? { score, grade, timeSec: T, postcards, drift, collisions, at } : prev;
+  if (isBest) { mission.best = best; saveMissionBest(best); }
+  return {
+    grade, score, timeSec: T, totalTimeExact: +mission.elapsed.toFixed(3), postcards, postcardsTotal: MISSION_TOTAL_POSTCARDS, driftScore: drift, driftRaw: +mission.driftScore.toFixed(2), driftTarget: MISSION_STAGES[1].target,
+    collisions, base: R.BASE, postcardPts, driftPts, timeBonus, penalty, raw, isBest, at, best: best ? { ...best } : null, previousBest: prev ? { ...prev } : null,
+    formula: 'SCORE = max(0, ' + R.BASE + ' + ' + R.POSTCARD_PTS + '×' + postcards + ' + min(' + R.DRIFT_CAP + ', ' + drift + ') + ' + timeBonus + ' − ' + R.COLLISION_PENALTY + '×' + collisions + ') = ' + score,
+    thresholds: 'S ≥ ' + R.S + ' · A ≥ ' + R.A + ' · B ≥ ' + R.B + ' · C < ' + R.B
+  };
+}
+
+// ---- stage flow
+function sayMission(which, interrupt, tag) {
+  const text = MISSION_LINES[which], t = tag || which;
+  // DJ pacing: stage-setup lines linger; short "clear" cues hand over quickly to the next stage line; the finale and the
+  // failure line hold long enough to be read over the debrief / SUNSET LOST cards.
+  let hold = 1.9 + text.length * 0.03;
+  if (t === 'start') hold = 2.3 + text.length * 0.03;
+  else if (t.indexOf('stage:') === 0) hold = 1.7 + text.length * 0.03;
+  else if (t === 'clear:postcard-hill') hold = 2.3;
+  else if (t.indexOf('clear:') === 0) hold = 0.9;
+  else if (t.indexOf('fail') === 0) hold = 3.4;
+  return say(MISSION_SPEAKER, text, { interrupt: !!interrupt, tag: t, hold });
+}
+function beginMissionStage(afterClear) {
+  const idx = mission.stageIndex, st = MISSION_STAGES[idx];
+  mission.stageElapsed = 0; mission.timeLeft = st.timeLimit; mission.stageWarned = false; mission.holdProgress = 0; mission.holdActive = false;
+  mission.driftActive = false; mission.driftRate = 0; mission.inDriftZone = false; mission.inZone = false; mission.stageFlashAt = performance.now();
+  mdom.tracker.classList.remove('flash'); void mdom.tracker.offsetWidth; mdom.tracker.classList.add('flash');
+  if (afterClear) sayMission('s' + (idx + 1), false, 'stage:' + st.id);
+}
+function takePostcard() {
+  const st = MISSION_STAGES[mission.stageIndex];
+  mission.postcards++; mission.holdProgress = 0; mission.holdActive = false;
+  audio.sfx('shutter'); triggerFlash();
+  mission.feedback.last = 'postcard'; mission.feedback.shutterCount++; mission.feedback.flashCount++;
+  pushFeed('明信片 +1 · ' + mission.postcards + '/' + MISSION_TOTAL_POSTCARDS, 'good');
+  showMissionCard('photo', 'POSTCARD ' + String(mission.postcards).padStart(2, '0') + ' / ' + String(MISSION_TOTAL_POSTCARDS).padStart(2, '0') + ' · ' + st.zh, st.en, st.zh + ' · 黄金时刻 19:42', 'PALMETTO COAST PICTURE · 今日冲印', 2400);
+  sayMission('s' + (mission.stageIndex + 1) + 'clear', true, 'clear:' + st.id);
+  advanceMissionStage();
+}
+function clearDriftStage() {
+  const st = MISSION_STAGES[mission.stageIndex], D = Math.floor(mission.driftScore);
+  audio.sfx('stage'); mission.feedback.last = 'drift-clear';
+  pushFeed('漂移达标 · ' + D + ' / ' + st.target, 'good');
+  showMissionCard('stage', 'STAGE 02 CLEAR · ' + st.en, 'DRIFT ' + D, st.zh + ' · 轮胎的歌声达标了', 'NEXT · BAY ISLAND PIER', 2400);
+  sayMission('s2clear', true, 'clear:' + st.id);
+  advanceMissionStage();
+}
+function advanceMissionStage() {
+  mission.feedback.stageClearCount++; mission.stageIndex++;
+  if (mission.stageIndex >= MISSION_STAGES.length) { completeMission(); return; }
+  beginMissionStage(true);
+}
+function fillDebrief(res) {
+  mdom.dGrade.className = 'grade-' + res.grade; mdom.dGrade.textContent = res.grade;
+  mdom.dScore.innerHTML = res.score + '<small>PTS</small>';
+  mdom.dTime.textContent = fmtMissionTime(res.timeSec) + ' (' + res.timeSec + 's)';
+  mdom.dPostcards.textContent = res.postcards + ' / ' + res.postcardsTotal;
+  mdom.dDrift.textContent = res.driftScore + ' pts' + (res.driftRaw !== res.driftScore ? ' (' + res.driftRaw.toFixed(1) + ' 累计)' : '');
+  mdom.dCollisions.textContent = String(res.collisions);
+  mdom.dTimeBonus.textContent = '+' + res.timeBonus;
+  mdom.dPenalty.textContent = '−' + res.penalty;
+  if (mdom.dRawTotal) mdom.dRawTotal.textContent = String(res.raw);
+  mdom.dFormula.textContent = res.formula;
+  mdom.dRules.textContent = res.thresholds + ' · 时间奖励 = max(0, ' + MISSION_RULES.TIME_PAR + ' − ' + MISSION_RULES.TIME_DECAY + '×秒) · 漂移计分规则见驾驶手册';
+  mdom.dBest.textContent = res.isBest ? 'NEW BEST · 新纪录 ' + res.grade + ' · ' + res.score + ' PTS' : 'BEST · 历史最佳 ' + (res.best ? res.best.grade + ' · ' + res.best.score + ' PTS' : '—');
+  mdom.dBestRow.classList.toggle('new', !!res.isBest);
+  mdom.dSub.textContent = 'SUNSET RUN · ' + MISSION_STAGES.length + ' / ' + MISSION_STAGES.length + ' STAGES · ' + fmtMissionTime(res.timeSec);
+}
+function completeMission() {
+  mission.status = 'outro'; mission.holdActive = false; mission.holdProgress = 0; mission.driftActive = false; mission.driftRate = 0;
+  game.paused = true; game.helpOpen = false; clearKeys(); game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
+  if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
+  const res = computeMissionResult(); mission.result = res;
+  audio.sfx('complete'); mission.feedback.last = 'complete';
+  pushFeed(res.isBest ? 'NEW BEST · ' + res.grade + ' · ' + res.score + ' PTS' : '结算完成 · ' + res.grade + ' · ' + res.score + ' PTS', res.isBest ? 'gold' : 'good');
+  if (mdom.card.className === 'mc-photo') { /* final postcard card stays up through the outro beat */ } else { showMissionCard('photo', 'POSTCARD 03 / 03 · 山顶观景台', 'HILLTOP OVERLOOK', '山顶观景台 · 最后一张明信片', 'PALMETTO COAST PICTURE · 今日冲印', 2400); }
+  ui.state = 'outro'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false;
+  mission.outroAt = performance.now() + MISSION_RULES.OUTRO_MS;
+  syncUI();
+}
+function finalizeDebrief() {
+  if (mission.status !== 'outro') return;
+  mission.status = 'debrief'; ui.state = 'debrief'; ui.panel = null;
+  if (mission.result) fillDebrief(mission.result);
+  mdom.prompt.classList.remove('on', 'holding', 'slow'); mdom.marker.classList.remove('on', 'edge');
+  syncUI(); refreshMissionBestLabel(); focusSoon(el('debriefRedeploy'));
+}
+function fillFailScreen() {
+  const st = MISSION_STAGES[Math.min(mission.stageIndex, MISSION_STAGES.length - 1)], f = mission.fail || {};
+  mdom.failLead.textContent = '倒计时归零，「' + st.zh + '」这一站没能赶上。最后一缕金色沉进了海湾，电台里只剩沙沙的潮声——但维斯的夜晚才刚开始。';
+  mdom.failBadge.textContent = 'TIMEOUT · 限时耗尽';
+  const rows = [
+    ['坚持时间', 'SURVIVED', fmtMissionTime(mission.elapsed) + ' (' + Math.floor(mission.elapsed) + 's)'],
+    ['止步阶段', 'STAGE REACHED', (mission.stageIndex + 1) + ' / ' + MISSION_STAGES.length + ' · ' + st.zh],
+    ['明信片', 'POSTCARDS', mission.postcards + ' / ' + MISSION_TOTAL_POSTCARDS],
+    ['漂移分', 'DRIFT SCORE', Math.floor(mission.driftScore) + ' / ' + MISSION_STAGES[1].target],
+    ['碰撞次数', 'COLLISIONS', String(mission.collisions)]
+  ];
+  mdom.failRows.innerHTML = rows.map(r => '<div class="result-row"><span class="k">' + r[0] + ' <small>' + r[1] + '</small></span><span class="v">' + r[2] + '</span></div>').join('');
+}
+function failMission(reason = 'timeout') {
+  if (mission.status !== 'running') return;
+  const st = MISSION_STAGES[mission.stageIndex];
+  mission.status = 'failed'; mission.fail = { reason, stageIndex: mission.stageIndex, stageId: st.id, stageZh: st.zh, stageCode: st.code };
+  mission.holdActive = false; mission.holdProgress = 0; mission.driftActive = false; mission.driftRate = 0;
+  game.paused = true; game.helpOpen = false; clearKeys(); game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
+  if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
+  audio.sfx('fail'); mission.feedback.last = 'failed';
+  fillFailScreen();
+  sayMission('fail', true, 'fail:' + reason);
+  ui.state = 'failed'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false;
+  syncUI();
+  focusSoon(el('failRetry'));
+}
+
+// ---- per-simulation-frame mission logic (called only while ui.state === 'playing' && !game.paused)
+function updateMission(dt) {
+  if (mission.status !== 'running' || dt <= 0) return;
+  const st = MISSION_STAGES[mission.stageIndex], c = game.car, drive = game.mode === 'drive';
+  mission.elapsed += dt; mission.stageElapsed += dt; mission.timeLeft = Math.max(0, mission.timeLeft - dt);
+  if (mission.impactCooldown > 0) mission.impactCooldown = Math.max(0, mission.impactCooldown - dt);
+  // Car.step records the strongest wall impact of the frame; updateVehicleFX clears it later, so count it here first.
+  if (c.impact > 3.5 && mission.impactCooldown <= 0) {
+    mission.collisions++; mission.impactCooldown = 0.4;
+    pushFeed('碰撞 +1 · 评级 −' + MISSION_RULES.COLLISION_PENALTY, 'warn');
+  }
+  const dx = st.x - c.x, dz = st.z - c.z; mission.distance = Math.hypot(dx, dz);
+  const speed = c.speed();
+  mission.inZone = drive && mission.distance <= st.r; mission.stopped = speed <= MISSION_RULES.STOP_SPEED;
+  if (st.kind === 'postcard') {
+    const holding = !!game.keys.use && mission.inZone && mission.stopped;
+    if (holding) { mission.holdActive = true; mission.holdProgress = Math.min(MISSION_RULES.HOLD_SEC, mission.holdProgress + dt); }
+    else { mission.holdActive = false; mission.holdProgress = 0; }          // release / leave zone / roll too fast -> zero
+    if (mission.holdProgress >= MISSION_RULES.HOLD_SEC - 1e-6) { takePostcard(); return; }
+  } else if (st.kind === 'drift') {
+    const z = st.zone, inDz = drive && c.x >= z.x0 && c.x <= z.x1 && c.z >= z.z0 && c.z <= z.z1, slip = Math.abs(c.slip);
+    const drifting = inDz && speed > MISSION_RULES.DRIFT_MIN_SPEED && slip > MISSION_RULES.DRIFT_MIN_SLIP;
+    mission.inDriftZone = inDz; mission.driftActive = drifting; mission.driftRate = drifting ? speed * slip * MISSION_RULES.DRIFT_K : 0;
+    if (drifting) mission.driftScore += mission.driftRate * dt;
+    if (mission.driftScore >= st.target) { mission.driftScore = Math.max(mission.driftScore, st.target); clearDriftStage(); return; }
+  }
+  if (mission.status === 'running' && mission.timeLeft <= 10 && !mission.stageWarned) { mission.stageWarned = true; pushFeed('落日将至 · 剩余 10 秒', 'urgent'); }
+  if (mission.status === 'running' && mission.timeLeft <= 0) failMission('timeout');
+}
+function updateMissionAmbient(dt) {
+  updateSubtitles(dt > 0 ? dt : 0);
+  if (mission.status === 'outro' && performance.now() >= mission.outroAt) finalizeDebrief();
+}
+
+// ---- per-rendered-frame HUD sync (compass also runs in free drive; tracker / prompt / marker only in SUNSET RUN)
+const _wmV = new THREE.Vector3(), _wmV2 = new THREE.Vector3();
+let _wmShown = null, _wmX = '', _wmY = '', _wmClass = '', _wmArrowRot = -999, _ringP = -1, _promptClass = '', _barP = -1, _timerUrgent = null, _driftFillW = -1;
+function updateMissionHUD(dt) {
+  updateCompass();
+  const running = mission.status === 'running';
+  mdom.tracker.classList.toggle('on', running);
+  if (!running) {
+    if (mdom.prompt.classList.contains('on')) mdom.prompt.classList.remove('on', 'holding', 'slow');
+    if (mdom.marker.classList.contains('on')) mdom.marker.classList.remove('on', 'edge');
+    _wmShown = null; _promptClass = '';
+    return;
+  }
+  const st = MISSION_STAGES[mission.stageIndex];
+  setText(mdom.mode, st.kind === 'drift' ? 'DRIFT · 漂移计分' : 'OBJECTIVE · 当前目标');
+  setText(mdom.stage, 'STAGE ' + String(mission.stageIndex + 1).padStart(2, '0') + ' / ' + String(MISSION_STAGES.length).padStart(2, '0'));
+  setText(mdom.title, st.title);
+  setText(mdom.pips, '■'.repeat(mission.postcards) + '□'.repeat(Math.max(0, MISSION_TOTAL_POSTCARDS - mission.postcards)));
+  setText(mdom.counter, '明信片 ' + mission.postcards + '/' + MISSION_TOTAL_POSTCARDS);
+  setText(mdom.timer, 'T− ' + fmtMissionTime(Math.ceil(mission.timeLeft)));
+  setText(mdom.dist, Math.round(mission.distance) + ' M');
+  const urgent = mission.timeLeft <= 10 && mission.status === 'running';
+  if (urgent !== _timerUrgent) { _timerUrgent = urgent; mdom.timer.classList.toggle('urgent', urgent); }
+  mdom.bar.classList.toggle('drift', st.kind === 'drift');
+  if (st.kind === 'drift') {
+    const p = clamp(mission.driftScore / st.target, 0, 1), w = Math.round(p * 1000) / 10;
+    if (w !== _driftFillW) { _driftFillW = w; mdom.fill.style.width = w + '%'; mdom.bar.dataset.percent = w.toFixed(1); }
+    setText(mdom.hint, !mission.inDriftZone ? '回到老街漂移区（Ocean Dr · Sunset Blvd 之间）' : mission.driftActive ? 'DRIFT 计分中 · +' + Math.round(mission.driftRate) + ' 分/秒 · ' + Math.round(mission.driftScore) + ' / ' + st.target : '油门 + 转向 + 手刹甩尾 · 仅老街区计分');
+  } else {
+    setText(mdom.hint, mission.inZone ? (mission.stopped ? '到位 · 按住 E 拍明信片（松开清零）' : '先停稳车 · 车速 ≤ ' + MISSION_RULES.STOP_SPEED + ' m/s') : st.hint);
+  }
+
+  // hold-E prompt + ring (only while driving inside a postcard zone)
+  const showPrompt = st.kind === 'postcard' && game.mode === 'drive' && mission.inZone && ui.state === 'playing';
+  mdom.prompt.classList.toggle('on', showPrompt);
+  if (showPrompt) {
+    const canHold = mission.stopped, p = clamp(mission.holdProgress / MISSION_RULES.HOLD_SEC, 0, 1);
+    const pc = (canHold ? 'can' : 'slow') + (mission.holdActive ? ' hold' : '');
+    if (pc !== _promptClass) { _promptClass = pc; mdom.prompt.classList.toggle('slow', !canHold); mdom.prompt.classList.toggle('holding', !!mission.holdActive); }
+    setText(mdom.ipTitle, canHold ? (mission.holdActive ? '正在拍明信片 …' : '按住 E · 拍明信片') : '停车入位 · 拍明信片');
+    setText(mdom.ipSub, canHold ? (mission.holdActive ? 'HOLD E · ' + Math.round(p * 100) + '% · 松开取消' : 'HOLD E 2.2s · 松开取消') : 'STOP INSIDE THE ZONE · 车速 ≤ ' + MISSION_RULES.STOP_SPEED + ' m/s');
+    const pr = Math.round(p * 1000) / 1000;
+    if (pr !== _ringP) { _ringP = pr; mdom.ring.style.strokeDashoffset = (RING_C * (1 - pr)).toFixed(2); mdom.prompt.dataset.progress = pr.toFixed(3); mdom.prompt.dataset.percent = String(Math.round(pr * 100)); }
+  } else if (_ringP !== 0) { _ringP = 0; mdom.ring.style.strokeDashoffset = RING_C.toFixed(2); mdom.prompt.dataset.progress = '0'; mdom.prompt.dataset.percent = '0'; }
+
+  // world-space marker -> on-screen diamond / screen-edge direction arrow
+  let showMarker = game.mode === 'drive' && (st.kind === 'postcard' ? !mission.inZone : !mission.inDriftZone);
+  if (showMarker) {
+    _wmV.set(st.x, surfaceH(st.x, st.z) + (st.kind === 'drift' ? 3.4 : 4.2), st.z);
+    _wmV2.copy(_wmV).applyMatrix4(camera.matrixWorldInverse);
+    const behind = _wmV2.z > 0, ndc = _wmV.project(camera);
+    const W = window.innerWidth, H = window.innerHeight;
+    const front = _wmV2.z < -0.05 && ndc.z < 1 && Math.abs(ndc.x) < 0.92 && Math.abs(ndc.y) < 0.84;
+    let x, y, cls, ang = 0;
+    if (front) {
+      x = (ndc.x * 0.5 + 0.5) * W; y = (-ndc.y * 0.5 + 0.5) * H; cls = 'on'; ang = 0;
+    } else {
+      let dx = behind ? -ndc.x : ndc.x, dy = behind ? ndc.y : -ndc.y;
+      if (!Number.isFinite(dx) || !Number.isFinite(dy) || Math.hypot(dx, dy) < 1e-4) { dx = 0; dy = 1; }
+      const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const halfW = W / 2 - 82, up = H / 2 - 122, down = H / 2 - 160;
+      const tx = Math.abs(ux) > 1e-5 ? halfW / Math.abs(ux) : Infinity, ty = Math.abs(uy) > 1e-5 ? (uy > 0 ? down : up) / Math.abs(uy) : Infinity;
+      const s = Math.min(tx, ty); x = W / 2 + ux * s; y = H / 2 + uy * s; cls = 'edge on'; ang = Math.atan2(uy, ux) * 180 / Math.PI + 90;
+    }
+    const xs = x.toFixed(1), ys = y.toFixed(1);
+    if (xs !== _wmX || ys !== _wmY) { _wmX = xs; _wmY = ys; mdom.marker.style.transform = 'translate3d(' + xs + 'px,' + ys + 'px,0)'; mdom.marker.dataset.x = xs; mdom.marker.dataset.y = ys; }
+    if (cls !== _wmClass) { _wmClass = cls; mdom.marker.className = 'hud ' + cls; }
+    if (cls === 'edge on') { const r = Math.round(ang * 10) / 10; if (r !== _wmArrowRot) { _wmArrowRot = r; mdom.wmArrow.style.transform = 'rotate(' + r + 'deg) translateY(-27px)'; mdom.marker.dataset.dir = String(((r - 90) * Math.PI / 180).toFixed(3)); } }
+    setText(mdom.wmCode, st.code); setText(mdom.wmDist, Math.round(mission.distance) + 'm');
+    _wmShown = true;
+  } else if (_wmShown !== false) { _wmShown = false; _wmClass = ''; mdom.marker.className = 'hud'; }
+}
+
+// ---- lifecycle
+function hideResultOverlays() {
+  mdom.fail.classList.remove('on'); mdom.fail.inert = true; mdom.fail.setAttribute('aria-hidden', 'true');
+  mdom.debrief.classList.remove('on'); mdom.debrief.inert = true; mdom.debrief.setAttribute('aria-hidden', 'true');
+}
+function clearMissionVisuals() {
+  mdom.tracker.classList.remove('on', 'flash'); mdom.prompt.classList.remove('on', 'holding', 'slow'); mdom.marker.className = 'hud'; mdom.cmark.classList.remove('on', 'edge');
+  mdom.feed.innerHTML = ''; mdom.flash.classList.remove('fire'); hideMissionCard();
+  _wmShown = null; _wmClass = ''; _promptClass = ''; _ringP = 0; _driftFillW = -1; _timerUrgent = null;
+  mdom.ring.style.strokeDashoffset = RING_C.toFixed(2); mdom.prompt.dataset.progress = '0'; mdom.prompt.dataset.percent = '0';
+}
+function resetMissionRecord() {
+  Object.assign(mission, {
+    status: 'idle', stageIndex: 0, stageElapsed: 0, timeLeft: 0, elapsed: 0, postcards: 0, driftScore: 0, driftActive: false, driftRate: 0, inDriftZone: false,
+    collisions: 0, impactCooldown: 0, holdProgress: 0, holdActive: false, inZone: false, stopped: false, distance: 0, targetBearing: 0, result: null, fail: null, outroAt: 0, stageWarned: false
+  });
+  mission.feedback = { last: '', shutterCount: 0, flashCount: 0, stageClearCount: 0, feedCount: 0, cardCount: 0, card: null };
+}
+function clearMissionForFreeDrive() {
+  if (mission.status !== 'idle') resetMissionRecord();
+  clearMissionVisuals(); subtitleReset(); hideResultOverlays(); COMPASS.force = true;
+}
+function startMissionRun(source = 'api') {
+  if (!ui.ready || ui.state === 'boot') return false;
+  hideResultOverlays(); clearMissionVisuals(); subtitleReset();
+  ui.state = 'playing'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false; ui.helpHadLock = false; ui.helpFreezes = false; ui.returnFocus = null;
+  game.started = true; game.paused = false; game.helpOpen = false; clearKeys();
+  game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
+  placeAtStartPose(); skid.clear();
+  const prevAttempts = mission.attempt || 0;
+  resetMissionRecord();
+  mission.status = 'running'; mission.attempt = prevAttempts + 1; mission.retries = source === 'retry' ? (mission.retries || 0) + 1 : 0;
+  mission.stageIndex = 0; mission.timeLeft = MISSION_STAGES[0].timeLimit; mission.stageFlashAt = performance.now();
+  mdom.tracker.classList.remove('flash'); void mdom.tracker.offsetWidth; mdom.tracker.classList.add('flash');
+  audio.gesture = true; audio.init(); audio.resume(); audio.applyRadio(); audio.sfx('ignition');
+  syncUI();
+  updateCarTransform(0.016); updateCamera(0.016, true);
+  game.district = ''; toastTimer = 0; hud.toast.classList.remove('on');
+  COMPASS.force = true; updateMissionHUD(0.016);
+  showMissionCard('stage', 'SUNSET RUN · 日落速递', '今晚，寄出三张明信片', 'STORY MISSION · 4 STAGES · 3 POSTCARDS · 1 SUNSET', 2600);
+  sayMission('start', true, 'start'); sayMission('s1', false, 'stage:' + MISSION_STAGES[0].id);
+  if (settings.fullscreen && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+  requestLock();
+  return true;
+}
+function retryMission() { if (mission.status !== 'failed' && mission.status !== 'outro' && mission.status !== 'debrief') return false; return startMissionRun('retry'); }
+function teleportMissionObjective() {
+  if (mission.status !== 'running') return false;
+  const st = MISSION_STAGES[mission.stageIndex];
+  game.mode = 'drive'; game.look.yaw = 0; game.look.pitch = 0; game.camOverride = null;
+  placeCar(st.x, st.z, st.h); game.camInit = false; mission.holdProgress = 0; mission.holdActive = false;
+  updateCarTransform(0.016); updateCamera(0.016, true);
+  return true;
+}
+function abortMission() {
+  if (mission.status === 'failed' || mission.status === 'debrief' || mission.status === 'outro') return returnToTitle();
+  if (mission.status !== 'running') return false;
+  resetMissionRecord(); clearMissionVisuals(); subtitleReset(); hideResultOverlays();
+  clearKeys(); game.api.throttle = null; game.api.steer = null; game.api.handbrake = null; game.paused = false;
+  ui.state = 'playing'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false;
+  syncUI(); COMPASS.force = true; updateCompass();
+  return true;
+}
+function returnToTitle() {
+  if (ui.state === 'boot') return false;
+  ui.state = 'title'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false; ui.helpHadLock = false; ui.helpFreezes = false; ui.returnFocus = null;
+  game.started = false; game.paused = false; game.helpOpen = false; clearKeys();
+  game.api.throttle = null; game.api.steer = null; game.api.handbrake = null;
+  resetMissionRecord(); clearMissionVisuals(); subtitleReset(); COMPASS.force = true;
+  // back to the M2 title hero pose (same numbers the module used when it first posed the car)
+  game.mode = 'drive'; game.camera = 'cockpit'; game.camOverride = null; game.look.yaw = 0; game.look.pitch = 0;
+  const c = game.car; c.x = -215; c.z = 505; c.h = -Math.PI / 2 + 0.24; c.y = surfaceH(c.x, c.z);
+  c.vx = c.vz = c.vf = c.vl = c.omega = c.slip = c.lastVf = c.impact = 0;
+  game.camInit = false; game.carPitch = 0; game.carRoll = 0; game.rpm = 900; game.lastSteer = 0; skid.breakTrack();
+  audio.resume(); audio.applyRadio();
+  syncUI(); refreshMissionBestLabel();
+  updateCarTransform(0.016); updateCamera(0.016, true);
+  focusSoon(el('start'));
+  return true;
+}
+function missionSnapshot() {
+  const known = mission.status === 'running' || mission.status === 'failed' || mission.status === 'outro' || mission.status === 'debrief';
+  const st = known ? MISSION_STAGES[Math.min(mission.stageIndex, MISSION_STAGES.length - 1)] : null;
+  const c = game.car;
+  return {
+    status: mission.status, active: mission.status === 'running', attempt: mission.attempt || 0, retries: mission.retries || 0,
+    stageIndex: mission.stageIndex, stageNumber: Math.min(mission.stageIndex + 1, MISSION_STAGES.length), stageCount: MISSION_STAGES.length,
+    stageId: st ? st.id : null, stageKind: st ? st.kind : null, code: st ? st.code : null, label: st ? st.en : null, labelZh: st ? st.zh : null, objectiveTitle: st ? st.title : null, hint: st ? st.hint : null,
+    stageElapsed: +mission.stageElapsed.toFixed(3), timeLimit: st ? st.timeLimit : 0, timeLeft: +mission.timeLeft.toFixed(3), totalTime: +mission.elapsed.toFixed(3), totalTimeSec: Math.floor(mission.elapsed), totalTimeLimit: MISSION_STAGES.reduce((a, s) => a + s.timeLimit, 0),
+    objective: st ? { x: st.x, z: st.z, r: st.r, heading: st.h, bearing: +mission.targetBearing.toFixed(2), zone: st.zone ? { ...st.zone } : null } : null,
+    distance: +mission.distance.toFixed(2), inZone: !!mission.inZone, stopped: !!mission.stopped, driving: game.mode === 'drive', speedKmh: +(game.mode === 'drive' ? c.speed() * 3.6 : 0).toFixed(1),
+    pos: { x: +c.x.toFixed(2), z: +c.z.toFixed(2), heading: +c.h.toFixed(3) },
+    holdActive: !!mission.holdActive, holdProgress: +(Math.min(1, mission.holdProgress / MISSION_RULES.HOLD_SEC)).toFixed(4), holdSeconds: +mission.holdProgress.toFixed(3), holdRequired: MISSION_RULES.HOLD_SEC, holdingE: !!game.keys.use,
+    postcards: mission.postcards, postcardsTotal: MISSION_TOTAL_POSTCARDS,
+    driftScore: Math.floor(mission.driftScore), driftRaw: +mission.driftScore.toFixed(2), driftTarget: MISSION_STAGES[1].target, driftRate: +mission.driftRate.toFixed(2), driftActive: !!mission.driftActive, inDriftZone: !!mission.inDriftZone,
+    collisions: mission.collisions, bearing: +COMPASS.bearing.toFixed(2),
+    subtitle: subtitleSnapshot(),
+    feedback: {
+      last: mission.feedback.last, lastSfx: audio.sfxLog && audio.sfxLog.last ? { ...audio.sfxLog.last } : null, sfxCount: audio.sfxLog ? audio.sfxLog.count : 0,
+      shutterCount: mission.feedback.shutterCount, flashCount: mission.feedback.flashCount, stageClearCount: mission.feedback.stageClearCount, feedCount: mission.feedback.feedCount, cardCount: mission.feedback.cardCount,
+      card: mission.feedback.card ? { ...mission.feedback.card, visible: !!ui.missionCardVisible } : null, flashActive: mdom.flash.classList.contains('fire'), feed: [...mdom.feed.children].map(n => n.textContent),
+      promptVisible: mdom.prompt.classList.contains('on'), promptProgress: +(mdom.prompt.dataset.percent || 0) / 100, ringDashoffset: +mdom.ring.style.strokeDashoffset || 0,
+      markerVisible: mdom.marker.classList.contains('on'), markerEdge: mdom.marker.classList.contains('edge'), markerX: +(mdom.marker.dataset.x || 0), markerY: +(mdom.marker.dataset.y || 0)
+    },
+    cardVisible: !!ui.missionCardVisible, result: mission.result ? { ...mission.result, best: mission.result.best ? { ...mission.result.best } : null } : null, fail: mission.fail ? { ...mission.fail } : null,
+    best: mission.best ? { ...mission.best } : null, rules: { ...MISSION_RULES, DRIFT_K: MISSION_RULES.DRIFT_K, formula: MISSION_FORMULA }, storageKey: MISSION_KEY
+  };
+}
+refreshMissionBestLabel();
+
 function finishTitleBoot() {
   return boot.stage('ready', '黄金时刻 · 准备就绪', 'GOLDEN HOUR READY', 100).then(() => {
     ui.ready = true; ui.state = 'title'; ui.titleReadyAt = performance.now();
@@ -3791,7 +4683,17 @@ function finishTitleBoot() {
   el('pauseResume').addEventListener('click', e => resumeGame({ requestLock: e.isTrusted }));
   el('pauseSettings').addEventListener('click', openSettingsFromMenu);
   el('pauseControls').addEventListener('click', openControlsFromMenu);
-  el('pauseRestart').addEventListener('click', e => restartDrive({ requestLock: e.isTrusted }));
+  el('pauseRestart').addEventListener('click', e => {
+    // In SUNSET RUN "重新开始" restarts the mission cleanly; in free drive it keeps M2's restartDrive meaning.
+    if (mission.status === 'running' || mission.status === 'outro') startMissionRun('restart');
+    else restartDrive({ requestLock: e.isTrusted });
+  });
+  // v2-M3 mission entry + result-card actions
+  el('btnTitleMission').addEventListener('click', () => startMissionRun('title'));
+  el('failRetry').addEventListener('click', () => retryMission());
+  el('failTitle').addEventListener('click', () => returnToTitle());
+  el('debriefRedeploy').addEventListener('click', () => startMissionRun('redeploy'));
+  el('debriefTitle').addEventListener('click', () => returnToTitle());
   el('settingsClose').addEventListener('click', closeSubpanel);
   el('settingsDone').addEventListener('click', closeSubpanel);
   el('helpClose').addEventListener('click', closeHelp);
@@ -3837,7 +4739,8 @@ window.__demo.state = () => {
     audioMix: audio.mixState(), fullscreen: !!document.fullscreenElement, settings: getSettingsSnapshot(), reducedMotion: ui.reducedMotion,
     title: { time: +ui.titleTime.toFixed(3), camera: { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) } },
     deploy: { visible: ui.deployVisible, zh: ui.deployInfo ? ui.deployInfo.zh : null, en: ui.deployInfo ? ui.deployInfo.en : null },
-    boot: { stage: boot.stageId, zh: boot.stageZh, en: boot.stageEn, pct: boot.pct, stages: boot.stages.length }
+    boot: { stage: boot.stageId, zh: boot.stageZh, en: boot.stageEn, pct: boot.pct, stages: boot.stages.length },
+    mission: missionSnapshot()
   };
 };
 window.__demo.npcs = () => [
@@ -3897,6 +4800,21 @@ window.__demo.restart = () => restartDrive({ requestLock: false });
 window.__demo.uiState = () => ({ state: ui.state, panel: ui.panel || null, helpOpen: !!game.helpOpen, paused: !!game.paused, ready: ui.ready, reducedMotion: ui.reducedMotion, deployVisible: ui.deployVisible, pauseReason: ui.pauseReason });
 window.__demo.bootState = () => ({ stage: boot.stageId, zh: boot.stageZh, en: boot.stageEn, pct: boot.pct, done: boot.done, stages: boot.stages.map(s => ({ ...s })) });
 window.__demo.deployState = () => ({ visible: ui.deployVisible, info: ui.deployInfo || null });
+// v2-M3 additive mission / compass / foley handles. Existing handles above are untouched; version stays '1.0.0'.
+window.__demo.missionKey = MISSION_KEY;
+window.__demo.mission = {
+  start: () => startMissionRun('api'), abort: () => abortMission(), restart: () => startMissionRun('api-restart'), retry: () => retryMission(), redeploy: () => startMissionRun('redeploy'), toTitle: () => returnToTitle(),
+  status: () => missionSnapshot(), snapshot: () => missionSnapshot(),
+  teleportToObjective: () => teleportMissionObjective(),
+  // test convenience: move the stage clock (seconds); `timeout()` zeroes it and the next simulation frame raises SUNSET LOST.
+  setTimeLeft: sec => { const n = Number(sec); if (mission.status !== 'running' || !Number.isFinite(n)) return false; mission.timeLeft = clamp(n, 0, 9999); return mission.timeLeft; },
+  timeout: () => { if (mission.status !== 'running') return false; mission.timeLeft = 0; return true; },
+  stages: MISSION_STAGES.map(s => ({ id: s.id, kind: s.kind, code: s.code, en: s.en, zh: s.zh, title: s.title, hint: s.hint, x: s.x, z: s.z, r: s.r, h: s.h, timeLimit: s.timeLimit, target: s.target || null, zone: s.zone ? { ...s.zone } : null })),
+  rules: { ...MISSION_RULES, formula: MISSION_FORMULA, thresholds: 'S ≥ 4800 · A ≥ 4200 · B ≥ 3600 · C < 3600', drift: 'driftScore += speed(m/s) * abs(slip rad) * ' + MISSION_RULES.DRIFT_K + ' * dt while in Old Town zone, speed > 6, |slip| > 0.15' }
+};
+window.__demo.compass = () => compassSnapshot();
+window.__demo.sfxState = () => audio.sfxState();
+window.__demo.subtitle = () => subtitleSnapshot();
 
 // =====================================================================================
 //  Main loop
@@ -3976,9 +4894,15 @@ function frame() {
       // Audio is non-critical: a bad AudioParam value (e.g. a NaN position fed through teleport) must not skip the render.
       try { audio.update(clamp((game.rpm - 900) / 6100, 0, 1), drive ? inp.throttle : 0, drive, game.shoreDist); }
       catch (e) { reportRuntimeError('audio', e); }
+      // v2-M3: mission clock / interactions run on simulation time, so any pause (P, Esc, help, blur) freezes them.
+      try { updateMission(simDt); } catch (e) { reportRuntimeError('mission', e); }
       updateHUD(simDt);
+      try { updateMissionHUD(simDt); } catch (e) { reportRuntimeError('missionHud', e); }
     }
   }
+  // Subtitles + outro-to-debrief hand-off animate on wall-clock time while the world itself stays frozen on result cards.
+  try { updateMissionAmbient((ui.state === 'outro' || ui.state === 'debrief' || ui.state === 'failed') ? Math.min(0.1, rawDt) : simDt); }
+  catch (e) { reportRuntimeError('missionAmbient', e); }
   // Soft tier: the shadow map is refreshed only when the snapped sun rig jumps (every caster in it is static).
   if (SOFT) {
     if (game.sunX !== game.shadowX || game.sunY !== game.shadowY || game.sunZ !== game.shadowZ) {

@@ -1,0 +1,2027 @@
+{
+ "startedAt": "2026-12-21T14:02:58.745Z",
+ "gpu": true,
+ "port": 9371,
+ "profile": "m3-verify-gpu",
+ "shots": [
+  {
+   "path": "m3-evidence/m3-00-title.png",
+   "mean": 53.06,
+   "nonBlackRatio": 0.946
+  },
+  {
+   "path": "m3-evidence/m3-01-mission-start.png",
+   "mean": 46.61,
+   "nonBlackRatio": 0.866
+  },
+  {
+   "path": "m3-evidence/m3-02-compass-steered.png",
+   "mean": 76.89,
+   "nonBlackRatio": 0.967
+  },
+  {
+   "path": "m3-evidence/m3-03-prompt-zone.png",
+   "mean": 53.44,
+   "nonBlackRatio": 0.945
+  },
+  {
+   "path": "m3-evidence/m3-04-hold-ring.png",
+   "mean": 53.25,
+   "nonBlackRatio": 0.951
+  },
+  {
+   "path": "m3-evidence/m3-05-postcard-taken.png",
+   "mean": 149.19,
+   "nonBlackRatio": 1
+  },
+  {
+   "path": "m3-evidence/m3-06-drift-approach.png",
+   "mean": 43.16,
+   "nonBlackRatio": 0.961
+  },
+  {
+   "path": "m3-evidence/m3-07-drift-scoring.png",
+   "mean": 41.73,
+   "nonBlackRatio": 0.929
+  },
+  {
+   "path": "m3-evidence/m3-08-offscreen-edge.png",
+   "mean": 38.2,
+   "nonBlackRatio": 0.95
+  },
+  {
+   "path": "m3-evidence/m3-09-bay-island-zone.png",
+   "mean": 59.19,
+   "nonBlackRatio": 0.957
+  },
+  {
+   "path": "m3-evidence/m3-10-postcard-two.png",
+   "mean": 152.37,
+   "nonBlackRatio": 1
+  },
+  {
+   "path": "m3-evidence/m3-11-hilltop-zone.png",
+   "mean": 75.36,
+   "nonBlackRatio": 0.987
+  },
+  {
+   "path": "m3-evidence/m3-12-outro.png",
+   "mean": 171.48,
+   "nonBlackRatio": 1
+  },
+  {
+   "path": "m3-evidence/m3-13-debrief.png",
+   "mean": 30.85,
+   "nonBlackRatio": 0.998
+  },
+  {
+   "path": "m3-evidence/m3-14-title-best.png",
+   "mean": 53.75,
+   "nonBlackRatio": 0.955
+  },
+  {
+   "path": "m3-evidence/m3-15-paused-freeze.png",
+   "mean": 32.33,
+   "nonBlackRatio": 1
+  },
+  {
+   "path": "m3-evidence/m3-16-sunset-lost.png",
+   "mean": 23.93,
+   "nonBlackRatio": 0.746
+  },
+  {
+   "path": "m3-evidence/m3-17-retry-clean.png",
+   "mean": 49.08,
+   "nonBlackRatio": 0.939
+  },
+  {
+   "path": "m3-evidence/m3-18-free-drive-start.png",
+   "mean": 34.85,
+   "nonBlackRatio": 1
+  },
+  {
+   "path": "m3-evidence/m3-07b-drift-hud-partial.png",
+   "mean": 54.34,
+   "nonBlackRatio": 0.93
+  }
+ ],
+ "samples": {},
+ "start": {
+  "mission": {
+   "status": "running",
+   "active": true,
+   "attempt": 1,
+   "retries": 0,
+   "stageIndex": 0,
+   "stageNumber": 1,
+   "stageCount": 4,
+   "stageId": "postcard-beach",
+   "stageKind": "postcard",
+   "code": "P1",
+   "label": "OCEAN DRIVE",
+   "labelZh": "海滨大道",
+   "objectiveTitle": "沿海滨大道向东，在海滨长廊的棕榈灯下停稳车，拍下第一张明信片",
+   "hint": "停稳车 · 按住 E 2.2 秒拍照",
+   "stageElapsed": 0.783,
+   "timeLimit": 75,
+   "timeLeft": 74.217,
+   "totalTime": 0.783,
+   "totalTimeSec": 0,
+   "totalTimeLimit": 360,
+   "objective": {
+    "x": 170,
+    "z": 519.5,
+    "r": 11,
+    "heading": 1.5707963267948966,
+    "bearing": 92.17,
+    "zone": null
+   },
+   "distance": 370.26,
+   "inZone": false,
+   "stopped": true,
+   "driving": true,
+   "speedKmh": 0,
+   "pos": {
+    "x": -200,
+    "z": 505.5,
+    "heading": 1.571
+   },
+   "holdActive": false,
+   "holdProgress": 0,
+   "holdSeconds": 0,
+   "holdRequired": 2.2,
+   "holdingE": false,
+   "postcards": 0,
+   "postcardsTotal": 3,
+   "driftScore": 0,
+   "driftRaw": 0,
+   "driftTarget": 500,
+   "driftRate": 0,
+   "driftActive": false,
+   "inDriftZone": false,
+   "collisions": 0,
+   "bearing": 90,
+   "subtitle": {
+    "active": true,
+    "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+    "tag": "start",
+    "full": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？",
+    "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉",
+    "shown": 23,
+    "chars": 50,
+    "done": false,
+    "typed": true,
+    "queued": 1,
+    "queue": [
+     {
+      "id": 2,
+      "tag": "stage:postcard-beach",
+      "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+      "text": "第一站，海滨大道。把车停稳在海滨长廊的棕榈灯下，替我跟日落拍张合影。"
+     }
+    ],
+    "spoken": 1,
+    "history": [
+     {
+      "id": 1,
+      "tag": "start",
+      "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+      "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？"
+     }
+    ],
+    "cps": 30,
+    "reducedMotion": false
+   },
+   "feedback": {
+    "last": "",
+    "lastSfx": {
+     "name": "ignition",
+     "at": 4034
+    },
+    "sfxCount": 1,
+    "shutterCount": 0,
+    "flashCount": 0,
+    "stageClearCount": 0,
+    "feedCount": 0,
+    "cardCount": 1,
+    "card": {
+     "kind": "stage",
+     "kicker": "SUNSET RUN · 日落速递",
+     "big": "今晚，寄出三张明信片",
+     "zh": "STORY MISSION · 4 STAGES · 3 POSTCARDS · 1 SUNSET",
+     "at": 4038,
+     "visible": true
+    },
+    "flashActive": false,
+    "feed": [],
+    "promptVisible": false,
+    "promptProgress": 0,
+    "ringDashoffset": 163.36,
+    "markerVisible": true,
+    "markerEdge": false,
+    "markerX": 660,
+    "markerY": 314.3
+   },
+   "cardVisible": true,
+   "result": null,
+   "fail": null,
+   "best": null,
+   "rules": {
+    "HOLD_SEC": 2.2,
+    "STOP_SPEED": 2,
+    "DRIFT_K": 600,
+    "DRIFT_MIN_SPEED": 6,
+    "DRIFT_MIN_SLIP": 0.15,
+    "BASE": 2400,
+    "POSTCARD_PTS": 400,
+    "DRIFT_CAP": 1200,
+    "TIME_PAR": 900,
+    "TIME_DECAY": 3,
+    "COLLISION_PENALTY": 200,
+    "S": 4800,
+    "A": 4200,
+    "B": 3600,
+    "OUTRO_MS": 2000,
+    "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+   },
+   "storageKey": "vicecity.sunset.mission.v1"
+  },
+  "dom": {
+   "tracker": "hud flash on",
+   "title": "沿海滨大道向东，在海滨长廊的棕榈灯下停稳车，拍下第一张明信片",
+   "counter": "明信片 0/3",
+   "pips": "□□□",
+   "stage": "STAGE 01 / 04",
+   "timer": "T− 01:15",
+   "dist": "370 M",
+   "mode": "OBJECTIVE · 当前目标",
+   "marker": "hud on",
+   "card": "mc-stage on",
+   "subSpeaker": "NEON TIDE 98.6 · DJ 薇拉",
+   "subText": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今",
+   "subClass": "on",
+   "compassOff": false,
+   "compassText": "090° · 东"
+  },
+  "stateUi": "playing"
+ },
+ "compass": {
+  "c0": {
+   "bearing": 90,
+   "visible": true,
+   "ppd": 3,
+   "half": 250,
+   "ticks": [
+    {
+     "deg": 0,
+     "x": -270,
+     "visible": false
+    },
+    {
+     "deg": 15,
+     "x": -225,
+     "visible": true
+    },
+    {
+     "deg": 30,
+     "x": -180,
+     "visible": true
+    },
+    {
+     "deg": 45,
+     "x": -135,
+     "visible": true
+    },
+    {
+     "deg": 60,
+     "x": -90,
+     "visible": true
+    },
+    {
+     "deg": 75,
+     "x": -45,
+     "visible": true
+    },
+    {
+     "deg": 90,
+     "x": 0,
+     "visible": true
+    },
+    {
+     "deg": 105,
+     "x": 45,
+     "visible": true
+    },
+    {
+     "deg": 120,
+     "x": 90,
+     "visible": true
+    },
+    {
+     "deg": 135,
+     "x": 135,
+     "visible": true
+    },
+    {
+     "deg": 150,
+     "x": 180,
+     "visible": true
+    },
+    {
+     "deg": 165,
+     "x": 225,
+     "visible": true
+    },
+    {
+     "deg": 180,
+     "x": 270,
+     "visible": false
+    },
+    {
+     "deg": 195,
+     "x": 315,
+     "visible": false
+    },
+    {
+     "deg": 210,
+     "x": 360,
+     "visible": false
+    },
+    {
+     "deg": 225,
+     "x": 405,
+     "visible": false
+    },
+    {
+     "deg": 240,
+     "x": 450,
+     "visible": false
+    },
+    {
+     "deg": 255,
+     "x": 495,
+     "visible": false
+    },
+    {
+     "deg": 270,
+     "x": -540,
+     "visible": false
+    },
+    {
+     "deg": 285,
+     "x": -495,
+     "visible": false
+    },
+    {
+     "deg": 300,
+     "x": -450,
+     "visible": false
+    },
+    {
+     "deg": 315,
+     "x": -405,
+     "visible": false
+    },
+    {
+     "deg": 330,
+     "x": -360,
+     "visible": false
+    },
+    {
+     "deg": 345,
+     "x": -315,
+     "visible": false
+    }
+   ],
+   "marker": {
+    "on": true,
+    "code": "P1",
+    "distance": 370,
+    "rel": 2.17,
+    "x": 6.5,
+    "edge": false,
+    "targetBearing": 92.17
+   },
+   "text": "090° · 东",
+   "targetBearing": 92.17
+  },
+  "c1": {
+   "bearing": 170.812,
+   "visible": true,
+   "ppd": 3,
+   "half": 250,
+   "ticks": [
+    {
+     "deg": 0,
+     "x": -512.44,
+     "visible": false
+    },
+    {
+     "deg": 15,
+     "x": -467.44,
+     "visible": false
+    },
+    {
+     "deg": 30,
+     "x": -422.44,
+     "visible": false
+    },
+    {
+     "deg": 45,
+     "x": -377.44,
+     "visible": false
+    },
+    {
+     "deg": 60,
+     "x": -332.44,
+     "visible": false
+    },
+    {
+     "deg": 75,
+     "x": -287.44,
+     "visible": false
+    },
+    {
+     "deg": 90,
+     "x": -242.44,
+     "visible": true
+    },
+    {
+     "deg": 105,
+     "x": -197.44,
+     "visible": true
+    },
+    {
+     "deg": 120,
+     "x": -152.44,
+     "visible": true
+    },
+    {
+     "deg": 135,
+     "x": -107.44,
+     "visible": true
+    },
+    {
+     "deg": 150,
+     "x": -62.44,
+     "visible": true
+    },
+    {
+     "deg": 165,
+     "x": -17.44,
+     "visible": true
+    },
+    {
+     "deg": 180,
+     "x": 27.56,
+     "visible": true
+    },
+    {
+     "deg": 195,
+     "x": 72.56,
+     "visible": true
+    },
+    {
+     "deg": 210,
+     "x": 117.56,
+     "visible": true
+    },
+    {
+     "deg": 225,
+     "x": 162.56,
+     "visible": true
+    },
+    {
+     "deg": 240,
+     "x": 207.56,
+     "visible": true
+    },
+    {
+     "deg": 255,
+     "x": 252.56,
+     "visible": true
+    },
+    {
+     "deg": 270,
+     "x": 297.56,
+     "visible": false
+    },
+    {
+     "deg": 285,
+     "x": 342.56,
+     "visible": false
+    },
+    {
+     "deg": 300,
+     "x": 387.56,
+     "visible": false
+    },
+    {
+     "deg": 315,
+     "x": 432.56,
+     "visible": false
+    },
+    {
+     "deg": 330,
+     "x": 477.56,
+     "visible": false
+    },
+    {
+     "deg": 345,
+     "x": 522.56,
+     "visible": false
+    }
+   ],
+   "marker": {
+    "on": true,
+    "code": "P1",
+    "distance": 367,
+    "rel": -79.23,
+    "x": -224,
+    "edge": true,
+    "targetBearing": 91.58
+   },
+   "text": "171° · 南",
+   "targetBearing": 91.58
+  },
+  "steerBearings": [
+   91.936,
+   96.161,
+   102.598,
+   111.113,
+   123.448,
+   138.071,
+   148.699,
+   160.755,
+   170.812
+  ],
+  "tickDom0": {
+   "n": 24,
+   "majors": 8,
+   "cards": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "t90": "matrix(1, 0, 0, 1, 0, 0)"
+  },
+  "tickDom1": {
+   "t90": "matrix(1, 0, 0, 1, -242.4, 0)",
+   "text": "171° · 南",
+   "bar": "translate3d(-224px, 0px, 0px)",
+   "markClass": "compass-marker on edge",
+   "bearing": "170.81"
+  },
+  "dBear": 80.81200000000001
+ },
+ "hold": {
+  "samples": [
+   {
+    "hold": 0.0518,
+    "sec": 0.114,
+    "active": true,
+    "ring": 154.87,
+    "pp": 0.05,
+    "title": "正在拍明信片 …",
+    "pctAttr": "5"
+   },
+   {
+    "hold": 0.1044,
+    "sec": 0.23,
+    "active": true,
+    "ring": 146.37,
+    "pp": 0.1,
+    "title": "正在拍明信片 …",
+    "pctAttr": "12"
+   },
+   {
+    "hold": 0.1734,
+    "sec": 0.381,
+    "active": true,
+    "ring": 135.1,
+    "pp": 0.17,
+    "title": "正在拍明信片 …",
+    "pctAttr": "19"
+   },
+   {
+    "hold": 0.2488,
+    "sec": 0.547,
+    "active": true,
+    "ring": 122.69,
+    "pp": 0.25,
+    "title": "正在拍明信片 …",
+    "pctAttr": "25"
+   },
+   {
+    "hold": 0.3014,
+    "sec": 0.663,
+    "active": true,
+    "ring": 114.19,
+    "pp": 0.3,
+    "title": "正在拍明信片 …",
+    "pctAttr": "31"
+   },
+   {
+    "hold": 0.3698,
+    "sec": 0.814,
+    "active": true,
+    "ring": 102.92,
+    "pp": 0.37,
+    "title": "正在拍明信片 …",
+    "pctAttr": "38"
+   }
+  ],
+  "released": {
+   "hold": 0,
+   "ring": 163.36,
+   "postcards": 0
+  },
+  "midShot": {
+   "hold": 0.6733,
+   "postcards": 0,
+   "status": "running",
+   "promptProgress": 0.67,
+   "ring": 53.42
+  },
+  "releasedShot": {
+   "hold": 0,
+   "postcards": 0,
+   "stage": 0
+  },
+  "shot": "m3-evidence/m3-04-hold-ring.png",
+  "shotMean": 53.25
+ },
+ "postcard1": {
+  "done": {
+   "status": "running",
+   "stage": 1,
+   "kind": "drift",
+   "postcards": 1,
+   "lastSfx": {
+    "name": "shutter",
+    "at": 15003
+   },
+   "shutter": 1,
+   "flash": 1,
+   "card": {
+    "kind": "photo",
+    "kicker": "POSTCARD 01 / 03 · 海滨大道",
+    "big": "OCEAN DRIVE",
+    "zh": "海滨大道 · 黄金时刻 19:42",
+    "at": 15005,
+    "visible": true
+   },
+   "cardVisible": true,
+   "last": "postcard",
+   "timeLeft": 90
+  },
+  "dom": {
+   "cardCls": "mc-photo on",
+   "cardKicker": "POSTCARD 01 / 03 · 海滨大道",
+   "cardBig": "OCEAN DRIVE",
+   "flashCls": "fire",
+   "pips": "■□□",
+   "counter": "明信片 1/3",
+   "trackerCls": "hud on flash",
+   "feed": [
+    "明信片 +1 · 1/3"
+   ],
+   "sfx": {
+    "last": {
+     "name": "shutter",
+     "at": 15003
+    },
+    "count": 2,
+    "history": [
+     "ignition",
+     "shutter"
+    ],
+    "context": "running",
+    "pausedByUI": false
+   },
+   "audioCls": "running"
+  },
+  "shot": "m3-evidence/m3-05-postcard-taken.png"
+ },
+ "drift": {
+  "pre": {
+   "stage": "drift-oldtown",
+   "distance": 0,
+   "title": "在老街的弯道里漂移，累计 500 漂移分",
+   "hint": "油门 + 转向 + 手刹甩尾 · 仅老街区计分",
+   "barCls": "mt-bar drift",
+   "mode": "DRIFT · 漂移计分"
+  },
+  "accel": [
+   {
+    "t": 0.15,
+    "kmh": 6.3,
+    "drift": 0,
+    "active": false,
+    "x": -639.85
+   },
+   {
+    "t": 0.3,
+    "kmh": 12.6,
+    "drift": 0,
+    "active": false,
+    "x": -639.45
+   },
+   {
+    "t": 0.45,
+    "kmh": 19.5,
+    "drift": 0,
+    "active": false,
+    "x": -638.69
+   },
+   {
+    "t": 0.6,
+    "kmh": 25.8,
+    "drift": 0,
+    "active": false,
+    "x": -637.73
+   },
+   {
+    "t": 0.75,
+    "kmh": 31.3,
+    "drift": 0,
+    "active": false,
+    "x": -636.66
+   },
+   {
+    "t": 0.9,
+    "kmh": 39.5,
+    "drift": 0,
+    "active": false,
+    "x": -634.68
+   },
+   {
+    "t": 1.05,
+    "kmh": 45.5,
+    "drift": 0,
+    "active": false,
+    "x": -632.89
+   },
+   {
+    "t": 1.2,
+    "kmh": 52.8,
+    "drift": 0,
+    "active": false,
+    "x": -630.37
+   },
+   {
+    "t": 1.35,
+    "kmh": 57.4,
+    "drift": 0,
+    "active": false,
+    "x": -628.57
+   }
+  ],
+  "samples": [
+   {
+    "ms": 60,
+    "drift": 0,
+    "raw": 0,
+    "rate": 0,
+    "active": false,
+    "kmh": 85.2,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "0%",
+    "barPct": "0.0"
+   },
+   {
+    "ms": 110,
+    "drift": 0,
+    "raw": 0,
+    "rate": 0,
+    "active": false,
+    "kmh": 85.9,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "0%",
+    "barPct": "0.0"
+   },
+   {
+    "ms": 163,
+    "drift": 0,
+    "raw": 0,
+    "rate": 0,
+    "active": false,
+    "kmh": 86.7,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "0%",
+    "barPct": "0.0"
+   },
+   {
+    "ms": 216,
+    "drift": 0,
+    "raw": 0,
+    "rate": 0,
+    "active": false,
+    "kmh": 87.5,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "0%",
+    "barPct": "0.0"
+   },
+   {
+    "ms": 279,
+    "drift": 0,
+    "raw": 0,
+    "rate": 0,
+    "active": false,
+    "kmh": 88.6,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "0%",
+    "barPct": "0.0"
+   },
+   {
+    "ms": 333,
+    "drift": 0,
+    "raw": 0,
+    "rate": 0,
+    "active": false,
+    "kmh": 89.5,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "0%",
+    "barPct": "0.0"
+   },
+   {
+    "ms": 394,
+    "drift": 37,
+    "raw": 37.48,
+    "rate": 2299.38,
+    "active": true,
+    "kmh": 90.6,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "7.5%",
+    "barPct": "7.5"
+   },
+   {
+    "ms": 443,
+    "drift": 161,
+    "raw": 161.87,
+    "rate": 2539.08,
+    "active": true,
+    "kmh": 91.5,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "32.4%",
+    "barPct": "32.4"
+   },
+   {
+    "ms": 502,
+    "drift": 299,
+    "raw": 299.58,
+    "rate": 2764.76,
+    "active": true,
+    "kmh": 92.3,
+    "stage": 1,
+    "inDz": true,
+    "coll": 0,
+    "barW": "59.9%",
+    "barPct": "59.9"
+   }
+  ],
+  "barSeen": {
+   "width": "7.5%",
+   "percent": "7.5",
+   "cls": "mt-bar drift"
+  },
+  "hintSeen": "DRIFT 计分中 · +2299 分/秒 · 37 / 500",
+  "done": {
+   "drift": 595,
+   "raw": 595.05,
+   "stage": 2,
+   "stageKind": "postcard",
+   "lastSfx": {
+    "name": "stage",
+    "at": 19216
+   },
+   "card": {
+    "kind": "stage",
+    "kicker": "STAGE 02 CLEAR · OLD TOWN SLIDE",
+    "big": "DRIFT 595",
+    "zh": "老街漂移 · 轮胎的歌声达标了",
+    "at": 19218,
+    "visible": true
+   },
+   "collisions": 0
+  },
+  "after": {
+   "stage": 2,
+   "drift": 595,
+   "last": "drift-clear",
+   "coll": 0
+  },
+  "domAfter": {
+   "cardCls": "mc-stage on",
+   "kicker": "STAGE 02 CLEAR · OLD TOWN SLIDE",
+   "big": "DRIFT 595",
+   "feed": [
+    "漂移达标 · 595 / 500"
+   ],
+   "title": "冲过跨海大桥，到海湾岛码头旁停稳车，拍下第二张明信片",
+   "markerCls": "hud edge on",
+   "markerX": 142.4,
+   "markerY": 560
+  },
+  "compassAfter": {
+   "marker": {
+    "on": true,
+    "code": "P3",
+    "distance": 1619,
+    "rel": -154.31,
+    "x": -224,
+    "edge": true,
+    "targetBearing": 94.44
+   },
+   "bearing": 248.755
+  },
+  "shotScoring": "m3-evidence/m3-07-drift-scoring.png",
+  "shotEdge": "m3-evidence/m3-08-offscreen-edge.png"
+ },
+ "debrief": {
+  "status": "debrief",
+  "result": {
+   "grade": "S",
+   "score": 5020,
+   "timeSec": 25,
+   "totalTimeExact": 25.124,
+   "postcards": 3,
+   "postcardsTotal": 3,
+   "driftScore": 595,
+   "driftRaw": 595.05,
+   "driftTarget": 500,
+   "collisions": 0,
+   "base": 2400,
+   "postcardPts": 1200,
+   "driftPts": 595,
+   "timeBonus": 825,
+   "penalty": 0,
+   "raw": 5020,
+   "isBest": true,
+   "at": "2026-12-21T14:03:28.530Z",
+   "best": {
+    "score": 5020,
+    "grade": "S",
+    "timeSec": 25,
+    "postcards": 3,
+    "drift": 595,
+    "collisions": 0,
+    "at": "2026-12-21T14:03:28.530Z"
+   },
+   "previousBest": null,
+   "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 595) + 825 − 200×0) = 5020",
+   "thresholds": "S ≥ 4800 · A ≥ 4200 · B ≥ 3600 · C < 3600"
+  },
+  "subtitle": {
+   "tag": "clear:postcard-hill",
+   "full": "三张明信片，一张不少。晚安，维斯——明天，太阳照常落下。",
+   "shown": 28,
+   "chars": 28,
+   "done": true
+  },
+  "dom": {
+   "overlay": "overlay on",
+   "inert": false,
+   "aria": "false",
+   "grade": "S",
+   "gradeCls": "grade-S",
+   "score": "5020PTS",
+   "time": "00:25 (25s)",
+   "post": "3 / 3",
+   "drift": "595 pts (595.0 累计)",
+   "coll": "0",
+   "tb": "+825",
+   "pen": "−0",
+   "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 595) + 825 − 200×0) = 5020",
+   "rules": "S ≥ 4800 · A ≥ 4200 · B ≥ 3600 · C < 3600 · 时间奖励 = max(0, 900 − 3×秒) · 漂移计分规则见驾驶手册",
+   "best": "NEW BEST · 新纪录 S · 5020 PTS",
+   "bestCls": "result-best new",
+   "title": "SUNSET DELIVERED",
+   "zh": "日落已签收 · 三张明信片全部寄出",
+   "focus": "debriefRedeploy",
+   "ui": "debrief",
+   "paused": true,
+   "sub": "on done|三张明信片，一张不少。晚安，维斯——明天，太阳照常落下。",
+   "ls": "{\"v\":1,\"best\":{\"score\":5020,\"grade\":\"S\",\"timeSec\":25,\"postcards\":3,\"drift\":595,\"collisions\":0,\"at\":\"2026-12-21T14:03:28.530Z\"}}",
+   "hudTracker": "hidden"
+  },
+  "shot": "m3-evidence/m3-13-debrief.png",
+  "outroShot": "m3-evidence/m3-12-outro.png"
+ },
+ "narration": {
+  "spoken": 9,
+  "queuedCount": 0,
+  "spokenTags": [
+   "start",
+   "stage:postcard-beach",
+   "clear:postcard-beach",
+   "stage:drift-oldtown",
+   "clear:drift-oldtown",
+   "stage:postcard-bay",
+   "clear:postcard-bay",
+   "stage:postcard-hill",
+   "clear:postcard-hill"
+  ],
+  "queuedTags": [],
+  "spokenCats": {
+   "start": true,
+   "stage": 4,
+   "clear": 4
+  },
+  "histTexts": [
+   "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？",
+   "第一站，海滨大道。把车停稳在海滨长廊的棕榈灯下，替我跟日落拍张合影。",
+   "咔嚓——完美！第一张到手，老街那边已经传来轮胎的尖叫了。",
+   "下一站，老街。别急着赶路，让后轮在弯里多唱一会儿，甩够五百分。",
+   "听见了吗？整条老街都在为你打拍子。现在，冲过跨海大桥！",
+   "穿过海湾大桥去岛上码头。日落可不等人，亲爱的。",
+   "第二张！海风捎来消息，山顶的观景台已经亮灯了。",
+   "最后一站，山顶观景台。把最后一张明信片，寄给今天的日落。",
+   "三张明信片，一张不少。晚安，维斯——明天，太阳照常落下。"
+  ],
+  "queuedTexts": []
+ },
+ "pause": {
+  "paused": {
+   "ui": "paused",
+   "panel": "pause",
+   "timeLeft": 73.817,
+   "total": 1.183,
+   "stageElapsed": 1.183,
+   "frames": 144
+  },
+  "after1150": {
+   "ui": "paused",
+   "timeLeft": 73.817,
+   "total": 1.183,
+   "stageElapsed": 1.183,
+   "frames": 215,
+   "pos": {
+    "x": 170,
+    "z": 519.5,
+    "heading": 1.571
+   }
+  },
+  "resumed": {
+   "ui": "playing",
+   "timeLeft": 73.265,
+   "total": 1.735,
+   "frames": 272
+  },
+  "dom": {
+   "overlay": "overlay on",
+   "ui": "paused",
+   "trackerOpacity": "1"
+  }
+ },
+ "fail": {
+  "preFail": {
+   "timeLeft": 0.585,
+   "status": "running"
+  },
+  "failed": {
+   "status": "failed",
+   "stage": 0,
+   "timeLeft": 0,
+   "fail": {
+    "reason": "timeout",
+    "stageIndex": 0,
+    "stageId": "postcard-beach",
+    "stageZh": "海滨大道",
+    "stageCode": "P1"
+   },
+   "lastSfx": {
+    "name": "fail",
+    "at": 8444
+   },
+   "last": "failed"
+  },
+  "dom": {
+   "overlay": "overlay on",
+   "inert": false,
+   "badge": "TIMEOUT · 限时耗尽",
+   "kicker": "Signal lost · 信号中断",
+   "title": "SUNSET LOST",
+   "zh": "日落失约 · 太阳没有等你",
+   "lead": "倒计时归零，「海滨大道」这一站没能赶上。最后一缕金色沉进了海湾，电台里只剩沙沙的潮声——但维斯的夜晚才刚开始。",
+   "rows": [
+    "坚持时间 SURVIVED00:02 (2s)",
+    "止步阶段 STAGE REACHED1 / 4 · 海滨大道",
+    "明信片 POSTCARDS0 / 3",
+    "漂移分 DRIFT SCORE0 / 500",
+    "碰撞次数 COLLISIONS0"
+   ],
+   "focus": "failRetry",
+   "ui": "failed",
+   "paused": true,
+   "filter": "saturate(0.160315) contrast(1.07997) brightness(0.700113)",
+   "subCls": "on",
+   "subText": "信号沙沙作响……太阳沉下去了。没关系",
+   "subSpeaker": "NEON TIDE 98.6 · DJ 薇拉",
+   "sfx": {
+    "name": "fail",
+    "at": 8444
+   },
+   "trackerVis": "hidden",
+   "overlayOn": false
+  },
+  "subtitle": {
+   "a": {
+    "shown": 8,
+    "tag": "fail:timeout",
+    "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+    "full": "信号沙沙作响……太阳沉下去了。没关系，维斯的夜晚才刚开始——再来一次？"
+   },
+   "b": {
+    "shown": 18,
+    "done": false
+   }
+  },
+  "shot": "m3-evidence/m3-16-sunset-lost.png"
+ },
+ "retry": {
+  "mission": {
+   "status": "running",
+   "stage": 0,
+   "post": 0,
+   "drift": 0,
+   "coll": 0,
+   "total": 0.533,
+   "timeLeft": 74.468,
+   "pos": {
+    "x": -200,
+    "z": 505.5,
+    "heading": 1.571
+   },
+   "fail": null,
+   "result": null,
+   "shutter": 0,
+   "flash": 0,
+   "best": {
+    "score": 5020,
+    "grade": "S",
+    "timeSec": 25,
+    "postcards": 3,
+    "drift": 595,
+    "collisions": 0,
+    "at": "2026-12-21T14:03:28.530Z"
+   }
+  },
+  "state": {
+   "ui": "playing",
+   "paused": false,
+   "mode": "drive"
+  },
+  "dom": {
+   "failOn": false,
+   "debriefOn": false,
+   "tracker": "hud flash on",
+   "counter": "明信片 0/3",
+   "timer": "T− 01:15",
+   "title": "沿海滨大道向东，在海滨长廊的棕榈灯下停稳车，拍下第一张明信片",
+   "card": "mc-stage on",
+   "cardKicker": "SUNSET RUN · 日落速递",
+   "subTag": "start",
+   "subSpeaker": "",
+   "sfx": {
+    "name": "ignition",
+    "at": 9479
+   },
+   "feed": 0
+  },
+  "shot": "m3-evidence/m3-17-retry-clean.png"
+ },
+ "freeDrive": {
+  "aborted": {
+   "m": "idle",
+   "ui": "playing",
+   "tracker": "hidden",
+   "compassOff": false,
+   "compassVis": "visible",
+   "mode": "drive",
+   "filter": "none"
+  },
+  "eWalk": {
+   "mode": "walk",
+   "status": "idle"
+  },
+  "eDrive": {
+   "mode": "drive",
+   "status": "idle"
+  },
+  "backTitle": {
+   "ui": "title",
+   "titleHidden": false,
+   "startVisible": true,
+   "best": "BEST S · 5020"
+  },
+  "free": {
+   "ui": "playing",
+   "mission": "idle",
+   "mode": "drive",
+   "started": true,
+   "pos": {
+    "x": -200,
+    "y": 0.03,
+    "z": 505.5
+   },
+   "camera": "cockpit"
+  },
+  "dom": {
+   "titleHidden": true,
+   "trackerVis": "hidden",
+   "compassVis": "visible",
+   "compassOff": false,
+   "speed": "0KM/H",
+   "gear": "N",
+   "minimap": true,
+   "hints": true,
+   "toast": true
+  },
+  "shot": "m3-evidence/m3-18-free-drive-start.png"
+ },
+ "driftHudShot": {
+  "atThreshold": {
+   "drift": 50,
+   "rate": 1055.68,
+   "stage": 1,
+   "active": true
+  },
+  "after": {
+   "drift": 89,
+   "stage": 1,
+   "active": false
+  },
+  "dom": {
+   "title": "在老街的弯道里漂移，累计 500 漂移分",
+   "mode": "DRIFT · 漂移计分",
+   "counter": "明信片 1/3",
+   "timer": "T− 01:26",
+   "hint": "油门 + 转向 + 手刹甩尾 · 仅老街区计分",
+   "barCls": "mt-bar drift",
+   "barW": "17.8%",
+   "scoreOnScreen": true
+  },
+  "shot": "m3-evidence/m3-07b-drift-hud-partial.png",
+  "mean": 54.34
+ },
+ "checks": {
+  "X1a title offers SUNSET RUN entry (Deploy untouched)": {
+   "pass": true,
+   "detail": {
+    "ui": {
+     "state": "title",
+     "panel": null,
+     "helpOpen": false,
+     "paused": false,
+     "ready": true,
+     "reducedMotion": false,
+     "deployVisible": false,
+     "pauseReason": null
+    },
+    "text": "STORY SUNSET RUN日落速递 4 阶段 · 3 张明信片 · 1 场日落 BEST — →",
+    "rect": {
+     "x": 64,
+     "y": 511.5,
+     "w": 720,
+     "h": 56
+    },
+    "visible": true,
+    "best": "BEST —",
+    "version": "1.0.0",
+    "startText": "发动引擎 · 出发 DEPLOY→"
+   }
+  },
+  "X1a click SUNSET RUN enters mission stage 1": {
+   "pass": true,
+   "detail": {
+    "status": "running",
+    "stage": 0,
+    "id": "postcard-beach",
+    "timeLeft": 74.217,
+    "ui": "playing"
+   }
+  },
+  "X1b stage 1 objective sentence + counter + distance + world marker visible": {
+   "pass": true,
+   "detail": {
+    "title": "沿海滨大道向东，在海滨长廊的棕榈灯下停稳车，拍下第一张明信片",
+    "counter": "明信片 0/3",
+    "pips": "□□□",
+    "dist": "370 M",
+    "distance": 370.26,
+    "marker": "hud on",
+    "shotMean": 46.61
+   }
+  },
+  "X7a narration typewriter grows char-by-char": {
+   "pass": true,
+   "detail": {
+    "a": {
+     "shown": 45,
+     "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出"
+    },
+    "b": {
+     "shown": 50,
+     "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？",
+     "tag": "start",
+     "speaker": "NEON TIDE 98.6 · DJ 薇拉"
+    }
+   }
+  },
+  "X2a compass tape built: 24 ticks / 8 cardinal+intercardinal / fixed needle / objective diamond": {
+   "pass": true,
+   "detail": {
+    "ticks": 24,
+    "majors": 8,
+    "cards": "N,NE,E,SE,S,SW,W,NW",
+    "text": "090° · 东",
+    "marker": {
+     "on": true,
+     "code": "P1",
+     "distance": 370,
+     "rel": 2.17,
+     "x": 6.5,
+     "edge": false,
+     "targetBearing": 92.17
+    }
+   }
+  },
+  "X2b steering changes bearing and scrolls tick + marker positions": {
+   "pass": true,
+   "detail": {
+    "bearing0": 90,
+    "bearing1": 170.812,
+    "dBear": 80.81,
+    "tick90x": [
+     0,
+     -242.44
+    ],
+    "markerX": [
+     6.5,
+     -224
+    ],
+    "markerRel": [
+     2.17,
+     -79.23
+    ],
+    "domTransform0": "matrix(1, 0, 0, 1, 0, 0)",
+    "domTransform1": "matrix(1, 0, 0, 1, -242.4, 0)",
+    "text": "171° · 南",
+    "compassShotMean": 76.89
+   }
+  },
+  "X3a in-zone stationary shows hold-E prompt ring (world marker fades out)": {
+   "pass": true,
+   "detail": {
+    "inZone": true,
+    "stopped": true,
+    "distance": 0,
+    "prompt": {
+     "cls": "on",
+     "title": "按住 E · 拍明信片",
+     "sub": "HOLD E 2.2s · 松开取消",
+     "pct": "0",
+     "ringOffset": "163.36",
+     "ring": "163.363",
+     "markerCls": "hud"
+    },
+    "markerVisible": false,
+    "shotMean": 53.44
+   }
+  },
+  "X3b short tap E inside zone stays in car, no capture (E reserved for check-in)": {
+   "pass": true,
+   "detail": {
+    "mode": true,
+    "postcards": 0,
+    "hold": 0
+   }
+  },
+  "X3c holding E grows progress 0→partial with shrinking ring": {
+   "pass": true,
+   "detail": {
+    "holds": [
+     0.052,
+     0.104,
+     0.173,
+     0.249,
+     0.301,
+     0.37
+    ],
+    "rings": [
+     154.9,
+     146.4,
+     135.1,
+     122.7,
+     114.2,
+     102.9
+    ],
+    "pctAttrs": [
+     "5",
+     "12",
+     "19",
+     "25",
+     "31",
+     "38"
+    ],
+    "pp": [
+     0.05,
+     0.1,
+     0.17,
+     0.25,
+     0.3,
+     0.37
+    ],
+    "lastTitle": "正在拍明信片 …"
+   }
+  },
+  "X3d releasing E mid-hold resets progress + ring to zero (no capture)": {
+   "pass": true,
+   "detail": {
+    "hold": 0,
+    "ring": 163.36,
+    "postcards": 0,
+    "midShot": {
+     "hold": 0.6733,
+     "postcards": 0,
+     "promptProgress": 0.67
+    },
+    "afterShotRelease": {
+     "hold": 0,
+     "postcards": 0,
+     "stage": 0
+    },
+    "shot": "m3-evidence/m3-04-hold-ring.png"
+   }
+  },
+  "X3e leaving the target zone cancels progress": {
+   "pass": true,
+   "detail": {
+    "mid": 0.2321,
+    "left": 0,
+    "inZone": false,
+    "prompt": false
+   }
+  },
+  "X3f full 2.2 s hold completes postcard: counter 0→1, stage advances, timer resets": {
+   "pass": true,
+   "detail": {
+    "stage": 1,
+    "stageId": "drift-oldtown",
+    "postcards": 1,
+    "timeLeft": 90,
+    "counter": "明信片 1/3",
+    "pips": "■□□"
+   }
+  },
+  "X3g capture feedback: shutter sfx logged+running, flash fired, printed postcard card, feed +1": {
+   "pass": true,
+   "detail": {
+    "sfx": {
+     "last": {
+      "name": "shutter",
+      "at": 15003
+     },
+     "count": 2,
+     "history": [
+      "ignition",
+      "shutter"
+     ],
+     "context": "running",
+     "pausedByUI": false
+    },
+    "flashCls": "fire",
+    "card": "mc-photo on | POSTCARD 01 / 03 · 海滨大道 | OCEAN DRIVE",
+    "feed": [
+     "明信片 +1 · 1/3"
+    ],
+    "shot": "m3-evidence/m3-05-postcard-taken.png"
+   }
+  },
+  "X4a drift stage starts with objective/target 500 + real drift only scores while sliding": {
+   "pass": true,
+   "detail": {
+    "pre": "drift-oldtown",
+    "target": 500,
+    "title": "在老街的弯道里漂移，累计 500 漂移分",
+    "accelSpeeds": [
+     6.3,
+     12.6,
+     19.5,
+     25.8,
+     31.3,
+     39.5,
+     45.5,
+     52.8,
+     57.4
+    ],
+    "activeCount": 3,
+    "activeRates": [
+     2299.4,
+     2539.1,
+     2764.8
+    ],
+    "hint": "DRIFT 计分中 · +2299 分/秒 · 37 / 500"
+   }
+  },
+  "X4b drift score grows monotonically with speed×slip×time, bar fills, reaching 500 advances to stage 3": {
+   "pass": true,
+   "detail": {
+    "rising": [
+     {
+      "ms": 394,
+      "drift": 37,
+      "rate": 2299.4,
+      "kmh": 90.6,
+      "stage": 1
+     },
+     {
+      "ms": 443,
+      "drift": 161,
+      "rate": 2539.1,
+      "kmh": 91.5,
+      "stage": 1
+     },
+     {
+      "ms": 502,
+      "drift": 299,
+      "rate": 2764.8,
+      "kmh": 92.3,
+      "stage": 1
+     }
+    ],
+    "scoringIncrements": 3,
+    "activeCount": 3,
+    "barSeen": {
+     "width": "7.5%",
+     "percent": "7.5",
+     "cls": "mt-bar drift"
+    },
+    "final": {
+     "drift": 595,
+     "raw": 595.05,
+     "collisions": 0
+    },
+    "card": "mc-stage on | STAGE 02 CLEAR · OLD TOWN SLIDE | DRIFT 595",
+    "collisionsAfter": 0
+   }
+  },
+  "X2c objective marker on compass + world marker clamp to edge when target is off-axis": {
+   "pass": true,
+   "detail": {
+    "compassMarker": {
+     "on": true,
+     "code": "P3",
+     "distance": 1619,
+     "rel": -154.31,
+     "x": -224,
+     "edge": true,
+     "targetBearing": 94.44
+    },
+    "worldMarker": {
+     "edge": true,
+     "visible": true,
+     "x": 141.2,
+     "y": 560,
+     "cls": "hud edge on"
+    },
+    "headingBearing": 248.755,
+    "shot": "m3-evidence/m3-08-offscreen-edge.png"
+   }
+  },
+  "X1c stage 3 Bay Island prompt -> second real hold -> postcard 2/3 -> stage 4": {
+   "pass": true,
+   "detail": {
+    "zone": {
+     "id": "postcard-bay",
+     "pos": {
+      "x": 1008,
+      "z": 513,
+      "heading": 1.571
+     },
+     "inZone": true,
+     "post": 1,
+     "prompt": true
+    },
+    "after": {
+     "post": 2,
+     "stage": 3,
+     "id": "postcard-hill",
+     "shutter": 2,
+     "flash": 2,
+     "timeLimit": 120
+    },
+    "shots": [
+     "m3-evidence/m3-09-bay-island-zone.png",
+     "m3-evidence/m3-10-postcard-two.png"
+    ]
+   }
+  },
+  "X1d stage 4 Hilltop objective: title/countdown/prompt on the overlook": {
+   "pass": true,
+   "detail": {
+    "id": "postcard-hill",
+    "title": "沿盘山路登顶，在山顶观景台为日落拍下最后一张明信片",
+    "pos": {
+     "x": -858,
+     "z": -772,
+     "heading": -0.6
+    },
+    "inZone": true,
+    "timeLeft": 118.43,
+    "shot": "m3-evidence/m3-11-hilltop-zone.png"
+   }
+  },
+  "X1e final real hold completes mission -> outro beat (frozen, desaturated, final card, completion narration)": {
+   "pass": true,
+   "detail": {
+    "status": "outro",
+    "post": 3,
+    "stage": 4,
+    "sfx": {
+     "name": "complete",
+     "at": 29080
+    },
+    "subtitleTag": "clear:postcard-hill",
+    "result": {
+     "grade": "S",
+     "score": 5020
+    },
+    "dom": {
+     "ui": "outro",
+     "paused": true,
+     "tracker": "hud flash",
+     "cardCls": "mc-photo on",
+     "gain": "saturate(1) brightness(1)",
+     "sub": "on|三"
+    },
+    "shot": "m3-evidence/m3-12-outro.png"
+   }
+  },
+  "X1f branded SUNSET DELIVERED debrief appears after outro with data matching telemetry": {
+   "pass": true,
+   "detail": {
+    "status": "debrief",
+    "grade": "S",
+    "score": "5020PTS",
+    "time": "00:25 (25s)",
+    "post": "3 / 3",
+    "drift": "595 pts (595.0 累计)",
+    "collisions": "0",
+    "tBonus": "+825",
+    "penalty": "−0",
+    "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 595) + 825 − 200×0) = 5020",
+    "overlay": "overlay on",
+    "focus": "debriefRedeploy",
+    "shotMean": 30.85
+   }
+  },
+  "X6a rating + score recomputed by hand from public formula match debrief & telemetry": {
+   "pass": true,
+   "detail": {
+    "inputs": {
+     "T": 25,
+     "postcards": 3,
+     "driftScore": 595,
+     "collisions": 0
+    },
+    "manual": {
+     "timeBonus": 825,
+     "raw": 5020,
+     "score": 5020,
+     "grade": "S"
+    },
+    "reported": {
+     "timeBonus": 825,
+     "raw": 5020,
+     "score": 5020,
+     "grade": "S"
+    },
+    "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 595) + 825 − 200×0) = 5020",
+    "thresholds": "S ≥ 4800 · A ≥ 4200 · B ≥ 3600 · C < 3600 · ",
+    "timeSecMatches": true
+   }
+  },
+  "X6b best record written to localStorage with the same rating": {
+   "pass": true,
+   "detail": {
+    "isBest": true,
+    "bestLabel": "NEW BEST · 新纪录 S · 5020 PTS",
+    "stored": "{\"v\":1,\"best\":{\"score\":5020,\"grade\":\"S\",\"timeSec\":25,\"postcards\":3,\"drift\":595,\"collisions\":0,\"at\":\"2026-12-21T14:03:28.530Z\"}}"
+   }
+  },
+  "X7b full-chain narration covers start / every stage / every clear (≥4 spoken lines, DJ Vera voice, world-building copy)": {
+   "pass": true,
+   "detail": {
+    "spoken": 9,
+    "queued": 0,
+    "spokenCats": {
+     "start": true,
+     "stage": 4,
+     "clear": 4
+    },
+    "spokenTags": [
+     "start",
+     "stage:postcard-beach",
+     "clear:postcard-beach",
+     "stage:drift-oldtown",
+     "clear:drift-oldtown",
+     "stage:postcard-bay",
+     "clear:postcard-bay",
+     "stage:postcard-hill",
+     "clear:postcard-hill"
+    ],
+    "queuedTags": [],
+    "missing": [],
+    "allCount": 9
+   }
+  },
+  "X6c best score survives a page reload (localStorage + title BEST label)": {
+   "pass": true,
+   "detail": {
+    "mission": "idle",
+    "best": {
+     "score": 5020,
+     "grade": "S",
+     "timeSec": 25,
+     "postcards": 3,
+     "drift": 595,
+     "collisions": 0,
+     "at": "2026-12-21T14:03:28.530Z"
+    },
+    "label": "BEST S · 5020",
+    "ls": "{\"v\":1,\"best\":{\"score\":5020,\"grade\":\"S\",\"timeSec\":25,\"postcards\":3,\"drift\":595,\"collisions\":0,\"at\":\"2026-12-21T14:03:28.530Z\"}}",
+    "ui": "title"
+   }
+  },
+  "X5a P pauses mission (ui paused, overlay) and freezes countdown + mission clock": {
+   "pass": true,
+   "detail": {
+    "ui": [
+     "paused",
+     "paused"
+    ],
+    "timeLeft": [
+     73.817,
+     73.817
+    ],
+    "total": [
+     1.183,
+     1.183
+    ],
+    "stageElapsed": [
+     1.183,
+     1.183
+    ],
+    "frames": [
+     144,
+     215
+    ],
+    "dom": {
+     "overlay": "overlay on",
+     "ui": "paused",
+     "trackerOpacity": "1"
+    }
+   }
+  },
+  "X5b Resume continues the countdown from where it froze": {
+   "pass": true,
+   "detail": {
+    "timeLeft": [
+     73.817,
+     73.265
+    ],
+    "total": [
+     1.183,
+     1.735
+    ],
+    "ui": "playing"
+   }
+  },
+  "X5c timed stage runs out -> SUNSET LOST failure card with branded stats, frozen & desaturated": {
+   "pass": true,
+   "detail": {
+    "failed": {
+     "status": "failed",
+     "timeLeft": 0,
+     "fail": {
+      "reason": "timeout",
+      "stageIndex": 0,
+      "stageId": "postcard-beach",
+      "stageZh": "海滨大道",
+      "stageCode": "P1"
+     },
+     "sfx": {
+      "name": "fail",
+      "at": 8444
+     }
+    },
+    "dom": {
+     "title": "SUNSET LOST",
+     "badge": "TIMEOUT · 限时耗尽",
+     "kicker": "Signal lost · 信号中断",
+     "rows": [
+      "坚持时间 SURVIVED00:02 (2s)",
+      "止步阶段 STAGE REACHED1 / 4 · 海滨大道",
+      "明信片 POSTCARDS0 / 3",
+      "漂移分 DRIFT SCORE0 / 500",
+      "碰撞次数 COLLISIONS0"
+     ],
+     "focus": "failRetry",
+     "ui": "failed",
+     "filter": "saturate(0.160315) contrast(1.07997) brightness(0.700113)",
+     "overlay": "overlay on"
+    },
+    "shotMean": 23.93
+   }
+  },
+  "X7c failure narration is a typewriter DJ-Vera line typing on the frozen failure screen": {
+   "pass": true,
+   "detail": {
+    "a": {
+     "shown": 8,
+     "full": "信号沙沙作响……太阳沉下去了。没关系，维斯的夜晚才刚开始——再来一次？",
+     "speaker": "NEON TIDE 98.6 · DJ 薇拉"
+    },
+    "b": {
+     "shown": 18,
+     "done": false
+    }
+   }
+  },
+  "X5d RETRY resets a clean run: stage 1, counters 0, clock restarted, car at start pose, overlays off, best kept": {
+   "pass": true,
+   "detail": {
+    "mission": {
+     "status": "running",
+     "stage": 0,
+     "post": 0,
+     "drift": 0,
+     "coll": 0,
+     "total": 0.533,
+     "timeLeft": 74.468,
+     "pos": {
+      "x": -200,
+      "z": 505.5,
+      "heading": 1.571
+     },
+     "fail": null,
+     "result": null,
+     "shutter": 0,
+     "flash": 0,
+     "best": {
+      "score": 5020,
+      "grade": "S",
+      "timeSec": 25,
+      "postcards": 3,
+      "drift": 595,
+      "collisions": 0,
+      "at": "2026-12-21T14:03:28.530Z"
+     }
+    },
+    "state": {
+     "ui": "playing",
+     "paused": false,
+     "mode": "drive"
+    },
+    "dom": {
+     "failOn": false,
+     "debriefOn": false,
+     "tracker": "hud flash on",
+     "counter": "明信片 0/3",
+     "timer": "T− 01:15",
+     "title": "沿海滨大道向东，在海滨长廊的棕榈灯下停稳车，拍下第一张明信片",
+     "card": "mc-stage on",
+     "cardKicker": "SUNSET RUN · 日落速递",
+     "subTag": "start",
+     "subSpeaker": "",
+     "sfx": {
+      "name": "ignition",
+      "at": 9479
+     },
+     "feed": 0
+    },
+    "shot": "m3-evidence/m3-17-retry-clean.png"
+   }
+  },
+  "X8a abort -> free drive: compass stays, mission HUD hides; free-drive E still exits/enters car": {
+   "pass": true,
+   "detail": {
+    "aborted": {
+     "m": "idle",
+     "ui": "playing",
+     "tracker": "hidden",
+     "compassOff": false,
+     "compassVis": "visible",
+     "mode": "drive",
+     "filter": "none"
+    },
+    "eWalk": {
+     "mode": "walk",
+     "status": "idle"
+    },
+    "eDrive": {
+     "mode": "drive",
+     "status": "idle"
+    }
+   }
+  },
+  "X8b return to title + #start still one-step free drive (no mission, HUD elements intact, compass visible)": {
+   "pass": true,
+   "detail": {
+    "backTitle": {
+     "ui": "title",
+     "titleHidden": false,
+     "startVisible": true,
+     "best": "BEST S · 5020"
+    },
+    "free": {
+     "ui": "playing",
+     "mission": "idle",
+     "mode": "drive",
+     "started": true,
+     "pos": {
+      "x": -200,
+      "y": 0.03,
+      "z": 505.5
+     },
+     "camera": "cockpit"
+    },
+    "dom": {
+     "titleHidden": true,
+     "trackerVis": "hidden",
+     "compassVis": "visible",
+     "compassOff": false,
+     "speed": "0KM/H",
+     "gear": "N",
+     "minimap": true,
+     "hints": true,
+     "toast": true
+    },
+    "shot": "m3-evidence/m3-18-free-drive-start.png"
+   }
+  },
+  "X4c drift-stage HUD screenshot captured with partial score + filled bar (stage 2 still running)": {
+   "pass": true,
+   "detail": {
+    "threshold": {
+     "drift": 50,
+     "rate": 1055.68,
+     "stage": 1,
+     "active": true
+    },
+    "after": {
+     "drift": 89,
+     "stage": 1,
+     "active": false
+    },
+    "dom": {
+     "title": "在老街的弯道里漂移，累计 500 漂移分",
+     "mode": "DRIFT · 漂移计分",
+     "counter": "明信片 1/3",
+     "timer": "T− 01:26",
+     "hint": "油门 + 转向 + 手刹甩尾 · 仅老街区计分",
+     "barCls": "mt-bar drift",
+     "barW": "17.8%",
+     "scoreOnScreen": true
+    },
+    "shot": "m3-evidence/m3-07b-drift-hud-partial.png",
+    "shotMean": 54.34
+   }
+  },
+  "X8c zero new runtime errors / page errors / failed requests across the whole mission bench": {
+   "pass": true,
+   "detail": {
+    "demoErrors": [],
+    "severeLogs": [],
+    "consoleLogCount": 0
+   }
+  }
+ },
+ "failed": [],
+ "passCount": 33,
+ "total": 33,
+ "finishedAt": "2026-12-21T14:03:54.167Z"
+}
