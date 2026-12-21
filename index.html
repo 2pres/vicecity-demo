@@ -1595,7 +1595,10 @@ function drawCluster(kmh, rpmN, gear) {
 //  frame), never allocates, and the whole system is a single draw call. polygonOffset + a 2 cm lift keep the
 //  bands glued to the asphalt.
 // =====================================================================================
-const SKID = { MAX: 1024, LIFE: 12, HOLD: 3, W: 0.3, STEP: 0.45, MIN_HB: 4, MIN_SLIP: 8, SLIP: 0.22 };
+// A band is at full strength for HOLD seconds and then fades (smoothstep) until it is gone at LIFE. With HOLD = 3 the
+// smoothstep had dropped to 23 % by age 9 s — about 6 % opacity on the asphalt, invisible in the chase view — so the
+// bands hold for 7 s and fade over the last 5 s; the 12 s ring expiry (and the 1024 × 0.45 m ring) stay as they were.
+const SKID = { MAX: 1024, LIFE: 12, HOLD: 7, W: 0.3, STEP: 0.45, MIN_HB: 4, MIN_SLIP: 8, SLIP: 0.22 };
 const skid = (function buildSkid() {
   const N = SKID.MAX;
   const pos = new Float32Array(N * 12), birth = new Float32Array(N * 4), str = new Float32Array(N * 4), side = new Float32Array(N * 4), idx = new Uint32Array(N * 6);

@@ -23,7 +23,7 @@ node server.mjs 8765
 | --- | --- |
 | `W` / `S`（↑ ↓） | 油门 / 刹车·倒车（倒车最快 ~47 km/h） |
 | `A` / `D`（← →） | 转向（随速灵敏度，高速更稳） |
-| `Space` | 手刹漂移：横向滑移，可反打修正，两后轮留深色胎痕（12 s 内淡出） |
+| `Space` | 手刹漂移：横向滑移，可反打修正，两后轮留深色胎痕（7 s 保持、12 s 内淡出） |
 | `C` | 车内 cockpit 视角 ↔ 车外跟随视角（阻尼跟随） |
 | `E` | 下车（第一人称步行）/ 靠近车再按上车 |
 | `Shift`（步行时） | 跑步（9 m/s，走 5 m/s） |
@@ -39,7 +39,7 @@ node server.mjs 8765
 
 - **六大景观区**（约 2200×1600 单位，海岸在南侧）：① 海滨大道 + 沙滩 + 棕榈树 ② Art Deco 粉彩老街（圆角退台、屋檐霓虹灯带、16 块 canvas 霓虹招牌 OCEAN VIEW / PALMS / SUNSET …）③ 市中心摩天楼群（15–40 层玻璃幕墙，部分亮灯，楼顶天线/停机坪）④ 东侧跨海斜拉桥（桥塔 + 拉索，桥面可驾驶）⑤ 西北山坡盘山路（两处发卡弯 + 护栏 + 螺旋上坡到 104 m 山顶观景台）⑥ 游艇码头（栈桥、12 艘程序化游艇随浪起伏、滨海木栈道）
 - **街机驾驶手感**：0–100 km/h ≈ 2.6 s，极速 ≈ 200 km/h；手刹漂移；车身侧倾/俯仰、坡面姿态、车轮滚动/转向动画、高速镜头微震
-- **漂移胎痕**：手刹滑动或横向滑移超阈值时，两后轮接地点各铺一条 0.3 m 宽深色胎痕带（预分配 1024 段环形缓冲的动态 BufferGeometry，每帧每属性只把本帧新增的段合并成一段 bufferSubData 上传（环形回绕时退化为该属性全量 ≤48 KB）；三角形按从上往下看的逆时针绕序（法线朝上）；逐顶点出生时间在顶点着色器里做 3 s 保持 + 12 s 淡出；polygonOffset 贴合路面；1 个 drawCall，热循环零分配，两档共用）；`state().skidMarks` 返回当前可见段数
+- **漂移胎痕**：手刹滑动或横向滑移超阈值时，两后轮接地点各铺一条 0.3 m 宽深色胎痕带（预分配 1024 段环形缓冲的动态 BufferGeometry，每帧每属性只把本帧新增的段合并成一段 bufferSubData 上传（环形回绕时退化为该属性全量 ≤48 KB）；三角形按从上往下看的逆时针绕序（法线朝上）；逐顶点出生时间在顶点着色器里做 7 s 保持 + 5 s smoothstep 淡出，12 s 消失（此前 3 s 保持时，9 s 处 smoothstep 已只剩 23 %、约 6 % 不透明度，肉眼看不见）；polygonOffset 贴合路面；1 个 drawCall，热循环零分配，两档共用）；`state().skidMarks` 返回当前可见段数
 - **碰撞**：建筑/道具 AABB + 圆列表，三圆近似车体，推出 + 减速，永不翻车或卡死；海面/世界边界为隐形墙；`F` 复位
 - **默认车内视角**：仪表盘、随转向转动的方向盘、带实时速度/转速仪表盘、座椅、门板、A 柱、后视镜、可见引擎盖
 - **城市生态**：28 辆 NPC 车沿车道 waypoint 图行驶（含海滨大道与跨海大桥，车头间距减速、为玩家让车、发光车灯），52 个行人人沿人行道/海滨步道/栈桥行走（摆腿摆臂、粉彩衣着）
@@ -71,7 +71,8 @@ npm.cmd install            # puppeteer-core（沙箱内需 npm_config_cache 指�
 node sim.mjs               # Node 物理布局仿真（提取 index.html 纯逻辑层）：43 项
 node capture.mjs           # 浏览器全量自测：37 项（含胎痕铺设/淡出）→ report.json + shots/*.png
 node headful.mjs           # 有头冒烟（需要 9334 DevTools 端口）→ shots/headful*.png
-node skid.mjs              # 胎痕：≥60 km/h 手刹漂移 2 s → skidMarks>0 且画面像素验证胎痕确实画出（冻结帧开/关网格差分），13 s 后归零；shots/skid-*.png
+node skid.mjs              # 胎痕：≥60 km/h 手刹漂移 2 s 后刹停 → skidMarks>0；冻结帧开/关网格差分验证胎痕画出：跟车截图 +0.6 s，再把相机停到弧带上方验证 newest 段 age ≈2/≥4/≈6 s 仍可见（>100 px），13 s 后（LIFE=12）计数归零且差分为 0；漂移中 teleport 不得横跨地图；shots/skid-*.png
+node skid.mjs --port 9334 --gpu   # 同上，真 GPU 档（shots/*-gpu.png）
 node gpu.mjs 9334          # 真 GPU 档：渲染器字符串、氛围/cockpit/胎痕截图、连续驾驶 20 s fps 采样 → shots/gpu-*.png
 node quickcheck.mjs        # 各 preset 的 drawCalls/triangles/fps 冒烟（--shots 存图）
 node perfprobe.mjs         # 性能剖析：逐子系统开关测 fps（--census 输出三角面普查）
