@@ -1118,9 +1118,17 @@ function geomFromArr(arr) {
         let mx = na[0] + nb[0], mz = na[1] + nb[1]; const ml = Math.hypot(mx, mz) || 1; mx /= ml; mz /= ml;   // miter direction
         const m = hw / Math.max(0.5, mx * na[0] + mz * na[1]);                                                   // cos(half-angle), clamped: no spikes
         if (i > 0) acc += Math.hypot(p.x - C[i - 1].x, p.z - C[i - 1].z);
-        const lx = p.x + mx * m, lz = p.z + mz * m, rx = p.x - mx * m, rz = p.z - mz * m;
-        const lift = (x, z) => Math.max(p.y, hillMeshY ? hillMeshY(x, z) : -Infinity) + 0.1;
-        E.push({ lx, lz, ly: lift(lx, lz), rx, rz, ry: lift(rx, rz), v: acc / 24 });
+        E.push({ lx: p.x + mx * m, lz: p.z + mz * m, rx: p.x - mx * m, rz: p.z - mz * m, cy: p.y, v: acc / 24 });
+      }
+      // Heights. A straight edge between two sections can dip below the terrain mesh where the edge crosses a cell
+      // diagonal of the (12 m on SwiftShader) grid, so every edge vertex is raised to the highest mesh sample taken along
+      // the two strip edges it closes (0/25/50/75/100 %) — the whole edge then stays ≥ 0.1 m above the drawn terrain.
+      const meshMax = (ax, az, bx, bz) => { let mm = -Infinity; for (const t of [0, 0.25, 0.5, 0.75, 1]) mm = Math.max(mm, hillMeshY ? hillMeshY(ax + (bx - ax) * t, az + (bz - az) * t) : -Infinity); return mm; };
+      for (let i = 0; i < E.length; i++) {
+        const e = E[i], pv = E[i - 1], nx = E[i + 1];
+        const toL = nx ? meshMax(e.lx, e.lz, nx.lx, nx.lz) : -Infinity, toR = nx ? meshMax(e.rx, e.rz, nx.rx, nx.rz) : -Infinity;
+        const frL = pv ? meshMax(pv.lx, pv.lz, e.lx, e.lz) : -Infinity, frR = pv ? meshMax(pv.rx, pv.rz, e.rx, e.rz) : -Infinity;
+        e.ly = Math.max(e.cy, toL, frL) + 0.1; e.ry = Math.max(e.cy, toR, frR) + 0.1;
       }
       for (let i = 1; i < E.length; i++) {
         const a = E[i - 1], b = E[i];
@@ -1507,16 +1515,25 @@ const yachts = [];
 (function buildHill() {
   const rails = [];
   let prev = null;
-  for (let i = 0; i < HILL_ROAD_PTS.length; i += 2) {
-    const p = HILL_ROAD_PTS[i], ox = p.x - HILL.cx, oz = p.z - HILL.cz, l = Math.hypot(ox, oz) || 1;
-    const x = p.x + ox / l * 5.4, z = p.z + oz / l * 5.4, y = p.y;
+  const N = HILL_ROAD_PTS.length;
+  // v1.5: posts stand on the road's LOCAL normal (5.4 m from the centreline), on the side that points away from the hill
+  // centre — the downhill side of the spiral. v1.4 offset them radially from the hill centre, which on the two flat
+  // approach hairpins (350 m from the centre) put posts and bars right across the asphalt. Now the rail only continues
+  // from post to post while the side stays the same, so a bar can never cross the road. The bars are capsule colliders.
+  for (let i = 0; i < N; i += 2) {
+    const p = HILL_ROAD_PTS[i], ox = p.x - HILL.cx, oz = p.z - HILL.cz, l = Math.hypot(ox, oz) || 1, rx = ox / l, rz = oz / l;
+    const a = HILL_ROAD_PTS[Math.max(0, i - 1)], b = HILL_ROAD_PTS[Math.min(N - 1, i + 1)];
+    let tx = b.x - a.x, tz = b.z - a.z; const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+    let nx = -tz, nz = tx;                                        // right-hand normal …
+    if (nx * rx + nz * rz < 0) { nx = -nx; nz = -nz; }           // … flipped to the side pointing away from the hill centre
+    const x = p.x + nx * 5.4, z = p.z + nz * 5.4, y = p.y;
     rails.push(new THREE.BoxGeometry(0.14, 0.95, 0.14).translate(x, y + 0.47, z));
-    if (prev) {
+    if (prev && prev[3] * nx + prev[4] * nz > 0.5) {            // same side as the previous post → continue the rail
       const dx = x - prev[0], dz = z - prev[1], len = Math.hypot(dx, dz), ry = Math.atan2(dx, dz);
       const bar = new THREE.BoxGeometry(0.1, 0.22, len + 0.3); bar.rotateY(ry); bar.translate((x + prev[0]) / 2, (y + prev[2]) / 2 + 0.8, (z + prev[1]) / 2); rails.push(bar);
       colliders.push({ ax: prev[0], az: prev[1], bx: x, bz: z, r: 0.3 });   // v1.5: the rail is a solid barrier (capsule per bar)
     }
-    prev = [x, z, y];
+    prev = [x, z, y, nx, nz];
   }
   const rm = new THREE.Mesh(mergeGeometries(rails), new THREE.MeshLambertMaterial({ color: 0x9aa0a8 })); rm.castShadow = true; scene.add(rm);
   // overlook platform + parapet (opening where the road enters, around 75°)
@@ -2293,6 +2310,7 @@ window.__demo.setSteer = v => { game.api.steer = clamp(+v, -1, 1); };
 window.__demo.setHandbrake = b => { game.api.handbrake = !!b; };
 window.__demo.pressKey = k => { if (['c', 'e', 'r', 'm', 'h', 'f'].includes(k)) doAction(k); };
 window.__demo.teleport = (x, z, h) => {
+  if (!Number.isFinite(+x) || !Number.isFinite(+z) || (h !== undefined && !Number.isFinite(+h))) return;   // v1.5: garbage in must not strand the car (NaN → every AudioParam call throws)
   if (game.mode === 'drive') placeCar(+x, +z, h); else { game.walk.x = +x; game.walk.z = +z; if (h !== undefined) game.look.yaw = +h + Math.PI; }
 };
 window.__demo.view = name => {
@@ -2374,7 +2392,9 @@ function frame() {
   game.rpm += (targetRpm - game.rpm) * Math.min(1, dt * 6);
   const sx = drive ? c.x : game.walk.x, sz = drive ? c.z : game.walk.z;
   game.shoreDist = Math.min(Math.hypot(sx - 0, sz - 560), Math.hypot(sx - 560, sz - 150) - 270);
-  audio.update(clamp((game.rpm - 900) / 6100, 0, 1), drive ? inp.throttle : 0, drive, game.shoreDist);
+  // Audio is non-critical: a bad AudioParam value (e.g. a NaN position fed through teleport) must not skip the render.
+  try { audio.update(clamp((game.rpm - 900) / 6100, 0, 1), drive ? inp.throttle : 0, drive, game.shoreDist); }
+  catch (e) { reportRuntimeError('audio', e); }
   updateHUD(dt);
   // Soft tier: the shadow map is refreshed only when the snapped sun rig jumps (every caster in it is static).
   if (SOFT) {

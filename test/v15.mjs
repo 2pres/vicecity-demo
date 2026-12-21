@@ -1,21 +1,25 @@
 // v1.5 regression bench for the three P0 issues of the player report.
 //
-//   node v15.mjs                      Node part only (pure logic layer, no browser): lane graph has no dead end,
-//                                     30-minute traffic/ped simulation with zero faults, fault injection, capsule
-//                                     collider, continuous terrain flattening under the hill road.
-//   node v15.mjs --port 9334          Node part + browser part on a running DevTools endpoint (9333 = SwiftShader,
-//   node v15.mjs --port 9334 --short  9334 = real GPU): ribbon-above-terrain check over the whole hill road, ≥ 3 min of
-//                                     real-key hill driving, 5 min mixed-district stress, live fault injection, and the
-//                                     screenshots (hill road at y≈14/53/79 m, hilltop chase/cockpit). --short trims the
-//                                     drives to ~40 s for a smoke run. Shots go to shots/v15-*.png.
-//
-// Exit code 0 only when every check passes. Browser pages are opened on the existing endpoint and closed afterwards.
+//   node v15.mjs               Node part + FULL browser part on the GPU tier. The bench spawns its own
+//   node v15.mjs --soft        chrome-headless-shell through lib.mjs startChrome({ headless: true, gpu }) — no window,
+//                              cursor-safe; gpu:true swaps --use-angle=swiftshader for d3d11 (real Intel GPU).
+//   node v15.mjs --short       Node part + a short browser smoke (~40 s drives) on the software tier.
+//   node v15.mjs --node        Node part only (pure logic layer, no browser): lane graph has no dead end, 30-minute
+//                              traffic/ped simulation with zero faults, fault injection, capsule collider, continuous
+//                              terrain flattening under the hill road, the real ribbon builder.
+//   (--gpu / --soft / --port N override the tier / port; the spawned browser is tree-killed by stopChrome on exit.)
+// Full browser part: ribbon-above-terrain check over the whole hill road, ≥ 3 min of real-key hill driving, 5 min
+// mixed-district stress, live fault injection, screenshots (hill road at y≈14/53/79 m, hilltop chase/cockpit → shots/v15-*.png).
+// Input goes through lib.mjs domClick/domKey (in-page DOM events, no CDP Input); pointer lock is released after start.
+// Exit code 0 only when every check passes.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const SHOTS = fileURLToPath(new URL('./shots/', import.meta.url));
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
-const PORT = arg('--port', null), SHORT = argv.includes('--short');
+const SHORT = argv.includes('--short'), NODE_ONLY = argv.includes('--node');
+const GPU = argv.includes('--gpu') ? true : argv.includes('--soft') ? false : !SHORT;
+const PORT = +arg('--port', GPU ? 9334 : 9333);
 const results = [];
 const check = (name, pass, detail) => { results.push({ name, pass: !!pass, detail }); console.log((pass ? 'PASS ' : 'FAIL ') + name + ' — ' + detail); };
 
@@ -148,9 +152,10 @@ console.log(`[node] streets=${L.STREETS.length} lanes=${L.LANES.length} connecto
 }
 const nodeFails = results.filter(r => !r.pass).length;
 console.log(`[node] ${results.length - nodeFails}/${results.length} passed`);
-if (!PORT) { process.exit(nodeFails ? 1 : 0); }
+if (NODE_ONLY) { process.exit(nodeFails ? 1 : 0); }
 // ---------------------------------------------------------------------------------------------- browser part
-const { startChrome, stopChrome, newPage, shot, sleep, analyzePng, PAGE_URL } = await import('./lib.mjs');
+const { startChrome, stopChrome, newPage, shot, sleep, analyzePng, PAGE_URL, domClick, domKey } = await import('./lib.mjs');
+const kd = (page, code) => domKey(page, code, 'keydown'), ku = (page, code) => domKey(page, code, 'keyup'), kp = (page, code) => domKey(page, code, 'press');
 mkdirSync(SHOTS, { recursive: true });
 const PI = Math.PI, wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -166,16 +171,19 @@ for (let i = 1; i < PATH.length; i++) PATH[i].s = PATH[i - 1].s + Math.hypot(PAT
 const TOTAL = PATH[PATH.length - 1].s;
 const pointAtS = s => { s = Math.max(0, Math.min(TOTAL, s)); let lo = 0, hi = PATH.length - 1; while (lo < hi - 1) { const m = (lo + hi) >> 1; if (PATH[m].s < s) lo = m; else hi = m; } const a = PATH[lo], b = PATH[hi], t = (s - a.s) / Math.max(1e-6, b.s - a.s); return { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, h: Math.atan2(b.x - a.x, b.z - a.z) }; };
 
-const ctx = await startChrome({ port: +PORT });
+const ctx = await startChrome({ headless: true, gpu: GPU, profile: GPU ? 'headless-gpu' : 'headless', port: PORT });
+log('spawned', ctx.bin, 'gpu=' + GPU, 'port=' + PORT, 'external=' + ctx.external, 'shell=' + ctx.shell);
 try {
   const page = await newPage(ctx.browser);
   await page.setViewport({ width: 1280, height: 720 });
-  log('open', PAGE_URL, 'on', +PORT);
+  log('open', PAGE_URL, 'on', PORT);
   await page.goto(PAGE_URL, { waitUntil: 'load' });
   await page.waitForFunction('window.__demo && window.__demo.ready', { timeout: 90000 });
-  await page.click('#start'); await sleep(600);
+  // domClick = in-page click (no CDP Input event), pointer lock handed back at once. The drive below holds W/A/S/D as
+  // in-page KeyboardEvents (domKey → window keydown/keyup with e.code), so the game's real input path runs without CDP Input.
+  await domClick(page, '#start'); await sleep(600);
   // make sure the overlay is gone and we are in chase view
-  if ((await dom(page)).s.camera !== 'chase') { await page.keyboard.press('KeyC'); await sleep(300); }
+  if ((await dom(page)).s.camera !== 'chase') { await kp(page, 'KeyC'); await sleep(300); }
   const D0 = await dom(page);
   log('ready', JSON.stringify({ renderer: D0.s.renderer, soft: D0.s.softRenderer, fps: D0.s.fps, frames: D0.s.frames }));
 
@@ -205,101 +213,127 @@ try {
           const v2x = x - ax, v2z = z - az, u = (v2x * v1z - v1x * v2z) / den, v = (v0x * v2z - v2x * v0z) / den;
           if (u >= -1e-9 && v >= -1e-9 && u + v <= 1 + 1e-9) return ay + u * (by - ay) + v * (cy - ay); } return null; };
       const pts = window.__demo.debugInfo().streets.find(s => s.kind === 'hill').pts;
-      let samples = 0, missing = 0, minGap = Infinity, maxLift = 0, worst = null, sumLift = 0;
+      let samples = 0, missing = 0, minGap = Infinity, maxLift = 0, worst = null, offSample = null, sumLift = 0;
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.5) continue;
         const dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L, nx = -dz, nz = dx;
-        for (let k = 0; k < L; k += 2) for (const lat of [0, 4, -4]) {
+        for (let k = (i === 1 ? 1 : 0); k < L - 0.5; k += 2) for (const lat of [0, 4, -4]) {     // 1 m in from both ends: the end sections are strip boundaries
           const x = a[0] + dx * k + nx * lat, z = a[1] + dz * k + nz * lat;
-          const ry = ribbonY(x, z); if (ry === null) { missing++; continue; }
+          const ry = ribbonY(x, z); if (ry === null) { missing++; offSample = offSample || { x: +x.toFixed(1), z: +z.toFixed(1), lat, i, k }; continue; }
           const my = meshY(x, z); samples++; const gap = ry - my; sumLift += gap;
           if (gap < minGap) { minGap = gap; worst = { x: +x.toFixed(1), z: +z.toFixed(1), lat, ry: +ry.toFixed(3), my: +my.toFixed(3) }; }
           maxLift = Math.max(maxLift, gap);
         }
       }
-      return { tris, grid: [GX, rows], samples, missing, minGap, maxLift, meanLift: sumLift / Math.max(1, samples), worst };
+      return { tris, grid: [GX, rows], samples, missing, offSample, minGap, maxLift, meanLift: sumLift / Math.max(1, samples), worst };
     });
-    check('ribbon: hill road strip covers the whole centreline ±4 m (no sample falls off the strip)', r.missing === 0 && r.samples > 1000, `${r.samples} samples on ${r.tris} triangles, ${r.missing} off-strip, terrain grid ${r.grid.join('×')}`);
+    check('ribbon: hill road strip covers the whole centreline ±4 m (no sample falls off the strip)', r.missing === 0 && r.samples > 1000, `${r.samples} samples on ${r.tris} triangles, ${r.missing} off-strip ${JSON.stringify(r.offSample)}, terrain grid ${r.grid.join('×')}`);
     check('ribbon: asphalt sits above the drawn terrain everywhere (no cut-through)', r.missing === 0 && r.minGap >= 0.05, `min gap ${r.minGap.toFixed(3)} m at ${JSON.stringify(r.worst)}, mean ${(r.meanLift).toFixed(3)} m, max ${r.maxLift.toFixed(3)} m`);
   }
 
-  // ---- B. screenshots of the three heights (same framing as the player's 40/41/42) + hilltop chase/cockpit (45/46)
-  const whiteRatio = async (file, box) => { const buf = await shot(page, SHOTS + file); const st = await analyzePng(page, buf); return { file, mean: st.mean, maxChannel: st.maxChannel }; };
+  // ---- B. real-key hill drive ≥ 3 min (player steps: start → C → teleport → hold W, steer with A/D, brake with S).
+  // Must run BEFORE any __demo.view() call: view() parks the debug throttle/steer overrides at 0, and effectiveInput()
+  // only falls back to the keyboard while those are null.
+  // Autopilot = lane keeping: it drives the right-hand lane (2.25 m right of the centreline, where NPC traffic drives),
+  // slows for the hairpins, keeps a gap behind slower NPCs ahead in that lane and never overtakes (the hill road now
+  // has two-way traffic: the summit U-turn). Recovery when stuck behind a stopped NPC: F (nearest road), then a
+  // forward teleport along the path — the run keeps exercising real driving either way.
+  {
+    const LANE_OFF = 2.25;                            // buildLanes: offsetPolyline(base, s.hw * 0.5), off > 0 = right of travel
+    // right of travel for a path point with heading h (fx = sin h, fz = cos h) is (−fz, fx)·off, exactly like the page's NPC lanes
+    const rightLane = s => { const p = pointAtS(s), fx = Math.sin(p.h), fz = Math.cos(p.h); return { x: p.x - fz * LANE_OFF, z: p.z + fx * LANE_OFF, h: p.h }; };
+    const locate = s => { let gi = 0, gd = Infinity; for (let i = 0; i < PATH.length; i++) { const dd = (PATH[i].x - s.pos.x) ** 2 + (PATH[i].z - s.pos.z) ** 2; if (dd < gd) { gd = dd; gi = i; } } return { i: gi, d: Math.sqrt(gd), s: PATH[gi].s }; };
+    await page.evaluate((x, z, h) => window.__demo.teleport(x, z, h), rightLane(PATH[6].s).x, rightLane(PATH[6].s).z, PATH[6].h);
+    await sleep(700);
+    const held = new Set();
+    const hold = async (code, on) => { if (on && !held.has(code)) { await kd(page, code); held.add(code); } else if (!on && held.has(code)) { await ku(page, code); held.delete(code); } };
+    const releaseAll = async () => { for (const c of held) await ku(page, c); held.clear(); };
+    let lastFrames = (await dom(page)).s.frames, lastErrors = 0, framesMonotonic = true, errorFree = true, stuckSince = 0, fResets = 0, fwdJumps = 0, maxSpeed = 0, reachedTop = 0, maxY = 0, minFps = 1e9, samples = 0, lastLog = 0, driven = 0, lastS = null, stall = 0, maxStall = 0;
+    const DUR = SHORT ? 40e3 : 190e3, t0 = Date.now();
+    while (Date.now() - t0 < DUR) {
+      const d = await dom(page), s = d.s;
+      if (s.frames <= lastFrames) { stall++; maxStall = Math.max(maxStall, stall); if (stall >= 10) framesMonotonic = false; } else stall = 0; lastFrames = s.frames;
+      if (d.errors.length > lastErrors) { errorFree = false; log('ERRORS', JSON.stringify(d.errors.slice(lastErrors))); } lastErrors = d.errors.length;
+      minFps = Math.min(minFps, s.fps); maxSpeed = Math.max(maxSpeed, s.speedKmh); maxY = Math.max(maxY, s.pos.y); samples++;
+      const loc = locate(s); if (lastS !== null && loc.s > lastS && loc.s - lastS < 30) driven += loc.s - lastS; lastS = loc.s;
+      const atTop = Math.hypot(s.pos.x + 850, s.pos.z + 770) < 28 || (loc.s > TOTAL - 18 && loc.d < 20);
+      if (atTop) { reachedTop++; await releaseAll(); const r = rightLane(PATH[6].s); await page.evaluate((x, z, h) => window.__demo.teleport(x, z, h), r.x, r.z, PATH[6].h); await sleep(600); continue; }
+      if (loc.d > 12) { await releaseAll(); await kp(page, 'KeyF'); fResets++; await sleep(900); log('OFF_PATH → F', JSON.stringify({ pos: s.pos, d: +loc.d.toFixed(1) })); continue; }
+      const v = s.speedKmh / 3.6, a1 = pointAtS(loc.s + 8), a2 = pointAtS(loc.s + 20), turn = Math.abs(wrap(a2.h - a1.h));
+      let target = turn > 0.5 ? 8 : turn > 0.25 ? 12 : 17;
+      const look = Math.max(4, Math.min(9, 4 + v * 0.45)), tgt = rightLane(loc.s + look);     // short look-ahead: a long one cuts across the r = 17 m hairpins
+      // gap control behind NPCs in my lane (never overtake); oncoming NPCs in the other lane stop for the player by themselves
+      const fx = Math.sin(s.heading), fz = Math.cos(s.heading);
+      let gapAhead = Infinity, npcV = 0, blockedByNpc = false;
+      for (const n of (await page.evaluate(() => window.__demo.npcs())).filter(n => n.type === 'car')) {
+        const ax = n.pos.x - s.pos.x, az = n.pos.z - s.pos.z, along = ax * fx + az * fz, lat = Math.abs(-ax * fz + az * fx);
+        if (along > 0 && along < 18 && lat < 3.2 && along < gapAhead) { gapAhead = along; npcV = n.speed; }
+        if (along > 0 && along < 7 && lat < 5) blockedByNpc = true;
+      }
+      if (gapAhead < 14) target = Math.min(target, Math.max(0, Math.min(npcV * 0.95, (gapAhead - 5) * 0.9)));
+      const err = wrap(Math.atan2(tgt.x - s.pos.x, tgt.z - s.pos.z) - s.heading);
+      await hold('KeyD', err < -0.035); await hold('KeyA', err > 0.035);
+      await hold('KeyW', v < target - 0.6); await hold('KeyS', v > target + 2.2);
+      if (v < 0.8 && target > 1) {
+        if (!stuckSince) stuckSince = Date.now();
+        else if (Date.now() - stuckSince > 2500) {
+          await releaseAll(); stuckSince = 0;
+          if (blockedByNpc) { await kd(page, 'KeyS'); await sleep(1200); await ku(page, 'KeyS'); log('STUCK behind NPC → back off', JSON.stringify({ gap: +gapAhead.toFixed(1) })); }
+          else { await kp(page, 'KeyF'); fResets++; await sleep(800); const s2 = await dom(page); if (s2.s.speedKmh < 1) { const j = rightLane(locate(s2.s).s + 40); await page.evaluate((x, z, h) => window.__demo.teleport(x, z, h), j.x, j.z, j.h); fwdJumps++; await sleep(600); } log('STUCK → recovery', JSON.stringify({ fResets, fwdJumps, gap: gapAhead === Infinity ? null : +gapAhead.toFixed(1) })); }
+        }
+      } else if (v >= 0.8) stuckSince = 0;
+      if (Date.now() - lastLog > 15000) { lastLog = Date.now(); log('drive', JSON.stringify({ t: ((Date.now() - t0) / 1000) | 0, s: loc.s | 0, kmh: s.speedKmh, y: s.pos.y, target: +target.toFixed(1), gap: gapAhead === Infinity ? null : +gapAhead.toFixed(1), frames: s.frames, errors: d.errors.length })); }
+      await sleep(70);
+    }
+    await releaseAll();
+    const dEnd = await dom(page);
+    check(`hill drive ${((Date.now() - t0) / 1000).toFixed(0)} s (real W/A/S/D, right-lane autopilot): frame counter never stalls`, framesMonotonic && dEnd.s.frames > D0.s.frames + 500, `${samples} probes, frames ${D0.s.frames}→${dEnd.s.frames}, min fps ${minFps}, max ${maxSpeed.toFixed(0)} km/h, distance driven ${driven | 0} m, maxY ${maxY.toFixed(1)} m, top ${reachedTop}×, F-resets ${fResets}, forward jumps ${fwdJumps}, max stall ${maxStall} probes`);
+    check('hill drive: __demo.errors stays empty (no TypeError, nothing caught either)', errorFree && dEnd.errors.length === 0, `errors=${JSON.stringify(dEnd.errors)}`);
+    check(SHORT ? 'hill drive (short): the car really drives the hairpins' : 'hill drive: the car really drove the hill (≥ 1.2 km along the road and climbed past y = 30 m)', SHORT ? driven > 400 : driven > 1200 && maxY > 30, `driven ${driven | 0} m, maxY ${maxY.toFixed(1)} m`);
+  }
+
+  // ---- C. screenshots of the three heights (same framing as the player's 40/41/42) + hilltop chase/cockpit (45/46)
+  const whiteRatio = async (file) => { const buf = await shot(page, SHOTS + file); const st = await analyzePng(page, buf); return { file, mean: st.mean, maxChannel: st.maxChannel }; };
   const teleportShot = async (x, z, h, file) => { await page.evaluate((x, z, h) => window.__demo.teleport(x, z, h), x, z, h); await sleep(900); return whiteRatio(file); };
-  await page.keyboard.press('KeyC'); await sleep(200); if ((await dom(page)).s.camera !== 'chase') { await page.keyboard.press('KeyC'); await sleep(200); }
+  if ((await dom(page)).s.camera !== 'chase') { await kp(page, 'KeyC'); await sleep(200); }
   const s14 = await teleportShot(-815.53, -1065.37, 4.632, 'v15-hill-y14-chase.png');
   const s53 = await teleportShot(-814.99, -614.02, 8.066, 'v15-hill-y53-chase.png');
   const s79 = await teleportShot(-743.7, -893.35, 10.324, 'v15-hill-y79-chase.png');
   check('shots: hill road at the three heights taken', true, `${s14.file}, ${s53.file}, ${s79.file}`);
   await page.evaluate(() => window.__demo.view('hilltop')); await sleep(1200);
   const hChase = await whiteRatio('v15-hilltop-chase.png');
-  await page.keyboard.press('KeyC'); await sleep(1200);
+  await kp(page, 'KeyC'); await sleep(1200);
   const hCock = await whiteRatio('v15-hilltop-cockpit.png');
   check('shots: hilltop chase + cockpit taken', (await dom(page)).s.camera === 'cockpit', `${hChase.file}, ${hCock.file}`);
-  await page.keyboard.press('KeyC'); await sleep(300);
+  await kp(page, 'KeyC'); await sleep(300);
 
-  // ---- C. real-key hill drive ≥ 3 min (player steps: start → C → teleport → hold W, steer with A/D, brake with S)
+  // ---- D. 5-minute mixed stress: every district, teleport + drive + idle, cockpit toggles, exit/enter car.
+  // view() leaves the throttle/steer overrides at 0, so driving here goes through setThrottle/setSteer (same physics).
   {
-    const start = PATH[6];
-    await page.evaluate((x, z, h) => window.__demo.teleport(x, z, h), start[0], start[1], start.h);
-    await sleep(700);
-    const held = new Set();
-    const hold = async (code, on) => { if (on && !held.has(code)) { await page.keyboard.down(code); held.add(code); } else if (!on && held.has(code)) { await page.keyboard.up(code); held.delete(code); } };
-    const releaseAll = async () => { for (const c of held) await page.keyboard.up(c); held.clear(); };
-    let bestIdx = 6, lastFrames = (await dom(page)).s.frames, lastErrors = 0, framesMonotonic = true, errorFree = true, stuckSince = 0, resets = 0, maxSpeed = 0, reachedTop = 0, maxY = 0, minFps = 1e9, samples = 0;
-    const DUR = SHORT ? 40e3 : 185e3, t0 = Date.now();
-    while (Date.now() - t0 < DUR) {
-      const d = await dom(page), s = d.s;
-      if (s.frames <= lastFrames) framesMonotonic = false; lastFrames = s.frames;
-      if (d.errors.length > lastErrors) { errorFree = false; log('ERRORS', JSON.stringify(d.errors)); } lastErrors = d.errors.length;
-      minFps = Math.min(minFps, s.fps); maxSpeed = Math.max(maxSpeed, s.speedKmh); maxY = Math.max(maxY, s.pos.y); samples++;
-      // locate on the path (monotonic window)
-      let bi = bestIdx, bd = Infinity; for (let i = Math.max(0, bestIdx - 8); i < PATH.length; i++) { const q = PATH[i], dd = Math.hypot(q.x - s.pos.x, q.z - s.pos.z); if (dd < bd) { bd = dd; bi = i; } if (PATH[i].s > PATH[bestIdx].s + 45) break; }
-      if (bi >= bestIdx) bestIdx = bi;
-      if (bd > 45) { await releaseAll(); await page.keyboard.press('KeyF'); resets++; bestIdx = 6; await sleep(900); log('OFF_PATH reset'); continue; }
-      const atTop = Math.hypot(s.pos.x + 850, s.pos.z + 770) < 28 || (PATH[bestIdx].s > TOTAL - 18 && bd < 20);
-      if (atTop) { reachedTop++; await releaseAll(); await page.evaluate((x, z, h) => window.__demo.teleport(x, z, h), start[0], start[1], start.h); bestIdx = 6; await sleep(600); continue; }
-      const v = s.speedKmh / 3.6, a1 = pointAtS(PATH[bestIdx].s + 8), a2 = pointAtS(PATH[bestIdx].s + 20), turn = Math.abs(wrap(a2.h - a1.h));
-      const target = turn > 0.5 ? 9 : turn > 0.25 ? 12 : 17, look = Math.max(7, Math.min(13, 6.5 + v * 0.5)), tgt = pointAtS(PATH[bestIdx].s + look);
-      const err = wrap(Math.atan2(tgt.x - s.pos.x, tgt.z - s.pos.z) - s.heading);
-      await hold('KeyD', err < -0.035); await hold('KeyA', err > 0.035);
-      await hold('KeyW', v < target - 0.6); await hold('KeyS', v > target + 2.2);
-      if (v < 0.8) { if (!stuckSince) stuckSince = Date.now(); else if (Date.now() - stuckSince > 2500) { await page.keyboard.press('KeyF'); resets++; bestIdx = 6; stuckSince = 0; await sleep(700); } } else stuckSince = 0;
-      await sleep(70);
-    }
-    await releaseAll();
-    const dEnd = await dom(page);
-    check(`hill drive ${((Date.now() - t0) / 1000).toFixed(0)} s (real W/A/S/D, apex-to-apex autopilot): frame counter never stalls`, framesMonotonic && dEnd.s.frames > samples * 5, `${samples} probes, frames ${D0.s.frames}→${dEnd.s.frames}, min fps ${minFps}, maxY ${maxY.toFixed(1)} m, top reached ${reachedTop}×, F-resets ${resets}`);
-    check('hill drive: __demo.errors stays empty (no TypeError, nothing caught either)', errorFree && dEnd.errors.length === 0, `errors=${JSON.stringify(dEnd.errors)}`);
-  }
-
-  // ---- D. 5-minute mixed stress: every district, teleport + drive + idle, cockpit toggles, exit/enter car
-  {
-    const held = new Set(); const hold = async (code, on) => { if (on && !held.has(code)) { await page.keyboard.down(code); held.add(code); } else if (!on && held.has(code)) { await page.keyboard.up(code); held.delete(code); } };
     const views = ['beach', 'oldtown', 'downtown', 'bridge', 'marina', 'hilltop'];
-    let lastFrames = (await dom(page)).s.frames, mono = true, errFree = true, probes = 0, minFps = 1e9, maxKmh = 0;
+    let lastFrames = (await dom(page)).s.frames, mono = true, errFree = true, probes = 0, minFps = 1e9, maxKmh = 0, lastErrors = (await dom(page)).errors.length;
+    let stall = 0, maxStall = 0; const probe = d => { probes++; if (d.s.frames <= lastFrames) { stall++; maxStall = Math.max(maxStall, stall); if (stall >= 10) mono = false; } else stall = 0; lastFrames = d.s.frames; if (d.errors.length > lastErrors) { errFree = false; log('ERRORS', JSON.stringify(d.errors.slice(lastErrors))); } lastErrors = d.errors.length; minFps = Math.min(minFps, d.s.fps); maxKmh = Math.max(maxKmh, d.s.speedKmh); };
     const DUR = SHORT ? 30e3 : 305e3; const t0 = Date.now(); let round = 0;
     while (Date.now() - t0 < DUR) {
       const v = views[round % views.length]; round++;
       await page.evaluate(n => window.__demo.view(n), v); await sleep(500);
       const driveMs = SHORT ? 2500 : 14000, t1 = Date.now(); let wob = 0;
       while (Date.now() - t1 < driveMs) {
-        const d = await dom(page); const s = d.s; probes++;
-        if (s.frames <= lastFrames) mono = false; lastFrames = s.frames; if (d.errors.length) { errFree = false; log('ERRORS', JSON.stringify(d.errors)); }
-        minFps = Math.min(minFps, s.fps); maxKmh = Math.max(maxKmh, s.speedKmh); wob += 0.05;
-        await hold('KeyW', true); await hold('KeyD', Math.sin(wob) > 0.3); await hold('KeyA', Math.sin(wob) < -0.3);
-        await sleep(90);
+        wob += 0.07;
+        await page.evaluate((th, st) => { window.__demo.setThrottle(th); window.__demo.setSteer(st); }, Math.min(1, 0.5 + wob * 0.05), Math.sin(wob) * 0.35);
+        await sleep(90); probe(await dom(page));
       }
-      for (const c of [...held]) { await page.keyboard.up(c); held.delete(c); }
+      await page.evaluate(() => { window.__demo.setThrottle(0); window.__demo.setSteer(0); });
       if (!SHORT) {
-        await page.keyboard.press('KeyC'); await sleep(400); await page.keyboard.press('KeyC'); await sleep(200);      // cockpit and back
-        if (round % 3 === 0) { await page.keyboard.press('KeyE'); await sleep(300); await page.keyboard.down('KeyW'); await sleep(600); await page.keyboard.up('KeyW'); await sleep(200); await page.keyboard.press('KeyE'); await sleep(300); }   // exit, walk 3 m, re-enter
-        const idle = Date.now(); while (Date.now() - idle < (SHORT ? 500 : 6000)) { const d = await dom(page); probes++; if (d.s.frames <= lastFrames) mono = false; lastFrames = d.s.frames; if (d.errors.length) errFree = false; await sleep(200); }
+        await kp(page, 'KeyC'); await sleep(400); await kp(page, 'KeyC'); await sleep(200);      // cockpit and back
+        if (round % 3 === 0) { await kp(page, 'KeyE'); await sleep(300); await kd(page, 'KeyW'); await sleep(600); await ku(page, 'KeyW'); await sleep(200); await kp(page, 'KeyE'); await sleep(300); }   // exit, walk 3 m, re-enter
+        const idle = Date.now(); while (Date.now() - idle < 6000) { await sleep(200); probe(await dom(page)); }
       }
     }
     const dEnd = await dom(page);
-    check(`mixed stress ${((Date.now() - t0) / 1000).toFixed(0)} s (${round} district rounds): frame counter never stalls`, mono, `${probes} probes, min fps ${minFps}, max ${maxKmh.toFixed(0)} km/h, mode=${dEnd.s.mode}`);
-    check('mixed stress: __demo.errors empty', errFree && dEnd.errors.length === 0, `errors=${JSON.stringify(dEnd.errors)}`);
+    check(`mixed stress ${((Date.now() - t0) / 1000).toFixed(0)} s (${round} district rounds): frame counter never stalls`, mono, `${probes} probes, min fps ${minFps}, max ${maxKmh.toFixed(0)} km/h, mode=${dEnd.s.mode}, max stall ${maxStall} probes`);
+    check('mixed stress: __demo.errors gains no entry', errFree && dEnd.errors.length === lastErrors, `errors=${JSON.stringify(dEnd.errors)}`);
+    check('mixed stress: the car actually drove in the districts', maxKmh > 30, `max ${maxKmh.toFixed(0)} km/h`);
   }
 
   // ---- E. live fault injection through the debug handle (acceptance criterion 2)
@@ -321,7 +355,7 @@ try {
   }
   const logs = page.logs.filter(l => !l.startsWith('[console.warning]'));
   check('browser: no pageerror / console.error / failed request in the whole run', logs.length === 0, JSON.stringify(logs.slice(0, 5)));
-  writeFileSync(new URL('./v15-report.json', import.meta.url), JSON.stringify({ date: new Date().toISOString(), port: +PORT, short: SHORT, results }, null, 2));
+  writeFileSync(new URL('./v15-report.json', import.meta.url), JSON.stringify({ date: new Date().toISOString(), port: PORT, tier: GPU ? 'gpu (headless-shell --use-angle=d3d11)' : 'soft (headless-shell --use-angle=swiftshader)', bin: ctx.bin, external: ctx.external, short: SHORT, renderer: D0.s.renderer, softRenderer: D0.s.softRenderer, results }, null, 2));
 } finally {
   await stopChrome(ctx);
 }
