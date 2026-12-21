@@ -1,0 +1,62 @@
+﻿[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+{
+ "pass": true,
+ "readyMs": 1380,
+ "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "softRenderer": false,
+ "drawCalls": 100,
+ "triangles": 558403,
+ "skidMarks": 32,
+ "drive": {
+  "min": 59,
+  "median": 63,
+  "max": 91,
+  "samples": [
+   60,
+   67,
+   62,
+   72,
+   63,
+   91,
+   82,
+   80,
+   59,
+   60,
+   70,
+   73,
+   61,
+   66,
+   61,
+   64,
+   60,
+   61,
+   60,
+   60
+  ]
+ },
+ "shots": [
+  {
+   "path": "shots/gpu-beach.png",
+   "mean": 65.85,
+   "nonBlack": 0.944
+  },
+  {
+   "path": "shots/gpu-cockpit.png",
+   "mean": 48.35,
+   "nonBlack": 0.93
+  },
+  {
+   "path": "shots/gpu-skid.png",
+   "mean": 95.31,
+   "nonBlack": 0.909
+  },
+  {
+   "path": "shots/gpu-skid-lookback.png",
+   "mean": 94.15,
+   "nonBlack": 1
+  }
+ ],
+ "errors": [],
+ "consoleErrs": []
+}
+

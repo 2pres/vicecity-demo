@@ -1,0 +1,7 @@
+﻿[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+presets ["preset beach: drawCalls=37 triangles=148670 mode=drive camera=chase softRenderer=true fps=49","preset oldtown: drawCalls=39 triangles=148834 mode=drive camera=chase softRenderer=true fps=42","preset downtown: drawCalls=37 triangles=148670 mode=drive camera=chase softRenderer=true fps=44","preset bridge: drawCalls=34 triangles=141166 mode=drive camera=chase softRenderer=true fps=56","preset hilltop: drawCalls=40 triangles=150584 mode=drive camera=chase softRenderer=true fps=44","preset marina: drawCalls=38 triangles=145090 mode=drive camera=chase softRenderer=true fps=61","preset cockpit: drawCalls=36 triangles=148262 mode=drive camera=cockpit softRenderer=true fps=41","preset chase: drawCalls=37 triangles=148670 mode=drive camera=chase softRenderer=true fps=48","preset walkbeach: drawCalls=39 triangles=148102 mode=walk camera=cockpit softRenderer=true fps=58"]
+attempts {"median":30,"min":25,"max":43,"all":[25,29,29,29,30,30,32,39,40,43]}
+attempts {"median":33,"min":28,"max":48,"all":[28,31,32,32,33,33,33,36,40,48]}
+attempts {"median":32,"min":25,"max":72,"all":[25,28,29,31,31,32,36,36,37,72]}
+{"attemptsMedian":[30,33,32],"attemptsPass15":3,"pass":true}
+

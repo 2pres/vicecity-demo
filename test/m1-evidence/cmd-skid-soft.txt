@@ -1,0 +1,93 @@
+﻿[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+{
+ "pass": true,
+ "camera": "chase",
+ "driftStartKmh": 70.2,
+ "skidMarks": {
+  "before": 0,
+  "after2s": 54,
+  "stopped": 54,
+  "arc4s": 54,
+  "arc6s": 54,
+  "walkLookback": 54,
+  "after13s": 0,
+  "gone": 0,
+  "goneAfterSec": 15.4
+ },
+ "visibleSkidPixels": {
+  "arc2s": 521,
+  "arc4s": 516,
+  "arc6s": 526,
+  "arc13s": 0,
+  "arcGone": 0,
+  "teleportArc": 11
+ },
+ "ageAtProbe": {
+  "arc2s": 2.56,
+  "arc4s": 5.31,
+  "arc6s": 6.09,
+  "arc13s": null
+ },
+ "wallAtProbe": {
+  "arc2s": 2.3,
+  "stopped": 5,
+  "arc4s": 5.7,
+  "arc6s": 6.8
+ },
+ "arc": {
+  "centroid": [
+   -1015.37,
+   0.06,
+   508.29
+  ],
+  "bbox": [
+   -1023.7,
+   -1009,
+   504.4,
+   513.5
+  ],
+  "maxEdge": 0.81
+ },
+ "teleport": {
+  "slidingBefore": 42,
+  "after": 49,
+  "maxEdge": 0.73,
+  "span": 25.600000000000023,
+  "nearLanding": true
+ },
+ "drawCalls": {
+  "before": 40,
+  "after": 36
+ },
+ "pos": {
+  "x": -1008.53,
+  "y": 0.13,
+  "z": 512.11
+ },
+ "stoppedPos": {
+  "x": -978.21,
+  "y": 0.03,
+  "z": 490.55
+ },
+ "walkMode": "walk",
+ "shots": [
+  {
+   "path": "shots/skid-chase-9333.png",
+   "mean": 117.74,
+   "nonBlack": 0.972
+  },
+  {
+   "path": "shots/skid-lookback-9333.png",
+   "mean": 106.52,
+   "nonBlack": 0.992
+  },
+  {
+   "path": "shots/skid-faded-9333.png",
+   "mean": 106.61,
+   "nonBlack": 0.992
+  }
+ ],
+ "errors": [],
+ "consoleErrs": []
+}
+

@@ -1,0 +1,110 @@
+﻿[lib] 启动 headless-shell: C:\Users\Administrator\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+{
+ "allPass": true,
+ "checks": {
+  "tiers": true,
+  "postFallback": true,
+  "urlFallback": true,
+  "adaptive": true,
+  "cruise": true,
+  "drift": true,
+  "noErrors": true
+ },
+ "tiers": {
+  "distinctShadowRes": 4,
+  "distinctPixelRatioCap": 4,
+  "distinctParticleBudget": 3,
+  "lowBloom": false,
+  "highBloom": true,
+  "highExposure": false,
+  "highAO": false,
+  "lowAO": false,
+  "autoResolved": "medium",
+  "pass": true
+ },
+ "adaptive": {
+  "start": {
+   "scale": 0.92,
+   "fps": 26
+  },
+  "min": 0.6,
+  "end": 0.63
+ },
+ "cruise": {
+  "medianWall": 25.5,
+  "minWall": 21.8,
+  "stateFps": [
+   22,
+   37,
+   35,
+   34,
+   35,
+   60,
+   31,
+   41,
+   29,
+   33,
+   29,
+   31,
+   33,
+   27,
+   26,
+   32,
+   28,
+   31,
+   28,
+   25
+  ],
+  "calls": 43,
+  "tris": 174990,
+  "scales": [
+   0.6,
+   0.65,
+   0.7,
+   0.8,
+   0.72,
+   0.77,
+   0.69,
+   0.66,
+   0.71,
+   0.76,
+   0.81,
+   0.86,
+   0.78,
+   0.75,
+   0.67
+  ]
+ },
+ "drift": {
+  "medianFps": 30.4,
+  "medianStateFps": 61,
+  "smokeAlivePeak": 112,
+  "fxEmitted": {
+   "smoke": 118,
+   "spark": 0
+  },
+  "maxCalls": 39,
+  "maxTris": 150548,
+  "pass": true
+ },
+ "fallback": {
+  "failMode": "fallback",
+  "failFramesAdvanced": 30,
+  "failErrors": 0,
+  "offMode": "fallback",
+  "offFramesAdvanced": 29,
+  "restored": "soft-glow",
+  "restoredFramesAdvanced": 19,
+  "pass": true
+ },
+ "urlFallback": {
+  "pass": true,
+  "mode": "fallback",
+  "framesAdvanced": 12,
+  "fps": 18,
+  "errors": [],
+  "rendered": true
+ },
+ "exception": null
+}
+
