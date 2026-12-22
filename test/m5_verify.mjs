@@ -1,7 +1,9 @@
 // =====================================================================================
 //  v2-M5 acceptance bench · Z2 version hygiene · Z3 touch (390×844, synthetic TouchEvent) · Z4 gamepad (in-page mock)
 //  · Z5 accessibility (focus traps, polite live channel, ≥44px targets, reduced-motion) · Z6 zero errors.
-//  Run from vicecity/test:   node m5_verify.mjs [--port 9396]
+//  Run from vicecity/test:   node --import ./m6_preload.mjs m5_verify.mjs [--port 9396]
+//  (m6_preload.mjs is the M6 bench shim: it points every Chrome spawned by lib.mjs at the HTTP proxy 127.0.0.2:8765,
+//   because 127.0.0.1:8765 is held by an unrelated tool. Without the shim: add --url http://127.0.0.1:8766/vicecity/index.html)
 //  Browser: only lib.mjs startChrome()/stopChrome() (chrome-headless-shell, SwiftShader). Input: in-page element.click(),
 //  synthetic KeyboardEvent (domKey) / TouchEvent / Gamepad-like mock objects + the public __demo API. No CDP Input.
 //  Evidence: m5-evidence/m5-verify-report.json + m5-0*.png.
@@ -12,6 +14,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const args = Object.fromEntries(process.argv.slice(2).map((a, i, arr) => a.startsWith('--') ? [a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true] : null).filter(Boolean));
 const PORT = Number(args.port || 9396);
 const URL = args.url || 'http://127.0.0.1:8765/vicecity/index.html';
+// Product label shown on boot / title / help and reported by __demo.productVersion + state().productVersion.
+// Pinned here so a product version bump is a deliberate test update; __demo.version stays the debug-API contract '1.0.0'.
+const EXPECTED_PRODUCT_VERSION = '2.1.0';
 mkdirSync('m5-evidence', { recursive: true });
 const results = [], ev = { url: URL, shots: [] };
 // check('<id> <title>', pass, detail) — the first token of the title is the check id (Z2a, Z4f, harness, …).
@@ -53,10 +58,12 @@ try {
   const helpVer = await page.evaluate(() => { const n = document.getElementById('helpVersion'); const b = n.getBoundingClientRect(); const sheet = document.querySelector('#help .sheet').getBoundingClientRect(); return { text: n.textContent, w: +b.width.toFixed(1), insideSheet: b.top >= sheet.top && b.bottom <= sheet.bottom, panel: window.__demo.uiState().panel }; });
   await page.evaluate(() => window.__demo.pressKey('h')); await sleep(200);
   const contract = await page.evaluate(() => ({ api: window.__demo.version, product: window.__demo.productVersion, state: window.__demo.state().productVersion, threeSource: window.__demo.threeSource }));
-  check('Z2a boot screen shows v2.0.0 before the module starts (static boot foot)', bootVer.text === 'v2.0.0' && bootVer.w > 0 && bootVer.bootVisible, bootVer);
-  check('Z2b title screen shows v2.0.0 in the visible title meta row', okReady && titleVer.text === 'v2.0.0' && titleVer.inViewport && titleVer.cs !== 'hidden', titleVer);
-  check('Z2c controls/help panel shows v2.0.0 in its header kicker', helpVer.text === 'v2.0.0' && helpVer.insideSheet && helpVer.panel === 'controls', helpVer);
-  check('Z2d debug-API contract: __demo.version stays 1.0.0 (option a), __demo.productVersion + state().productVersion = 2.0.0', contract.api === '1.0.0' && contract.product === '2.0.0' && contract.state === '2.0.0' && contract.threeSource === 'vendor', contract);
+  const productLabel = 'v' + EXPECTED_PRODUCT_VERSION;
+  const apiProductOk = contract.product === EXPECTED_PRODUCT_VERSION && contract.state === EXPECTED_PRODUCT_VERSION;
+  check('Z2a boot screen shows v2.1.0 before the module starts (static boot foot)', bootVer.text === productLabel && apiProductOk && bootVer.w > 0 && bootVer.bootVisible, { ...bootVer, product: contract.product });
+  check('Z2b title screen shows v2.1.0 in the visible title meta row', okReady && titleVer.text === productLabel && apiProductOk && titleVer.inViewport && titleVer.cs !== 'hidden', titleVer);
+  check('Z2c controls/help panel shows v2.1.0 in its header kicker', helpVer.text === productLabel && apiProductOk && helpVer.insideSheet && helpVer.panel === 'controls', helpVer);
+  check('Z2d debug-API contract: __demo.version stays 1.0.0 (option a), __demo.productVersion + state().productVersion = 2.1.0', contract.api === '1.0.0' && apiProductOk && contract.threeSource === 'vendor', contract);
   await snap(page, 'm5-00-title-version');
 
   // ---- Z3-D · desktop 1280×720: touch layer hidden; settings toggle forces it on/off
