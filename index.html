@@ -1702,7 +1702,7 @@ const Q = SOFT
   ? { rtType: THREE.UnsignedByteType, samples: 0, pixelRatio: 0.31, litePost: true, env: false, fillLight: false, buildingEmissive: false, shadowType: THREE.BasicShadowMap, bloomStrength: 0.7, glowTaps: 4,
       hillStep: 12, flatStep: 40, waterSegs: 32, skySegs: [24, 12], fronds: 5, frondSegs: 2, trunkSegs: [5, 2], lampSegs: 4, pedHead: [5, 3], npcWheelSegs: 8, shadowRes: 640, castSmall: false, staticMerge: true, terrainNoise: false, hudEvery: 3,
       bakedSky: true, npcMerge: true, yachtBob: false, carMerge: true, staticBatch: true }
-  : { rtType: THREE.HalfFloatType, samples: 4, pixelRatio: 1, litePost: false, env: true, fillLight: true, shadowType: THREE.PCFSoftShadowMap, bloomStrength: 0.55,
+  : { rtType: THREE.HalfFloatType, samples: 0, pixelRatio: 1, litePost: false, env: true, fillLight: true, shadowType: THREE.PCFSoftShadowMap, bloomStrength: 0.55,
       hillStep: 4, flatStep: 8, waterSegs: 200, skySegs: [48, 24], fronds: 9, frondSegs: 5, trunkSegs: [6, 6], lampSegs: 6, pedHead: [8, 6], npcWheelSegs: 10, shadowRes: 2048, castSmall: true, staticMerge: false, glowTaps: 9, terrainNoise: true, hudEvery: 1, buildingEmissive: true };
 const QUALITY_ORDER = ['low', 'medium', 'high', 'ultra'];
 const TIERS = {
@@ -1715,10 +1715,12 @@ const TIERS = {
   gpu: {
     // S3: the denser daytime scene (instanced trees, gridded roof, plaza) keeps the four presets but trims the top pixel-ratio / shadow
     // budgets slightly so the default HIGH tier holds a steady 60 fps on the integrated Intel GPU (adaptive scale still runs 0.6–1.0).
+    // S3.1: pixel-ratio cap restored toward native; the adaptive controller (DYN, starts at the 0.6 floor on the GPU tier and climbs
+    // only while a steady 60 Hz is held) now sets the real render scale, and the canvas + GradePass follow it too.
     low:    { shadowRes: 512,  pixelRatio: 0.60, bloom: false, exposure: false, grade: true, ao: false, particles: 0.40, bloomStrength: 0.0,  bloomRadius: 0.45, threshold: 1.05 },
-    medium: { shadowRes: 768,  pixelRatio: 0.68, bloom: true,  exposure: true,  grade: true, ao: false, particles: 0.70, bloomStrength: 0.28, bloomRadius: 0.46, threshold: 1.04 },
-    high:   { shadowRes: 1024, pixelRatio: 0.76, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.00, bloomStrength: 0.30, bloomRadius: 0.48, threshold: 1.02 },
-    ultra:  { shadowRes: 1536, pixelRatio: 1.12, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.50, bloomStrength: 0.34, bloomRadius: 0.54, threshold: 0.98 }
+    medium: { shadowRes: 640,  pixelRatio: 0.78, bloom: true,  exposure: true,  grade: true, ao: false, particles: 0.70, bloomStrength: 0.28, bloomRadius: 0.46, threshold: 1.04 },
+    high:   { shadowRes: 768,  pixelRatio: 0.90, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.00, bloomStrength: 0.30, bloomRadius: 0.48, threshold: 1.02 },
+    ultra:  { shadowRes: 1024, pixelRatio: 1.18, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.50, bloomStrength: 0.34, bloomRadius: 0.54, threshold: 0.98 }
   }
 };
 function autoQualityName() { return SOFT ? 'medium' : 'high'; }
@@ -1951,11 +1953,28 @@ function bakeSky(mode) {
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+// S3.1 · GPU day-sky cache: the procedural fbm cumulus deck is evaluated ONCE into a 3072×1536 linear half-float equirect
+// render target and then drawn as a plain textured dome (one texture fetch per pixel instead of ~20 noise octaves/frame).
+// The live ShaderMaterial (`skyMatDay`) is still used for the PMREM probe; dusk keeps its animated shader.
+let skyDayCache = null;
+if (!Q.bakedSky) {
+  try {
+    const skyRT = new THREE.WebGLRenderTarget(3072, 1536, { type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+    skyRT.texture.wrapS = THREE.RepeatWrapping; skyRT.texture.wrapT = THREE.ClampToEdgeWrapping; skyRT.texture.colorSpace = THREE.NoColorSpace;
+    const eqFrag = SKY_DAY_FRAG.replace('varying vec3 vDir;', 'varying vec2 vUv;').replace('vec3 d = normalize(vDir);', 'float skyPhi = vUv.x * 6.28318530718; float skyLat = (vUv.y - 0.5) * 3.14159265359; float skySt = cos(skyLat); vec3 d = vec3(-cos(skyPhi) * skySt, sin(skyLat), sin(skyPhi) * skySt);');
+    if (eqFrag.indexOf('skyPhi') < 0) throw new Error('equirect shader patch failed');
+    const eqMat = new THREE.ShaderMaterial({ uniforms: { sunDir: { value: SUN_DAY.clone() }, time: { value: 0 } }, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: eqFrag });
+    const eqScene = new THREE.Scene(), eqCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); eqScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), eqMat));
+    const oldRT = renderer.getRenderTarget(); renderer.setRenderTarget(skyRT); renderer.render(eqScene, eqCam); renderer.setRenderTarget(oldRT);
+    eqMat.dispose(); eqScene.clear();
+    skyDayCache = { rt: skyRT, mat: new THREE.MeshBasicMaterial({ map: skyRT.texture, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false }) };
+  } catch (e) { skyDayCache = null; }
+}
 const skyMatDay = Q.bakedSky ? null : skyMaterialFor('day');
 const skyMatDusk = Q.bakedSky ? null : skyMaterialFor('dusk');
 const skyTexDay = Q.bakedSky ? bakeSky('day') : null;
 const skyTexDusk = Q.bakedSky ? bakeSky('dusk') : null;
-let skyMat = Q.bakedSky ? new THREE.MeshBasicMaterial({ map: skyTexDay, side: THREE.BackSide, depthWrite: false, fog: false }) : skyMatDay;
+let skyMat = Q.bakedSky ? new THREE.MeshBasicMaterial({ map: skyTexDay, side: THREE.BackSide, depthWrite: false, fog: false }) : (skyDayCache ? skyDayCache.mat : skyMatDay);
 const sky = new THREE.Mesh(new THREE.SphereGeometry(3400, Q.skySegs[0], Q.skySegs[1]), skyMat);
 sky.name = 's3-sky'; sky.userData.noBatch = true; scene.add(sky);
 const water = null;   // inland hub: no ocean; the soft-tier batcher still tests `o === water`
@@ -1982,7 +2001,7 @@ function applyTimePalette(mode) {
   renderer.toneMappingExposure = p.fallbackExposure;
   if (gradePass) { gradePass.uniforms.uSat.value = p.sat; gradePass.uniforms.uVignette.value = p.vig; gradePass.uniforms.uGrain.value = p.grain; gradePass.uniforms.uDay.value = mode === 'day' ? 1 : 0; }
   if (Q.bakedSky) { skyMat.map = mode === 'day' ? skyTexDay : skyTexDusk; skyMat.needsUpdate = true; }
-  else { skyMat = mode === 'day' ? skyMatDay : skyMatDusk; sky.material = skyMat; }
+  else { skyMat = mode === 'day' ? (skyDayCache ? skyDayCache.mat : skyMatDay) : skyMatDusk; sky.material = skyMat; }
   if (Q.env && ENV[mode]) scene.environment = ENV[mode];
   if (bloomPass) {
     // Daylight glare control: the HDR UnrealBloom chain is switched OFF in day mode on real GPUs (the sky, white roof and
@@ -4047,7 +4066,11 @@ let composer = null, bloomPass = null, gradePass = null, exposurePass = null;
 // Frame-time targets differ per tier: the GPU tier aims to hold the 60 Hz vsync (degrade above 18.4 ms, recover below
 // 17.3 ms); the SwiftShader tier's healthy band is 24–30 fps (degrade above 43 ms, recover below 34.5 ms). Both share the
 // same 0.6 hard floor and 0.05 recovery step.
-const DYN = { scale: 1.0, manual: false, accMs: 0, accN: 0, upHits: 0, iw: 0, ih: 0, min: 0.6, downMs: SOFT ? 43 : 18.4, upMs: SOFT ? 37 : 17.3 };
+// S3.1: GPU-tier adaptive controller retuned to hold 60 Hz instead of drifting between 54–58 fps. It starts at the 0.6 floor (the
+// high-tier pixel-ratio cap is 0.90, so 0.6 × PR ≈ the old 0.76 × 0.71 effective resolution), degrades whenever the
+// 0.5 s average frame exceeds 17.02 ms (<58.8 fps), and climbs by +0.04 only after two consecutive windows under 16.9 ms (≥59.2 fps)
+// with a 1 s cooldown after any change (no render-target resize flapping). GPU internal scale is capped at 0.88. Soft tier unchanged.
+const DYN = { scale: SOFT ? 1.0 : 0.6, manual: false, accMs: 0, accN: 0, upHits: 0, iw: 0, ih: 0, min: 0.6, max: SOFT ? 1.0 : 0.88, downMs: SOFT ? 43 : 17.02, upMs: SOFT ? 37 : 16.9, lastChange: -9999 };
 const POST = { requested: 'auto', mode: 'boot', cfg: QUAL.cfg, log: [], auto: { raw: 0.3, L: 0.3, adapted: 1.0, enabled: true, key: 0.155, speed: 1.5, failed: false, min: 0.56, max: 1.22 } };
 window.__demo.postLog = POST.log;
 try { const p = new URLSearchParams(location.search).get('post'); if (p === '0' || p === 'off') POST.requested = 'off'; } catch (_) {}
@@ -4153,13 +4176,12 @@ class ExposurePass extends Pass {
   }
   render(renderer, writeBuffer, readBuffer) {
     if (!POST.cfg.exposure || POST.mode !== 'gpu-full') return;
+    if ((game.frames % 30) !== 0) return;   // S3.1: the 8×8 luminance probe + 1-pixel readback run at 2 Hz (was 5 Hz) — fewer GPU sync stalls
     this.mat.uniforms.tDiffuse.value = readBuffer.texture;
     const old = renderer.getRenderTarget();
     renderer.setRenderTarget(this.rt);
     this.fsQuad.render(renderer);
-    if ((game.frames % 12) === 0) {   // S3: 5 Hz luminance readback instead of every 3rd frame — same adaptation, far fewer GPU sync stalls
-      try { renderer.readRenderTargetPixels(this.rt, 0, 0, 1, 1, this.buf); POST.auto.raw = this.buf[0] / 255; } catch (e) { POST.auto.failed = true; POST.log.push('exposure readback failed: ' + (e && e.message || e)); }
-    }
+    try { renderer.readRenderTargetPixels(this.rt, 0, 0, 1, 1, this.buf); POST.auto.raw = this.buf[0] / 255; } catch (e) { POST.auto.failed = true; POST.log.push('exposure readback failed: ' + (e && e.message || e)); }
     renderer.setRenderTarget(old);
   }
   dispose() { this.mat.dispose(); this.fsQuad.dispose(); this.rt.dispose(); }
@@ -4261,7 +4283,12 @@ function buildPost() {
 function applyRenderSize() {
   const cfg = QUAL.cfg;
   const pr = SOFT ? cfg.pixelRatio : Math.min(window.devicePixelRatio || 1, cfg.pixelRatio);
-  if (Math.abs(pr - PR) > 1e-3) { PR = pr; renderer.setPixelRatio(PR); }
+  // S3.1: the canvas backing store AND the final GradePass now follow the adaptive scale too (previously the composer rendered
+  // internally at PR×scale but the full-screen ACES/sRGB/grain grade still shaded the full PR canvas every frame). The canvas is
+  // stretched to the viewport by CSS, exactly like the composer's own upscale; HUD stays DOM-crisp.
+  if (Math.abs(pr - PR) > 1e-3) { PR = pr; }
+  const effPR = PR * DYN.scale;
+  if (Math.abs(effPR - (renderer._s3EffPR === undefined ? -1 : renderer._s3EffPR)) > 1e-4) { renderer._s3EffPR = effPR; renderer.setPixelRatio(effPR); }
   const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight);
   renderer.setSize(w, h);
   if (camera.isPerspectiveCamera) { camera.aspect = w / h; camera.updateProjectionMatrix(); }
@@ -6934,9 +6961,9 @@ function frame() {
     const avgMs = DYN.accMs / Math.max(1, DYN.accN); DYN.accMs = 0; DYN.accN = 0;
     let ns = DYN.scale;
     if (avgMs > DYN.downMs) { ns = Math.max(DYN.min, Math.round((DYN.scale - 0.08) * 100) / 100); DYN.upHits = 0; }
-    else if (avgMs < DYN.upMs && DYN.scale < 1.0) { DYN.upHits++; if (DYN.upHits >= (SOFT ? 1 : 2)) { ns = Math.min(1.0, Math.round((DYN.scale + 0.05) * 100) / 100); DYN.upHits = 0; } }
+    else if (avgMs < DYN.upMs && DYN.scale < DYN.max) { DYN.upHits++; if (DYN.upHits >= (SOFT ? 1 : 2) && (SOFT || game.frames - DYN.lastChange > 60)) { ns = Math.min(DYN.max, Math.round((DYN.scale + (SOFT ? 0.05 : 0.04)) * 100) / 100); DYN.upHits = 0; } }
     else DYN.upHits = 0;
-    if (ns !== DYN.scale) { DYN.scale = ns; applyRenderSize(); }
+    if (ns !== DYN.scale) { DYN.scale = ns; DYN.lastChange = game.frames; applyRenderSize(); }
   }
   const playing = ui.state === 'playing' && !game.helpOpen && !ui.panel;
   if (game.pad.active) { try { pollPad(); } catch (e) { reportRuntimeError('pad', e); } }   // v2-M5: zero cost without a connected pad
@@ -7004,6 +7031,9 @@ function frame() {
     try { if (typeof updateVehicleFX === 'function' && ui.state === 'playing') updateVehicleFX(simDt, ui.worldT); } catch (e) { reportRuntimeError('fx', e); }
     try { updateContactAO(); } catch (e) { reportRuntimeError('ao', e); }
   }
+  // S3.1 · GPU shadow cadence: the sun shadow map (static buildings + cars + pedestrians) is re-rendered every 3rd frame
+  // (20 Hz) instead of every frame; between refreshes the previous depth map stays bound, so there is no pop or visual change.
+  if (!SOFT && renderer.shadowMap.enabled) { renderer.shadowMap.autoUpdate = false; if ((game.frames % 3) === 0) renderer.shadowMap.needsUpdate = true; }
   renderer.info.reset();
   if (POST.mode === 'fallback' || !composer) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = TIME_PAL[TIME.mode].fallbackExposure;

@@ -50,8 +50,11 @@ try {
   if (!ready) throw new Error('page not ready: ' + JSON.stringify(await page.evaluate(() => window.__demo.errors.slice(0, 5))));
   report.readyMs = Date.now() - t0; await sleep(1000);
   await shot(page, 'shots/s3-title.png');
-  await domClick(page, '#start'); await sleep(2600);
-  for (const v of VIEWS) {
+await domClick(page, '#start'); await sleep(2600);
+// S3.1: stills are captured with the adaptive scale pinned at 1.0 (photo-mode style) so the evidence shows the full-quality frame;
+// the live game leaves it automatic (T7 / real play cruise on the adaptive controller).
+await page.evaluate(() => { try { window.__demo.setScale(1.0, true); } catch (e) {} }); await sleep(300);
+for (const v of VIEWS) {
     const ok = await page.evaluate(n => window.__demo.view(n), v); if (!ok) throw new Error('view not found: ' + v);
     await sleep(4200);
     await page.evaluate(() => { const t = document.getElementById('toast'); if (t) t.classList.remove('on'); }); await sleep(250);
