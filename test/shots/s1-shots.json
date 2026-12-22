@@ -1,0 +1,443 @@
+{
+  "url": "http://127.0.0.1:8766/vicecity/index.html",
+  "startedAt": "2026-12-22T08:30:20.057Z",
+  "views": {
+    "station-east": {
+      "path": "shots/s1-station-east.png",
+      "bytes": 1214471,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 322,
+        "y": 0.12,
+        "z": 30
+      },
+      "heading": -1.571,
+      "district": "东广场 · East Plaza",
+      "drawCalls": 226,
+      "triangles": 413075,
+      "fps": 62,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": 175.03,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": 139.92,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": -62.93,
+          "moving": true
+        }
+      ]
+    },
+    "station-west": {
+      "path": "shots/s1-station-west.png",
+      "bytes": 1207519,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": -326,
+        "y": 0.12,
+        "z": -20
+      },
+      "heading": 1.571,
+      "district": "西广场 · West Plaza",
+      "drawCalls": 231,
+      "triangles": 410525,
+      "fps": 61,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": 150.08,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": 125.78,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": -100.81,
+          "moving": true
+        }
+      ]
+    },
+    "station-front": {
+      "path": "shots/s1-station-front.png",
+      "bytes": 1234657,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 95,
+        "y": 0,
+        "z": 251.5
+      },
+      "heading": 3.442,
+      "district": "留仙大道 · Liuxian Blvd",
+      "drawCalls": 176,
+      "triangles": 405301,
+      "fps": 61,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": 112.31,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": 90.46,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": -121.85,
+          "moving": true
+        }
+      ]
+    },
+    "avenue": {
+      "path": "shots/s1-avenue.png",
+      "bytes": 1272431,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 75,
+        "y": 0.03,
+        "z": 242
+      },
+      "heading": 1.571,
+      "district": "留仙大道 · Liuxian Blvd",
+      "drawCalls": 201,
+      "triangles": 411295,
+      "fps": 60,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": 64.44,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": 40.89,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": -122.94,
+          "moving": true
+        }
+      ]
+    },
+    "towers": {
+      "path": "shots/s1-towers.png",
+      "bytes": 1328342,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 110,
+        "y": 0.03,
+        "z": 132
+      },
+      "heading": 1.171,
+      "district": "民宝路 · Minbao Rd",
+      "drawCalls": 178,
+      "triangles": 408251,
+      "fps": 60,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": 9.81,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": -13.59,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": -104.01,
+          "moving": true
+        }
+      ]
+    },
+    "park": {
+      "path": "shots/s1-park.png",
+      "bytes": 1052810,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 0,
+        "y": 0.12,
+        "z": 204
+      },
+      "heading": 3.142,
+      "district": "北站中心公园 · North Station Central Park",
+      "drawCalls": 188,
+      "triangles": 412977,
+      "fps": 60,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": -47.48,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": -62.5,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": -68.41,
+          "moving": true
+        }
+      ]
+    },
+    "metro": {
+      "path": "shots/s1-metro.png",
+      "bytes": 1230172,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 410,
+        "y": 0,
+        "z": 100
+      },
+      "heading": 3.142,
+      "district": "地铁深圳北站 · Metro Shenzhen North",
+      "drawCalls": 166,
+      "triangles": 404185,
+      "fps": 61,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": -194.42,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": -100.64,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": 68.85,
+          "moving": true
+        }
+      ]
+    },
+    "cockpit": {
+      "path": "shots/s1-cockpit.png",
+      "bytes": 1226242,
+      "mode": "drive",
+      "camera": "cockpit",
+      "pos": {
+        "x": 338,
+        "y": 0.12,
+        "z": -32
+      },
+      "heading": -1.571,
+      "district": "东广场 · East Plaza",
+      "drawCalls": 216,
+      "triangles": 412619,
+      "fps": 60,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": -225.61,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": -68.9,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": 101.05,
+          "moving": true
+        }
+      ]
+    },
+    "chase": {
+      "path": "shots/s1-chase.png",
+      "bytes": 1154701,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 338,
+        "y": 0.12,
+        "z": -32
+      },
+      "heading": -1.571,
+      "district": "东广场 · East Plaza",
+      "drawCalls": 222,
+      "triangles": 413239,
+      "fps": 60,
+      "quality": "high",
+      "errors": 0,
+      "rail": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": -27,
+          "z": -242.46,
+          "moving": true
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": 27,
+          "z": 55,
+          "moving": false
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 398,
+          "z": -20.43,
+          "moving": true
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": 423,
+          "z": 114.76,
+          "moving": true
+        }
+      ]
+    }
+  },
+  "readyMs": 2340,
+  "metroTrainInApproach": true,
+  "errors": [],
+  "console": [],
+  "finishedAt": "2026-12-22T08:31:22.467Z"
+}
