@@ -1,0 +1,1470 @@
+{
+  "generatedAt": "2026-12-22T04:47:21.219Z",
+  "summary": {
+    "total": 31,
+    "passed": 27,
+    "failed": 4,
+    "allPass": false
+  },
+  "results": [
+    {
+      "id": "Z2a",
+      "title": "Z2a boot screen shows v2.0.0 before the module starts (static boot foot)",
+      "pass": false,
+      "detail": {
+        "text": "v2.1.0",
+        "w": 46.765625,
+        "h": 10,
+        "bootVisible": true
+      }
+    },
+    {
+      "id": "Z2b",
+      "title": "Z2b title screen shows v2.0.0 in the visible title meta row",
+      "pass": false,
+      "detail": {
+        "text": "v2.1.0",
+        "w": 52.6,
+        "h": 13,
+        "x": 413.7,
+        "y": 682.3,
+        "inViewport": true,
+        "cs": "visible"
+      }
+    },
+    {
+      "id": "Z2c",
+      "title": "Z2c controls/help panel shows v2.0.0 in its header kicker",
+      "pass": false,
+      "detail": {
+        "text": "v2.1.0",
+        "w": 45.1,
+        "insideSheet": true,
+        "panel": "controls"
+      }
+    },
+    {
+      "id": "Z2d",
+      "title": "Z2d debug-API contract: __demo.version stays 1.0.0 (option a), __demo.productVersion + state().productVersion = 2.0.0",
+      "pass": false,
+      "detail": {
+        "api": "1.0.0",
+        "product": "2.1.0",
+        "state": "2.1.0",
+        "threeSource": "vendor"
+      }
+    },
+    {
+      "id": "Z3h",
+      "title": "Z3h DESKTOP (pointer: fine, no touch points): AUTO hides the touch layer while driving (display none, no html.is-touch)",
+      "pass": true,
+      "detail": {
+        "capable": false,
+        "mode": "off",
+        "display": "none"
+      }
+    },
+    {
+      "id": "Z3g",
+      "title": "Z3g settings 触控显示 AUTO/ON/OFF takes effect live and persists (ON forces the layer on a desktop, OFF hides it, AUTO follows hardware)",
+      "pass": true,
+      "detail": {
+        "on": {
+          "active": false,
+          "id": null,
+          "ox": 0,
+          "oy": 0,
+          "steer": 0,
+          "throttle": 0,
+          "hb": false,
+          "use": false,
+          "lookId": null,
+          "events": 0,
+          "capable": false,
+          "mode": "on",
+          "setting": "on",
+          "visible": true,
+          "isTouchClass": true
+        },
+        "off": {
+          "active": false,
+          "id": null,
+          "ox": 0,
+          "oy": 0,
+          "steer": 0,
+          "throttle": 0,
+          "hb": false,
+          "use": false,
+          "lookId": null,
+          "events": 0,
+          "capable": false,
+          "mode": "off",
+          "setting": "off",
+          "visible": false,
+          "isTouchClass": false
+        },
+        "auto": {
+          "active": false,
+          "id": null,
+          "ox": 0,
+          "oy": 0,
+          "steer": 0,
+          "throttle": 0,
+          "hb": false,
+          "use": false,
+          "lookId": null,
+          "events": 0,
+          "capable": false,
+          "mode": "off",
+          "setting": "auto",
+          "visible": false,
+          "isTouchClass": false
+        },
+        "stored": "auto"
+      }
+    },
+    {
+      "id": "Z4f",
+      "title": "Z4f ZERO COST without a pad: pad.active false, 0 polls and 0 navigator.getGamepads() calls over 1.5 s of driving (the only call is the one-time boot scan); connect → toast + polling starts",
+      "pass": true,
+      "detail": {
+        "before": {
+          "active": false,
+          "polls": 0,
+          "calls": 0
+        },
+        "after1s": {
+          "polls": 0,
+          "calls": 0
+        },
+        "connected": {
+          "active": true,
+          "id": "Mock Gamepad (Standard)",
+          "toast": "手柄已连接 · Mock Gamepad (Standard)",
+          "toastOn": true,
+          "ann": "手柄已连接 · Mock Gamepad (Standard)",
+          "pollsAtConnect": 8
+        },
+        "pollsAfter": 24
+      }
+    },
+    {
+      "id": "Z4a",
+      "title": "Z4a mock pad: LS X=0.8 → pad.steer≈0.77 (deadzone 0.12) and heading changes on the road; RT=1 → throttle 1, car accelerates",
+      "pass": true,
+      "detail": {
+        "steer": 0.773,
+        "raw": {
+          "steerRaw": 0.8,
+          "throttleRaw": 1,
+          "brakeRaw": 0,
+          "deadzone": 0.12
+        },
+        "throttle": 1,
+        "speedKmh": 54.6,
+        "headingDelta": -1.762,
+        "moved": 11.2,
+        "merged": {
+          "throttle": 1,
+          "steer": 0.7727,
+          "handbrake": false,
+          "run": false
+        }
+      }
+    },
+    {
+      "id": "Z4b",
+      "title": "Z4b LT=1 → throttle −1 (brake/reverse) and RB → handbrake true: speed falls, drift slip / skid marks appear; releasing zeros everything",
+      "pass": true,
+      "detail": {
+        "speedBefore": 54.6,
+        "speedAfter": 43.8,
+        "throttle": -1,
+        "raw": {
+          "throttleRaw": 0,
+          "brakeRaw": 1,
+          "hb": true
+        },
+        "hb": true,
+        "skidMarks": 4
+      }
+    },
+    {
+      "id": "Z4c",
+      "title": "Z4c A = E semantics (keys.use + pad.use on press, exits the car outside a zone, clears on release); Y toggles camera; LB toggles radio",
+      "pass": true,
+      "detail": {
+        "edges": {
+          "aDown": true,
+          "aUp": true,
+          "yOk": true,
+          "lbOk": true
+        },
+        "modeBefore": "drive",
+        "modeAfterA": "walk",
+        "cam": [
+          "cockpit",
+          "chase"
+        ],
+        "radio": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "Z4d",
+      "title": "Z4d Start pauses (focus lands on Resume); D-pad down moves focus; A confirms (opens Settings); B backs out to pause, then resumes play",
+      "pass": true,
+      "detail": {
+        "edges": {
+          "startOk": true,
+          "dpadOk": true,
+          "aOk": true,
+          "bOk": true,
+          "bOk2": true
+        },
+        "modeBack": "drive",
+        "paused": {
+          "ui": {
+            "state": "paused",
+            "panel": "pause",
+            "helpOpen": false,
+            "paused": true,
+            "ready": true,
+            "reducedMotion": false,
+            "deployVisible": false,
+            "pauseReason": "key"
+          },
+          "active": "pauseResume"
+        },
+        "nav": {
+          "active": "pauseSettings"
+        },
+        "confirm": {
+          "ui": {
+            "state": "paused",
+            "panel": "settings",
+            "helpOpen": false,
+            "paused": true,
+            "ready": true,
+            "reducedMotion": false,
+            "deployVisible": false,
+            "pauseReason": "key"
+          },
+          "active": "settingsClose"
+        },
+        "back": "paused/pause",
+        "resume": "playing/null"
+      }
+    },
+    {
+      "id": "Z4e",
+      "title": "Z4e A held in a postcard zone drives the real hold-to-capture ring (holdingE, progress grows) → postcard 1/3 taken, stage advances",
+      "pass": true,
+      "detail": {
+        "edges": {
+          "holdDown": true,
+          "holdUp": true
+        },
+        "mid": {
+          "hold": 0.3267,
+          "holdingE": true
+        },
+        "done": {
+          "postcards": 1,
+          "stage": "drift-oldtown"
+        }
+      }
+    },
+    {
+      "id": "Z4g",
+      "title": "Z4g disconnect → pad.active false, input cleared, toast 手柄已断开, polling STOPS (polls flat over 1.6 s while the game keeps rendering)",
+      "pass": true,
+      "detail": {
+        "atDisconnect": 223,
+        "after08": 223,
+        "after16": 223,
+        "toast": "手柄已断开 · 键盘 / 触控仍可驾驶"
+      }
+    },
+    {
+      "id": "Z4h",
+      "title": "Z4h 操作说明 has a GAMEPAD column (LS/RT/LT/RB/A/Y/X/LB/B/Start/D-pad) next to the TOUCH column, keyboard groups unchanged (3 groups / 17 rows)",
+      "pass": true,
+      "detail": {
+        "hasPad": true,
+        "keys": [
+          "LS",
+          "RT",
+          "LT",
+          "RB",
+          "A",
+          "Y",
+          "X",
+          "LB",
+          "B",
+          "Start",
+          "D-pad"
+        ],
+        "rows": 10,
+        "visible": true,
+        "kbGroups": 3,
+        "kbRows": 17,
+        "touchCol": true
+      }
+    },
+    {
+      "id": "Z5c",
+      "title": "Z5c ONE polite live region (#srLive role=status aria-live=polite aria-atomic); visual banners (toast/tracker/feed/subtitle) are aria-hidden (no aria-live) — the per-frame tracker churn never reaches a reader",
+      "pass": true,
+      "detail": {
+        "sr": {
+          "role": "status",
+          "live": "polite",
+          "atomic": "true",
+          "cls": "sr-only"
+        },
+        "probe": {
+          "toast": {
+            "live": null,
+            "role": null,
+            "hidden": "true"
+          },
+          "missionTracker": {
+            "live": null,
+            "role": "group",
+            "hidden": null
+          },
+          "missionFeed": {
+            "live": null,
+            "role": null,
+            "hidden": "true"
+          },
+          "subtitle": {
+            "live": null,
+            "role": null,
+            "hidden": "true"
+          },
+          "compass": {
+            "live": null,
+            "role": null,
+            "hidden": "true"
+          }
+        },
+        "mutations": {
+          "live": 1,
+          "tracker": 23
+        },
+        "announcementsDuring3s": 0,
+        "lastSpoken": "已入位 · 按住 E 拍明信片"
+      }
+    },
+    {
+      "id": "Z5a",
+      "title": "Z5a SUNSET LOST card: role=dialog aria-modal, aria-label + aria-labelledby, focus lands on RETRY, Tab wraps last→first, Shift+Tab first→last, focus escaping to #start is pulled back, all other layers inert, failure spoken on the live channel",
+      "pass": true,
+      "detail": {
+        "card": {
+          "ui": {
+            "state": "failed",
+            "panel": null,
+            "helpOpen": false,
+            "paused": true,
+            "ready": true,
+            "reducedMotion": false,
+            "deployVisible": false,
+            "pauseReason": null
+          },
+          "role": "dialog",
+          "modal": "true",
+          "label": "任务失败 日落失约，可重试",
+          "labelledby": "failHeading",
+          "heading": "SUNSET LOST日落失约 · 太阳没有等你",
+          "active": "failRetry",
+          "inert": [
+            "startOverlay",
+            "pauseOverlay",
+            "settingsOverlay",
+            "help",
+            "debriefOverlay"
+          ],
+          "live": "信号沙沙作响……太阳沉下去了。没关系，维斯的夜晚才刚开始——再来一次？",
+          "liveLog": [
+            {
+              "at": 13491,
+              "text": "手柄已连接 · Mock Gamepad (Standard)"
+            },
+            {
+              "at": 19970,
+              "text": "STORY MISSION · 4 STAGES · 3 POSTCARDS · 1 SUNSET"
+            },
+            {
+              "at": 19970,
+              "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？"
+            },
+            {
+              "at": 20400,
+              "text": "已入位 · 按住 E 拍明信片"
+            },
+            {
+              "at": 23104,
+              "text": "明信片 1 / 3 已拍下"
+            },
+            {
+              "at": 23107,
+              "text": "咔嚓——完美！第一张到手，老街那边已经传来轮胎的尖叫了。"
+            },
+            {
+              "at": 23406,
+              "text": "手柄已断开 · 键盘 / 触控仍可驾驶"
+            },
+            {
+              "at": 27622,
+              "text": "STORY MISSION · 4 STAGES · 3 POSTCARDS · 1 SUNSET"
+            },
+            {
+              "at": 27622,
+              "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？"
+            },
+            {
+              "at": 28029,
+              "text": "已入位 · 按住 E 拍明信片"
+            },
+            {
+              "at": 31409,
+              "text": "日落失约 · 限时耗尽，可重新追逐日落"
+            },
+            {
+              "at": 31409,
+              "text": "信号沙沙作响……太阳沉下去了。没关系，维斯的夜晚才刚开始——再来一次？"
+            }
+          ]
+        },
+        "tabFromLast": "failRetry",
+        "shiftTabFromFirst": "failTitle",
+        "guard": {
+          "active": "failTitle",
+          "inside": true
+        }
+      }
+    },
+    {
+      "id": "Z5b",
+      "title": "Z5b SUNSET DELIVERED debrief (real 4-stage chain): role=dialog aria-modal, aria-label + aria-labelledby, focus on REDEPLOY, Tab wraps last→first, escaped focus pulled back, other layers inert",
+      "pass": true,
+      "detail": {
+        "postcards": [
+          {
+            "status": "running",
+            "active": true,
+            "attempt": 3,
+            "retries": 1,
+            "stageIndex": 1,
+            "stageNumber": 2,
+            "stageCount": 4,
+            "stageId": "drift-oldtown",
+            "stageKind": "drift",
+            "code": "D2",
+            "label": "OLD TOWN SLIDE",
+            "labelZh": "老街漂移",
+            "objectiveTitle": "在老街的弯道里漂移，累计 500 漂移分",
+            "hint": "W 油门 + A/D 转向 + Space 手刹 · 仅老街区计分",
+            "stageElapsed": 0.042,
+            "timeLimit": 90,
+            "timeLeft": 89.958,
+            "totalTime": 3.076,
+            "totalTimeSec": 3,
+            "totalTimeLimit": 360,
+            "objective": {
+              "x": -640,
+              "z": 360,
+              "r": 26,
+              "heading": 1.5707963267948966,
+              "bearing": 281.14,
+              "zone": {
+                "x0": -940,
+                "x1": -390,
+                "z0": 285,
+                "z1": 465
+              }
+            },
+            "distance": 825.55,
+            "inZone": false,
+            "stopped": true,
+            "driving": true,
+            "speedKmh": 0,
+            "pos": {
+              "x": 170,
+              "z": 519.5,
+              "heading": 1.571
+            },
+            "holdActive": false,
+            "holdProgress": 0,
+            "holdSeconds": 0,
+            "holdRequired": 2.2,
+            "holdingE": true,
+            "postcards": 1,
+            "postcardsTotal": 3,
+            "driftScore": 0,
+            "driftRaw": 0,
+            "driftTarget": 500,
+            "driftRate": 0,
+            "driftActive": false,
+            "inDriftZone": false,
+            "collisions": 0,
+            "bearing": 90,
+            "subtitle": {
+              "active": true,
+              "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+              "tag": "clear:postcard-beach",
+              "full": "咔嚓——完美！第一张到手，老街那边已经传来轮胎的尖叫了。",
+              "text": "咔嚓—",
+              "shown": 3,
+              "chars": 28,
+              "done": false,
+              "typed": true,
+              "queued": 2,
+              "queue": [
+                {
+                  "id": 9,
+                  "tag": "stage:postcard-beach",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "第一站，海滨大道。把车停稳在海滨长廊的棕榈灯下，替我跟日落拍张合影。"
+                },
+                {
+                  "id": 11,
+                  "tag": "stage:drift-oldtown",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "下一站，老街。别急着赶路，让后轮在弯里多唱一会儿，甩够五百分。"
+                }
+              ],
+              "spoken": 2,
+              "history": [
+                {
+                  "id": 8,
+                  "tag": "start",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？"
+                },
+                {
+                  "id": 10,
+                  "tag": "clear:postcard-beach",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "咔嚓——完美！第一张到手，老街那边已经传来轮胎的尖叫了。"
+                }
+              ],
+              "cps": 30,
+              "reducedMotion": false
+            },
+            "feedback": {
+              "last": "postcard",
+              "lastSfx": {
+                "name": "shutter",
+                "at": 38225
+              },
+              "sfxCount": 6,
+              "shutterCount": 1,
+              "flashCount": 1,
+              "stageClearCount": 1,
+              "feedCount": 1,
+              "cardCount": 2,
+              "card": {
+                "kind": "photo",
+                "kicker": "POSTCARD 01 / 03 · 海滨大道",
+                "big": "OCEAN DRIVE",
+                "zh": "海滨大道 · 黄金时刻 19:42",
+                "at": 38231,
+                "visible": true
+              },
+              "flashActive": true,
+              "feed": [
+                "明信片 +1 · 1/3"
+              ],
+              "promptVisible": false,
+              "promptProgress": 0,
+              "ringDashoffset": 163.36,
+              "markerVisible": true,
+              "markerEdge": true,
+              "markerX": 353.9,
+              "markerY": 560
+            },
+            "cardVisible": true,
+            "result": null,
+            "fail": null,
+            "best": {
+              "score": 5153,
+              "grade": "S",
+              "timeSec": 11,
+              "postcards": 3,
+              "drift": 686,
+              "collisions": 0,
+              "at": "2026-12-22T04:27:03.473Z"
+            },
+            "rules": {
+              "HOLD_SEC": 2.2,
+              "STOP_SPEED": 2,
+              "DRIFT_K": 600,
+              "DRIFT_MIN_SPEED": 6,
+              "DRIFT_MIN_SLIP": 0.15,
+              "BASE": 2400,
+              "POSTCARD_PTS": 400,
+              "DRIFT_CAP": 1200,
+              "TIME_PAR": 900,
+              "TIME_DECAY": 3,
+              "COLLISION_PENALTY": 200,
+              "S": 4800,
+              "A": 4200,
+              "B": 3600,
+              "OUTRO_MS": 2000,
+              "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+            },
+            "storageKey": "vicecity.sunset.mission.v1"
+          },
+          {
+            "status": "running",
+            "active": true,
+            "attempt": 3,
+            "retries": 1,
+            "stageIndex": 3,
+            "stageNumber": 4,
+            "stageCount": 4,
+            "stageId": "postcard-hill",
+            "stageKind": "postcard",
+            "code": "P4",
+            "label": "HILLTOP OVERLOOK",
+            "labelZh": "山顶观景台",
+            "objectiveTitle": "沿盘山路登顶，在山顶观景台为日落拍下最后一张明信片",
+            "hint": "停稳车 · 按住 E 2.2 秒拍照",
+            "stageElapsed": 0,
+            "timeLimit": 120,
+            "timeLeft": 120,
+            "totalTime": 8.823,
+            "totalTimeSec": 8,
+            "totalTimeLimit": 360,
+            "objective": {
+              "x": -858,
+              "z": -772,
+              "r": 14,
+              "heading": -0.6,
+              "bearing": 304.55,
+              "zone": null
+            },
+            "distance": 2265.65,
+            "inZone": false,
+            "stopped": true,
+            "driving": true,
+            "speedKmh": 0,
+            "pos": {
+              "x": 1008,
+              "z": 513,
+              "heading": 1.571
+            },
+            "holdActive": false,
+            "holdProgress": 0,
+            "holdSeconds": 0,
+            "holdRequired": 2.2,
+            "holdingE": true,
+            "postcards": 2,
+            "postcardsTotal": 3,
+            "driftScore": 555,
+            "driftRaw": 555.94,
+            "driftTarget": 500,
+            "driftRate": 0,
+            "driftActive": false,
+            "inDriftZone": false,
+            "collisions": 1,
+            "bearing": 90,
+            "subtitle": {
+              "active": true,
+              "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+              "tag": "clear:postcard-bay",
+              "full": "第二张！海风捎来消息，山顶的观景台已经亮灯了。",
+              "text": "第二",
+              "shown": 2,
+              "chars": 23,
+              "done": false,
+              "typed": true,
+              "queued": 2,
+              "queue": [
+                {
+                  "id": 13,
+                  "tag": "stage:postcard-bay",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "穿过海湾大桥去岛上码头。日落可不等人，亲爱的。"
+                },
+                {
+                  "id": 15,
+                  "tag": "stage:postcard-hill",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "最后一站，山顶观景台。把最后一张明信片，寄给今天的日落。"
+                }
+              ],
+              "spoken": 6,
+              "history": [
+                {
+                  "id": 8,
+                  "tag": "start",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？"
+                },
+                {
+                  "id": 10,
+                  "tag": "clear:postcard-beach",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "咔嚓——完美！第一张到手，老街那边已经传来轮胎的尖叫了。"
+                },
+                {
+                  "id": 9,
+                  "tag": "stage:postcard-beach",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "第一站，海滨大道。把车停稳在海滨长廊的棕榈灯下，替我跟日落拍张合影。"
+                },
+                {
+                  "id": 12,
+                  "tag": "clear:drift-oldtown",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "听见了吗？整条老街都在为你打拍子。现在，冲过跨海大桥！"
+                },
+                {
+                  "id": 11,
+                  "tag": "stage:drift-oldtown",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "下一站，老街。别急着赶路，让后轮在弯里多唱一会儿，甩够五百分。"
+                },
+                {
+                  "id": 14,
+                  "tag": "clear:postcard-bay",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "第二张！海风捎来消息，山顶的观景台已经亮灯了。"
+                }
+              ],
+              "cps": 30,
+              "reducedMotion": false
+            },
+            "feedback": {
+              "last": "postcard",
+              "lastSfx": {
+                "name": "shutter",
+                "at": 44219
+              },
+              "sfxCount": 8,
+              "shutterCount": 2,
+              "flashCount": 2,
+              "stageClearCount": 3,
+              "feedCount": 4,
+              "cardCount": 4,
+              "card": {
+                "kind": "photo",
+                "kicker": "POSTCARD 02 / 03 · 海湾岛码头",
+                "big": "BAY ISLAND PIER",
+                "zh": "海湾岛码头 · 黄金时刻 19:42",
+                "at": 44220,
+                "visible": true
+              },
+              "flashActive": true,
+              "feed": [
+                "明信片 +1 · 2/3"
+              ],
+              "promptVisible": false,
+              "promptProgress": 0,
+              "ringDashoffset": 163.36,
+              "markerVisible": true,
+              "markerEdge": true,
+              "markerX": 82,
+              "markerY": 393.5
+            },
+            "cardVisible": true,
+            "result": null,
+            "fail": null,
+            "best": {
+              "score": 5153,
+              "grade": "S",
+              "timeSec": 11,
+              "postcards": 3,
+              "drift": 686,
+              "collisions": 0,
+              "at": "2026-12-22T04:27:03.473Z"
+            },
+            "rules": {
+              "HOLD_SEC": 2.2,
+              "STOP_SPEED": 2,
+              "DRIFT_K": 600,
+              "DRIFT_MIN_SPEED": 6,
+              "DRIFT_MIN_SLIP": 0.15,
+              "BASE": 2400,
+              "POSTCARD_PTS": 400,
+              "DRIFT_CAP": 1200,
+              "TIME_PAR": 900,
+              "TIME_DECAY": 3,
+              "COLLISION_PENALTY": 200,
+              "S": 4800,
+              "A": 4200,
+              "B": 3600,
+              "OUTRO_MS": 2000,
+              "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+            },
+            "storageKey": "vicecity.sunset.mission.v1"
+          },
+          {
+            "status": "outro",
+            "active": false,
+            "attempt": 3,
+            "retries": 1,
+            "stageIndex": 4,
+            "stageNumber": 4,
+            "stageCount": 4,
+            "stageId": "postcard-hill",
+            "stageKind": "postcard",
+            "code": "P4",
+            "label": "HILLTOP OVERLOOK",
+            "labelZh": "山顶观景台",
+            "objectiveTitle": "沿盘山路登顶，在山顶观景台为日落拍下最后一张明信片",
+            "hint": "停稳车 · 按住 E 2.2 秒拍照",
+            "stageElapsed": 2.733,
+            "timeLimit": 120,
+            "timeLeft": 117.267,
+            "totalTime": 11.556,
+            "totalTimeSec": 11,
+            "totalTimeLimit": 360,
+            "objective": {
+              "x": -858,
+              "z": -772,
+              "r": 14,
+              "heading": -0.6,
+              "bearing": 180,
+              "zone": null
+            },
+            "distance": 0,
+            "inZone": true,
+            "stopped": true,
+            "driving": true,
+            "speedKmh": 0,
+            "pos": {
+              "x": -858,
+              "z": -772,
+              "heading": -0.6
+            },
+            "holdActive": false,
+            "holdProgress": 0,
+            "holdSeconds": 0,
+            "holdRequired": 2.2,
+            "holdingE": false,
+            "postcards": 3,
+            "postcardsTotal": 3,
+            "driftScore": 555,
+            "driftRaw": 555.94,
+            "driftTarget": 500,
+            "driftRate": 0,
+            "driftActive": false,
+            "inDriftZone": false,
+            "collisions": 1,
+            "bearing": 214.38,
+            "subtitle": {
+              "active": true,
+              "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+              "tag": "clear:postcard-hill",
+              "full": "三张明信片，一张不少。晚安，维斯——明天，太阳照常落下。",
+              "text": "三",
+              "shown": 1,
+              "chars": 28,
+              "done": false,
+              "typed": true,
+              "queued": 1,
+              "queue": [
+                {
+                  "id": 15,
+                  "tag": "stage:postcard-hill",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "最后一站，山顶观景台。把最后一张明信片，寄给今天的日落。"
+                }
+              ],
+              "spoken": 8,
+              "history": [
+                {
+                  "id": 8,
+                  "tag": "start",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "黄昏七点四十二，维斯的夜猫子们晚上好，我是薇拉。今晚的日落只此一场——替我把三张明信片寄出去，好吗？"
+                },
+                {
+                  "id": 10,
+                  "tag": "clear:postcard-beach",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "咔嚓——完美！第一张到手，老街那边已经传来轮胎的尖叫了。"
+                },
+                {
+                  "id": 9,
+                  "tag": "stage:postcard-beach",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "第一站，海滨大道。把车停稳在海滨长廊的棕榈灯下，替我跟日落拍张合影。"
+                },
+                {
+                  "id": 12,
+                  "tag": "clear:drift-oldtown",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "听见了吗？整条老街都在为你打拍子。现在，冲过跨海大桥！"
+                },
+                {
+                  "id": 11,
+                  "tag": "stage:drift-oldtown",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "下一站，老街。别急着赶路，让后轮在弯里多唱一会儿，甩够五百分。"
+                },
+                {
+                  "id": 14,
+                  "tag": "clear:postcard-bay",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "第二张！海风捎来消息，山顶的观景台已经亮灯了。"
+                },
+                {
+                  "id": 13,
+                  "tag": "stage:postcard-bay",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "穿过海湾大桥去岛上码头。日落可不等人，亲爱的。"
+                },
+                {
+                  "id": 16,
+                  "tag": "clear:postcard-hill",
+                  "speaker": "NEON TIDE 98.6 · DJ 薇拉",
+                  "text": "三张明信片，一张不少。晚安，维斯——明天，太阳照常落下。"
+                }
+              ],
+              "cps": 30,
+              "reducedMotion": false
+            },
+            "feedback": {
+              "last": "complete",
+              "lastSfx": {
+                "name": "complete",
+                "at": 47025
+              },
+              "sfxCount": 10,
+              "shutterCount": 3,
+              "flashCount": 3,
+              "stageClearCount": 4,
+              "feedCount": 6,
+              "cardCount": 6,
+              "card": {
+                "kind": "photo",
+                "kicker": "POSTCARD 03 / 03 · 山顶观景台",
+                "big": "HILLTOP OVERLOOK",
+                "zh": "山顶观景台 · 最后一张明信片",
+                "at": 47046,
+                "visible": true
+              },
+              "flashActive": true,
+              "feed": [
+                "明信片 +1 · 2/3",
+                "明信片 +1 · 3/3",
+                "结算完成 · S · 4822 PTS"
+              ],
+              "promptVisible": false,
+              "promptProgress": 1,
+              "ringDashoffset": 0.49,
+              "markerVisible": false,
+              "markerEdge": false,
+              "markerX": 82,
+              "markerY": 393.5
+            },
+            "cardVisible": true,
+            "result": {
+              "grade": "S",
+              "score": 4822,
+              "timeSec": 11,
+              "totalTimeExact": 11.556,
+              "postcards": 3,
+              "postcardsTotal": 3,
+              "driftScore": 555,
+              "driftRaw": 555.94,
+              "driftTarget": 500,
+              "collisions": 1,
+              "base": 2400,
+              "postcardPts": 1200,
+              "driftPts": 555,
+              "timeBonus": 867,
+              "penalty": 200,
+              "raw": 4822,
+              "isBest": false,
+              "at": "2026-12-22T04:46:27.226Z",
+              "best": {
+                "score": 5153,
+                "grade": "S",
+                "timeSec": 11,
+                "postcards": 3,
+                "drift": 686,
+                "collisions": 0,
+                "at": "2026-12-22T04:27:03.473Z"
+              },
+              "previousBest": {
+                "score": 5153,
+                "grade": "S",
+                "timeSec": 11,
+                "postcards": 3,
+                "drift": 686,
+                "collisions": 0,
+                "at": "2026-12-22T04:27:03.473Z"
+              },
+              "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 555) + 867 − 200×1) = 4822",
+              "thresholds": "S ≥ 4800 · A ≥ 4200 · B ≥ 3600 · C < 3600"
+            },
+            "fail": null,
+            "best": {
+              "score": 5153,
+              "grade": "S",
+              "timeSec": 11,
+              "postcards": 3,
+              "drift": 686,
+              "collisions": 0,
+              "at": "2026-12-22T04:27:03.473Z"
+            },
+            "rules": {
+              "HOLD_SEC": 2.2,
+              "STOP_SPEED": 2,
+              "DRIFT_K": 600,
+              "DRIFT_MIN_SPEED": 6,
+              "DRIFT_MIN_SLIP": 0.15,
+              "BASE": 2400,
+              "POSTCARD_PTS": 400,
+              "DRIFT_CAP": 1200,
+              "TIME_PAR": 900,
+              "TIME_DECAY": 3,
+              "COLLISION_PENALTY": 200,
+              "S": 4800,
+              "A": 4200,
+              "B": 3600,
+              "OUTRO_MS": 2000,
+              "formula": "SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)"
+            },
+            "storageKey": "vicecity.sunset.mission.v1"
+          }
+        ],
+        "drift": 555,
+        "card": {
+          "role": "dialog",
+          "modal": "true",
+          "label": "任务结算 SUNSET RUN 结算卡",
+          "labelledby": "debriefHeading",
+          "active": "debriefRedeploy",
+          "inert": [
+            "startOverlay",
+            "pauseOverlay",
+            "settingsOverlay",
+            "help",
+            "failOverlay"
+          ],
+          "live": "日落已签收 · 三张明信片全部寄出",
+          "liveLog": [
+            {
+              "at": 40178,
+              "text": "第一站，海滨大道。把车停稳在海滨长廊的棕榈灯下，替我跟日落拍张合影。"
+            },
+            {
+              "at": 40968,
+              "text": "老街漂移 · 轮胎的歌声达标了"
+            },
+            {
+              "at": 40968,
+              "text": "听见了吗？整条老街都在为你打拍子。现在，冲过跨海大桥！"
+            },
+            {
+              "at": 41433,
+              "text": "已入位 · 按住 E 拍明信片"
+            },
+            {
+              "at": 43026,
+              "text": "下一站，老街。别急着赶路，让后轮在弯里多唱一会儿，甩够五百分。"
+            },
+            {
+              "at": 44220,
+              "text": "明信片 2 / 3 已拍下"
+            },
+            {
+              "at": 44220,
+              "text": "第二张！海风捎来消息，山顶的观景台已经亮灯了。"
+            },
+            {
+              "at": 44281,
+              "text": "已入位 · 按住 E 拍明信片"
+            },
+            {
+              "at": 46028,
+              "text": "穿过海湾大桥去岛上码头。日落可不等人，亲爱的。"
+            },
+            {
+              "at": 47023,
+              "text": "明信片 3 / 3 已拍下"
+            },
+            {
+              "at": 47024,
+              "text": "三张明信片，一张不少。晚安，维斯——明天，太阳照常落下。"
+            },
+            {
+              "at": 47024,
+              "text": "日落已签收 · 三张明信片全部寄出"
+            }
+          ]
+        },
+        "tabFromLast": "debriefRedeploy",
+        "guard": {
+          "active": "debriefRedeploy",
+          "inside": true
+        }
+      }
+    },
+    {
+      "id": "Z5d",
+      "title": "Z5d prefers-reduced-motion: runtime flag on; new stick/joystick/button animations & transitions collapse (animation none / 0s) while the stick still appears",
+      "pass": true,
+      "detail": {
+        "reducedMotion": true,
+        "matches": true,
+        "stickAnim": "none",
+        "stickDur": "0s",
+        "hbTrans": "0s",
+        "camTrans": "0s",
+        "missionCard": "none",
+        "stickOpacity": "1"
+      }
+    },
+    {
+      "id": "Z3a",
+      "title": "Z3a 390×844 touch device: AUTO shows the touch layer while driving (hidden on the title), html.is-touch, no pointer lock requested, NO horizontal overflow on title or play",
+      "pass": true,
+      "detail": {
+        "capable": true,
+        "titleVisible": false,
+        "playVisible": true,
+        "scrollWidth": [
+          390,
+          390
+        ],
+        "display": "block"
+      }
+    },
+    {
+      "id": "Z3b/Z5e",
+      "title": "Z3b/Z5e touch buttons ≥44×44 CSS px hit areas with accessible names (HB 92 · E 74 · CAM 62 · Pause 48)",
+      "pass": true,
+      "detail": {
+        "rects": [
+          {
+            "id": "tHb",
+            "w": 92,
+            "h": 92
+          },
+          {
+            "id": "tUse",
+            "w": 74,
+            "h": 74
+          },
+          {
+            "id": "tCam",
+            "w": 62,
+            "h": 62
+          },
+          {
+            "id": "tPause",
+            "w": 48,
+            "h": 48
+          }
+        ],
+        "labels": [
+          {
+            "id": "tHb",
+            "label": "手刹漂移，按住生效",
+            "minW": "0px"
+          },
+          {
+            "id": "tUse",
+            "label": "交互，按住拍明信片",
+            "minW": "0px"
+          },
+          {
+            "id": "tCam",
+            "label": "切换车内与车外视角",
+            "minW": "0px"
+          },
+          {
+            "id": "tPause",
+            "label": "暂停",
+            "minW": "0px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Z3c",
+      "title": "Z3c HUD 让位 on 390×844: speedometer / map / mode chips / compass / subtitle / tracker / feed stay out of both thumb zones and off every button; keyboard hints hidden",
+      "pass": true,
+      "detail": {
+        "collisions": [],
+        "speedbox": {
+          "x": 247.5,
+          "y": 197,
+          "w": 130.5,
+          "h": 103.7,
+          "display": "block",
+          "vis": "visible"
+        },
+        "hintsDisplay": "none",
+        "subtitleBottom": 0
+      }
+    },
+    {
+      "id": "Z3d",
+      "title": "Z3d dynamic stick (synthetic TouchEvent on the left half): spawns at the touch point, push up → throttle≈0.95 and the car moves forward ≥3 m; push up-right → steer≈0.66 and heading changes ≥0.1 rad",
+      "pass": true,
+      "detail": {
+        "throttle": 0.949,
+        "speedKmh": 45.7,
+        "moved": 7.6,
+        "steer": 0.659,
+        "headingDelta": 1.134,
+        "stick": {
+          "stickOn": true,
+          "left": "90px",
+          "top": "720px",
+          "knob": "translate(0px, -44px)"
+        }
+      }
+    },
+    {
+      "id": "Z3e",
+      "title": "Z3e right-half drag (second finger id) → look yaw changes by −dx·k (≈−0.19) and pitch by +dy·k",
+      "pass": true,
+      "detail": {
+        "yaw": [
+          0,
+          -0.189
+        ],
+        "pitch": [
+          0,
+          0.063
+        ]
+      }
+    },
+    {
+      "id": "Z3f",
+      "title": "Z3f HB button held (touchstart) → handbrake true (merged input) and the car drifts (slip ≥0.15 rad / skid marks); touchend releases it",
+      "pass": true,
+      "detail": {
+        "hb0": {
+          "hb": true,
+          "merged": true,
+          "on": true
+        },
+        "speedKmh": 72.7,
+        "slip": 0.171,
+        "skidMarks": 48,
+        "afterRelease": false
+      }
+    },
+    {
+      "id": "Z3g",
+      "title": "Z3g E button long press in a SUNSET RUN zone = real hold-to-capture: holdingE true, ring progress grows, postcard 1/3 taken, stage advances; release clears keys.use",
+      "pass": true,
+      "detail": {
+        "label": "拍照",
+        "mid": 0.38,
+        "done": {
+          "postcards": 1,
+          "stage": "drift-oldtown"
+        },
+        "afterRelease": {
+          "use": false,
+          "keysUse": false
+        }
+      }
+    },
+    {
+      "id": "Z3i",
+      "title": "Z3i CAM button toggles the camera; Ⅱ button pauses (focus on Resume, touch layer hidden while paused) and Resume returns to play",
+      "pass": true,
+      "detail": {
+        "camera": [
+          "cockpit",
+          "chase"
+        ],
+        "paused": {
+          "ui": {
+            "state": "paused",
+            "panel": "pause",
+            "helpOpen": false,
+            "paused": true,
+            "ready": true,
+            "reducedMotion": false,
+            "deployVisible": false,
+            "pauseReason": "key"
+          },
+          "active": "pauseResume",
+          "touchDisplay": "none",
+          "rect": {
+            "x": 35,
+            "y": 392.859375,
+            "width": 320,
+            "height": 50,
+            "top": 392.859375,
+            "right": 355,
+            "bottom": 442.859375,
+            "left": 35
+          }
+        },
+        "resumed": {
+          "state": "playing",
+          "panel": null,
+          "helpOpen": false,
+          "paused": false,
+          "ready": true,
+          "reducedMotion": false,
+          "deployVisible": false,
+          "pauseReason": null
+        }
+      }
+    },
+    {
+      "id": "Z3j",
+      "title": "Z3j keyboard still drives alongside the touch layer (KeyW → merged throttle 1, car moves)",
+      "pass": true,
+      "detail": {
+        "keys": {
+          "use": false,
+          "fwd": true
+        },
+        "merged": {
+          "throttle": 1,
+          "steer": 0,
+          "handbrake": false,
+          "run": false
+        },
+        "speed": [
+          0,
+          42.8
+        ]
+      }
+    },
+    {
+      "id": "Z3k",
+      "title": "Z3k 844×390 landscape: no overflow, buttons ≥44px and inside the viewport",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 844,
+        "btns": [
+          {
+            "x": 730,
+            "y": 282,
+            "w": 92,
+            "h": 92,
+            "display": "flex",
+            "vis": "visible"
+          },
+          {
+            "x": 642,
+            "y": 288,
+            "w": 74,
+            "h": 74,
+            "display": "flex",
+            "vis": "visible"
+          },
+          {
+            "x": 730,
+            "y": 212,
+            "w": 62,
+            "h": 62,
+            "display": "flex",
+            "vis": "visible"
+          },
+          {
+            "x": 786,
+            "y": 10,
+            "w": 48,
+            "h": 48,
+            "display": "flex",
+            "vis": "visible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Z3l",
+      "title": "Z3l settings 触控显示 on the phone: OFF hides the layer on real touch hardware (persisted), AUTO shows it again",
+      "pass": true,
+      "detail": {
+        "off": {
+          "active": false,
+          "id": null,
+          "ox": 160,
+          "oy": 300,
+          "steer": 0,
+          "throttle": 0,
+          "hb": false,
+          "use": false,
+          "lookId": null,
+          "events": 10,
+          "lx": 345,
+          "ly": 405,
+          "capable": true,
+          "mode": "off",
+          "setting": "off",
+          "visible": false,
+          "isTouchClass": false,
+          "stored": "off"
+        },
+        "auto": {
+          "active": false,
+          "id": null,
+          "ox": 160,
+          "oy": 300,
+          "steer": 0,
+          "throttle": 0,
+          "hb": false,
+          "use": false,
+          "lookId": null,
+          "events": 10,
+          "lx": 345,
+          "ly": 405,
+          "capable": true,
+          "mode": "on",
+          "setting": "auto",
+          "visible": true,
+          "isTouchClass": true
+        }
+      }
+    },
+    {
+      "id": "Z6-m",
+      "title": "Z6-m touch page: zero __demo.errors / pageerror / console.error across the whole phone session",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "logs": []
+      }
+    },
+    {
+      "id": "Z6-d",
+      "title": "Z6-d desktop page: zero __demo.errors / pageerror / console.error across version / gamepad / a11y / reduced-motion sessions",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "logs": []
+      }
+    }
+  ],
+  "ev": {
+    "url": "http://127.0.0.1:8765/vicecity/index.html",
+    "shots": [
+      "m5-evidence/m5-00-title-version.png",
+      "m5-evidence/m5-01-desktop-touch-forced.png",
+      "m5-evidence/m5-02-gamepad-drift.png",
+      "m5-evidence/m5-03-help-gamepad-column.png",
+      "m5-evidence/m5-04-fail-focus.png",
+      "m5-evidence/m5-05-debrief-focus.png",
+      "m5-evidence/m5-06-touch-title.png",
+      "m5-evidence/m5-07-touch-drive-stick.png",
+      "m5-evidence/m5-08-touch-handbrake.png",
+      "m5-evidence/m5-09-touch-postcard-hold.png",
+      "m5-evidence/m5-10-touch-pause.png",
+      "m5-evidence/m5-11-touch-landscape.png"
+    ]
+  }
+}

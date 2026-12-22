@@ -224,33 +224,45 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(
 .loc-rule{width:min(360px,74vw);height:1px;margin:12px 0 8px;background:linear-gradient(90deg,var(--vc-flamingo),var(--vc-gold) 55%,transparent)}
 .loc-note{font-size:12px;letter-spacing:.2em;color:var(--vc-sand);opacity:.86}
 
-/* ───────────────────────────── HUD — same tokens, all original readouts ───────────────────────────── */
-.hud{position:fixed;pointer-events:none;z-index:5;transition:opacity var(--dur-mid) var(--ease-out),visibility var(--dur-mid)}
+/* ───────────────────────────── HUD — one flow grid, no overlaps at any viewport (v3-M6) ───────────────────────────── */
+/* #hudTop spans the viewport as a CSS grid. Wide screens (≥1280): row 1 = minimap | compass | chips, row 2 = tracker | feed.
+   Compact (<1280 — the narrow-window bug fix): the compass owns the full first row, the minimap + chips share the second,
+   tracker | feed the third; toast and mission card follow as centred rows; then a 1fr spacer, the hold prompt, the subtitle
+   and hints | speedometer pinned to the bottom. Grid items can never overlap, hidden readouts are display:none so their
+   rows collapse, and touch devices reserve the thumb band through --hud-bottom. Hidden readouts also carry
+   visibility:hidden so the M3 benches' computed-visibility contract (compass visible / tracker hidden after abort) holds. */
+#hudTop{position:static;display:grid;height:100vh;height:100dvh;grid-template-columns:fit-content(360px) minmax(0,1fr) fit-content(clamp(176px,calc(100vw - 380px),330px));grid-template-rows:auto auto auto auto auto 1fr auto auto auto;align-items:start;justify-items:stretch;padding:var(--hud-top,10px) var(--hud-x,12px) var(--hud-bottom,12px);pointer-events:none}
+#hudTop > *{margin:0 0 var(--hud-gap,6px)}
+.hud{position:relative;pointer-events:none;z-index:5;transition:opacity var(--dur-mid) var(--ease-out),visibility var(--dur-mid)}
 html[data-ui="boot"] .hud,html[data-ui="title"] .hud{opacity:0;visibility:hidden}
 html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paused"] .hud{opacity:.12}
-#mapFrame{left:var(--sp-5);top:var(--sp-5);width:236px;padding:8px;background:linear-gradient(160deg,rgba(18,8,32,.82),rgba(18,8,32,.52));border:1px solid rgba(255,217,160,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 16px 40px rgba(4,1,10,.36);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+#mapFrame{grid-column:1;grid-row:1;justify-self:start;width:236px;padding:8px;background:linear-gradient(160deg,rgba(18,8,32,.82),rgba(18,8,32,.52));border:1px solid rgba(255,217,160,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 16px 40px rgba(4,1,10,.36);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .map-head{display:flex;justify-content:space-between;align-items:center;padding:0 2px 7px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:var(--vc-gold);text-transform:uppercase}
 .map-head span:last-child{color:var(--vc-cream-faint)}
 #minimap{display:block;width:220px;height:164px;background:#1b2a55;border:1px solid rgba(255,61,141,.42)}
-#modebar{right:var(--sp-5);top:var(--sp-5);display:flex;align-items:center;gap:6px}
+#modebar{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:6px}
 .chip{display:flex;flex-direction:column;align-items:flex-start;min-width:68px;padding:7px 11px 6px;border:1px solid rgba(255,217,160,.22);border-radius:var(--r-xs);background:rgba(16,7,28,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12px;font-weight:600;line-height:1.15;letter-spacing:.08em;color:var(--vc-cream);white-space:nowrap}
 .chip::before{display:block;margin-bottom:3px;font-family:var(--font-mono);font-size:7px;font-weight:400;letter-spacing:.2em;color:var(--vc-gold)}
 #chipMode::before{content:'MODE'}#chipCam::before{content:'VIEW'}#chipRadio::before{content:'TIDE'}#chipAudio::before{content:'MIX'}
 .chip.hot{border-color:rgba(255,61,141,.65);box-shadow:inset 0 -2px 0 rgba(255,61,141,.55)}
-#speedbox{right:var(--sp-5);bottom:var(--sp-5);padding:4px 0 4px 22px;border-left:1px solid rgba(255,217,160,.34);text-align:right;text-shadow:none}
+#speedbox{grid-column:3;grid-row:9;justify-self:end;padding:4px 0 4px 22px;border-left:1px solid rgba(255,217,160,.34);text-align:right;text-shadow:none}
 #speedbox::before{content:'SPEED · 速度';display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:var(--vc-gold)}
 #speed{font-family:var(--font-mono);font-size:clamp(54px,5.8vw,76px);font-weight:700;font-style:normal;letter-spacing:-.06em;line-height:.9;color:var(--vc-cream);text-shadow:0 0 26px rgba(255,140,66,.36)}
 #speed small{font-family:var(--font-label);font-size:11px;font-weight:600;letter-spacing:.18em;font-style:normal;color:var(--vc-gold);margin-left:9px}
 #gear{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:28px;margin-top:8px;padding:2px 10px;border:1px solid var(--vc-gold);border-radius:var(--r-xs);background:rgba(16,7,28,.56);color:var(--vc-gold);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.06em}
 #drift{display:inline-flex;align-items:center;min-height:28px;margin-left:7px;margin-top:8px;padding:2px 11px;border:1px solid rgba(255,255,255,.28);border-radius:var(--r-xs);background:var(--vc-flamingo);color:#fff;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.16em;box-shadow:var(--shadow-pink);opacity:0;transition:opacity .15s}
-#hints{left:var(--sp-5);bottom:var(--sp-5);display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;line-height:1;letter-spacing:.15em;color:rgba(255,244,223,.64);text-transform:uppercase}
+#hints{grid-column:1;grid-row:9;justify-self:start;align-self:end;display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;line-height:1;letter-spacing:.15em;color:rgba(255,244,223,.64);text-transform:uppercase}
 #hints b{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 6px;border:1px solid rgba(255,217,160,.42);border-radius:3px;color:var(--vc-gold);font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0}
 #hints i{font-style:normal;opacity:.32;margin:0 3px}
-#toast{left:50%;top:10%;transform:translateX(-50%);min-width:min(360px,80vw);max-width:min(760px,86vw);padding:4px 8px 8px 20px;border-left:2px solid var(--vc-gold);text-align:left;font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.2;letter-spacing:.1em;color:var(--vc-cream);text-shadow:0 4px 22px rgba(7,2,14,.85),0 0 24px rgba(255,140,66,.25);white-space:nowrap;opacity:0;transition:opacity .5s var(--ease-out)}
+/* toast: a centred row of its own (never over the compass / chips); .out = fade-out before display:none */
+#toast{grid-column:1/-1;grid-row:3;justify-self:center;min-width:min(360px,80vw);max-width:100%;padding:4px 8px 8px 20px;border-left:2px solid var(--vc-gold);text-align:center;font-weight:600;font-size:clamp(22px,3vw,38px);line-height:1.2;letter-spacing:.1em;color:var(--vc-cream);text-shadow:0 4px 22px rgba(7,2,14,.85),0 0 24px rgba(255,140,66,.25);white-space:normal}
 #toast::before{content:'NOW ENTERING · 驶入';display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:9px;font-weight:400;letter-spacing:.32em;color:var(--vc-gold)}
 #toast::after{content:'';display:block;width:100%;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--vc-gold),var(--vc-flamingo) 52%,transparent)}
-#toast.on{opacity:1}
-#toast.notice{min-width:0;max-width:min(520px,88vw);padding:10px 16px;border-left:1px solid var(--vc-pink);background:linear-gradient(90deg,rgba(16,7,28,.88),rgba(16,7,28,.4));font-family:var(--font-label);font-size:15px;font-weight:600;letter-spacing:.08em;white-space:normal;text-align:center}
+#toast:not(.on){display:none;visibility:hidden}
+#toast.on{animation:toastIn .5s var(--ease-out) both}
+#toast.out{opacity:0;transition:opacity .5s var(--ease-out)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#toast.notice{min-width:0;width:max-content;max-width:min(520px,100%);padding:10px 16px;border-left:2px solid var(--vc-pink);background:linear-gradient(90deg,rgba(16,7,28,.88),rgba(16,7,28,.4));font-family:var(--font-label);font-size:15px;font-weight:600;letter-spacing:.08em;text-align:center}
 #toast.notice::before,#toast.notice::after{display:none}
 
 #err{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:200;display:none;max-width:min(80vw,620px);padding:18px 24px;border:1px solid var(--vc-flamingo);border-left-width:3px;border-radius:var(--r-sm);background:#2c0b22;color:var(--vc-cream);font-family:var(--font-mono);font-size:13px;line-height:1.7;white-space:pre-wrap;box-shadow:var(--shadow-window)}
@@ -292,16 +304,6 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
   .seg button{flex:1 1 auto;padding:0 11px}
   .loc-card{left:18px;bottom:26vh;padding-left:16px}
   .loc-en{font-size:46px}
-  #mapFrame{left:10px;top:max(10px,env(safe-area-inset-top));width:150px;padding:5px}
-  .map-head{padding-bottom:4px;font-size:7px;letter-spacing:.12em}
-  #minimap{width:138px;height:103px}
-  #modebar{right:10px;top:max(10px,env(safe-area-inset-top));flex-direction:column;align-items:flex-end;gap:4px}
-  .chip{min-width:0;flex-direction:row;align-items:center;gap:5px;padding:5px 8px;font-size:10px;letter-spacing:.05em}
-  .chip::before{margin:0;font-size:7px;letter-spacing:.1em}
-  #speedbox{right:14px;bottom:max(16px,env(safe-area-inset-bottom));padding-left:14px}
-  #speed{font-size:52px}
-  #hints{left:14px;bottom:max(18px,env(safe-area-inset-bottom));max-width:160px;font-size:9px;letter-spacing:.08em}
-  #toast{top:132px;min-width:0;max-width:calc(100vw - 32px);font-size:24px;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -323,8 +325,8 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 .mission-entry:hover .me-arrow{transform:translateX(4px)}
 
 /* SL-HUD-01 compass tape: top-centre, fading mask, fixed amber needle, scrolling ticks + objective diamond. */
-#compass{left:50%;top:14px;width:min(560px,calc(100vw - 48px));transform:translateX(-50%);pointer-events:none;opacity:1;visibility:visible}
-#compass.off{opacity:0;visibility:hidden}
+#compass{grid-column:2;grid-row:1;justify-self:center;width:min(540px,100%);pointer-events:none;opacity:1;visibility:visible}
+#compass.off{display:none;visibility:hidden}
 .compass-head{display:flex;justify-content:space-between;align-items:center;padding:0 8px 4px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:rgba(255,244,223,.6);text-transform:uppercase}
 .compass-head b{color:var(--vc-gold);font-weight:700;font-size:10px;letter-spacing:.12em}
 .compass-window{position:relative;height:54px;overflow:hidden;background:linear-gradient(90deg,transparent,rgba(13,5,25,.54) 14%,rgba(13,5,25,.66) 50%,rgba(13,5,25,.54) 86%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%)}
@@ -349,8 +351,10 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 .compass-marker.edge i{border-radius:50%;background:transparent;border:1.5px solid var(--vc-gold)}
 
 /* SL-HUD-02 objective tracker: 2px amber rule, dynamic sentence, segmented pips, timer, drift progress. */
-#missionTracker{left:var(--sp-5);top:246px;width:min(336px,calc(100vw - 48px));padding:2px 0 10px 14px;border-left:2px solid var(--vc-gold);opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity var(--dur-mid) var(--ease-out),transform var(--dur-mid) var(--ease-out),visibility var(--dur-mid);text-shadow:0 2px 12px rgba(5,2,12,.85)}
-#missionTracker.on{opacity:1;visibility:visible;transform:none}
+#missionTracker{grid-column:1;grid-row:2;justify-self:start;width:336px;max-width:100%;padding:2px 0 10px 14px;border-left:2px solid var(--vc-gold);text-shadow:0 2px 12px rgba(5,2,12,.85)}
+#missionTracker:not(.on){display:none;visibility:hidden}
+#missionTracker.on{animation:trackerIn var(--dur-mid) var(--ease-out) both}
+@keyframes trackerIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .mt-kicker{display:flex;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;color:var(--vc-gold);text-transform:uppercase}
 .mt-kicker span:last-child{color:var(--vc-cream-faint)}
 #mtTitle{margin-top:5px;font-weight:600;font-size:17px;line-height:1.45;letter-spacing:.04em;color:var(--vc-cream);text-shadow:0 2px 14px rgba(5,2,12,.92)}
@@ -368,7 +372,8 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 @keyframes objFlash{0%{color:#fff;text-shadow:0 0 22px rgba(255,179,71,.95)}30%{color:var(--vc-gold)}100%{color:var(--vc-cream);text-shadow:0 2px 14px rgba(5,2,12,.92)}}
 
 /* SL-HUD-08 layered short messages (distinct from the bottom narration subtitle). */
-#missionFeed{right:var(--sp-5);top:84px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:330px}
+#missionFeed{grid-column:3;grid-row:2;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:290px}
+#missionFeed:empty{display:none;visibility:hidden}
 .feed-item{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-right:2px solid var(--vc-gold);background:linear-gradient(270deg,rgba(16,7,28,.86),rgba(16,7,28,.5));font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--vc-cream);white-space:nowrap;animation:feedIn .3s var(--ease-out) both;transition:opacity .4s}
 .feed-item::before{content:'';width:6px;height:6px;transform:rotate(45deg);background:var(--vc-gold);flex:none}
 .feed-item.good{border-right-color:var(--vc-aqua)}.feed-item.good::before{background:var(--vc-aqua)}
@@ -390,8 +395,10 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 #worldMarker.edge .wm-diamond{background:rgba(255,179,71,.22)}
 
 /* SL-HUD-06 hold-to-capture prompt with circular progress (2.2 s, release/exit resets). */
-#interactPrompt{position:fixed;left:50%;top:59%;transform:translate(-50%,-50%) scale(.96);z-index:7;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;border:1px solid rgba(255,217,160,.32);border-left:2px solid var(--vc-gold);background:linear-gradient(90deg,rgba(13,5,25,.86),rgba(13,5,25,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s var(--ease-out),transform .16s var(--ease-out),visibility .16s}
-#interactPrompt.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+#interactPrompt{grid-column:1/-1;grid-row:7;justify-self:center;z-index:7;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;border:1px solid rgba(255,217,160,.32);border-left:2px solid var(--vc-gold);background:linear-gradient(90deg,rgba(13,5,25,.86),rgba(13,5,25,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none}
+#interactPrompt:not(.on){display:none;visibility:hidden}
+#interactPrompt.on{opacity:1;animation:promptIn .16s var(--ease-out) both}
+@keyframes promptIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .ip-ring{position:relative;width:58px;height:58px;flex:none}
 .ip-ring svg{display:block;width:58px;height:58px;transform:rotate(-90deg)}
 .ip-ring circle{fill:none;stroke-width:4}
@@ -407,11 +414,12 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 #interactPrompt.slow .ip-copy span{color:var(--vc-cream-faint)}
 
 /* Mission stage / postcard flash cards: dark stage ribbon vs. warm printed postcard. */
-#missionCard{position:fixed;left:50%;top:94px;z-index:9;display:flex;align-items:center;gap:18px;width:max-content;max-width:min(640px,calc(100vw - 32px));padding:14px 22px 14px 20px;transform:translateX(-50%) translateY(-10px);opacity:0;visibility:hidden;pointer-events:none;border:1px solid var(--vc-line-strong);border-left:3px solid var(--vc-gold);background:linear-gradient(100deg,rgba(37,16,53,.95),rgba(13,6,25,.9));box-shadow:0 22px 60px rgba(4,1,10,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#missionCard.on{visibility:visible;animation:mcStage 2.4s var(--ease-out) both}
+#missionCard{grid-column:1/-1;grid-row:4;justify-self:center;z-index:9;display:flex;align-items:center;gap:18px;width:max-content;max-width:min(640px,100%);padding:14px 22px 14px 20px;pointer-events:none;border:1px solid var(--vc-line-strong);border-left:3px solid var(--vc-gold);background:linear-gradient(100deg,rgba(37,16,53,.95),rgba(13,6,25,.9));box-shadow:0 22px 60px rgba(4,1,10,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#missionCard:not(.on){display:none;visibility:hidden}
+#missionCard.on{animation:mcStage 2.4s var(--ease-out) both}
 #missionCard.mc-photo.on{animation-name:mcPhoto}
-@keyframes mcStage{0%{opacity:0;transform:translateX(-50%) translateY(-10px);clip-path:inset(0 100% 0 0)}9%{opacity:1;transform:translateX(-50%) translateY(0);clip-path:inset(0 0 0 0)}82%{opacity:1;transform:translateX(-50%) translateY(0);clip-path:inset(0 0 0 0)}100%{opacity:0;transform:translateX(-50%) translateY(-6px);clip-path:inset(0 0 0 0)}}
-@keyframes mcPhoto{0%{opacity:0;transform:translateX(-50%) translateY(14px) rotate(-3deg) scale(.94)}9%{opacity:1;transform:translateX(-50%) translateY(0) rotate(-1.2deg) scale(1)}84%{opacity:1;transform:translateX(-50%) translateY(0) rotate(-1.2deg) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-8px) rotate(-.4deg) scale(1)}}
+@keyframes mcStage{0%{opacity:0;transform:translateY(-10px);clip-path:inset(0 100% 0 0)}9%{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}82%{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}100%{opacity:0;transform:translateY(-6px);clip-path:inset(0 0 0 0)}}
+@keyframes mcPhoto{0%{opacity:0;transform:translateY(14px) rotate(-3deg) scale(.94)}9%{opacity:1;transform:translateY(0) rotate(-1.2deg) scale(1)}84%{opacity:1;transform:translateY(0) rotate(-1.2deg) scale(1)}100%{opacity:0;transform:translateY(-8px) rotate(-.4deg) scale(1)}}
 .mc-body{min-width:0}
 .mc-kicker{font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;color:var(--vc-gold);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc-big{margin-top:4px;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.2vw,54px);line-height:.92;letter-spacing:.045em;color:var(--vc-cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -432,8 +440,10 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 @keyframes flashFire{0%{opacity:0}6%{opacity:.95}18%{opacity:.62}38%{opacity:.2}100%{opacity:0}}
 
 /* SL-HUD-07 radio narration subtitle: typewriter (26 chars/s), speaker label, queueable, above result cards. */
-#subtitle{position:fixed;left:50%;bottom:84px;z-index:44;width:min(760px,calc(100vw - 48px));transform:translateX(-50%) translateY(6px);text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),visibility .25s}
-#subtitle.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+#subtitle{grid-column:1/-1;grid-row:8;justify-self:center;z-index:44;width:0;min-width:min(760px,100%);text-align:center;pointer-events:none;opacity:0}
+#subtitle:not(.on){display:none;visibility:hidden}
+#subtitle.on{opacity:1;animation:subIn .25s var(--ease-out) both}
+@keyframes subIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sub-speaker{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.26em;color:var(--vc-gold);text-shadow:0 1px 8px rgba(5,2,12,.95)}
 .sub-speaker::before,.sub-speaker::after{content:'';width:18px;height:1px;background:linear-gradient(90deg,transparent,var(--vc-gold))}
 .sub-speaker::after{transform:scaleX(-1)}
@@ -446,7 +456,7 @@ html[data-panel="help"] .hud,html[data-panel="settings"] .hud,html[data-ui="paus
 /* SL-GAM-06/07 branded debrief + failure cards, built from the M2 tokens. */
 html[data-ui="outro"] #compass,html[data-ui="outro"] #missionTracker,html[data-ui="outro"] #worldMarker,html[data-ui="outro"] #interactPrompt,html[data-ui="outro"] #missionFeed,
 html[data-ui="failed"] #compass,html[data-ui="failed"] #missionTracker,html[data-ui="failed"] #worldMarker,html[data-ui="failed"] #interactPrompt,html[data-ui="failed"] #missionFeed,
-html[data-ui="debrief"] #compass,html[data-ui="debrief"] #missionTracker,html[data-ui="debrief"] #worldMarker,html[data-ui="debrief"] #interactPrompt,html[data-ui="debrief"] #missionFeed{opacity:0!important;visibility:hidden!important}
+html[data-ui="debrief"] #compass,html[data-ui="debrief"] #missionTracker,html[data-ui="debrief"] #worldMarker,html[data-ui="debrief"] #interactPrompt,html[data-ui="debrief"] #missionFeed{opacity:0!important;visibility:hidden!important;display:none!important}
 #app{transition:filter .7s var(--ease-out)}
 html[data-ui="outro"] #app{filter:saturate(.55) brightness(.76)}
 html[data-ui="failed"] #app{filter:saturate(.16) contrast(1.08) brightness(.7)}
@@ -494,16 +504,11 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
 @media (max-width:760px){
   .me-note{display:none}
   .mission-entry{grid-template-columns:auto 1fr auto auto;gap:10px;padding:0 14px}
-  #compass{top:8px;width:calc(100vw - 24px)}
-  #missionTracker{top:158px;left:12px;width:min(300px,calc(100vw - 24px))}
-  #missionTracker #mtTitle{font-size:15px}
-  #missionFeed{top:auto;bottom:132px;right:10px;max-width:64vw}
-  #missionCard{top:82px;padding:12px 14px;gap:12px}
+  #missionCard{padding:12px 14px;gap:12px}
   .mc-stamp{width:58px;height:68px}
   .mc-stamp b{font-size:12px}
-  #subtitle{bottom:64px;width:calc(100vw - 20px)}
   #subText{padding:8px 12px;font-size:14px}
-  #interactPrompt{top:52%;padding:8px 14px 8px 10px}
+  #interactPrompt{padding:8px 14px 8px 10px}
   .ip-ring,.ip-ring svg{width:50px;height:50px}
   .ip-copy b{font-size:13px}
   #failOverlay,#debriefOverlay{padding:10px 12px 100px}
@@ -512,7 +517,7 @@ html[data-ui="debrief"] #app{filter:saturate(.6) brightness(.78)}
 }
 @media (max-width:420px){ .me-main i{display:none} .me-best{font-size:8px} }
 @media (prefers-reduced-motion:reduce){
-  #missionCard.on{animation:none!important;opacity:1!important;visibility:visible!important;transform:translateX(-50%)!important}
+  #missionCard.on{animation:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
   #cameraFlash.fire{animation:none!important;opacity:0!important}
   #mtTimer.urgent{animation:none!important}
   .result-card{animation:none!important}
@@ -555,45 +560,167 @@ html.is-touch[data-ui="playing"][data-panel=""] #touchUI{display:block}
 .tbtn-cam{right:36px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 108px);width:62px;height:62px}
 .tbtn-pause{right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 78px);width:48px;height:48px;border-radius:var(--r-xs)}
 /* HUD yields the thumb zones on touch devices: speedometer above the button cluster, keyboard hints gone, tracker/feed/subtitle lifted. */
+/* v3-M6: the touch layout only re-cuts grid items — the bottom band (--hud-bottom) keeps every lower row above the
+   thumbs, the pause button keeps a reserved strip on the right of the chip / feed column. */
+/* v3-M6 touch layout: the bottom band (--hud-bottom) keeps the lower rows above the thumbs; the speedometer sits beside
+   the objective tracker (row 3) instead of at the bottom, the feed gets its own row, the pause button keeps a reserved strip
+   on the right of the chip column. 10 grid rows (feed row inserted); the wide tier re-packs them below. */
 html.is-touch #hints{display:none}
-html.is-touch #toast{top:96px}
-html.is-touch #mapFrame{top:76px;width:118px;padding:5px}
-html.is-touch #minimap{width:108px;height:80px}
-html.is-touch #modebar{top:144px;right:10px;flex-direction:column;align-items:flex-end;gap:4px}
+html.is-touch #hudTop{--hud-bottom:max(188px,min(204px,26vh));--hud-gap:4px;grid-template-rows:auto auto auto auto auto auto 1fr auto auto auto;grid-template-columns:fit-content(360px) minmax(0,1fr) fit-content(clamp(232px,calc(100vw - 324px),386px))}
+html.is-touch #mapFrame{width:104px;padding:5px}
+html.is-touch #minimap{width:94px;height:68px}
+html.is-touch .map-head{padding-bottom:4px;font-size:7px;letter-spacing:.12em}
+html.is-touch #modebar{grid-column:3;grid-row:2;margin-right:56px;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:none}
 html.is-touch .chip{min-width:0;flex-direction:row;align-items:center;gap:5px;padding:5px 8px;font-size:10px;letter-spacing:.05em}
 html.is-touch .chip::before{margin:0;font-size:7px;letter-spacing:.1em}
-html.is-touch #speedbox{top:266px;bottom:auto;right:14px;padding-left:14px}
+html.is-touch #speedbox{grid-column:3;grid-row:3;justify-self:end;align-self:start}
 html.is-touch #speed{font-size:48px}
-html.is-touch #missionTracker{top:190px;left:12px;width:min(300px,calc(100vw - 150px))}
+html.is-touch #missionTracker{width:340px;max-width:100%}
 html.is-touch #missionTracker #mtTitle{font-size:14px}
-html.is-touch #missionFeed{top:364px;bottom:auto;right:10px;max-width:58vw}
-html.is-touch #subtitle{bottom:240px;width:calc(100vw - 20px)}
-html.is-touch #subText{padding:8px 12px;font-size:14px}
-html.is-touch #missionCard{top:178px;padding:12px 14px;gap:12px}
+html.is-touch #missionFeed{grid-column:1/-1;grid-row:4;align-items:flex-end;margin-right:0;max-width:none}
+html.is-touch #toast{grid-row:5}
+html.is-touch #missionCard{grid-row:6;padding:12px 14px;gap:12px}
 html.is-touch #missionCard .mc-big{white-space:normal;font-size:clamp(26px,7vw,40px);line-height:1.05}
 html.is-touch #missionCard .mc-note{white-space:normal}
-html.is-touch #interactPrompt{top:50%;padding:8px 14px 8px 10px}
+html.is-touch #interactPrompt{grid-row:8}
 html.is-touch .ip-ring,html.is-touch .ip-ring svg{width:50px;height:50px}
 html.is-touch .ip-copy b{font-size:13px}
+html.is-touch #subtitle{grid-row:9}
+html.is-touch #subText{padding:6px 10px;font-size:13px}
+@media (min-width:1280px){
+  html.is-touch #speedbox{grid-row:2}
+  html.is-touch #missionFeed{grid-row:3}
+  html.is-touch #toast{grid-row:4}
+  html.is-touch #missionCard{grid-row:5}
+  html.is-touch #interactPrompt{grid-row:8}
+  html.is-touch #subtitle{grid-row:9}
+}
+@media (max-width:640px){ html.is-touch #missionTracker{grid-column:1/3} html.is-touch #modebar{max-width:176px} }
+@media (orientation:portrait) and (max-height:760px){ html.is-touch #missionTracker #mtHint{display:none} }
 /* the narration subtitle sits above result cards by design, but it must not type over a pause / settings / manual card */
-html[data-ui="paused"] #subtitle,html[data-panel="settings"] #subtitle,html[data-panel="controls"] #subtitle,html[data-panel="help"] #subtitle{opacity:0!important;visibility:hidden!important}
+html[data-ui="paused"] #subtitle,html[data-panel="settings"] #subtitle,html[data-panel="controls"] #subtitle,html[data-panel="help"] #subtitle{opacity:0!important;visibility:hidden!important;display:none!important}
 html:not(.is-touch) .only-touch{display:none}
 html.is-touch .not-touch{display:none}
 @media (orientation:landscape){
   .tbtn-pause{top:max(10px,env(safe-area-inset-top));right:10px}
-  html.is-touch #mapFrame{top:86px}
-  html.is-touch #modebar{top:88px;left:138px;right:auto;flex-direction:row;align-items:center}
-  html.is-touch #speedbox{top:84px;right:14px;bottom:auto}
+  /* landscape phones are 320鈥?30 px tall: the bottom stays for the thumbs, the speedometer moves up next to the chips,
+     the compass row grows to clear the pause button */
+  html.is-touch #hudTop{--hud-bottom:8px;--hud-gap:4px}
+  html.is-touch .compass-window{height:48px}
+  html.is-touch #compass{margin-right:58px;min-width:calc(100% - 58px)}
+  html.is-touch #modebar{grid-column:2;grid-row:2;justify-self:start;margin-right:0;flex-wrap:nowrap;max-width:none}
+  html.is-touch #speedbox{grid-column:3;grid-row:2;justify-self:end;align-self:start}
   html.is-touch #speed{font-size:44px}
-  html.is-touch #missionTracker{top:178px}
-  html.is-touch #missionFeed{top:182px}
-  html.is-touch #subtitle{bottom:16px;width:min(46vw,440px)}
-  html.is-touch #missionCard{top:66px}
+  html.is-touch #missionTracker{grid-column:1;grid-row:3;width:300px;max-width:100%}
+  html.is-touch #missionFeed{grid-column:3;grid-row:3;align-items:flex-end;margin-right:0;max-width:300px}
+  html.is-touch #toast{grid-row:4}
+  html.is-touch #missionCard{grid-row:5;padding:8px 10px}
+  html.is-touch #missionCard .mc-big{font-size:clamp(20px,3.4vw,28px)}
+  html.is-touch #subtitle{grid-row:8;width:0;min-width:min(46vw,440px)}
+  html.is-touch #interactPrompt{grid-row:7;padding:4px 10px 4px 6px;gap:8px}
+  html.is-touch .ip-ring,html.is-touch .ip-ring svg{width:40px;height:40px}
+  html.is-touch #mapFrame{width:96px}
+  html.is-touch #minimap{width:86px;height:56px}
+  html.is-touch #subText{padding:4px 8px;font-size:12px}
+  html.is-touch .sub-speaker{display:none}
+  html.is-touch #subText{padding:6px 10px;font-size:13px}
   .tbtn-hb{right:22px;bottom:16px}
   .tbtn-use{right:128px;bottom:28px}
   .tbtn-cam{right:52px;bottom:116px}
   #stickZone{top:0;width:46%}
   #lookZone{width:54%}
+}
+/* ---- v3-M6 compact HUD (<1280 px): compass takes the whole first row; minimap + chips the second; tracker | feed the third */
+@media (max-width:1279.98px){
+  #compass{grid-column:1/-1;grid-row:1;justify-self:stretch;width:0;min-width:100%}
+  #mapFrame{grid-column:1;grid-row:2;width:150px;padding:5px}
+  #minimap{width:138px;height:103px}
+  #modebar{grid-column:3;grid-row:2;justify-self:end;flex-wrap:wrap;max-width:none}
+  #missionTracker{grid-column:1;grid-row:3;width:340px;max-width:100%}
+  #missionTracker #mtTitle{font-size:15px}
+  #missionFeed{grid-column:3;grid-row:3}
+  #toast{grid-row:4}
+  #missionCard{grid-row:5}
+  #missionCard{padding:12px 14px;gap:12px}
+  .mc-stamp{width:58px;height:68px}
+  .mc-stamp b{font-size:12px}
+  #subText{padding:8px 12px;font-size:14px}
+  .ip-ring,.ip-ring svg{width:50px;height:50px}
+  .ip-copy b{font-size:13px}
+}
+/* narrow windows up to 760 px: the chip row wraps as a tidy 2×2 block instead of 3 + 1 */
+@media (max-width:760px){
+  #modebar{max-width:200px}
+}
+/* phone portrait: chips wrap 2×2 beside the small map, the tracker takes the full row, the feed drops to the right below the card row */
+@media (max-width:640px){
+  #modebar{max-width:176px}
+  html.is-touch #modebar{max-width:176px}
+  #missionTracker{grid-column:1/-1}
+  #missionTracker #mtTitle{font-size:14px}
+  #missionFeed{grid-column:3;grid-row:6;align-self:start;margin-right:0;max-width:min(100%,220px)}
+  #speed{font-size:52px}
+  #speedbox{padding-left:14px}
+  #toast{min-width:0;max-width:calc(100vw - 24px);font-size:22px}
+}
+/* short viewports (landscape phones / low windows): tighter type, no hints, speedometer moves up beside the chips */
+/* medium-height windows (561鈥?00 px, e.g. 844脳600 / 900脳600): the speedometer moves up beside the chips so the
+   mission rows (tracker, toast, card, prompt, subtitle) still fit above the bottom edge */
+@media (max-width:1279.98px) and (min-height:560.02px) and (max-height:700px){
+  #hudTop{--hud-gap:5px}
+  #speedbox{grid-column:3;grid-row:2;justify-self:end;align-self:start}
+  #modebar{grid-column:2;grid-row:2;justify-self:start}
+  #speed{font-size:44px}
+}
+@media (max-width:1279.98px) and (max-height:560px){
+  #hudTop{--hud-gap:4px;--hud-top:6px}
+  .compass-head{display:none}
+  .compass-window{height:36px}
+  .c-tick .t-deg{top:1px;font-size:7px}
+  .c-tick .t-mark{top:14px;height:5px}
+  .c-tick.major .t-mark{top:12px;height:7px}
+  .c-tick .t-card{top:20px;font-size:10px}
+  .compass-marker{top:3px;height:30px}
+  .compass-marker .cm-label{top:14px;font-size:7px}
+  .compass-needle::before{border-top-width:6px}
+  #mapFrame{width:104px;padding:4px}
+  #minimap{width:94px;height:60px}
+  .map-head{padding-bottom:3px;font-size:7px}
+  #missionTracker #mtHint{display:none}
+  #missionTracker #mtTitle{font-size:12px;line-height:1.35}
+  .mt-meta{font-size:8px;gap:3px 7px;margin-top:4px}
+  .mt-kicker{font-size:7px}
+  #mtTimer{padding:1px 5px}
+  #speed{font-size:38px}
+  #speed small{font-size:9px;margin-left:6px}
+  #gear,#drift{min-height:22px;font-size:10px;margin-top:4px}
+  #speedbox{padding:2px 0 2px 12px}
+  #speedbox::before{font-size:7px;margin-bottom:2px}
+  #hints{display:none}
+  #interactPrompt{padding:4px 10px 4px 6px;gap:8px}
+  .ip-ring,.ip-ring svg{width:40px;height:40px}
+  .ip-key{font-size:15px}
+  .ip-copy b{font-size:12px}
+  .ip-copy span{font-size:7px}
+  #subtitle{width:0;min-width:min(60vw,520px)}
+  #subText{padding:4px 8px;font-size:11px}
+  .sub-speaker{display:none}
+  #toast{font-size:15px;line-height:1.25;padding:2px 6px 4px 12px}
+  #toast::before{display:none}
+  #toast::after{margin-top:4px}
+  #toast.notice{font-size:12px;padding:6px 10px}
+  #missionCard{padding:6px 10px;gap:8px}
+  #missionCard .mc-big{font-size:20px}
+  #missionCard .mc-zh{font-size:11px;margin-top:2px}
+  #missionCard .mc-kicker{font-size:8px}
+  #missionCard .mc-note{font-size:7px}
+  .mc-stamp{width:42px;height:50px}
+  #speedbox{grid-column:3;grid-row:2;justify-self:end;align-self:start}
+  #modebar{grid-column:2;grid-row:2;justify-self:start;flex-wrap:nowrap;max-width:none}
+  #missionTracker{grid-column:1;grid-row:3}
+  #missionFeed{grid-column:3;grid-row:3;max-width:300px}
+  .chip{padding:4px 7px;font-size:10px;flex-direction:row;align-items:center;gap:4px}
+  .chip::before{margin:0;font-size:7px}
 }
 @media (prefers-reduced-motion:reduce){
   #touchUI *,#touchUI *::before,#touchUI *::after{transition:none!important;animation:none!important}
@@ -639,19 +766,15 @@ html.is-touch .not-touch{display:none}
     <div class="boot-caption">A golden-hour joyride in six districts</div>
     <div class="boot-cn">六片城区 · 一条海岸线 · 一整场日落</div>
   </div>
-  <div class="boot-foot">VICE CITY <span>◆</span> SUNSET DRIVE <span>◆</span> NEON TIDE 98.6 <span>◆</span> <b id="bootVersion">v2.0.0</b></div>
+  <div class="boot-foot">VICE CITY <span>◆</span> SUNSET DRIVE <span>◆</span> NEON TIDE 98.6 <span>◆</span> <b id="bootVersion">v2.1.0</b></div>
 </div>
 
-<!-- In-game HUD: original readouts kept, re-cut to the shared sunset design tokens. -->
-<div id="mapFrame" class="hud"><div class="map-head"><span>Navigation · 导航</span><span>VC / 01</span></div><canvas id="minimap" width="220" height="164"></canvas></div>
-<div id="modebar" class="hud"><div class="chip hot" id="chipMode">驾驶</div><div class="chip" id="chipCam">车内视角</div><div class="chip" id="chipRadio">电台 ON</div><div class="chip" id="chipAudio">声音 ON</div></div>
-<div id="speedbox" class="hud"><div id="speed">0<small>KM/H</small></div><div><span id="gear">N</span><span id="drift">DRIFT</span></div></div>
-<div id="hints" class="hud"><b>H</b> 驾驶手册 <i>·</i> <b>P</b> 暂停</div>
-<!-- v2-M5 a11y: the visual banners below are aria-hidden; ONE polite live region (#srLive, end of this block) speaks their
-     content once per event (district / objective / subtitle line / result), so per-frame HUD updates never spam a reader. -->
-<div id="toast" class="hud" aria-hidden="true"></div>
-
-<!-- v2-M3 mission layer: compass tape, objective tracker, layered feed, world marker, hold-E prompt, cards, flash, narration. -->
+<!-- In-game HUD (v3-M6 layout): every readout is an item of ONE viewport-spanning CSS grid (#hudTop) — grid items can
+     never overlap, so the narrow-window pile-ups (compass under the chips, tracker under the minimap) are gone by
+     construction. Wide screens: minimap | compass | chips on the first row, tracker / feed underneath; below 1280 px
+     the compass owns a full first row and the minimap + chips share the second. Touch devices pad the bottom band. -->
+<div id="hudTop">
+<!-- v2-M3 compass tape -->
 <div id="compass" class="hud off" aria-hidden="true">
   <div class="compass-head"><span>Neon Tide Nav · 航向</span><b id="compassBearing">090° · 东</b></div>
   <div class="compass-window">
@@ -660,6 +783,8 @@ html.is-touch .not-touch{display:none}
     <div id="compassMarker" class="compass-marker"><i></i><span class="cm-label"><b id="compassMarkerCode">P1</b><em id="compassMarkerDist">0m</em></span></div>
   </div>
 </div>
+<div id="mapFrame" class="hud"><div class="map-head"><span>Navigation · 导航</span><span>VC / 01</span></div><canvas id="minimap" width="220" height="164"></canvas></div>
+<div id="modebar" class="hud"><div class="chip hot" id="chipMode">驾驶</div><div class="chip" id="chipCam">车内视角</div><div class="chip" id="chipRadio">电台 ON</div><div class="chip" id="chipAudio">声音 ON</div></div>
 <div id="missionTracker" class="hud" role="group" aria-label="任务目标与计时">
   <div class="mt-kicker"><span id="mtMode">Objective · 当前目标</span><span id="mtStage">STAGE 01 / 04</span></div>
   <div id="mtTitle">—</div>
@@ -668,8 +793,12 @@ html.is-touch .not-touch{display:none}
   <div id="mtHint">—</div>
 </div>
 <div id="missionFeed" class="hud" aria-hidden="true"></div>
-<div id="worldMarker" class="hud" aria-hidden="true">
-  <i class="wm-diamond"></i><span class="wm-arrow" id="wmArrow"></span><span class="wm-code" id="wmCode">P1</span><span class="wm-dist" id="wmDist">0m</span>
+<!-- v2-M5 a11y: the visual banners below are aria-hidden; ONE polite live region (#srLive, end of this block) speaks their
+     content once per event (district / objective / subtitle line / result), so per-frame HUD updates never spam a reader. -->
+<div id="toast" class="hud" aria-hidden="true"></div>
+<div id="missionCard" aria-hidden="true">
+  <div class="mc-stamp"><span>SUNSET</span><b>19:42</b><small>POST</small></div>
+  <div class="mc-body"><div class="mc-kicker" id="mcKicker"></div><div class="mc-big" id="mcBig"></div><div class="mc-zh" id="mcZh"></div><div class="mc-note" id="mcNote"></div></div>
 </div>
 <div id="interactPrompt" aria-hidden="true">
   <span class="ip-ring">
@@ -678,12 +807,14 @@ html.is-touch .not-touch{display:none}
   </span>
   <span class="ip-copy"><b id="ipTitle">按住 E · 拍明信片</b><span id="ipSub">HOLD E TO CAPTURE · 松开取消</span></span>
 </div>
-<div id="missionCard" aria-hidden="true">
-  <div class="mc-stamp"><span>SUNSET</span><b>19:42</b><small>POST</small></div>
-  <div class="mc-body"><div class="mc-kicker" id="mcKicker"></div><div class="mc-big" id="mcBig"></div><div class="mc-zh" id="mcZh"></div><div class="mc-note" id="mcNote"></div></div>
+<div id="subtitle" aria-hidden="true"><div class="sub-speaker" id="subSpeaker"></div><div id="subText"></div></div>
+<div id="hints" class="hud"><b>H</b> 驾驶手册 <i>·</i> <b>P</b> 暂停</div>
+<div id="speedbox" class="hud"><div id="speed">0<small>KM/H</small></div><div><span id="gear">N</span><span id="drift">DRIFT</span></div></div>
+</div>
+<div id="worldMarker" class="hud" aria-hidden="true">
+  <i class="wm-diamond"></i><span class="wm-arrow" id="wmArrow"></span><span class="wm-code" id="wmCode">P1</span><span class="wm-dist" id="wmDist">0m</span>
 </div>
 <div id="cameraFlash" aria-hidden="true"></div>
-<div id="subtitle" aria-hidden="true"><div class="sub-speaker" id="subSpeaker"></div><div id="subText"></div></div>
 
 <!-- v2-M5 touch layer (SL-UI-06): rendered only on touch devices while playing (html.is-touch + data-ui). Left half spawns
      the dynamic stick where the finger lands; right half drags the look; four round buttons (handbrake hold / E hold / camera /
@@ -719,7 +850,7 @@ html.is-touch .not-touch{display:none}
       <span class="me-best" id="missionBest">BEST —</span>
       <span class="me-arrow" aria-hidden="true">→</span>
     </button>
-    <div class="title-meta"><span>六区自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span><span class="title-ver" id="titleVersion">v2.0.0</span></div>
+    <div class="title-meta"><span>六区自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span><span class="title-ver" id="titleVersion">v2.1.0</span></div>
   </div>
   <aside class="title-notes" aria-label="电台与快捷操作">
     <div class="on-air"><span class="on-air-dot" aria-hidden="true"></span><div><strong>NEON TIDE 98.6</strong><span>正在播放 · 日落合成波</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
@@ -793,7 +924,7 @@ html.is-touch .not-touch{display:none}
 <div id="help" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
   <div class="sheet manual-sheet">
     <header class="sheet-head">
-      <div><div class="kicker">Field manual · 驾驶手册 · <b id="helpVersion">v2.0.0</b></div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整条海岸线都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
+      <div><div class="kicker">Field manual · 驾驶手册 · <b id="helpVersion">v2.1.0</b></div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整条海岸线都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
       <button id="helpClose" class="btn-close" type="button" aria-label="关闭操作说明">ESC / 返回</button>
     </header>
     <div id="helpControls" class="manual-grid"></div>
@@ -850,7 +981,7 @@ html.is-touch .not-touch{display:none}
 // Early error capture + boot / controls / watchdog (classic script so the first paint and the fail-safe work even if the module never imports).
 // v2-M5 version hygiene: `version` stays '1.0.0' because it is the *debug-API contract* version that the acceptance benches
 // assert (capture / m3 X1a / m4 A1f); the product version shown on boot / title / help and reported by state() is `productVersion`.
-window.__demo = { ready: false, version: '1.0.0', productVersion: '2.0.0', threeSource: window.__VC_SRC || 'vendor', errors: [], _t0: Date.now() };
+window.__demo = { ready: false, version: '1.0.0', productVersion: '2.1.0', threeSource: window.__VC_SRC || 'vendor', errors: [], _t0: Date.now() };
 window.addEventListener('error', e => { const m = (e.message || '') + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : ''); window.__demo.errors.push(m); });
 window.addEventListener('unhandledrejection', e => { window.__demo.errors.push('unhandledrejection: ' + (e.reason && (e.reason.stack || e.reason.message || e.reason) || 'unknown')); });
 document.documentElement.dataset.ui = 'boot';
@@ -986,7 +1117,7 @@ const boot = window.__VC.boot;
 //  identical in the browser and in the Node simulation harness (test/sim.mjs).
 // =====================================================================================
 const VERSION = '1.0.0';          // debug-API contract version (window.__demo.version) — asserted by the acceptance benches, never the product label
-const PRODUCT_VERSION = '2.0.0';  // v2-M5: product version shown on boot / title / help and reported by __demo.state().productVersion
+const PRODUCT_VERSION = '2.1.0';  // v3-M6: product version shown on boot / title / help and reported by __demo.state().productVersion
 const WORLD = { minX: -1170, maxX: 1170, minZ: -1120, maxZ: 760, waterY: -0.35 };
 const SHORE_Z = 530;                                            // sand starts south of here
 const BRIDGE = { x0: 560, x1: 920, z: 500, hw: 8, H: 11, upTo: 660, downFrom: 800 };
@@ -1187,10 +1318,11 @@ const MIDCOL = [0xf2e9d8, 0xe8c9b0, 0xd8e4e8, 0xf0d8d8, 0xcfd8c8, 0xe6dccf, 0xf5
 const LOWCOL = [0xe9dcc5, 0xd6e0d8, 0xe8d0c0, 0xdde3ea, 0xe3d2e0];
 const TOWERCOL = [0xa8cce8, 0x96d4dc, 0xb0bce4, 0x90bcd8, 0xb8cce2, 0x8cbcce];
 const SIGN_NAMES = ['OCEAN VIEW', 'PALMS', 'SUNSET', 'STARLITE', 'AVALON', 'FLAMINGO', 'COLONY', 'TIDES', 'NACIONAL', 'MAISON', 'BREXTON', 'WINTER HAVEN', 'CARDROSS', 'LESLIE', 'CAVALIER', 'MARLIN'];
+const SHOP_NAMES = ['CAFÉ', 'LIQUOR', 'RECORDS', 'PIZZA', 'DINER', 'SURF SHOP', 'ARCADE', 'HOTEL', 'TATTOO', 'BOOKS', 'FLORIST', 'BAR'];   // v3-M6 ground-floor shop signs
 const BUILDINGS = [];
 let _signCounter = 0;
 function makeBuilding(cx, cz, w, d, style, facing) {
-  const b = { x: cx, z: cz, w, d, h: 10, style, color: 0xffffff, steps: [], sign: -1, facing, neon: -1, roof: null, antenna: 0 };
+  const b = { x: cx, z: cz, w, d, h: 10, style, color: 0xffffff, steps: [], sign: -1, facing, neon: -1, roof: null, antenna: 0, variant: 0, balc: false, ac: 0, shop: -1 };
   if (style === 'old') {
     b.h = (3 + Math.floor(rnd() * 6)) * 3.4;
     b.color = pick(PASTEL);
@@ -1198,19 +1330,22 @@ function makeBuilding(cx, cz, w, d, style, facing) {
     if (b.steps.length && rnd() < 0.45) b.steps.push({ w: w * 0.32, d: d * 0.36, h: 3.4 });
     if (facing === 'S' || facing === 'N') { b.sign = _signCounter % SIGN_NAMES.length; _signCounter++; }
     b.neon = Math.floor(rnd() * 3);
+    b.roof = rnd() < 0.5 ? 'tank' : null; b.ac = rnd() < 0.6 ? 1 + Math.floor(rnd() * 2) : 0; b.balc = rnd() < 0.5;   // v3-M6 roof water tanks, AC units, awning-shaded balconies
   } else if (style === 'condo') {
     b.h = (10 + Math.floor(rnd() * 13)) * 3.2; b.color = pick(TOWERCOL);
     if (rnd() < 0.5) b.steps.push({ w: w * 0.75, d: d * 0.8, h: rr(4, 9) });
+    b.balc = rnd() < 0.65; b.ac = rnd() < 0.5 ? 1 : 0; b.variant = rnd() < 0.5 ? 1 : 0;
   } else if (style === 'tower') {
     b.h = (15 + Math.floor(rnd() * 26)) * 3.3; b.color = pick(TOWERCOL);
     if (rnd() < 0.55) b.steps.push({ w: w * rr(0.6, 0.8), d: d * rr(0.6, 0.8), h: rr(8, 22) });
-    const r = rnd(); b.roof = r < 0.35 ? 'antenna' : (r < 0.55 ? 'heli' : 'box');
+    const r = rnd(); b.roof = r < 0.35 ? 'antenna' : (r < 0.55 ? 'heli' : (r < 0.8 ? 'ac' : 'box')); b.variant = rnd() < 0.5 ? 1 : 0;
   } else {
     const low = style === 'low';
     b.h = (low ? 2 + Math.floor(rnd() * 3) : 6 + Math.floor(rnd() * 7)) * 3.3;
     b.color = low ? pick(LOWCOL) : pick(MIDCOL);
     if (rnd() < 0.4) b.steps.push({ w: w * 0.6, d: d * 0.6, h: 3 });
-    b.roof = rnd() < 0.3 ? 'box' : null;
+    const rr2 = rnd(); b.roof = rr2 < 0.3 ? 'box' : (rr2 < 0.6 ? 'tank' : null); b.ac = rnd() < 0.7 ? 1 + Math.floor(rnd() * 2) : 0;
+    if (facing === 'S' || facing === 'N') b.shop = Math.floor(rnd() * SHOP_NAMES.length);   // ground-floor shop sign
   }
   return b;
 }
@@ -1709,9 +1844,9 @@ sun.shadow.camera.updateProjectionMatrix();
 scene.add(sun); scene.add(sun.target);
 // The software tier's Lambert materials have no IBL, so its ambient fill is raised to keep shaded street canyons from
 // crushing to black at 0.35 base pixel ratio (the GPU tier gets its fill from the PMREM environment probe instead).
-const hemi = new THREE.HemisphereLight(SOFT ? 0xffc6d0 : 0xffb9c8, SOFT ? 0xe6c09c : 0xe0b48c, SOFT ? 0.92 : 0.55);
+const hemi = new THREE.HemisphereLight(SOFT ? 0xffc6d0 : 0xffb9c8, SOFT ? 0xe6c09c : 0xe9b48c, SOFT ? 0.92 : 0.6);   // v3-M6: a touch more warm ground bounce on the GPU tier
 scene.add(hemi);
-const fill = new THREE.DirectionalLight(0x7c86e0, 0.30);      // cool fill from the opposite (shadow) side
+const fill = new THREE.DirectionalLight(0x7c86e0, 0.34);      // cool fill from the opposite (shadow) side
 fill.position.set(300, 200, -500);
 if (Q.fillLight) scene.add(fill);
 
@@ -2004,9 +2139,10 @@ function roadTexture(kind) {
     drawAsphalt(g, w, h, kind === 'hill' ? '#4c4f5e' : '#565b6d');
     // long wet / tyre-wear streaks along the direction of travel
     for (let i = 0; i < 30; i++) { const x = Math.random() * w, ww = 5 + Math.random() * 30, grd = g.createLinearGradient(x - ww, 0, x + ww, 0); grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(0.5, Math.random() < 0.55 ? 'rgba(8,9,16,0.26)' : 'rgba(132,128,140,0.10)'); grd.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = grd; g.fillRect(x - ww, 0, ww * 2, h); }
-    // crack lines
+    // v3-M6 tar patches (darker rounded rectangles with a glossy sheen) + crack lines
+    for (let i = 0; i < 4; i++) { const x = 40 + Math.random() * (w - 120), y = Math.random() * h, pw = 50 + Math.random() * 90, ph = 30 + Math.random() * 70; g.fillStyle = 'rgba(18,18,24,0.72)'; g.beginPath(); g.roundRect(x, y, pw, ph, 10); g.fill(); g.strokeStyle = 'rgba(60,58,70,0.35)'; g.lineWidth = 2; g.stroke(); }
     g.strokeStyle = 'rgba(10,10,14,0.5)'; g.lineWidth = 1.3;
-    for (let i = 0; i < 7; i++) { let x = Math.random() * w, y = Math.random() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) { x += (Math.random() - 0.5) * 54; y += Math.random() * 44; g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 12; i++) { let x = Math.random() * w, y = Math.random() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) { x += (Math.random() - 0.5) * 54; y += Math.random() * 44; g.lineTo(x, y); } g.stroke(); }
     // lane paint, slightly worn
     const blvd = kind === 'blvd';
     g.fillStyle = 'rgba(238,234,222,0.93)';
@@ -2022,6 +2158,8 @@ const junctionTex = canvasTex(256, 256, (g, w, h) => {
   drawAsphalt(g, w, h, '#565b6d');
   g.fillStyle = 'rgba(236,232,224,0.85)';
   for (let i = 0; i < 9; i++) { const o = 14 + i * 25; g.fillRect(o, 10, 14, 34); g.fillRect(o, h - 44, 14, 34); g.fillRect(10, o, 34, 14); g.fillRect(w - 44, o, 34, 14); }
+  // v3-M6 crosswalk wear: tyres have rubbed the paint thin in the wheel tracks
+  g.fillStyle = 'rgba(86,91,109,0.5)'; for (let i = 0; i < 160; i++) { const side = Math.random() < 0.5; g.fillRect(side ? Math.random() * w : (Math.random() < 0.5 ? 10 : w - 44), side ? (Math.random() < 0.5 ? 10 : h - 44) : Math.random() * h, 3 + Math.random() * 6, 3 + Math.random() * 6); }
 });
 // Wet-surface roughness variation (G channel multiplies material.roughness on the GPU tier): slick puddled streaks in
 // the wheel tracks, matte aggregate elsewhere. Also reused by the junction material.
@@ -2052,12 +2190,14 @@ const woodTex = canvasTex(256, 256, (g, w, h) => {
 }, true);
 // Facade atlases (512²): gradient glass panes with sky/neon reflections and warm lit interiors (with silhouettes),
 // mullions + spandrel bands for towers; Art Deco trimmed windows, sills, shutters and awnings for the pastel blocks.
-function windowTextures(kind) {
+function windowTextures(kind, variant = 0) {
+  // v3-M6: two atlases per style — variant 1 is the darker, curtained / blinded set (half the lit windows, cool reflections)
   const S = 512, cols = kind === 'glass' ? 8 : 6, rows = cols, cw = S / cols, ch = S / rows;
+  const litP = kind === 'glass' ? (variant ? 0.15 : 0.24) : (variant ? 0.2 : 0.34);
   const make = (emissive) => canvasTex(S, S, (g) => {
     g.fillStyle = emissive ? '#000000' : (kind === 'glass' ? '#0d1724' : '#efe9dc'); g.fillRect(0, 0, S, S);
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const x = c * cw, y = r * ch, lit = Math.random() < (kind === 'glass' ? 0.24 : 0.34), wxp = Math.random();
+      const x = c * cw, y = r * ch, lit = Math.random() < litP, wxp = variant ? Math.min(1, Math.random() * 0.7 + 0.3) : Math.random();
       if (kind === 'glass') {
         const mx = 4, my = 6, wx = x + mx, wy = y + my, ww = cw - 2 * mx, wh = ch - 2 * my;
         if (emissive) {
@@ -2066,6 +2206,7 @@ function windowTextures(kind) {
             g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
             g.fillStyle = 'rgba(70,34,20,0.55)'; g.fillRect(wx + ww * (0.12 + Math.random() * 0.4), wy + wh * 0.52, ww * 0.18, wh * 0.48);
             g.fillStyle = 'rgba(40,22,20,0.45)'; g.fillRect(wx, wy + wh * 0.14, ww, 3);
+            if (variant && Math.random() < 0.5) { g.fillStyle = 'rgba(255,236,200,0.5)'; for (let k = 0; k < ww; k += 5) g.fillRect(wx + k, wy, 2.5, wh); g.fillStyle = 'rgba(40,22,20,0.35)'; g.fillRect(wx, wy, ww, 3); }
           }
           continue;
         }
@@ -2085,6 +2226,7 @@ function windowTextures(kind) {
           g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
           if (Math.random() < 0.55) { g.fillStyle = 'rgba(255,190,130,0.16)'; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww * (0.4 + Math.random() * 0.5), wy); g.lineTo(wx + ww, wy); g.lineTo(wx + ww, wy + wh * 0.4); g.closePath(); g.fill(); }
           g.fillStyle = 'rgba(8,12,22,0.35)'; g.fillRect(wx, wy + wh * 0.48, ww, 2);       // transom
+          if (variant && Math.random() < 0.4) { g.fillStyle = 'rgba(20,26,40,0.55)'; for (let k = 2; k < wh; k += 4) g.fillRect(wx, wy + k, ww, 1.6); }   // half-drawn blinds
         }
         g.fillStyle = 'rgba(150,170,200,0.28)'; g.fillRect(wx - 1, wy, 1.5, wh);             // top-lit mullion edge
       } else {
@@ -2099,6 +2241,7 @@ function windowTextures(kind) {
           const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, '#ffe0a0'); grd.addColorStop(1, '#ffb668');
           g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
           g.fillStyle = 'rgba(96,48,32,0.45)'; g.fillRect(wx, wy + wh * 0.22, ww, 4); g.fillRect(wx + ww * 0.46, wy, 3, wh);
+          if (variant && Math.random() < 0.5) { g.fillStyle = 'rgba(255,238,205,0.5)'; for (let k = 0; k < ww; k += 4) g.fillRect(wx + k, wy, 2, wh); }
         } else {
           const grd = g.createLinearGradient(0, wy, 0, wy + wh);
           const hue = wxp < 0.4 ? ['#213650', '#3e607c', '#7d98ae'] : wxp < 0.72 ? ['#242e4e', '#48517a', '#8a7aa6'] : ['#2c3048', '#5a4c62', '#d08a70'];
@@ -2106,6 +2249,7 @@ function windowTextures(kind) {
           g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
           if (Math.random() < 0.5) { g.fillStyle = 'rgba(255,196,140,0.18)'; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww * 0.65, wy); g.lineTo(wx + ww, wy); g.lineTo(wx + ww, wy + wh * 0.45); g.closePath(); g.fill(); }
           g.fillStyle = 'rgba(16,20,34,0.5)'; g.fillRect(wx, wy + wh * 0.5, ww, 2.5); g.fillRect(wx + ww * 0.47, wy, 2.5, wh);
+          if (variant && Math.random() < 0.35) { g.fillStyle = 'rgba(230,220,200,0.35)'; for (let k = 2; k < wh * 0.6; k += 3.5) g.fillRect(wx, wy + k, ww, 1.5); }
         }
         g.fillStyle = 'rgba(255,250,240,0.55)'; g.fillRect(wx - 4, wy - 4, ww + 8, 3); g.fillRect(wx - 4, wy - 4, 3, wh + 8); g.fillRect(wx + ww + 1, wy - 4, 3, wh + 8);   // trim
         g.fillStyle = 'rgba(255,250,238,0.75)'; g.fillRect(wx - 6, wy + wh + 3, ww + 12, 4);                                                                               // sill
@@ -2116,7 +2260,18 @@ function windowTextures(kind) {
   }, true);
   return { map: make(false), emissive: make(true) };
 }
-const TEX = { st: roadTexture('st'), blvd: roadTexture('blvd'), hill: roadTexture('hill'), glass: windowTextures('glass'), pastel: windowTextures('pastel'), roadRough: roadRoughTex };
+const TEX = { st: roadTexture('st'), blvd: roadTexture('blvd'), hill: roadTexture('hill'), glass: windowTextures('glass'), pastel: windowTextures('pastel'), glassB: windowTextures('glass', 1), pastelB: windowTextures('pastel', 1), roadRough: roadRoughTex };
+const shopAtlasTex = canvasTex(1536, 256, (g, w, h) => {
+  g.fillStyle = '#12081f'; g.fillRect(0, 0, w, h);
+  SHOP_NAMES.forEach((name, i) => {
+    const cw = w / SHOP_NAMES.length, cx = i * cw, col = ['#ffd27a', '#7af0e0', '#ff8fa8', '#c8f0ff'][i % 4];
+    g.fillStyle = '#1c1030'; g.fillRect(cx + 3, 40, cw - 6, 176);
+    g.strokeStyle = col; g.lineWidth = 3; g.strokeRect(cx + 10, 48, cw - 20, 160);
+    g.font = '700 30px Bahnschrift, "Segoe UI", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#fff6e6'; g.shadowColor = col; g.shadowBlur = 10; g.fillText(name, cx + cw / 2, 128, cw - 30); g.shadowBlur = 0;
+  });
+});
+shopAtlasTex.anisotropy = 8;
 const NEON_COLS = [HDR(2.6, 0.35, 1.2), HDR(0.3, 2.3, 2.4), HDR(2.6, 1.5, 0.5)];
 const signAtlasTex = canvasTex(2048, 1024, (g, w, h) => {
   g.fillStyle = '#12081f'; g.fillRect(0, 0, w, h);
@@ -2356,17 +2511,45 @@ function paintGeo(g, color) {
   return g;
 }
 (function buildBuildings() {
-  const glassList = [], pastelList = [], stoneList = [], neonList = [], signs = [], stores = [], awnings = [];
-  const STONE = { roof: 0x3e3a44, metal: 0x4a4c55, light: 0x8c8a90, beacon: HDR(2.6, 0.35, 0.3) };
+  const glassA = [], glassB = [], pastelA = [], pastelB = [], stoneList = [], neonList = [], signs = [], shops = [], stores = [], awnings = [];
+  const STONE = { roof: 0x3e3a44, metal: 0x4a4c55, light: 0x8c8a90, beacon: HDR(2.6, 0.35, 0.3), tank: 0x9a8a78, ac: 0xb8bcc4, acDark: 0x6a6e78, rail: 0x5a5c66, parapet: 0xe8e2d8, balcony: 0xd8d2c8 };
+  const AWN_COLS = [0xd9526a, 0x3f8f8a, 0xe0a040, 0x6a5fc0, 0xc84c4c, 0x4f7fc0];
   for (const b of BUILDINGS) {
-    const glass = b.style === 'tower' || b.style === 'condo', list = glass ? glassList : pastelList, tw = glass ? 32 : 16, th = glass ? 30 : 15;
+    const glass = b.style === 'tower' || b.style === 'condo', list = glass ? (b.variant ? glassB : glassA) : (b.variant ? pastelB : pastelA), tw = glass ? 32 : 16, th = glass ? 30 : 15;
     const g = paintGeo(boxGeo(b.w, b.h, b.d, tw, th), b.color); g.translate(b.x, b.h / 2, b.z); list.push(g);
     let top = b.h, topW = b.w, topD = b.d;
     for (const s of b.steps) { const sg = paintGeo(boxGeo(s.w, s.h, s.d, tw, th), b.color); sg.translate(b.x, top + s.h / 2, b.z); list.push(sg); top += s.h; topW = s.w; topD = s.d; }
     const cap = paintGeo(new THREE.BoxGeometry(topW + 0.6, 0.5, topD + 0.6), STONE.roof); cap.translate(b.x, top + 0.25, b.z); stoneList.push(cap);
+    // v3-M6 parapet rim around every roof + the roof kit (water tank on legs, AC units with a dark fan grille, antenna, helipad, box)
+    for (const [px, pz, pw, pd] of [[0, topD / 2 - 0.15, topW, 0.3], [0, -topD / 2 + 0.15, topW, 0.3], [topW / 2 - 0.15, 0, 0.3, topD], [-topW / 2 + 0.15, 0, 0.3, topD]]) { const pr = paintGeo(new THREE.BoxGeometry(pw, 0.55, pd), STONE.parapet); pr.translate(b.x + px, top + 0.75, b.z + pz); stoneList.push(pr); }
     if (b.roof === 'box') { const r = paintGeo(new THREE.BoxGeometry(topW * 0.35, 3, topD * 0.35), STONE.metal); r.translate(b.x + topW * 0.15, top + 1.5, b.z - topD * 0.1); stoneList.push(r); }
     if (b.roof === 'antenna') { const a = paintGeo(new THREE.CylinderGeometry(0.25, 0.45, 14, 6), STONE.metal); a.translate(b.x, top + 7, b.z); stoneList.push(a); const tip = paintGeo(new THREE.SphereGeometry(0.6, 6, 4), STONE.beacon); tip.translate(b.x, top + 14.3, b.z); stoneList.push(tip); }
     if (b.roof === 'heli') { const hp = paintGeo(new THREE.CylinderGeometry(Math.min(topW, topD) * 0.32, Math.min(topW, topD) * 0.32, 0.3, 18), STONE.light); hp.translate(b.x, top + 0.4, b.z); stoneList.push(hp); }
+    if (b.roof === 'tank') {
+      const tx = b.x + topW * 0.18, tz = b.z - topD * 0.15, tr = Math.min(1.7, topW * 0.16);
+      const tank = paintGeo(new THREE.CylinderGeometry(tr, tr, 2.6, 12), STONE.tank); tank.translate(tx, top + 2.6, tz); stoneList.push(tank);
+      const lid = paintGeo(new THREE.ConeGeometry(tr + 0.1, 0.7, 12), STONE.metal); lid.translate(tx, top + 4.25, tz); stoneList.push(lid);
+      for (const [lx, lz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const leg = paintGeo(new THREE.BoxGeometry(0.16, 1.3, 0.16), STONE.metal); leg.translate(tx + lx * tr * 0.7, top + 0.65, tz + lz * tr * 0.7); stoneList.push(leg); }
+    }
+    if (b.roof === 'ac') b.ac = Math.max(b.ac, 2);
+    for (let k = 0; k < b.ac; k++) {
+      const ax = b.x + (k - (b.ac - 1) / 2) * topW * 0.3 - topW * 0.1, az = b.z + topD * 0.2, aw = Math.min(2.2, topW * 0.22), ad = Math.min(1.3, topD * 0.2);
+      const ac = paintGeo(new THREE.BoxGeometry(aw, 0.9, ad), STONE.ac); ac.translate(ax, top + 0.45, az); stoneList.push(ac);
+      const grille = paintGeo(new THREE.BoxGeometry(aw * 0.7, 0.05, ad * 0.7), STONE.acDark); grille.translate(ax, top + 0.92, az); stoneList.push(grille);
+    }
+    // balconies (condo towers + old pastel blocks): slab + railing + dividers on the street-facing side, every 3.2 m
+    const balcSide = b.facing === 'E' ? [1, 0] : b.facing === 'W' ? [-1, 0] : b.facing === 'N' ? [0, -1] : (b.facing === 'S' ? [0, 1] : null);
+    if (b.balc && balcSide && b.h > 8) {
+      const [dx, dz] = balcSide, along = dx ? b.d : b.w, nb = Math.max(1, Math.floor(along / 6)), seg = along / nb;
+      for (let y = b.style === 'old' ? 4.2 : 6.4; y < b.h - 1.5; y += b.style === 'old' ? 3.4 : 3.2) {
+        for (let i = 0; i < nb; i++) {
+          const off = (i + 0.5) * seg - along / 2, cx = b.x + (dx ? dx * (b.w / 2 + 0.6) : off), cz = b.z + (dz ? dz * (b.d / 2 + 0.6) : off);
+          const slab = paintGeo(new THREE.BoxGeometry(dx ? 1.1 : seg - 0.6, 0.12, dz ? 1.1 : seg - 0.6), b.color); slab.translate(cx, y, cz); stoneList.push(slab);
+          const rail = paintGeo(new THREE.BoxGeometry(dx ? 0.06 : seg - 0.6, 0.95, dz ? 0.06 : seg - 0.6), STONE.rail); rail.translate(cx + dx * 0.57, y + 0.55, cz + dz * 0.57); stoneList.push(rail);
+          if (dx === 0) { const dv = paintGeo(new THREE.BoxGeometry(0.06, 0.95, 1.2), STONE.rail); dv.translate(cx + (i - (nb - 1) / 2) * seg * 0 + (i ? seg / 2 - 0.3 : -seg / 2 + 0.3) * 0, y + 0.55, cz); stoneList.push(dv); }
+        }
+      }
+    }
     if (b.style === 'old' && b.facing) {
       const fy = b.h + 0.1, k = b.neon;
       let strip;
@@ -2389,24 +2572,31 @@ function paintGeo(g, color) {
       if (b.facing === 'S' || b.facing === 'N') {
         const dir = b.facing === 'S' ? 1 : -1, fz = b.z + dir * (b.d / 2 + 0.12);
         const store = new THREE.BoxGeometry(b.w * 0.86, 2.8, 0.2); store.translate(b.x, 1.5, fz); stores.push(store);
-        const awn = new THREE.BoxGeometry(b.w * 0.86, 0.14, 1.5); awn.translate(b.x, 3.1, fz + dir * 0.65); awnings.push(awn);
+        const awn = paintGeo(new THREE.BoxGeometry(b.w * 0.86, 0.14, 1.5), AWN_COLS[(b.x * 7 + b.z) & 7]); awn.translate(b.x, 3.1, fz + dir * 0.65); awnings.push(awn);
         for (let k = -1; k <= 1; k += 2) { const pil = paintGeo(new THREE.BoxGeometry(0.5, 3.2, 0.5), STONE.roof); pil.translate(b.x + k * b.w * 0.43, 1.6, fz + dir * 0.2); stoneList.push(pil); }
       }
     }
+    // ground-floor shops with a lit sign + awning for the mid / low blocks facing the street
+    if (b.shop >= 0 && (b.facing === 'S' || b.facing === 'N') && b.style !== 'old') {
+      const dir = b.facing === 'S' ? 1 : -1, fz = b.z + dir * (b.d / 2 + 0.12), sw = Math.min(b.w * 0.7, 9);
+      const store = new THREE.BoxGeometry(sw, 2.9, 0.2); store.translate(b.x, 1.55, fz); stores.push(store);
+      const awn = paintGeo(new THREE.BoxGeometry(sw + 0.4, 0.14, 1.4), AWN_COLS[(b.x * 3 + b.z * 5) & 7]); awn.translate(b.x, 3.35, fz + dir * 0.6); awnings.push(awn);
+      shops.push({ idx: b.shop, p: [b.x, 3.75, fz + dir * 0.08], dir });
+    }
   }
-  // facades: two draws (glass / pastel) with per-building colour baked into vertex colours. GPU tier: PBR — glossy
-  // curtain-wall glass (metalness 0.45 / roughness 0.26 -> env probe reflections, warm lit windows via emissiveMap),
-  // matte pastel stucco with trim. Soft tier keeps the emissive-free Lambert pair (no extra fragment cost).
-  const glassMat = Q.buildingEmissive
-    ? new THREE.MeshStandardMaterial({ map: TEX.glass.map, emissive: new THREE.Color(0xffb878), emissiveIntensity: 0.72, vertexColors: true, emissiveMap: TEX.glass.emissive, metalness: 0.3, roughness: 0.32, envMapIntensity: 0.55 })
-    : new THREE.MeshLambertMaterial({ map: TEX.glass.map, vertexColors: true });
-  const pastelMat = Q.buildingEmissive
-    ? new THREE.MeshStandardMaterial({ map: TEX.pastel.map, emissive: new THREE.Color(0xffb878), emissiveIntensity: 0.68, vertexColors: true, emissiveMap: TEX.pastel.emissive, metalness: 0.04, roughness: 0.74, envMapIntensity: 0.22 })
-    : new THREE.MeshLambertMaterial({ map: TEX.pastel.map, vertexColors: true });
-  for (const [list, mat] of [[glassList, glassMat], [pastelList, pastelMat]]) {
+  // facades: four draws (two glass variants, two pastel variants) with per-building colour baked into vertex colours. GPU tier:
+  // PBR — glossy curtain-wall glass (metalness 0.3 / roughness 0.32 -> env probe reflections, warm lit windows via emissiveMap),
+  // matte pastel stucco with trim. Soft tier keeps the emissive-free Lambert set (no extra fragment cost).
+  const mkGlass = tex => Q.buildingEmissive
+    ? new THREE.MeshStandardMaterial({ map: tex.map, emissive: new THREE.Color(0xffb878), emissiveIntensity: 0.72, vertexColors: true, emissiveMap: tex.emissive, metalness: 0.3, roughness: 0.32, envMapIntensity: 0.55 })
+    : new THREE.MeshLambertMaterial({ map: tex.map, vertexColors: true });
+  const mkPastel = tex => Q.buildingEmissive
+    ? new THREE.MeshStandardMaterial({ map: tex.map, emissive: new THREE.Color(0xffb878), emissiveIntensity: 0.68, vertexColors: true, emissiveMap: tex.emissive, metalness: 0.04, roughness: 0.74, envMapIntensity: 0.22 })
+    : new THREE.MeshLambertMaterial({ map: tex.map, vertexColors: true });
+  for (const [list, mat] of [[glassA, mkGlass(TEX.glass)], [glassB, mkGlass(TEX.glassB)], [pastelA, mkPastel(TEX.pastel)], [pastelB, mkPastel(TEX.pastelB)]]) {
+    if (!list.length) continue;
     const m = new THREE.Mesh(mergeGeometries(list), mat); m.castShadow = true; m.receiveShadow = true; scene.add(m);
-  }
-  const stoneM = new THREE.Mesh(mergeGeometries(stoneList), new THREE.MeshLambertMaterial({ vertexColors: true })); stoneM.castShadow = true; stoneM.receiveShadow = true; scene.add(stoneM);
+  }  const stoneM = new THREE.Mesh(mergeGeometries(stoneList), new THREE.MeshLambertMaterial({ vertexColors: true })); stoneM.castShadow = true; stoneM.receiveShadow = true; scene.add(stoneM);
   if (neonList.length) scene.add(new THREE.Mesh(mergeGeometries(neonList), new THREE.MeshBasicMaterial({ vertexColors: true })));
   // blade signs: two quads back-to-back so text reads correctly from both sides
   const sarr = [];
@@ -2426,7 +2616,18 @@ function paintGeo(g, color) {
   }
   if (sarr.length) scene.add(new THREE.Mesh(geomFromArr(sarr), M.sign));
   if (stores.length) { const sm = new THREE.Mesh(mergeGeometries(stores), new THREE.MeshBasicMaterial({ color: HDR(0.8, 0.62, 0.42) })); scene.add(sm); }
-  if (awnings.length) { const am = new THREE.Mesh(mergeGeometries(awnings), new THREE.MeshLambertMaterial({ color: 0xd9526a })); am.castShadow = true; scene.add(am); }
+  if (awnings.length) { const am = new THREE.Mesh(mergeGeometries(awnings), new THREE.MeshLambertMaterial({ vertexColors: true })); am.castShadow = true; scene.add(am); }
+  // v3-M6 shop signs: one atlas quad per ground-floor shop (slightly HDR so the letters glow a touch at dusk)
+  if (shops.length) {
+    const arr = [], n = SHOP_NAMES.length;
+    for (const sh of shops) {
+      const u0 = sh.idx / n, u1 = (sh.idx + 1) / n, v0 = 1 - 200 / 256, v1 = 1 - 36 / 256, [px, py, pz] = sh.p, hw = 1.6, hh = 0.42;
+      const zf = pz - sh.dir * 0.02;   // just in front of the sign backing
+      if (sh.dir === 1) arr.push(px - hw, py - hh, zf, u0, v0, px + hw, py - hh, zf, u1, v0, px + hw, py + hh, zf, u1, v1, px - hw, py - hh, zf, u0, v0, px + hw, py + hh, zf, u1, v1, px - hw, py + hh, zf, u0, v1);
+      else arr.push(px + hw, py - hh, zf, u0, v0, px - hw, py - hh, zf, u1, v0, px - hw, py + hh, zf, u1, v1, px + hw, py - hh, zf, u0, v0, px - hw, py + hh, zf, u1, v1, px + hw, py + hh, zf, u0, v1);
+    }
+    scene.add(new THREE.Mesh(geomFromArr(arr), new THREE.MeshBasicMaterial({ map: shopAtlasTex, color: HDR(1.5, 1.5, 1.5) })));
+  }
 })();
 
 // =====================================================================================
@@ -2450,31 +2651,36 @@ const PALMS = [];
   const tp = trunk.attributes.position;
   for (let i = 0; i < tp.count; i++) { const t = tp.getY(i) / H; tp.setX(i, tp.getX(i) + t * t * 1.4); }
   trunk.computeVertexNormals();
-  const fronds = [];
-  for (let k = 0; k < Q.fronds; k++) {
-    const droop = 0.55 + (k % 3) * 0.14, L = 3.5 + (k % 2) * 0.7, segs = Q.frondSegs, posArr = [], idx = [];
-    for (let s = 0; s <= segs; s++) {
-      const t = s / segs, x = t * L, y = -t * t * droop * L * 0.5, w = 0.5 * (1 - t * 0.85) + 0.04;
-      posArr.push(x, y - 0.1 * (1 - t), -w, x, y, 0, x, y - 0.1 * (1 - t), w);
+  // v3-M6: three crown variants (frond count / droop / length) so a palm row is not one repeated mesh
+  const crownOf = (n, droopBase, lenBase) => {
+    const fronds = [];
+    for (let k = 0; k < n; k++) {
+      const droop = droopBase + (k % 3) * 0.14, L = lenBase + (k % 2) * 0.7, segs = Q.frondSegs, posArr = [], idx = [];
+      for (let s = 0; s <= segs; s++) {
+        const t = s / segs, x = t * L, y = -t * t * droop * L * 0.5, w = 0.5 * (1 - t * 0.85) + 0.04;
+        posArr.push(x, y - 0.1 * (1 - t), -w, x, y, 0, x, y - 0.1 * (1 - t), w);
+      }
+      for (let s = 0; s < segs; s++) { const a = s * 3; idx.push(a, a + 1, a + 3, a + 1, a + 4, a + 3, a + 1, a + 2, a + 4, a + 2, a + 5, a + 4); }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3)); g.setIndex(idx); g.computeVertexNormals();
+      g.rotateZ(-0.3 - (k % 3) * 0.14); g.rotateY(k / n * Math.PI * 2 + (k % 2) * 0.35);
+      fronds.push(g);
     }
-    for (let s = 0; s < segs; s++) { const a = s * 3; idx.push(a, a + 1, a + 3, a + 1, a + 4, a + 3, a + 1, a + 2, a + 4, a + 2, a + 5, a + 4); }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3)); g.setIndex(idx); g.computeVertexNormals();
-    g.rotateZ(-0.3 - (k % 3) * 0.14); g.rotateY(k / Q.fronds * Math.PI * 2 + (k % 2) * 0.35);
-    fronds.push(g);
-  }
-  const crown = mergeGeometries(fronds);
-  crown.translate(1.4, H, 0);
+    const crown = mergeGeometries(fronds);
+    crown.translate(1.4, H, 0);
+    return crown;
+  };
+  const crowns = [crownOf(Q.fronds, 0.55, 3.5), crownOf(Math.max(5, Q.fronds - 2), 0.8, 4.2), crownOf(Math.min(12, Q.fronds + 2), 0.4, 2.9)];
   const d = new THREE.Object3D();
-  const mats = [];
+  const mats = [[], [], []];
   PALMS.forEach(([x, z], i) => {
-    const y = Math.max(terrainH(x, z), surfaceH(x, z) - 0.1), s = rr(0.8, 1.25);
-    d.position.set(x, y - 0.05, z); d.rotation.set(rr(-0.08, 0.08), rr(0, Math.PI * 2), rr(-0.08, 0.08)); d.scale.set(s, s * rr(0.9, 1.15), s); d.updateMatrix();
-    mats.push(d.matrix.clone());
+    const y = Math.max(terrainH(x, z), surfaceH(x, z) - 0.1), s = rr(0.8, 1.25), lean = rnd() < 0.25 ? rr(-0.2, 0.2) : rr(-0.08, 0.08);
+    d.position.set(x, y - 0.05, z); d.rotation.set(rr(-0.08, 0.08), rr(0, Math.PI * 2), lean); d.scale.set(s, s * rr(0.85, 1.25), s); d.updateMatrix();
+    mats[i % 3].push(d.matrix.clone());
     colliders.push({ x, z, r: 0.55 });
   });
-  makeInstances(trunk, M.trunk, mats, Q.castSmall, true);
-  makeInstances(crown, M.frond, mats, Q.castSmall, false);
+  makeInstances(trunk, M.trunk, mats.flat(), Q.castSmall, true);
+  crowns.forEach((c, k) => makeInstances(c, M.frond, mats[k], Q.castSmall, false));
 })();
 
 // =====================================================================================
@@ -2532,6 +2738,34 @@ function benchGeometry() {
   const hmats = [];
   hyd.forEach(([x, z], i) => { d.position.set(x, 0.13, z); d.rotation.set(0, 0, 0); d.updateMatrix(); hmats.push(d.matrix.clone()); colliders.push({ x, z, r: 0.25 }); });
   makeInstances(hg, new THREE.MeshLambertMaterial({ color: 0xd8322b }), hmats, Q.castSmall, false);
+  // ---- v3-M6 sidewalk kit: mesh litter bins, bus-stop signs, mailboxes, planters, parking meters
+  const propRow = (list, geo, mat, collR, cast) => { const mats = []; list.forEach(([x, z, ry, y]) => { d.position.set(x, y || 0.13, z); d.rotation.set(0, ry || 0, 0); d.updateMatrix(); mats.push(d.matrix.clone()); if (collR) colliders.push({ x, z, r: collR }); }); makeInstances(geo, mat, mats, cast !== false && Q.castSmall, false); };
+  const bins = [], busStops = [], boxes = [], planters = [], meters = [];
+  for (let x = -960; x <= 480; x += 48) { if (x > -890 && x < -420) continue; bins.push([x + 7, 526.2, 0]); }
+  for (let x = -980; x <= -240; x += 71) { bins.push([x, 367.2, 0]); bins.push([x + 36, 352.8, Math.PI]); }
+  for (const x of [-880, -620, -360, -120, 140, 400]) busStops.push([x, 526.8, 0, 0.15]);
+  for (const x of [-900, -560, -230, 60, 330]) boxes.push([x + 19, 514.2, Math.PI, 0.13]);
+  for (let x = -1000; x <= -220; x += 95) planters.push([x + 40, 369.2, 0, 0.13]);
+  for (let z = -100; z <= 180; z += 38) { meters.push([-584 + 7.6, z + 9, Math.PI / 2, 0.13]); meters.push([-196 - 7.6, z + 19, -Math.PI / 2, 0.13]); }
+  const binGeo = mergeGeometries([new THREE.CylinderGeometry(0.3, 0.26, 0.82, 10).translate(0, 0.41, 0), new THREE.TorusGeometry(0.3, 0.03, 6, 12).rotateX(Math.PI / 2).translate(0, 0.82, 0), new THREE.CylinderGeometry(0.27, 0.27, 0.03, 10).translate(0, 0.84, 0)]);
+  propRow(bins, binGeo, new THREE.MeshLambertMaterial({ color: 0x2f5d44 }), 0.35);
+  const busTex = canvasTex(128, 160, g => { g.fillStyle = '#1d3f8a'; g.fillRect(0, 0, 128, 160); g.fillStyle = '#f4e9c8'; g.fillRect(10, 10, 108, 70); g.fillStyle = '#1d3f8a'; g.font = '700 34px Bahnschrift, "Segoe UI", Arial'; g.textAlign = 'center'; g.fillText('BUS', 64, 58); g.fillStyle = '#ffd27a'; g.font = '700 26px Bahnschrift, "Segoe UI", Arial'; g.fillText('12 · 24 · 86', 64, 112); g.fillStyle = '#f4e9c8'; g.font = '600 14px Bahnschrift, "Segoe UI", Arial'; g.fillText('NEON TIDE TRANSIT', 64, 142); }, false);
+  const busSignGeo = mergeGeometries([new THREE.CylinderGeometry(0.04, 0.05, 2.7, 6).translate(0, 1.35, 0), new THREE.BoxGeometry(0.56, 0.7, 0.03).translate(0, 2.35, 0)]);
+  propRow(busStops, busSignGeo, new THREE.MeshLambertMaterial({ color: 0x4a4c55 }), 0.2);
+  const busFace = []; busStops.forEach(([x, z, , y]) => busFace.push(x, y + 2.0, z + 0.02));
+  { const arr = []; for (let i = 0; i < busFace.length; i += 3) { const x = busFace[i], y = busFace[i + 1], z = busFace[i + 2]; arr.push(x - 0.27, y, z, 0, 1, x + 0.27, y, z, 1, 1, x + 0.27, y + 0.68, z, 1, 0, x - 0.27, y, z, 0, 1, x + 0.27, y + 0.68, z, 1, 0, x - 0.27, y + 0.68, z, 0, 0); }
+    scene.add(new THREE.Mesh(geomFromArr(arr), new THREE.MeshLambertMaterial({ map: busTex }))); }
+  const boxGeo2 = mergeGeometries([new THREE.BoxGeometry(0.5, 0.5, 0.5).translate(0, 0.75, 0), new THREE.CylinderGeometry(0.25, 0.25, 0.5, 10).rotateZ(Math.PI / 2).translate(0, 1.0, 0), new THREE.BoxGeometry(0.08, 0.5, 0.08).translate(0.15, 0.25, 0), new THREE.BoxGeometry(0.08, 0.5, 0.08).translate(-0.15, 0.25, 0)]);
+  propRow(boxes, boxGeo2, new THREE.MeshLambertMaterial({ color: 0x2a4c9a }), 0.35);
+  const planterGeo = mergeGeometries([new THREE.BoxGeometry(1.4, 0.55, 0.7).translate(0, 0.275, 0), new THREE.SphereGeometry(0.5, 7, 5).scale(1.3, 0.7, 0.9).translate(0, 0.7, 0)]);
+  propRow(planters, planterGeo, new THREE.MeshLambertMaterial({ color: 0xb8b2a6 }), 0.7);
+  { const bush = planters.map(([x, z, , y]) => { d.position.set(x, (y || 0.13) + 0.0, z); d.rotation.set(0, 0, 0); d.updateMatrix(); return d.matrix.clone(); }); makeInstances(new THREE.SphereGeometry(0.5, 7, 5).scale(1.3, 0.7, 0.9).translate(0, 0.72, 0), new THREE.MeshLambertMaterial({ color: 0x3f7a3c }), bush, Q.castSmall, false); }
+  const meterGeo = mergeGeometries([new THREE.CylinderGeometry(0.03, 0.035, 1.1, 6).translate(0, 0.55, 0), new THREE.BoxGeometry(0.14, 0.22, 0.1).translate(0, 1.2, 0)]);
+  propRow(meters, meterGeo, M.metal, 0.15);
+  // manhole covers + utility plates on the carriageway
+  const mh = [];
+  for (const st of STREETS) { if (st.pts || st.kind === 'bridge') continue; const dx = (st.b[0] - st.a[0]) / st.len, dz = (st.b[1] - st.a[1]) / st.len; for (let t = 25 + rnd() * 20; t < st.len - 25; t += 55 + rnd() * 35) { const lat = (rnd() - 0.5) * 2 * (st.hw - 1.5); mh.push([st.a[0] + dx * t - dz * lat, st.a[1] + dz * t + dx * lat, 0, 0.015]); } }
+  { const mats = []; mh.forEach(([x, z, , y]) => { d.position.set(x, surfaceH(x, z) + y, z); d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1); d.updateMatrix(); mats.push(d.matrix.clone()); }); makeInstances(new THREE.CylinderGeometry(0.42, 0.42, 0.02, 14), new THREE.MeshLambertMaterial({ color: 0x3a3c44 }), mats, false, false); }
   // traffic lights at downtown junctions
   const tl = [];
   for (const J of JUNCTIONS.values()) if (J.z >= -120 && J.z <= 200 && J.x >= -600 && J.hw >= 6.5) for (const sx of [1, -1]) for (const sz of [1, -1]) tl.push([J.x + sx * (J.hw + 1.2), J.z + sz * (J.hw + 1.2), Math.atan2(-sx, -sz)]);
@@ -2541,6 +2775,30 @@ function benchGeometry() {
   tl.forEach(([x, z, ry], i) => { d.position.set(x, 0.13, z); d.rotation.set(0, ry, 0); d.updateMatrix(); tmats.push(d.matrix.clone()); colliders.push({ x, z, r: 0.3 }); });
   makeInstances(tlg, M.metal, tmats, Q.castSmall, false);
   makeInstances(bulbG, new THREE.MeshBasicMaterial({ color: HDR(0.4, 2.4, 0.8) }), tmats, false, false);
+})();
+
+// =====================================================================================
+//  v3-M6 Beach kit: striped parasols, towels, beach balls on the sand south of the promenade
+// =====================================================================================
+(function buildBeachKit() {
+  const umbTex = canvasTex(128, 64, g => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#fff4df' : ['#ff6a72', '#3cb9a8', '#ffb347'][Math.floor(i / 2) % 3]; g.fillRect(i * 16, 0, 16, 64); } }, false);
+  const spots = [];
+  for (let i = 0; i < 96; i++) { const x = rr(-1000, 520), z = rr(534, 554); if (x > -890 && x < -420) continue; if (Math.abs(x - 1000) < 40) continue; spots.push([x, z]); }   // dry sand only (waterline ≈ z 567), clear of the boardwalk / island
+  const d = new THREE.Object3D(), um = [], pm = [], tm = [], bm = [];
+  window.__demo.beachKit = { spots: spots.length };   // additive debug handle
+  const towelCols = [0xff6a72, 0x3cb9a8, 0xffd166, 0xffffff, 0x7aa8ff, 0xff9f68];
+  const towelGeos = [];
+  spots.forEach(([x, z], i) => {
+    const y = Math.max(terrainH(x, z), 0) + 0.02, ry = rr(0, Math.PI * 2);
+    d.position.set(x, y + 2.1, z); d.rotation.set(rr(-0.12, 0.12), ry, rr(-0.12, 0.12)); d.updateMatrix(); um.push(d.matrix.clone());
+    d.position.set(x, y + 1.05, z); d.rotation.set(0, 0, 0); d.updateMatrix(); pm.push(d.matrix.clone());
+    for (let k = 0; k < 2; k++) { const g = new THREE.BoxGeometry(0.75, 0.015, 1.5).translate(rr(-1.6, 1.6), 0, rr(-1.9, 1.9)); g.rotateY(ry + rr(-0.4, 0.4)); g.translate(x, y, z); towelGeos.push(paintGeo(g, towelCols[Math.floor(rnd() * towelCols.length)])); }
+    if (rnd() < 0.45) { d.position.set(x + rr(-1.5, 1.5), y + 0.18, z + rr(-1.8, 1.8)); d.rotation.set(0, 0, 0); d.updateMatrix(); bm.push(d.matrix.clone()); }
+  });
+  makeInstances(new THREE.ConeGeometry(1.4, 0.6, 10, 1, true), new THREE.MeshLambertMaterial({ map: umbTex, side: THREE.DoubleSide }), um, Q.castSmall, false);
+  makeInstances(new THREE.CylinderGeometry(0.03, 0.035, 2.2, 5).translate(0, 1.1, 0), M.metal, pm, false, false);
+  scene.add(new THREE.Mesh(mergeGeometries(towelGeos.map(g => g.index ? g.toNonIndexed() : g)), new THREE.MeshLambertMaterial({ vertexColors: true })));
+  if (bm.length) makeInstances(new THREE.SphereGeometry(0.18, 8, 6).translate(0, 0.18, 0), new THREE.MeshLambertMaterial({ color: 0xff6a72 }), bm, false, false);
 })();
 
 // =====================================================================================
@@ -2789,17 +3047,17 @@ const CARMAT = SOFT ? {
 } : {
   paint: new THREE.MeshPhysicalMaterial({ color: 0xdd3616, metalness: 0.36, roughness: 0.4, clearcoat: 0.85, clearcoatRoughness: 0.06, envMapIntensity: 0.42 }),
   glass: new THREE.MeshPhysicalMaterial({ color: 0x07121d, metalness: 0.2, roughness: 0.045, transparent: true, opacity: 0.42, side: THREE.DoubleSide, envMapIntensity: 1.25, clearcoat: 1.0, clearcoatRoughness: 0.03, depthWrite: false }),
-  cabin: new THREE.MeshStandardMaterial({ color: 0x2a2630, roughness: 0.82, metalness: 0.05, envMapIntensity: 0.35, emissive: 0x0e0c12, emissiveIntensity: 0.7 }),
-  dark: new THREE.MeshStandardMaterial({ color: 0x2a2a36, roughness: 0.48, metalness: 0.32, envMapIntensity: 0.75, emissive: 0x0a0a10, emissiveIntensity: 0.6 }),
-  interior: new THREE.MeshStandardMaterial({ color: 0x42342c, roughness: 0.66, metalness: 0.06, envMapIntensity: 0.45, emissive: 0x120c09, emissiveIntensity: 0.6 }),
+  cabin: new THREE.MeshStandardMaterial({ color: 0x36313b, roughness: 0.82, metalness: 0.05, envMapIntensity: 0.35, emissive: 0x0e0c12, emissiveIntensity: 0.7 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x34343e, roughness: 0.48, metalness: 0.32, envMapIntensity: 0.75, emissive: 0x0a0a10, emissiveIntensity: 0.6 }),
+  interior: new THREE.MeshStandardMaterial({ color: 0x54423c, roughness: 0.66, metalness: 0.06, envMapIntensity: 0.45, emissive: 0x120c09, emissiveIntensity: 0.6 }),
   wood: new THREE.MeshStandardMaterial({ color: 0x6e3d20, roughness: 0.36, metalness: 0.05, envMapIntensity: 0.85 }),
-  seat: new THREE.MeshStandardMaterial({ color: 0x7c2228, roughness: 0.58, metalness: 0.04, envMapIntensity: 0.4 }),
+  seat: new THREE.MeshStandardMaterial({ color: 0x8c2a30, roughness: 0.58, metalness: 0.04, envMapIntensity: 0.4 }),
   chrome: new THREE.MeshStandardMaterial({ color: 0xe9ecf2, metalness: 1.0, roughness: 0.1, envMapIntensity: 1.6 }),
   tire: new THREE.MeshStandardMaterial({ color: 0x0d0d10, roughness: 0.93, metalness: 0.0, envMapIntensity: 0.25 }),
   rim: new THREE.MeshStandardMaterial({ color: 0xe8dcc4, metalness: 0.95, roughness: 0.19, envMapIntensity: 1.5 }),
   headlight: new THREE.MeshBasicMaterial({ color: HDR(2.4, 2.25, 1.9) }),
   taillight: new THREE.MeshBasicMaterial({ color: HDR(1.9, 0.12, 0.1) }),
-  mirror: new THREE.MeshStandardMaterial({ color: 0xa9bdd2, metalness: 1.0, roughness: 0.04, envMapIntensity: 1.8 })
+  mirror: new THREE.MeshStandardMaterial({ color: 0x4a5a6a, metalness: 1.0, roughness: 0.1, envMapIntensity: 0.6 })
 };
 // v1.5 (P0-3): the player car is excluded from the bloom pass. With the low sun straight ahead, the paint/glass
 // specular and the sun-lit dashboard reached HDR values far above the bloom threshold (0.85) and UnrealBloomPass turned
@@ -2817,16 +3075,58 @@ function noBloom(mat) {
   mat.customProgramCacheKey = () => 'noBloom';
   return mat;
 }
-for (const k of ['paint', 'glass', 'cabin', 'dark', 'interior', 'wood', 'seat', 'chrome', 'tire', 'rim', 'mirror']) noBloom(CARMAT[k]);
+// ---- v3-M6 cockpit materials: grained leather with contrast stitching (procedural canvas), satin aluminium (reads
+// silver instead of mirroring the sunset sky), a sun-crest emblem, a backlit radio face and the dial glass cover.
+const leatherTex = SOFT ? null : canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#8a6a56'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 7000; i++) { const x = Math.random() * w, y = Math.random() * h, r = 1 + Math.random() * 2.4, v = 70 + Math.random() * 60; g.fillStyle = `rgba(${v + 26},${v + 4},${v - 12},${0.12 + Math.random() * 0.16})`; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(28,16,10,${0.14 + Math.random() * 0.2})`; g.fillRect(Math.random() * w, Math.random() * h, 1.3, 1.3); }
+  g.strokeStyle = 'rgba(240,222,180,0.9)'; g.lineWidth = 2.4; g.setLineDash([7, 5]);
+  for (const y of [28, h - 28]) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.setLineDash([]); g.strokeStyle = 'rgba(30,18,12,0.5)'; g.lineWidth = 1;
+  for (const y of [22, h - 22, 34, h - 34]) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+}, true);
+if (leatherTex) leatherTex.repeat.set(2, 1);
+const emblemTex = SOFT ? null : canvasTex(128, 128, g => {
+  const grd = g.createRadialGradient(64, 64, 8, 64, 64, 62); grd.addColorStop(0, '#2a2430'); grd.addColorStop(1, '#0f0c14');
+  g.fillStyle = grd; g.beginPath(); g.arc(64, 64, 63, 0, 6.2832); g.fill();
+  g.strokeStyle = '#e8b86a'; g.lineWidth = 5; g.beginPath(); g.arc(64, 64, 56, 0, 6.2832); g.stroke();
+  g.strokeStyle = 'rgba(232,184,106,0.45)'; g.lineWidth = 2; g.beginPath(); g.arc(64, 64, 47, 0, 6.2832); g.stroke();
+  const sg = g.createLinearGradient(0, 44, 0, 82); sg.addColorStop(0, '#ffe9a8'); sg.addColorStop(0.5, '#ffb347'); sg.addColorStop(1, '#ff6a72');
+  g.fillStyle = sg; g.beginPath(); g.arc(66, 76, 22, Math.PI, 0); g.closePath(); g.fill();
+  g.fillStyle = '#0f0c14'; for (let k = 0; k < 4; k++) g.fillRect(44, 62 + k * 5, 44, 2);
+  g.strokeStyle = '#0f0c14'; g.lineWidth = 3; g.beginPath(); g.moveTo(88, 94); g.quadraticCurveTo(86, 72, 90, 58); g.stroke();
+  g.lineWidth = 2.4; for (const [dx, dy] of [[-16, -6], [-11, -13], [-2, -15], [7, -13], [13, -5]]) { g.beginPath(); g.moveTo(90, 58); g.quadraticCurveTo(90 + dx * 0.6, 58 + dy * 0.6 - 4, 90 + dx, 58 + dy); g.stroke(); }
+  g.fillStyle = '#f3dca4'; g.font = '700 26px Bahnschrift, "Segoe UI", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VC', 40, 98);
+}, false);
+const radioTex = SOFT ? null : canvasTex(256, 70, g => {
+  g.fillStyle = '#1c1a22'; g.fillRect(0, 0, 256, 70);
+  g.fillStyle = '#0d0c12'; g.fillRect(70, 8, 116, 54);
+  g.fillStyle = '#ffb347'; g.font = '700 17px "Space Mono", Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('98.6', 128, 24); g.font = '600 11px "Space Mono", Consolas, monospace'; g.fillText('NEON TIDE', 128, 44);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i === 1 && j === 0) ? '#d4d8de' : '#34323c'; g.fillRect(10 + i * 18, 12 + j * 26, 14, 20); g.fillStyle = '#8e8a96'; g.fillRect(12 + i * 18, 19 + j * 26, 10, 2); }
+  for (const x of [206, 236]) { g.fillStyle = '#c8ccd2'; g.beginPath(); g.arc(x, 35, 12, 0, 6.2832); g.fill(); g.fillStyle = '#1c1a22'; g.beginPath(); g.arc(x, 35, 9, 0, 6.2832); g.fill(); g.fillStyle = '#c8ccd2'; g.fillRect(x - 1, 27, 2, 8); }
+}, false);
+CARMAT.leather = SOFT ? new THREE.MeshLambertMaterial({ color: 0x6a5040 }) : new THREE.MeshStandardMaterial({ map: leatherTex, roughness: 0.76, metalness: 0.02, envMapIntensity: 0.5 });
+CARMAT.leatherDark = SOFT ? new THREE.MeshLambertMaterial({ color: 0x4a3c36 }) : new THREE.MeshStandardMaterial({ map: leatherTex, color: 0xcfc4ba, roughness: 0.8, metalness: 0.02, envMapIntensity: 0.4 });
+CARMAT.alu = SOFT ? new THREE.MeshLambertMaterial({ color: 0xcfd3d8 }) : new THREE.MeshStandardMaterial({ color: 0xd8dce2, metalness: 0.45, roughness: 0.42, envMapIntensity: 0.5 });
+CARMAT.emblem = SOFT ? new THREE.MeshLambertMaterial({ color: 0xd8c080 }) : new THREE.MeshStandardMaterial({ map: emblemTex, metalness: 0.35, roughness: 0.32, envMapIntensity: 0.8 });
+CARMAT.radio = SOFT ? new THREE.MeshLambertMaterial({ color: 0x3a3a44 }) : new THREE.MeshStandardMaterial({ map: radioTex, emissive: 0xffffff, emissiveMap: radioTex, emissiveIntensity: 0.32, roughness: 0.45, metalness: 0.1 });
+CARMAT.glassCover = SOFT ? null : new THREE.MeshPhysicalMaterial({ color: 0x9fb4c8, transparent: true, opacity: 0.09, roughness: 0.02, metalness: 0, envMapIntensity: 1.6, depthWrite: false });
+for (const k of ['paint', 'glass', 'cabin', 'dark', 'interior', 'wood', 'seat', 'chrome', 'tire', 'rim', 'mirror', 'leather', 'leatherDark', 'alu', 'emblem', 'radio', 'glassCover']) if (CARMAT[k]) noBloom(CARMAT[k]);
 function profileSolid(points, depth, bevel) {
   const sh = new THREE.Shape(); sh.moveTo(points[0][0], points[0][1]);
   for (let i = 1; i < points.length; i++) sh.lineTo(points[i][0], points[i][1]);
   sh.closePath();
-  const g = new THREE.ExtrudeGeometry(sh, bevel ? { depth, bevelEnabled: true, bevelThickness: 0.055, bevelSize: 0.045, bevelSegments: 3, curveSegments: 4 } : { depth, bevelEnabled: false });
+  const g = new THREE.ExtrudeGeometry(sh, bevel ? { depth, bevelEnabled: true, bevelThickness: 0.055, bevelSize: 0.045, bevelSegments: 4, curveSegments: 12 } : { depth, bevelEnabled: false });   // v3-M6: denser body curves on the GPU tier
   g.rotateY(-Math.PI / 2); g.translate(depth / 2, 0, 0);
   return g;
 }
 const carGroup = new THREE.Group(); scene.add(carGroup);
+// Cabin fill (v3-M6): a warm point light above the driver's eye line, on only in the cockpit view. Intensity is animated,
+// never visibility, so no shader program is recompiled when it toggles. Without it the backlit interior crushes to black.
+const COCKPIT_LIGHT = 0.9;
+const cockpitLight = SOFT ? null : new THREE.PointLight(0xffdcb4, 0, 2.6, 2);
+if (cockpitLight) { cockpitLight.position.set(0.37, 1.34, 0.05); carGroup.add(cockpitLight); }
 const steerWheel = new THREE.Group();
 const wheelSpin = [], wheelPivot = [];
 let clusterCtx, clusterTex;
@@ -2838,7 +3138,10 @@ const CLUSTER_W = 512, CLUSTER_H = 256;
   const put = (mat, g) => { if (!bags.has(mat)) bags.set(mat, []); bags.get(mat).push(g); };
   const add = (w, h, d, x, y, z, mat, rx = 0, ry = 0, rz = 0) => { const g = new THREE.BoxGeometry(w, h, d); g.rotateZ(rz); g.rotateY(ry); g.rotateX(rx); g.translate(x, y, z); put(mat, g); };
   const BEV = !SOFT;     // GPU tier: bevelled body edges catch clear-coat highlights; soft keeps the lean extruded shell
-  put(CARMAT.paint, profileSolid([[-2.25, 0.34], [2.25, 0.34], [2.3, 0.56], [2.12, 0.74], [0.98, 0.86], [-1.25, 0.98], [-2.1, 0.92], [-2.3, 0.62]], 1.86, BEV));
+  // v3-M6: the profile dips to floor height (y 0.52) across the cabin (z -1.22..0.96) — a bathtub — so the cockpit is a real
+  // cavity instead of a hollow inside a solid paint block; the door skins below are added back so the exterior is unchanged.
+  put(CARMAT.paint, profileSolid([[-2.25, 0.34], [2.25, 0.34], [2.3, 0.56], [2.12, 0.74], [0.98, 0.86], [0.96, 0.86], [0.96, 0.52], [-1.22, 0.52], [-1.22, 0.98], [-1.25, 0.98], [-2.1, 0.92], [-2.3, 0.62]], 1.86, BEV));
+  for (const sx of [1, -1]) add(0.04, 0.40, 2.17, 0.955 * sx, 0.70, -0.135, CARMAT.paint);          // door skins (restore the beltline sides)
   put(CARMAT.cabin, profileSolid([[0.95, 0.86], [0.33, 1.29], [-0.7, 1.27], [-1.22, 0.98]], 1.8));
   // Glass is now real PANELS (windshield / rear window / side windows) instead of a solid extrusion filling the whole
   // cabin: the old transparent volume tinted every interior surface pink from the inside. DoubleSide material.
@@ -2860,51 +3163,86 @@ const CLUSTER_W = 512, CLUSTER_H = 256;
   add(1.7, 0.07, 0.06, 0, 0.8, -2.32, CARMAT.taillight);
   add(1.95, 0.06, 0.45, 0, 0.3, 2.12, CARMAT.dark);
   add(1.7, 0.05, 0.36, 0, 1.02, -2.12, CARMAT.paint); add(0.06, 0.18, 0.2, 0.7, 0.93, -2.12, CARMAT.dark); add(0.06, 0.18, 0.2, -0.7, 0.93, -2.12, CARMAT.dark);
+  // ---- v3-M6 exterior kit: flared wheel arches, side skirts, door mirrors on stalks with a mirror face, rear diffuser
+  // with fins, front + rear licence plates (textured), a high-mount brake strip above the ducktail
   for (const sx of [1, -1]) {
-    add(0.2, 0.1, 0.14, 1.04 * sx, 0.96, 0.62, CARMAT.paint); add(0.1, 0.03, 0.03, 0.95 * sx, 0.96, 0.62, CARMAT.dark);
-    add(0.06, 0.3, 0.05, 0.93 * sx, 0.7, 0.4, CARMAT.dark);          // door handle-ish trim
+    for (const wz of [1.35, -1.35]) { const arch = new THREE.TorusGeometry(0.47, 0.055, 8, 18, Math.PI); arch.rotateY(Math.PI / 2); arch.translate(0.92 * sx, 0.36, wz); put(CARMAT.paint, arch); }
+    add(0.1, 0.08, 2.0, 0.9 * sx, 0.37, 0, CARMAT.dark);                                           // side skirt
+    add(0.1, 0.025, 0.03, 0.98 * sx, 0.98, 0.64, CARMAT.dark);                                       // mirror stalk
+    add(0.16, 0.1, 0.09, 1.1 * sx, 0.99, 0.60, CARMAT.paint, 0, 0.15 * sx);                          // mirror housing
+    add(0.13, 0.075, 0.012, 1.17 * sx, 0.99, 0.648, CARMAT.mirror, 0, 0.15 * sx);                    // mirror glass
+    add(0.06, 0.3, 0.05, 0.93 * sx, 0.7, 0.4, CARMAT.dark);                                          // door handle-ish trim
     const ex = new THREE.CylinderGeometry(0.06, 0.06, 0.16, 8); ex.rotateX(Math.PI / 2); ex.translate(0.38 * sx, 0.4, -2.3); put(CARMAT.chrome, ex);
   }
-  // ---- cockpit interior (visible in cockpit view): layered dash (soft-touch top pad, wood band, chrome line),
-  // hooded instrument binnacle, centre stack with vents/knurled knobs, door pulls, visors, leather seats.
-  add(1.76, 0.06, 2.3, 0, 0.4, -0.1, CARMAT.dark);
-  if (!SOFT) add(1.70, 0.03, 1.30, 0, 0.943, 0.34, CARMAT.cabin, 0.054);   // GPU: dark dash-top shell above the bevelled paint (soft keeps its classic red bonnet band)
-  add(1.76, 0.55, 0.08, 0, 0.72, -1.22, CARMAT.interior);
-  add(0.08, 0.62, 2.1, 0.9, 0.74, -0.15, CARMAT.interior); add(0.08, 0.62, 2.1, -0.9, 0.74, -0.15, CARMAT.interior);
-  add(1.72, 0.3, 0.5, 0, 0.67, 0.6, CARMAT.dark);
-  add(1.72, 0.07, 0.40, 0, 0.842, 0.56, CARMAT.interior, 0.1);       // stitched soft-touch dash top
-  add(0.30, 0.05, 0.3, -0.52, 0.80, 0.47, CARMAT.interior, 0.1);      // passenger-side brow
-  add(1.70, 0.06, 0.34, 0, 0.795, 0.56, CARMAT.dark);                 // fascia band
-  add(1.60, 0.032, 0.42, 0, 0.772, 0.60, CARMAT.wood);               // wood-ish dash trim
-  add(1.56, 0.012, 0.014, 0, 0.752, 0.812, CARMAT.chrome);            // chrome accent line under the wood band
-  add(0.02, 0.028, 0.40, 0.0, 0.772, 0.6, CARMAT.chrome);
-  add(0.6, 0.012, 0.014, -0.48, 0.742, 0.812, CARMAT.chrome);           // glovebox seam
-  add(0.08, 0.84, 0.08, 0.9, 1.09, 0.65, CARMAT.dark, -0.6); add(0.08, 0.84, 0.08, -0.9, 1.09, 0.65, CARMAT.dark, -0.6);
-  add(0.03, 0.03, 0.2, 0.855, 0.88, 0.02, CARMAT.chrome); add(0.03, 0.03, 0.2, -0.855, 0.88, 0.02, CARMAT.chrome);   // door pulls
-  add(1.8, 0.04, 0.07, 0, 1.36, 0.31, CARMAT.dark);
-  add(0.24, 0.075, 0.035, 0, 1.26, 0.46, CARMAT.dark); add(0.205, 0.052, 0.012, 0, 1.26, 0.438, CARMAT.mirror);
-  add(0.035, 0.065, 0.035, 0, 1.3, 0.45, CARMAT.dark);
-  add(0.26, 0.22, 1.0, 0, 0.53, -0.3, CARMAT.interior); add(0.08, 0.14, 0.06, 0, 0.7, -0.1, CARMAT.chrome);
-  add(0.30, 0.40, 0.30, 0, 0.52, 0.62, CARMAT.interior);              // centre console
-  add(0.34, 0.115, 0.035, 0, 0.905, 0.80, CARMAT.dark, -0.14);        // centre-stack screen/vent panel
-  add(0.27, 0.075, 0.012, 0, 0.907, 0.783, CARMAT.mirror, -0.14);      // infotainment glass
-  for (const kx of [-0.09, 0, 0.09]) { const kn = new THREE.CylinderGeometry(0.027, 0.03, 0.035, 14); kn.rotateX(Math.PI / 2 - 0.14); kn.translate(kx, 0.812, 0.812); put(CARMAT.chrome, kn); }
+  add(1.5, 0.14, 0.12, 0, 0.37, -2.28, CARMAT.dark); for (let k = 0; k < 5; k++) add(0.02, 0.12, 0.16, -0.5 + k * 0.25, 0.37, -2.3, CARMAT.dark);   // diffuser + fins
+  add(1.3, 0.04, 0.03, 0, 1.045, -2.24, CARMAT.taillight);                                           // high-mount brake strip
+  { const plateTex = SOFT ? null : canvasTex(256, 72, g => { g.fillStyle = '#f2ead6'; g.fillRect(0, 0, 256, 72); g.strokeStyle = '#2a2430'; g.lineWidth = 4; g.strokeRect(4, 4, 248, 64); g.fillStyle = '#2a2430'; g.font = '700 40px Bahnschrift, "Segoe UI", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VC·1986', 128, 34); g.font = '600 13px Bahnschrift, "Segoe UI", Arial'; g.fillText('SUNSET DRIVE · PALMETTO COAST', 128, 60); }, false);
+    CARMAT.plate = SOFT ? new THREE.MeshLambertMaterial({ color: 0xe8e2d0 }) : noBloom(new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.5, metalness: 0.0 }));
+    const rear = new THREE.PlaneGeometry(0.44, 0.12); rear.rotateY(Math.PI); rear.translate(0, 0.52, -2.345); put(CARMAT.plate, rear);
+    const front = new THREE.PlaneGeometry(0.44, 0.12); front.translate(0, 0.5, 2.335); put(CARMAT.plate, front); }
+  // ---- cockpit interior (v3-M6 realism pass). Depth plan (driver eye y 1.11 / z -0.06): wheel at z 0.46, dash face at
+  // z 0.55, dash top (grained leather, y 0.94) from z 0.55 to the cowl, lower dash below it, centre stack on the face,
+  // louvred vents on the face, gear lever on the console, upholstered A-pillars, sun visors, framed rear-view mirror,
+  // door cards with armrests / switch panels / speaker rings, seat bolsters. Nothing sits between the eye and the wheel.
+  add(1.76, 0.06, 2.3, 0, 0.55, -0.1, CARMAT.dark);                                              // floor (covers the bathtub's paint floor)
+  if (SOFT) add(1.70, 0.02, 0.66, 0, 0.735, 0.27, CARMAT.paint);                                  // soft: classic red bonnet band in the footwell (capture.mjs hood check)
+  if (!SOFT) add(1.70, 0.03, 0.44, 0, 0.943, 0.77, CARMAT.leather, 0.054);                       // dash top (GPU; soft keeps its red bonnet band)
+  add(1.72, 0.14, 0.06, 0, 0.87, 0.58, CARMAT.leatherDark);                                       // dash face (vents / wood strip live here)
+  add(1.70, 0.035, 0.12, 0, 0.957, 0.62, CARMAT.leather);                                         // stitched pad along the dash-top edge
+  add(1.60, 0.03, 0.012, 0, 0.905, 0.548, CARMAT.wood); add(1.56, 0.01, 0.01, 0, 0.886, 0.55, CARMAT.alu);   // wood strip + bright line on the face
+  add(0.6, 0.01, 0.01, -0.48, 0.84, 0.55, CARMAT.alu); add(0.6, 0.01, 0.01, -0.48, 0.77, 0.55, CARMAT.alu);   // glovebox seams
+  add(1.76, 0.55, 0.08, 0, 0.72, -1.22, CARMAT.interior);                                         // rear bulkhead
+  add(0.08, 0.62, 2.1, 0.9, 0.74, -0.15, CARMAT.leather); add(0.08, 0.62, 2.1, -0.9, 0.74, -0.15, CARMAT.leather);   // door cards
+  add(1.72, 0.3, 0.25, 0, 0.67, 0.725, CARMAT.leatherDark);                                       // lower dash (behind the wheel)
+  // louvred vents: dark recess, four angled blades, chrome lips — driver / passenger on the dash face, a pair beside the stack
+  const vent = (x, y, z, w, h) => {
+    const rec = new THREE.BoxGeometry(w, h, 0.03); rec.translate(x, y, z + 0.012); put(CARMAT.dark, rec);
+    for (let k = 0; k < 4; k++) { const s = new THREE.BoxGeometry(w - 0.018, 0.005, 0.016); s.rotateX(0.55); s.translate(x, y - h / 2 + 0.011 + k * (h - 0.022) / 3, z + 0.004); put(CARMAT.alu, s); }
+    for (const sy of [1, -1]) { const lip = new THREE.BoxGeometry(w + 0.012, 0.007, 0.014); lip.translate(x, y + sy * (h / 2 + 0.003), z + 0.002); put(CARMAT.chrome, lip); }
+  };
+  vent(0.66, 0.88, 0.548, 0.17, 0.08); vent(-0.68, 0.88, 0.548, 0.17, 0.08); vent(0.22, 0.85, 0.548, 0.11, 0.06); vent(-0.22, 0.85, 0.548, 0.11, 0.06);
+  // A-pillars (upholstered), header, sun visors, windshield frit band
+  add(0.1, 0.86, 0.1, 0.9, 1.08, 0.65, CARMAT.leatherDark, -0.6); add(0.1, 0.86, 0.1, -0.9, 1.08, 0.65, CARMAT.leatherDark, -0.6);
+  add(1.8, 0.04, 0.07, 0, 1.36, 0.31, CARMAT.leatherDark);
+  for (const sx of [1, -1]) add(0.62, 0.022, 0.2, 0.46 * sx, 1.335, 0.40, CARMAT.leatherDark, -0.25);
+  add(1.74, 0.05, 0.02, 0, 1.312, 0.35, CARMAT.dark);
+  // rear-view mirror: stalk from the header, housing, tinted glass
+  add(0.03, 0.05, 0.03, 0, 1.335, 0.40, CARMAT.dark);
+  add(0.26, 0.085, 0.035, 0, 1.27, 0.455, CARMAT.dark); add(0.23, 0.06, 0.01, 0, 1.27, 0.436, CARMAT.mirror);
+  // door cards: armrest, window-switch panel with two switches, chrome pull, speaker ring
+  for (const sx of [1, -1]) {
+    add(0.07, 0.06, 0.55, 0.84 * sx, 0.76, 0.05, CARMAT.leather);
+    add(0.09, 0.03, 0.16, 0.82 * sx, 0.80, 0.24, CARMAT.dark);
+    add(0.03, 0.012, 0.03, 0.82 * sx, 0.815, 0.21, CARMAT.alu); add(0.03, 0.012, 0.03, 0.82 * sx, 0.815, 0.26, CARMAT.alu);
+    add(0.03, 0.03, 0.2, 0.855 * sx, 0.88, 0.02, CARMAT.chrome);
+    const sp = new THREE.TorusGeometry(0.07, 0.008, 6, 20); sp.rotateY(Math.PI / 2); sp.translate(0.852 * sx, 0.60, -0.35); put(CARMAT.alu, sp);
+  }
+  // seats with visible inner bolsters
   for (const sx of [1, -1]) {
     add(0.52, 0.16, 0.52, 0.37 * sx, 0.56, -0.55, CARMAT.seat);
     add(0.52, 0.62, 0.12, 0.37 * sx, 0.85, -0.84, CARMAT.seat, -0.15);
     add(0.3, 0.14, 0.1, 0.37 * sx, 1.18, -0.9, CARMAT.seat);
-    add(0.035, 0.6, 0.045, 0.62 * sx, 0.85, -0.80, CARMAT.chrome, -0.15);    // seat-back brightwork
+    add(0.1, 0.2, 0.5, 0.12 * sx, 0.62, -0.55, CARMAT.seat);
+    add(0.035, 0.6, 0.045, 0.62 * sx, 0.85, -0.80, CARMAT.chrome, -0.15);
   }
-  add(0.06, 0.06, 0.26, 0.37, 0.775, 0.42, CARMAT.dark, 0.45);        // steering column shroud
-  add(0.09, 0.09, 0.2, 0.37, 0.775, 0.36, CARMAT.interior, 0.45);
-  add(0.035, 0.035, 0.15, 0.37 + 0.24, 0.79, 0.47, CARMAT.dark, 0.15, 0, 0.5);     // indicator stalk
-  add(0.035, 0.035, 0.13, 0.37 - 0.24, 0.79, 0.47, CARMAT.dark, 0.15, 0, -0.5);    // wiper stalk
+  // centre console with gear lever (boot, satin lever, leather knob with a chrome collar)
+  add(0.26, 0.22, 1.0, 0, 0.53, -0.3, CARMAT.leatherDark); add(0.08, 0.14, 0.06, 0, 0.7, -0.1, CARMAT.chrome);
+  add(0.30, 0.40, 0.30, 0, 0.52, 0.62, CARMAT.leatherDark);
+  { const boot = new THREE.CylinderGeometry(0.03, 0.05, 0.07, 10); boot.translate(0, 0.725, 0.40); put(CARMAT.dark, boot);
+    const lever = new THREE.CylinderGeometry(0.011, 0.014, 0.16, 8); lever.rotateX(-0.35); lever.translate(0, 0.805, 0.37); put(CARMAT.alu, lever);
+    const knob = new THREE.SphereGeometry(0.032, 14, 10); knob.translate(0, 0.878, 0.345); put(CARMAT.leather, knob);
+    const collar = new THREE.TorusGeometry(0.026, 0.005, 6, 16); collar.rotateX(Math.PI / 2 - 0.35); collar.translate(0, 0.858, 0.352); put(CARMAT.chrome, collar); }
+  // centre stack on the dash face: bezel + infotainment glass, textured radio face, two knurled knobs
+  add(0.34, 0.16, 0.03, 0, 0.92, 0.535, CARMAT.dark, -0.14);
+  add(0.27, 0.075, 0.012, 0, 0.955, 0.524, CARMAT.mirror, -0.14);
+  { const rp = new THREE.PlaneGeometry(0.22, 0.06); rp.rotateX(0.14); rp.rotateY(Math.PI); rp.translate(0, 0.876, 0.52); put(CARMAT.radio, rp); }
+  for (const kx of [-0.14, 0.14]) { const kn = new THREE.CylinderGeometry(0.027, 0.03, 0.035, 14); kn.rotateX(Math.PI / 2 - 0.14); kn.translate(kx, 0.876, 0.52); put(CARMAT.chrome, kn); }
   // NOTE on depth: the cockpit camera sits at z≈-0.06 looking toward +z, so anything BEHIND the dial glass has a
   // LARGER z than the cluster plane (0.628) — the housing/brow wrap around it from behind and above only.
   add(0.56, 0.23, 0.05, 0.37, 0.965, 0.658, CARMAT.dark, 0.2);         // cluster housing backplate
   add(0.58, 0.03, 0.12, 0.37, 1.086, 0.69, CARMAT.dark, 0.2);          // top lip (behind/above the dials)
-  add(0.60, 0.028, 0.17, 0.37, 1.098, 0.585, CARMAT.interior, 0.16);   // instrument binnacle brow overhanging the dials
-  add(0.035, 0.2, 0.15, 0.074, 0.97, 0.60, CARMAT.interior, 0.2); add(0.035, 0.2, 0.15, 0.666, 0.97, 0.60, CARMAT.interior, 0.2);   // cheek trims
+  add(0.60, 0.028, 0.17, 0.37, 1.098, 0.585, CARMAT.leatherDark, 0.16);   // instrument binnacle brow overhanging the dials
+  add(0.035, 0.2, 0.15, 0.074, 0.97, 0.60, CARMAT.leatherDark, 0.2); add(0.035, 0.2, 0.15, 0.666, 0.97, 0.60, CARMAT.leatherDark, 0.2);   // cheek trims
   for (const sx of [-1, 1]) add(0.012, 0.012, 0.15, 0.37 + sx * 0.255, 0.848, 0.60, CARMAT.chrome, 0.2);   // binnacle trim
   // Software tier: a draw call AND a shader-program switch cost ~0.3–0.6 ms in SwiftShader, so all opaque parts are
   // re-baked into ONE vertex-coloured Lambert mesh (lights keep their HDR colours in one basic mesh; glass stays a
@@ -2941,24 +3279,36 @@ const CLUSTER_W = 512, CLUSTER_H = 256;
   };
   for (const x of [0.84, -0.84]) { const pivot = new THREE.Group(); pivot.position.set(x, 0.34, 1.35); carGroup.add(pivot); const spin = new THREE.Group(); pivot.add(spin); addWheelMeshes(spin, [0]); wheelPivot.push(pivot); }
   { const pivot = new THREE.Group(); pivot.position.set(0, 0.34, -1.35); carGroup.add(pivot); const spin = new THREE.Group(); pivot.add(spin); addWheelMeshes(spin, [0.84, -0.84]); }
-  // steering wheel (tilted), rotates with steering input
-  const tilt = new THREE.Group(); tilt.position.set(0.37, 0.868, 0.36); tilt.rotation.x = 0.42; carGroup.add(tilt); tilt.add(steerWheel);
-  // thicker leather rim, proper 3-spoke alloy centre with hub cap, two column stalks — metal and rim are separate
-  // PBR materials on the GPU tier (chrome spokes catch the sunset probe), merged to one vertex-coloured mesh in soft.
-  const swRim = ni(new THREE.TorusGeometry(0.162, 0.024, 12, 40));
-  const hub = new THREE.CylinderGeometry(0.05, 0.05, 0.034, 18); hub.rotateX(Math.PI / 2);
-  const swSpokes = [hub];
-  for (let k = 0; k < 3; k++) { const sp = new THREE.BoxGeometry(0.046, 0.13, 0.022); sp.translate(0, 0.088, 0.004); sp.rotateZ(-k * 2.094); swSpokes.push(sp); }
-  const swCap = new THREE.CylinderGeometry(0.032, 0.032, 0.04, 16); swCap.rotateX(Math.PI / 2); swCap.translate(0, 0, 0.004); swSpokes.push(swCap);
-  const swMetal = mergeGeometries(swSpokes.map(ni));
+  // ---- v3-M6 steering wheel: grained leather rim with contrast stitching, chrome accent ring, three tapered satin
+  // spokes (9-3-6 so the dials stay readable through the upper opening), leather hub with a sun-crest emblem, on a real
+  // column with two stalks. Sits a little further from the eye than before (≈0.6 m) so it frames the cluster instead of
+  // filling half the screen. Metal is satin (not mirror) so it reads silver rather than reflecting the purple sky.
+  const tilt = new THREE.Group(); tilt.position.set(0.37, 0.86, 0.46); tilt.rotation.x = 0.42; carGroup.add(tilt); tilt.add(steerWheel);
+  const swRim = ni(new THREE.TorusGeometry(0.14, 0.024, 14, 56));
+  const swRing = ni(new THREE.TorusGeometry(0.113, 0.0045, 8, 56));
+  const spokeShape = new THREE.Shape(); spokeShape.moveTo(-0.021, 0.058); spokeShape.lineTo(0.021, 0.058); spokeShape.lineTo(0.034, 0.128); spokeShape.lineTo(-0.034, 0.128); spokeShape.closePath();
+  const spokeGeo = new THREE.ExtrudeGeometry(spokeShape, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2 }); spokeGeo.translate(0, 0, -0.01);
+  const swSpokes = [];
+  for (const a of [Math.PI / 2, -Math.PI / 2, Math.PI]) { const sg = spokeGeo.clone(); sg.rotateZ(a); swSpokes.push(sg); }
+  const hubGeo = new THREE.CylinderGeometry(0.064, 0.066, 0.032, 24); hubGeo.rotateX(Math.PI / 2);
+  const emblemGeo = new THREE.CircleGeometry(0.042, 28); emblemGeo.rotateY(Math.PI); emblemGeo.translate(0, 0, -0.019);   // faces the driver; texture mirrored so the crest reads upright
+  if (emblemTex) { emblemTex.wrapS = THREE.RepeatWrapping; emblemTex.repeat.x = -1; }
+  const colGeo = new THREE.CylinderGeometry(0.036, 0.042, 0.26, 12); colGeo.rotateX(Math.PI / 2); colGeo.translate(0, 0, 0.15);
+  const stalkL = new THREE.CylinderGeometry(0.008, 0.008, 0.17, 8); stalkL.rotateZ(Math.PI / 2); stalkL.translate(0.15, -0.035, 0.085);
+  const stalkR = stalkL.clone(); stalkR.translate(-0.30, 0, 0);
+  const swAlu = mergeGeometries([...swSpokes, swRing].map(ni));
+  const swDark = mergeGeometries([colGeo, stalkL, stalkR].map(ni));
   if (VC) {
-    paintGeo(swRim, CARMAT.dark.color); paintGeo(swMetal, CARMAT.chrome.color);
-    steerWheel.add(new THREE.Mesh(mergeGeometries([swRim, swMetal]), CARVC.lam));
+    paintGeo(swRim, CARMAT.leatherDark.color); paintGeo(swAlu, CARMAT.alu.color); paintGeo(hubGeo, CARMAT.leatherDark.color); paintGeo(emblemGeo, CARMAT.emblem.color); paintGeo(swDark, CARMAT.dark.color);
+    steerWheel.add(new THREE.Mesh(mergeGeometries([swRim, swAlu, hubGeo, emblemGeo, swDark].map(ni)), CARVC.lam));
   } else {
-    steerWheel.add(new THREE.Mesh(swRim, SOFT ? CARMAT.dark : CARMAT.dark));
-    steerWheel.add(new THREE.Mesh(swMetal, SOFT ? CARMAT.dark : CARMAT.chrome));
+    steerWheel.add(new THREE.Mesh(swRim, CARMAT.leatherDark));
+    steerWheel.add(new THREE.Mesh(swAlu, CARMAT.alu));
+    steerWheel.add(new THREE.Mesh(hubGeo, CARMAT.leatherDark));
+    steerWheel.add(new THREE.Mesh(emblemGeo, CARMAT.emblem));
+    steerWheel.add(new THREE.Mesh(swDark, CARMAT.dark));
   }
-  // instrument cluster (live canvas)
+  // instrument cluster (live canvas) + v3-M6 chrome-ringed dials (drawn) under a faintly reflective glass cover
   const cc = document.createElement('canvas'); cc.width = CLUSTER_W; cc.height = CLUSTER_H; clusterCtx = cc.getContext('2d');
   clusterTex = new THREE.CanvasTexture(cc); clusterTex.colorSpace = THREE.SRGBColorSpace;
   clusterTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -2966,6 +3316,10 @@ const CLUSTER_W = 512, CLUSTER_H = 256;
   cluster.position.set(0.37, 0.965, 0.628);
   cluster.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.25).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI));
   cluster.renderOrder = 1; carGroup.add(cluster);
+  if (!SOFT) {
+    const clusterGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.492, 0.25), CARMAT.glassCover);
+    clusterGlass.position.copy(cluster.position).add(new THREE.Vector3(0, 0.001, -0.004)); clusterGlass.quaternion.copy(cluster.quaternion); clusterGlass.renderOrder = 2; carGroup.add(clusterGlass);
+  }
   if (SOFT) carGroup.traverse(o => { if (o.isMesh) o.castShadow = false; });   // soft tier: the car wears a blob instead (see updateCamera)
 })();
 const carBlob = SOFT ? (() => {
@@ -3026,6 +3380,12 @@ function drawCluster(kmh, rpmN, gear) {
   g.fillText('F', 20, 230); bar(38, 222, 84, 7, 0.72, '#ffb347', 6); g.fillText('E', 128, 230);
   g.textAlign = 'right'; g.fillStyle = 'rgba(248,236,214,0.72)'; g.fillText('TEMP', 392, 230); bar(400, 222, 80, 7, 0.46, '#5fe3d0', 6); g.fillText('H', 490, 230);
   g.textAlign = 'center'; g.fillStyle = 'rgba(255,179,71,0.5)'; g.font = '600 11px Bahnschrift, "Segoe UI", Arial'; g.fillText('SUNSET DRIVE', 256, 238);
+  // v3-M6: chrome bezels around the tach dial and the speed readout + a faint glass reflection sweep
+  const bez = (bx, by, r, w) => { const gr = g.createLinearGradient(bx - r, by - r, bx + r, by + r); gr.addColorStop(0, '#f4f6fa'); gr.addColorStop(0.35, '#9aa2b2'); gr.addColorStop(0.55, '#e8ecf2'); gr.addColorStop(0.8, '#7c8494'); gr.addColorStop(1, '#d8dde6'); g.strokeStyle = gr; g.lineWidth = w; g.beginPath(); g.arc(bx, by, r, 0, 6.2832); g.stroke(); g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 1; g.beginPath(); g.arc(bx, by, r + w / 2, 0, 6.2832); g.stroke(); };
+  bez(148, 134, 104, 5);
+  const sb = g.createLinearGradient(322, 44, 504, 166); sb.addColorStop(0, '#f4f6fa'); sb.addColorStop(0.4, '#9aa2b2'); sb.addColorStop(0.6, '#e8ecf2'); sb.addColorStop(1, '#7c8494');
+  g.strokeStyle = sb; g.lineWidth = 4; g.beginPath(); g.roundRect(322, 44, 182, 122, 14); g.stroke(); g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 1; g.beginPath(); g.roundRect(320, 42, 186, 126, 15); g.stroke();
+  g.save(); g.globalAlpha = 0.07; g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, 40); g.lineTo(512, 0); g.lineTo(512, 70); g.lineTo(0, 130); g.closePath(); g.fill(); g.restore();
   clusterTex.needsUpdate = true;
 }
 await boot.stage('machine', '点亮跑车与座舱', 'MACHINE & CABIN', 55);
@@ -3245,21 +3605,36 @@ for (const p of peds) p.pants = rnd() < 0.5 ? 0x2a2a3a : (rnd() < 0.5 ? 0xd8d0c0
 // Software renderers pay per instance, so there the body, cabin and wheels are baked into ONE vertex-coloured geometry
 // (instance colour = paint; the black tyres / dark cabin stay dark because they are multiplied by it). Real GPUs keep
 // the separate instanced parts with spinning wheels.
-let npcBodyGeo = new THREE.BoxGeometry(1.8, 0.5, 4.2).translate(0, 0.56, 0);
-if (Q.npcMerge) {
-  const parts = [paintGeo(npcBodyGeo, 0xffffff), paintGeo(new THREE.BoxGeometry(1.64, 0.48, 2.0).translate(0, 1.04, -0.2), 0x1a2430)];
-  for (const [ox, oz] of [[0.85, 1.3], [-0.85, 1.3], [0.85, -1.3], [-0.85, -1.3]]) parts.push(paintGeo(new THREE.CylinderGeometry(0.32, 0.32, 0.24, Q.npcWheelSegs).rotateZ(Math.PI / 2).translate(ox, 0.32, oz), 0x111114));
-  npcBodyGeo = mergeGeometries(parts.map(g => g.index ? g.toNonIndexed() : g));
+// ---- v3-M6: three NPC silhouettes — sedan, wagon (long roof + rack), pickup (short cab + bed walls) — each its own
+// instanced pair on the GPU tier and one merged vertex-coloured geometry on the software tier. Lights stay shared.
+const NPC_TYPES = 3;
+const npcBodyGeos = [], npcCabinGeos = [], npcCount = [0, 0, 0];
+for (let t = 0; t < NPC_TYPES; t++) {
+  let body, cabin;
+  if (t === 0) { body = new THREE.BoxGeometry(1.8, 0.5, 4.2).translate(0, 0.56, 0); cabin = new THREE.BoxGeometry(1.64, 0.48, 2.0).translate(0, 1.04, -0.2); }
+  else if (t === 1) { body = new THREE.BoxGeometry(1.8, 0.52, 4.4).translate(0, 0.57, 0); cabin = mergeGeometries([new THREE.BoxGeometry(1.66, 0.5, 2.9).translate(0, 1.05, -0.35), new THREE.BoxGeometry(1.3, 0.04, 2.4).translate(0, 1.33, -0.35)]); }
+  else { body = new THREE.BoxGeometry(1.86, 0.55, 4.3).translate(0, 0.58, 0); cabin = mergeGeometries([new THREE.BoxGeometry(1.7, 0.55, 1.5).translate(0, 1.1, 0.65), new THREE.BoxGeometry(0.08, 0.32, 2.0).translate(0.88, 1.0, -1.0), new THREE.BoxGeometry(0.08, 0.32, 2.0).translate(-0.88, 1.0, -1.0), new THREE.BoxGeometry(1.7, 0.32, 0.08).translate(0, 1.0, -1.98)]); }
+  if (Q.npcMerge) {
+    const parts = [paintGeo(body, 0xffffff), paintGeo(cabin, 0x1a2430)];
+    for (const [ox, oz] of [[0.85, 1.3], [-0.85, 1.3], [0.85, -1.3], [-0.85, -1.3]]) parts.push(paintGeo(new THREE.CylinderGeometry(0.32, 0.32, 0.24, Q.npcWheelSegs).rotateZ(Math.PI / 2).translate(ox, 0.32, oz), 0x111114));
+    body = mergeGeometries(parts.map(g => g.index ? g.toNonIndexed() : g)); cabin = null;
+  } else { body = body.toNonIndexed(); cabin = cabin.toNonIndexed(); }
+  npcBodyGeos.push(body); npcCabinGeos.push(cabin);
 }
-const npcBodyIM = new THREE.InstancedMesh(npcBodyGeo, new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!Q.npcMerge }), traffic.length);
-const npcCabinIM = Q.npcMerge ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(1.64, 0.48, 2.0).translate(0, 1.04, -0.2), new THREE.MeshLambertMaterial({ color: 0x1a2430 }), traffic.length);
+traffic.forEach((c, i) => { c.type = i % NPC_TYPES; npcCount[c.type]++; });
+const npcBodyIMs = [], npcCabinIMs = [];
+for (let t = 0; t < NPC_TYPES; t++) {
+  const b = new THREE.InstancedMesh(npcBodyGeos[t], new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!Q.npcMerge }), npcCount[t]); npcBodyIMs.push(b);
+  npcCabinIMs.push(Q.npcMerge ? null : new THREE.InstancedMesh(npcCabinGeos[t], new THREE.MeshLambertMaterial({ color: 0x1a2430 }), npcCount[t]));
+}
 const npcWheelIM = Q.npcMerge ? null : new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, Q.npcWheelSegs).rotateZ(Math.PI / 2), CARMAT.tire, traffic.length * 4);
 const npcHeadIM = new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(0.45, 0.14, 0.08).translate(0.6, 0.62, 2.12), new THREE.BoxGeometry(0.45, 0.14, 0.08).translate(-0.6, 0.62, 2.12)]), CARMAT.headlight, traffic.length);
 const npcTailIM = new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(0.5, 0.12, 0.06).translate(0.58, 0.66, -2.12), new THREE.BoxGeometry(0.5, 0.12, 0.06).translate(-0.58, 0.66, -2.12)]), CARMAT.taillight, traffic.length);
-npcBodyIM.castShadow = Q.castSmall; if (npcCabinIM) npcCabinIM.castShadow = npcWheelIM.castShadow = Q.castSmall;
-traffic.forEach((c, i) => npcBodyIM.setColorAt(i, new THREE.Color(c.color)));
-if (npcCabinIM) scene.add(npcCabinIM, npcWheelIM);
-scene.add(npcBodyIM, npcHeadIM, npcTailIM);
+npcBodyIMs.forEach(m => { m.castShadow = Q.castSmall; scene.add(m); });
+npcCabinIMs.forEach(m => { if (m) { m.castShadow = Q.castSmall; scene.add(m); } });
+if (npcWheelIM) { npcWheelIM.castShadow = Q.castSmall; scene.add(npcWheelIM); }
+{ const slot = [0, 0, 0]; traffic.forEach(c => { npcBodyIMs[c.type].setColorAt(slot[c.type]++, new THREE.Color(c.color)); }); npcBodyIMs.forEach(m => { if (m.instanceColor) m.instanceColor.needsUpdate = true; }); }
+scene.add(npcHeadIM, npcTailIM);
 const pedTorsoIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.54, 0.2).translate(0, 1.15, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), peds.length);
 const pedHeadIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.125, Q.pedHead[0], Q.pedHead[1]).translate(0, 1.57, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), peds.length);
 const pedLegIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.88, 0.15).translate(0, -0.44, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), peds.length * 2);
@@ -3291,10 +3666,14 @@ function setParticleBudget(m) { FX.setBudget(m); }
 setParticleBudget(QUAL.cfg.particles);
 // Per-frame FX driver: reads the pure-physics car state (slide velocity, slip angle, handbrake, recorded wall impact)
 // and emits into the fixed pools. No simulation or allocation happens here beyond the fixed-stride writes on emit.
+const TAIL_BASE = HDR(1.9, 0.12, 0.1), TAIL_BRAKE = HDR(3.8, 0.22, 0.18);
+let _tailBrake = false;
+function setBrakeLights(on) { if (on === _tailBrake) return; _tailBrake = on; CARMAT.taillight.color.copy(on ? TAIL_BRAKE : TAIL_BASE); }
 function updateVehicleFX(dt, tSec) {
   FX.uTime = tSec; FX.smoke.mat.uniforms.uTime.value = tSec; FX.spark.mat.uniforms.uTime.value = tSec;
-  if (game.mode !== 'drive') { FX.smokeAcc = 0; game.car.impact = 0; audio.driftTick(0, dt); audio._kmh = 0; audio._tireLoop(0, 0); audio.handbrakeHeld = false; return; }
+  if (game.mode !== 'drive') { FX.smokeAcc = 0; game.car.impact = 0; setBrakeLights(false); audio.driftTick(0, dt); audio._kmh = 0; audio._tireLoop(0, 0); audio.handbrakeHeld = false; return; }
   const c = game.car, inp = effectiveInput(), sp = c.speed(), fx = Math.sin(c.h), fz = Math.cos(c.h), rx = -fz, rz = fx, slide = Math.abs(c.vl);
+  setBrakeLights(sp > 0.5 && (inp.throttle < -0.05 || inp.handbrake));   // v3-M6: brake lights bloom brighter while braking
   let heat = 0;
   if (sp > 4.5) {
     if (inp.handbrake && sp > 5) heat = Math.max(heat, clamp(0.45 + slide / 9, 0.45, 1));
@@ -3332,9 +3711,11 @@ function updateVehicleFX(dt, tSec) {
   }
 }
 function updateTrafficMeshes(dt) {
+  const slot = [0, 0, 0];
   traffic.forEach((c, i) => {
     _d.position.set(c.x, c.y, c.z); _d.rotation.set(0, c.h, 0); _d.scale.set(c.wid / 1.8, 1, c.len / 4.2); _d.updateMatrix();
-    npcBodyIM.setMatrixAt(i, _d.matrix); if (npcCabinIM) npcCabinIM.setMatrixAt(i, _d.matrix); npcHeadIM.setMatrixAt(i, _d.matrix); npcTailIM.setMatrixAt(i, _d.matrix);
+    const t = c.type, ki = slot[t]++;
+    npcBodyIMs[t].setMatrixAt(ki, _d.matrix); if (npcCabinIMs[t]) npcCabinIMs[t].setMatrixAt(ki, _d.matrix); npcHeadIM.setMatrixAt(i, _d.matrix); npcTailIM.setMatrixAt(i, _d.matrix);
     c.wheel = (c.wheel || 0) + c.v * dt / 0.32;
     if (!npcWheelIM) return;
     let k = 0;
@@ -3344,8 +3725,9 @@ function updateTrafficMeshes(dt) {
       npcWheelIM.setMatrixAt(i * 4 + k++, _d.matrix);
     }
   });
-  npcBodyIM.instanceMatrix.needsUpdate = npcHeadIM.instanceMatrix.needsUpdate = npcTailIM.instanceMatrix.needsUpdate = true;
-  if (npcCabinIM) npcCabinIM.instanceMatrix.needsUpdate = npcWheelIM.instanceMatrix.needsUpdate = true;
+  npcHeadIM.instanceMatrix.needsUpdate = npcTailIM.instanceMatrix.needsUpdate = true;
+  npcBodyIMs.forEach(m => { m.instanceMatrix.needsUpdate = true; }); npcCabinIMs.forEach(m => { if (m) m.instanceMatrix.needsUpdate = true; });
+  if (npcWheelIM) npcWheelIM.instanceMatrix.needsUpdate = true;
 }
 const _up = new THREE.Vector3(0, 1, 0);
 function updatePedMeshes() {
@@ -5043,6 +5425,7 @@ function updateTitleCamera(dt) {
   _titleLook.set(px - 252 + 12 * Math.sin(a + 0.4), 8.8 + 2.2 * Math.sin(a + 0.2), 525 + 6.5 * Math.sin(a + 0.8));
   camera.lookAt(_titleLook);
   sky.position.copy(camera.position);
+  if (cockpitLight) cockpitLight.intensity = (game.started && game.mode === 'drive' && game.camera === 'cockpit' && ui.state === 'playing' && !game.paused) ? COCKPIT_LIGHT : 0;
   const tx = game.car.x, ty = game.car.y, tz = game.car.z;
   sun.position.set(tx + SUN_DIR.x * 420, ty + SUN_DIR.y * 420, tz + SUN_DIR.z * 420);
   sun.target.position.set(tx, ty, tz);
@@ -5113,8 +5496,11 @@ const hud = { speed: el('speed'), gear: el('gear'), drift: el('drift'), toast: e
 const setText = (node, txt) => { if (node.__t !== txt) { node.__t = txt; node.textContent = txt; } };
 let lastKmh = -1;
 let toastTimer = 0;
+let toastFadeTimer = 0;
+// v3-M6: the toast is a grid row (display:none when off), so its fade-out is a timed .out class instead of a pure transition
+function hideToast() { clearTimeout(toastFadeTimer); toastTimer = 0; hud.toast.classList.remove('on', 'out'); }
 function showToast(text, kind = 'location') {
-  hud.toast.classList.remove('on');
+  hideToast();
   hud.toast.classList.toggle('notice', kind !== 'location');
   hud.toast.textContent = text;
   hud.toast.classList.add('on');
@@ -5159,7 +5545,7 @@ function updateHUD(dt) {
   setText(hud.chipCam, drive ? (game.camera === 'cockpit' ? '车内视角' : '跟随视角') : '第一人称');
   setText(hud.chipRadio, '电台 ' + (game.radio ? 'ON' : 'OFF'));
   setText(hud.chipAudio, '声音 ' + (game.muted ? 'OFF' : 'ON'));
-  if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) hud.toast.classList.remove('on'); }
+  if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) { hud.toast.classList.add('out'); clearTimeout(toastFadeTimer); toastFadeTimer = setTimeout(() => { if (hud.toast.classList.contains('out')) hud.toast.classList.remove('on', 'out'); }, 520); } }
   if (game.frames % Q.hudEvery === 0) drawMinimap();
   const d = districtAt(px(drive), pz(drive), drive ? c.y : surfaceH(game.walk.x, game.walk.z));
   if (d !== game.district) {
@@ -5354,7 +5740,7 @@ function startDeploy() {
   audio.gesture = true; audio.init(); audio.resume(); audio.applyRadio();
   syncUI();
   updateCarTransform(0.016); updateCamera(0.016, true);
-  game.district = ''; toastTimer = 0; hud.toast.classList.remove('on');
+  game.district = ''; hideToast();
   showDeployCard('海滨大道', 'BEACH BOULEVARD', '黄金时刻 · 沿着海岸线向北');
   updateHUD(0.016);
   if (settings.fullscreen && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
@@ -5370,7 +5756,7 @@ function restartDrive(opts = {}) {
   placeAtStartPose(); skid.clear(); audio.resume(); audio.applyRadio();
   syncUI();
   updateCarTransform(0.016); updateCamera(0.016, true);
-  game.district = ''; toastTimer = 0; hud.toast.classList.remove('on');
+  game.district = ''; hideToast();
   showDeployCard('海滨大道', 'BEACH BOULEVARD', '新的一圈 · 黄昏还在原地等你');
   updateHUD(0.016);
   if (!opts || opts.requestLock !== false) requestLock();
@@ -5859,7 +6245,7 @@ function startMissionRun(source = 'api') {
   audio.gesture = true; audio.init(); audio.resume(); audio.applyRadio(); audio.sfx('ignition');
   syncUI();
   updateCarTransform(0.016); updateCamera(0.016, true);
-  game.district = ''; toastTimer = 0; hud.toast.classList.remove('on');
+  game.district = ''; hideToast();
   COMPASS.force = true; updateMissionHUD(0.016);
   showMissionCard('stage', 'SUNSET RUN · 日落速递', '今晚，寄出三张明信片', 'STORY MISSION · 4 STAGES · 3 POSTCARDS · 1 SUNSET', 2600);
   sayMission('start', true, 'start'); sayMission('s1', false, 'stage:' + MISSION_STAGES[0].id);

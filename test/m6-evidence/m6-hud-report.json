@@ -1,0 +1,4325 @@
+{
+  "generatedAt": "2026-12-22T05:11:48.165Z",
+  "durationMs": 275224,
+  "summary": {
+    "required": 31,
+    "passed": 31,
+    "failed": 0,
+    "allPass": true,
+    "advisory": 54,
+    "advisoryFailed": [
+      "R3-free-x-390x500-desktop",
+      "R3-missionCard-x-390x500-desktop",
+      "R3-mission-x-390x500-desktop",
+      "R3-missionCard-x-640x360-desktop",
+      "R3-mission-x-640x360-desktop",
+      "R3-missionCard-x-390x700-touch",
+      "R3-mission-x-390x700-touch",
+      "R3-missionCard-x-390x500-touch",
+      "R3-mission-x-390x500-touch",
+      "R3-missionCard-x-640x360-touch",
+      "R3-mission-x-640x360-touch"
+    ]
+  },
+  "results": [
+    {
+      "id": "R3-free--390x844-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard--390x844-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission--390x844-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--677x840-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 677
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard--677x840-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 677
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission--677x840-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 677
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--711x890-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 711
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard--711x890-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 711
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission--711x890-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 711
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--844x390-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            707.4,
+            46,
+            832,
+            123.2
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard--844x390-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            168.8,
+            348.4,
+            675.2,
+            374
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            707.4,
+            46,
+            832,
+            123.2
+          ],
+          [
+            "missionTracker",
+            12,
+            145,
+            352,
+            225.4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission--844x390-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            168.8,
+            330.8,
+            675.2,
+            374
+          ],
+          [
+            "interactPrompt",
+            333.2,
+            276.8,
+            510.8,
+            326.8
+          ],
+          [
+            "speedbox",
+            707.4,
+            46,
+            832,
+            123.2
+          ],
+          [
+            "missionTracker",
+            12,
+            145,
+            352,
+            225.4
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--1280x720-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1280
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            1129.5,
+            574.7,
+            1268,
+            702
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard--1280x720-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1280
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            260,
+            519.3,
+            1020,
+            568.7
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            1129.5,
+            574.7,
+            1268,
+            702
+          ],
+          [
+            "missionTracker",
+            12,
+            217,
+            348,
+            347.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission--1280x720-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1280
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            260,
+            483.8,
+            1020,
+            581.6
+          ],
+          [
+            "interactPrompt",
+            519.8,
+            397.8,
+            760.2,
+            477.8
+          ],
+          [
+            "speedbox",
+            1129.5,
+            587.6,
+            1268,
+            714.9
+          ],
+          [
+            "missionTracker",
+            12,
+            217,
+            348,
+            347.8
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-390x700-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            247.5,
+            88,
+            378,
+            188.1
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-390x700-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            12,
+            616.6,
+            378,
+            655
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            247.5,
+            88,
+            378,
+            188.1
+          ],
+          [
+            "missionTracker",
+            12,
+            270.4,
+            352,
+            392.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-390x700-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            12,
+            553.8,
+            378,
+            655
+          ],
+          [
+            "interactPrompt",
+            86.3,
+            480.8,
+            303.7,
+            548.8
+          ],
+          [
+            "speedbox",
+            247.5,
+            88,
+            378,
+            188.1
+          ],
+          [
+            "missionTracker",
+            12,
+            270.4,
+            352,
+            392.5
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-390x500-desktop",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast"
+        ],
+        "overlaps": [
+          {
+            "a": "modebar",
+            "b": "speedbox",
+            "area": 2679,
+            "ra": [
+              116,
+              46,
+              340.2,
+              21.5
+            ],
+            "rb": [
+              253.4,
+              46,
+              124.6,
+              77.2
+            ]
+          }
+        ],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [
+          "modebar"
+        ],
+        "rects": [
+          [
+            "modebar",
+            116,
+            46,
+            456.2,
+            67.5
+          ],
+          [
+            "speedbox",
+            253.4,
+            46,
+            378,
+            123.2
+          ],
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-390x500-desktop",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [
+          {
+            "a": "modebar",
+            "b": "speedbox",
+            "area": 1776,
+            "ra": [
+              352,
+              46,
+              340.2,
+              21.5
+            ],
+            "rb": [
+              352,
+              46,
+              82.6,
+              103.2
+            ]
+          }
+        ],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [
+          "modebar",
+          "compass",
+          "speedbox",
+          "missionCard"
+        ],
+        "rects": [
+          [
+            "modebar",
+            352,
+            46,
+            692.2,
+            67.5
+          ],
+          [
+            "compass",
+            12,
+            6,
+            434.6,
+            42
+          ],
+          [
+            "speedbox",
+            352,
+            46,
+            434.6,
+            149.2
+          ],
+          [
+            "missionCard",
+            37.9,
+            237.6,
+            408.8,
+            314
+          ],
+          [
+            "subtitle",
+            106.3,
+            458.4,
+            340.3,
+            484
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "missionTracker",
+            12,
+            153.2,
+            352,
+            233.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-390x500-desktop",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [
+          {
+            "a": "modebar",
+            "b": "speedbox",
+            "area": 1776,
+            "ra": [
+              352,
+              46,
+              340.2,
+              21.5
+            ],
+            "rb": [
+              352,
+              46,
+              82.6,
+              103.2
+            ]
+          }
+        ],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [
+          "modebar",
+          "compass",
+          "speedbox"
+        ],
+        "rects": [
+          [
+            "modebar",
+            352,
+            46,
+            692.2,
+            67.5
+          ],
+          [
+            "compass",
+            12,
+            6,
+            434.6,
+            42
+          ],
+          [
+            "speedbox",
+            352,
+            46,
+            434.6,
+            149.2
+          ],
+          [
+            "subtitle",
+            106.3,
+            423.2,
+            340.3,
+            484
+          ],
+          [
+            "interactPrompt",
+            134.5,
+            369.2,
+            312.1,
+            419.2
+          ],
+          [
+            "missionTracker",
+            12,
+            153.2,
+            352,
+            233.6
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-640x360-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 640
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            503.4,
+            46,
+            628,
+            123.2
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-640x360-desktop",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [
+          {
+            "a": "modebar",
+            "b": "speedbox",
+            "area": 2679,
+            "ra": [
+              352,
+              46,
+              340.2,
+              21.5
+            ],
+            "rb": [
+              503.4,
+              46,
+              124.6,
+              77.2
+            ]
+          }
+        ],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 640
+        },
+        "offscreen": [
+          "modebar"
+        ],
+        "rects": [
+          [
+            "modebar",
+            352,
+            46,
+            692.2,
+            67.5
+          ],
+          [
+            "speedbox",
+            503.4,
+            46,
+            628,
+            123.2
+          ],
+          [
+            "subtitle",
+            128,
+            318.4,
+            512,
+            344
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "missionTracker",
+            12,
+            145,
+            352,
+            225.4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-640x360-desktop",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [
+          {
+            "a": "modebar",
+            "b": "speedbox",
+            "area": 2679,
+            "ra": [
+              352,
+              46,
+              340.2,
+              21.5
+            ],
+            "rb": [
+              503.4,
+              46,
+              124.6,
+              77.2
+            ]
+          }
+        ],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 640
+        },
+        "offscreen": [
+          "modebar"
+        ],
+        "rects": [
+          [
+            "modebar",
+            352,
+            46,
+            692.2,
+            67.5
+          ],
+          [
+            "speedbox",
+            503.4,
+            46,
+            628,
+            123.2
+          ],
+          [
+            "subtitle",
+            128,
+            314.4,
+            512,
+            357.6
+          ],
+          [
+            "interactPrompt",
+            231.2,
+            260.4,
+            408.8,
+            310.4
+          ],
+          [
+            "missionTracker",
+            12,
+            145,
+            352,
+            225.4
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-768x1024-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 768
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard-x-768x1024-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 768
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission-x-768x1024-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 768
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-844x600-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            693.5,
+            88,
+            832,
+            188.1
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-844x600-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            42,
+            516.6,
+            802,
+            555
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            693.5,
+            88,
+            832,
+            188.1
+          ],
+          [
+            "missionTracker",
+            12,
+            239,
+            352,
+            364
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-844x600-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            42,
+            489,
+            802,
+            567.8
+          ],
+          [
+            "interactPrompt",
+            309.3,
+            412,
+            534.7,
+            484
+          ],
+          [
+            "speedbox",
+            693.5,
+            88,
+            832,
+            188.1
+          ],
+          [
+            "missionTracker",
+            12,
+            239,
+            352,
+            364
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-900x600-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 900
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            749.5,
+            88,
+            888,
+            188.1
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-900x600-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 900
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            70,
+            516.6,
+            830,
+            555
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            749.5,
+            88,
+            888,
+            188.1
+          ],
+          [
+            "missionTracker",
+            12,
+            239,
+            352,
+            364
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-900x600-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 900
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            70,
+            489,
+            830,
+            567.8
+          ],
+          [
+            "interactPrompt",
+            337.3,
+            412,
+            562.7,
+            484
+          ],
+          [
+            "speedbox",
+            749.5,
+            88,
+            888,
+            188.1
+          ],
+          [
+            "missionTracker",
+            12,
+            239,
+            352,
+            364
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-960x540-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 960
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            823.4,
+            46,
+            948,
+            123.2
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-960x540-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 960
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            220,
+            498.4,
+            740,
+            524
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            823.4,
+            46,
+            948,
+            123.2
+          ],
+          [
+            "missionTracker",
+            12,
+            145,
+            352,
+            225.4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-960x540-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 960
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            220,
+            480.8,
+            740,
+            524
+          ],
+          [
+            "interactPrompt",
+            391.2,
+            426.8,
+            568.8,
+            476.8
+          ],
+          [
+            "speedbox",
+            823.4,
+            46,
+            948,
+            123.2
+          ],
+          [
+            "missionTracker",
+            12,
+            145,
+            352,
+            225.4
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-1024x768-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1024
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard-x-1024x768-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1024
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission-x-1024x768-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1024
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-1366x768-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "hints",
+          "toast"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1366
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard-x-1366x768-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "subtitle",
+          "missionCard"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1366
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission-x-1366x768-desktop",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "hints",
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1366
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--390x844-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard--390x844-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission--390x844-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--677x840-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 677
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard--677x840-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 677
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission--677x840-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 677
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--711x890-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 711
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard--711x890-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 711
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission--711x890-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 711
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--844x390-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            707.4,
+            58,
+            832,
+            140.6
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard--844x390-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            227.9,
+            345.2,
+            616.1,
+            378
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            707.4,
+            58,
+            832,
+            140.6
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            312,
+            241.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission--844x390-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            227.9,
+            330.8,
+            616.1,
+            384.4
+          ],
+          [
+            "interactPrompt",
+            330.7,
+            276.8,
+            513.3,
+            326.8
+          ],
+          [
+            "speedbox",
+            707.4,
+            58,
+            832,
+            140.6
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            312,
+            241.8
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free--1280x720-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1280
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            1129.5,
+            108,
+            1268,
+            208.1
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard--1280x720-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1280
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            420,
+            675.2,
+            860,
+            708
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            1129.5,
+            108,
+            1268,
+            208.1
+          ],
+          [
+            "missionTracker",
+            12,
+            212.1,
+            312,
+            334.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission--1280x720-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1280
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            420,
+            654.4,
+            860,
+            708
+          ],
+          [
+            "interactPrompt",
+            543.3,
+            380.2,
+            736.7,
+            430.2
+          ],
+          [
+            "speedbox",
+            1129.5,
+            108,
+            1268,
+            208.1
+          ],
+          [
+            "missionTracker",
+            12,
+            212.1,
+            312,
+            334.2
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-390x700-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            247.5,
+            197,
+            378,
+            300.7
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-390x700-touch",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [
+          {
+            "a": "subtitle",
+            "b": "tCam",
+            "area": 2034,
+            "ra": [
+              12,
+              533.8,
+              366,
+              32.8
+            ],
+            "rb": [
+              292,
+              508,
+              62,
+              62
+            ]
+          },
+          {
+            "a": "missionCard",
+            "b": "tCam",
+            "area": 1352,
+            "ra": [
+              12,
+              406.2,
+              366,
+              123.7
+            ],
+            "rb": [
+              292,
+              508,
+              62,
+              62
+            ]
+          }
+        ],
+        "intrusions": [
+          "subtitle",
+          "missionCard"
+        ],
+        "btnHits": [
+          "subtitle",
+          "missionCard"
+        ],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            12,
+            533.8,
+            378,
+            566.6
+          ],
+          [
+            "missionCard",
+            12,
+            406.2,
+            378,
+            529.8
+          ],
+          [
+            "tCam",
+            292,
+            508,
+            354,
+            570
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            247.5,
+            197,
+            378,
+            300.7
+          ],
+          [
+            "missionTracker",
+            12,
+            197,
+            146,
+            402.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-390x700-touch",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [
+          {
+            "a": "subtitle",
+            "b": "tHb",
+            "area": 515,
+            "ra": [
+              12,
+              499.2,
+              366,
+              92.4
+            ],
+            "rb": [
+              280,
+              586,
+              92,
+              92
+            ]
+          },
+          {
+            "a": "subtitle",
+            "b": "tUse",
+            "area": 710,
+            "ra": [
+              12,
+              499.2,
+              366,
+              92.4
+            ],
+            "rb": [
+              194,
+              582,
+              74,
+              74
+            ]
+          },
+          {
+            "a": "subtitle",
+            "b": "tCam",
+            "area": 3844,
+            "ra": [
+              12,
+              499.2,
+              366,
+              92.4
+            ],
+            "rb": [
+              292,
+              508,
+              62,
+              62
+            ]
+          }
+        ],
+        "intrusions": [
+          "subtitle"
+        ],
+        "btnHits": [
+          "subtitle"
+        ],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            12,
+            499.2,
+            378,
+            591.6
+          ],
+          [
+            "tHb",
+            280,
+            586,
+            372,
+            678
+          ],
+          [
+            "tUse",
+            194,
+            582,
+            268,
+            656
+          ],
+          [
+            "tCam",
+            292,
+            508,
+            354,
+            570
+          ],
+          [
+            "interactPrompt",
+            86.3,
+            427.2,
+            303.7,
+            495.2
+          ],
+          [
+            "speedbox",
+            247.5,
+            197,
+            378,
+            300.7
+          ],
+          [
+            "missionTracker",
+            12,
+            197,
+            146,
+            381.2
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-390x500-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            253.4,
+            156,
+            378,
+            242.2
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-390x500-touch",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [
+          {
+            "a": "subtitle",
+            "b": "tHb",
+            "area": 1050,
+            "ra": [
+              78,
+              423.2,
+              234,
+              32.8
+            ],
+            "rb": [
+              280,
+              386,
+              92,
+              92
+            ]
+          },
+          {
+            "a": "subtitle",
+            "b": "tUse",
+            "area": 2427,
+            "ra": [
+              78,
+              423.2,
+              234,
+              32.8
+            ],
+            "rb": [
+              194,
+              382,
+              74,
+              74
+            ]
+          },
+          {
+            "a": "missionCard",
+            "b": "tHb",
+            "area": 3054,
+            "ra": [
+              12,
+              309.6,
+              366,
+              109.7
+            ],
+            "rb": [
+              280,
+              386,
+              92,
+              92
+            ]
+          },
+          {
+            "a": "missionCard",
+            "b": "tUse",
+            "area": 2753,
+            "ra": [
+              12,
+              309.6,
+              366,
+              109.7
+            ],
+            "rb": [
+              194,
+              382,
+              74,
+              74
+            ]
+          },
+          {
+            "a": "missionCard",
+            "b": "tCam",
+            "area": 3745,
+            "ra": [
+              12,
+              309.6,
+              366,
+              109.7
+            ],
+            "rb": [
+              292,
+              308,
+              62,
+              62
+            ]
+          }
+        ],
+        "intrusions": [
+          "subtitle",
+          "missionCard"
+        ],
+        "btnHits": [
+          "subtitle",
+          "missionCard"
+        ],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            78,
+            423.2,
+            312,
+            456
+          ],
+          [
+            "missionCard",
+            12,
+            309.6,
+            378,
+            419.2
+          ],
+          [
+            "tHb",
+            280,
+            386,
+            372,
+            478
+          ],
+          [
+            "tUse",
+            194,
+            382,
+            268,
+            456
+          ],
+          [
+            "tCam",
+            292,
+            308,
+            354,
+            370
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            253.4,
+            156,
+            378,
+            242.2
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            146,
+            305.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-390x500-touch",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [
+          {
+            "a": "toast",
+            "b": "tCam",
+            "area": 254,
+            "ra": [
+              88.5,
+              309.6,
+              212.9,
+              27
+            ],
+            "rb": [
+              292,
+              308,
+              62,
+              62
+            ]
+          },
+          {
+            "a": "subtitle",
+            "b": "tHb",
+            "area": 2349,
+            "ra": [
+              78,
+              404.6,
+              234,
+              95.2
+            ],
+            "rb": [
+              280,
+              386,
+              92,
+              92
+            ]
+          },
+          {
+            "a": "subtitle",
+            "b": "tUse",
+            "area": 3804,
+            "ra": [
+              78,
+              404.6,
+              234,
+              95.2
+            ],
+            "rb": [
+              194,
+              382,
+              74,
+              74
+            ]
+          },
+          {
+            "a": "interactPrompt",
+            "b": "tHb",
+            "area": 165,
+            "ra": [
+              98.7,
+              340.6,
+              192.6,
+              60
+            ],
+            "rb": [
+              280,
+              386,
+              92,
+              92
+            ]
+          },
+          {
+            "a": "interactPrompt",
+            "b": "tUse",
+            "area": 1376,
+            "ra": [
+              98.7,
+              340.6,
+              192.6,
+              60
+            ],
+            "rb": [
+              194,
+              382,
+              74,
+              74
+            ]
+          }
+        ],
+        "intrusions": [
+          "subtitle",
+          "interactPrompt"
+        ],
+        "btnHits": [
+          "toast",
+          "subtitle",
+          "interactPrompt"
+        ],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 390
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            78,
+            404.6,
+            312,
+            499.8
+          ],
+          [
+            "interactPrompt",
+            98.7,
+            340.6,
+            291.3,
+            400.6
+          ],
+          [
+            "toast",
+            88.5,
+            309.6,
+            301.4,
+            336.6
+          ],
+          [
+            "tCam",
+            292,
+            308,
+            354,
+            370
+          ],
+          [
+            "tHb",
+            280,
+            386,
+            372,
+            478
+          ],
+          [
+            "tUse",
+            194,
+            382,
+            268,
+            456
+          ],
+          [
+            "speedbox",
+            253.4,
+            156,
+            378,
+            242.2
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            146,
+            305.6
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-640x360-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 640
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            503.4,
+            58,
+            628,
+            140.6
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-640x360-touch",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [
+          {
+            "a": "missionCard",
+            "b": "tUse",
+            "area": 4893,
+            "ra": [
+              134.5,
+              245.8,
+              370.9,
+              84.8
+            ],
+            "rb": [
+              438,
+              258,
+              74,
+              74
+            ]
+          }
+        ],
+        "intrusions": [],
+        "btnHits": [
+          "missionCard"
+        ],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 640
+        },
+        "offscreen": [
+          "subtitle"
+        ],
+        "rects": [
+          [
+            "missionCard",
+            134.5,
+            245.8,
+            505.4,
+            330.6
+          ],
+          [
+            "subtitle",
+            172.8,
+            334.6,
+            467.2,
+            367.4
+          ],
+          [
+            "tUse",
+            438,
+            258,
+            512,
+            332
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            503.4,
+            58,
+            628,
+            140.6
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            312,
+            241.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-640x360-touch",
+      "pass": false,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [
+          {
+            "a": "subtitle",
+            "b": "tUse",
+            "area": 35,
+            "ra": [
+              172.8,
+              330.8,
+              294.4,
+              74.4
+            ],
+            "rb": [
+              438,
+              258,
+              74,
+              74
+            ]
+          }
+        ],
+        "intrusions": [],
+        "btnHits": [
+          "subtitle"
+        ],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 640
+        },
+        "offscreen": [
+          "subtitle"
+        ],
+        "rects": [
+          [
+            "subtitle",
+            172.8,
+            330.8,
+            467.2,
+            405.2
+          ],
+          [
+            "tUse",
+            438,
+            258,
+            512,
+            332
+          ],
+          [
+            "interactPrompt",
+            228.7,
+            276.8,
+            411.3,
+            326.8
+          ],
+          [
+            "speedbox",
+            503.4,
+            58,
+            628,
+            140.6
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            312,
+            241.8
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-768x1024-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 768
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard-x-768x1024-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 768
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission-x-768x1024-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 768
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-844x600-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            693.5,
+            81,
+            832,
+            181.1
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-844x600-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            227.9,
+            555.2,
+            616.1,
+            588
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            693.5,
+            81,
+            832,
+            181.1
+          ],
+          [
+            "missionTracker",
+            12,
+            185.1,
+            312,
+            307.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-844x600-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 844
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            227.9,
+            534.4,
+            616.1,
+            588
+          ],
+          [
+            "interactPrompt",
+            325.3,
+            353.2,
+            518.7,
+            403.2
+          ],
+          [
+            "speedbox",
+            693.5,
+            81,
+            832,
+            181.1
+          ],
+          [
+            "missionTracker",
+            12,
+            185.1,
+            312,
+            307.2
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-900x600-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 900
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            749.5,
+            81,
+            888,
+            181.1
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-900x600-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 900
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            243,
+            555.2,
+            657,
+            588
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            749.5,
+            81,
+            888,
+            181.1
+          ],
+          [
+            "missionTracker",
+            12,
+            185.1,
+            312,
+            307.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-900x600-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 900
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            243,
+            534.4,
+            657,
+            588
+          ],
+          [
+            "interactPrompt",
+            353.3,
+            353.2,
+            546.7,
+            403.2
+          ],
+          [
+            "speedbox",
+            749.5,
+            81,
+            888,
+            181.1
+          ],
+          [
+            "missionTracker",
+            12,
+            185.1,
+            312,
+            307.2
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-960x540-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 960
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            823.4,
+            58,
+            948,
+            140.6
+          ],
+          [
+            "missionTracker",
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-missionCard-x-960x540-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 960
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            260,
+            495.2,
+            700,
+            528
+          ],
+          [
+            "interactPrompt",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "speedbox",
+            823.4,
+            58,
+            948,
+            140.6
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            312,
+            241.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R3-mission-x-960x540-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 960
+        },
+        "offscreen": [],
+        "rects": [
+          [
+            "subtitle",
+            260,
+            474.4,
+            700,
+            528
+          ],
+          [
+            "interactPrompt",
+            388.7,
+            276.8,
+            571.3,
+            326.8
+          ],
+          [
+            "speedbox",
+            823.4,
+            58,
+            948,
+            140.6
+          ],
+          [
+            "missionTracker",
+            12,
+            156,
+            312,
+            241.8
+          ]
+        ],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-1024x768-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1024
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard-x-1024x768-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1024
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission-x-1024x768-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1024
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-free-x-1366x768-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "speedbox",
+          "toast",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1366
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-missionCard-x-1366x768-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "subtitle",
+          "missionCard",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1366
+        },
+        "offscreen": [],
+        "rects": []
+      }
+    },
+    {
+      "id": "R3-mission-x-1366x768-touch",
+      "pass": true,
+      "detail": {
+        "visible": [
+          "mapFrame",
+          "modebar",
+          "compass",
+          "missionTracker",
+          "speedbox",
+          "toast",
+          "subtitle",
+          "interactPrompt",
+          "tHb",
+          "tUse",
+          "tCam",
+          "tPause"
+        ],
+        "overlaps": [],
+        "intrusions": [],
+        "btnHits": [],
+        "overflow": {
+          "x": false,
+          "scrollWidth": 1366
+        },
+        "offscreen": [],
+        "rects": [],
+        "feedItems": 0
+      }
+    },
+    {
+      "id": "R3-errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "console": []
+      }
+    }
+  ],
+  "evidence": [
+    "m6-evidence/hud-390x844-desktop-free.png",
+    "m6-evidence/hud-390x844-desktop-mission-card.png",
+    "m6-evidence/hud-390x844-desktop-mission.png",
+    "m6-evidence/hud-677x840-desktop-free.png",
+    "m6-evidence/hud-677x840-desktop-mission-card.png",
+    "m6-evidence/hud-677x840-desktop-mission.png",
+    "m6-evidence/hud-711x890-desktop-free.png",
+    "m6-evidence/hud-711x890-desktop-mission-card.png",
+    "m6-evidence/hud-711x890-desktop-mission.png",
+    "m6-evidence/hud-844x390-desktop-free.png",
+    "m6-evidence/hud-844x390-desktop-mission-card.png",
+    "m6-evidence/hud-844x390-desktop-mission.png",
+    "m6-evidence/hud-1280x720-desktop-free.png",
+    "m6-evidence/hud-1280x720-desktop-mission-card.png",
+    "m6-evidence/hud-1280x720-desktop-mission.png",
+    "m6-evidence/hud-390x700-desktop-free.png",
+    "m6-evidence/hud-390x700-desktop-mission-card.png",
+    "m6-evidence/hud-390x700-desktop-mission.png",
+    "m6-evidence/hud-390x500-desktop-free.png",
+    "m6-evidence/hud-390x500-desktop-mission-card.png",
+    "m6-evidence/hud-390x500-desktop-mission.png",
+    "m6-evidence/hud-640x360-desktop-free.png",
+    "m6-evidence/hud-640x360-desktop-mission-card.png",
+    "m6-evidence/hud-640x360-desktop-mission.png",
+    "m6-evidence/hud-768x1024-desktop-free.png",
+    "m6-evidence/hud-768x1024-desktop-mission-card.png",
+    "m6-evidence/hud-768x1024-desktop-mission.png",
+    "m6-evidence/hud-844x600-desktop-free.png",
+    "m6-evidence/hud-844x600-desktop-mission-card.png",
+    "m6-evidence/hud-844x600-desktop-mission.png",
+    "m6-evidence/hud-900x600-desktop-free.png",
+    "m6-evidence/hud-900x600-desktop-mission-card.png",
+    "m6-evidence/hud-900x600-desktop-mission.png",
+    "m6-evidence/hud-960x540-desktop-free.png",
+    "m6-evidence/hud-960x540-desktop-mission-card.png",
+    "m6-evidence/hud-960x540-desktop-mission.png",
+    "m6-evidence/hud-1024x768-desktop-free.png",
+    "m6-evidence/hud-1024x768-desktop-mission-card.png",
+    "m6-evidence/hud-1024x768-desktop-mission.png",
+    "m6-evidence/hud-1366x768-desktop-free.png",
+    "m6-evidence/hud-1366x768-desktop-mission-card.png",
+    "m6-evidence/hud-1366x768-desktop-mission.png",
+    "m6-evidence/hud-390x844-touch-free.png",
+    "m6-evidence/hud-390x844-touch-mission-card.png",
+    "m6-evidence/hud-390x844-touch-mission.png",
+    "m6-evidence/hud-677x840-touch-free.png",
+    "m6-evidence/hud-677x840-touch-mission-card.png",
+    "m6-evidence/hud-677x840-touch-mission.png",
+    "m6-evidence/hud-711x890-touch-free.png",
+    "m6-evidence/hud-711x890-touch-mission-card.png",
+    "m6-evidence/hud-711x890-touch-mission.png",
+    "m6-evidence/hud-844x390-touch-free.png",
+    "m6-evidence/hud-844x390-touch-mission-card.png",
+    "m6-evidence/hud-844x390-touch-mission.png",
+    "m6-evidence/hud-1280x720-touch-free.png",
+    "m6-evidence/hud-1280x720-touch-mission-card.png",
+    "m6-evidence/hud-1280x720-touch-mission.png",
+    "m6-evidence/hud-390x700-touch-free.png",
+    "m6-evidence/hud-390x700-touch-mission-card.png",
+    "m6-evidence/hud-390x700-touch-mission.png",
+    "m6-evidence/hud-390x500-touch-free.png",
+    "m6-evidence/hud-390x500-touch-mission-card.png",
+    "m6-evidence/hud-390x500-touch-mission.png",
+    "m6-evidence/hud-640x360-touch-free.png",
+    "m6-evidence/hud-640x360-touch-mission-card.png",
+    "m6-evidence/hud-640x360-touch-mission.png",
+    "m6-evidence/hud-768x1024-touch-free.png",
+    "m6-evidence/hud-768x1024-touch-mission-card.png",
+    "m6-evidence/hud-768x1024-touch-mission.png",
+    "m6-evidence/hud-844x600-touch-free.png",
+    "m6-evidence/hud-844x600-touch-mission-card.png",
+    "m6-evidence/hud-844x600-touch-mission.png",
+    "m6-evidence/hud-900x600-touch-free.png",
+    "m6-evidence/hud-900x600-touch-mission-card.png",
+    "m6-evidence/hud-900x600-touch-mission.png",
+    "m6-evidence/hud-960x540-touch-free.png",
+    "m6-evidence/hud-960x540-touch-mission-card.png",
+    "m6-evidence/hud-960x540-touch-mission.png",
+    "m6-evidence/hud-1024x768-touch-free.png",
+    "m6-evidence/hud-1024x768-touch-mission-card.png",
+    "m6-evidence/hud-1024x768-touch-mission.png",
+    "m6-evidence/hud-1366x768-touch-free.png",
+    "m6-evidence/hud-1366x768-touch-mission-card.png",
+    "m6-evidence/hud-1366x768-touch-mission.png"
+  ]
+}

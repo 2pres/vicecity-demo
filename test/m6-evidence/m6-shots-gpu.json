@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-22T05:01:58.510Z",
+  "views": {
+    "traffic": {
+      "path": "m6-evidence/m6-traffic.png",
+      "fps": 63,
+      "drawCalls": 116,
+      "triangles": 870917,
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "exposure": 1.177,
+      "quality": "high",
+      "pos": {
+        "x": -300,
+        "y": 0.03,
+        "z": 489.5
+      },
+      "camera": "cockpit",
+      "errors": [],
+      "mean": 92.72,
+      "meanRGB": [
+        121.9,
+        67.5,
+        88.7
+      ]
+    },
+    "errors": [],
+    "console": []
+  }
+}

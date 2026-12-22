@@ -1,0 +1,190 @@
+{
+  "generatedAt": "2026-12-22T04:58:59.864Z",
+  "port": 9343,
+  "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "cruise": {
+    "samples": [
+      65,
+      61,
+      62,
+      79,
+      61,
+      60,
+      60,
+      60,
+      61,
+      64,
+      62,
+      59,
+      60,
+      60,
+      59,
+      60,
+      60,
+      60,
+      60,
+      62
+    ],
+    "median": 60,
+    "maxCalls": 158,
+    "maxTris": 885747,
+    "endState": {
+      "fps": 61,
+      "calls": 158,
+      "tris": 885747,
+      "speed": 181.5,
+      "pos": {
+        "x": -874.24,
+        "y": 0.03,
+        "z": 505.5
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "scale": 1
+    }
+  },
+  "drift": {
+    "samples": [
+      64,
+      86,
+      62,
+      60,
+      60,
+      60
+    ],
+    "median": 61,
+    "speedBefore": 112.8,
+    "speedMid": 39.3,
+    "slip": 0.1759013481731424,
+    "skidMarks": 221,
+    "maxCalls": 157,
+    "maxTris": 885711
+  },
+  "results": [
+    {
+      "id": "R4-budget",
+      "pass": true,
+      "detail": {
+        "worstCalls": 151,
+        "worstTris": 943111,
+        "perView": {
+          "beach": [
+            141,
+            843747,
+            60
+          ],
+          "oldtown": [
+            151,
+            878499,
+            61
+          ],
+          "downtown": [
+            142,
+            844323,
+            60
+          ],
+          "bridge": [
+            111,
+            675559,
+            60
+          ],
+          "hilltop": [
+            139,
+            943111,
+            60
+          ],
+          "marina": [
+            140,
+            872383,
+            60
+          ],
+          "cockpit": [
+            137,
+            843303,
+            60
+          ],
+          "chase": [
+            141,
+            843747,
+            60
+          ],
+          "walkbeach": [
+            115,
+            870589,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "id": "R4-cruise",
+      "pass": true,
+      "detail": {
+        "median": 60,
+        "min": 59,
+        "samples": [
+          65,
+          61,
+          62,
+          79,
+          61,
+          60,
+          60,
+          60,
+          61,
+          64,
+          62,
+          59,
+          60,
+          60,
+          59,
+          60,
+          60,
+          60,
+          60,
+          62
+        ],
+        "maxCalls": 158,
+        "maxTris": 885747,
+        "speedAtEnd": 181.5
+      }
+    },
+    {
+      "id": "R4-drift",
+      "pass": true,
+      "detail": {
+        "median": 61,
+        "samples": [
+          64,
+          86,
+          62,
+          60,
+          60,
+          60
+        ],
+        "speedBefore": 112.8,
+        "speedMid": 39.3,
+        "slip": 0.176,
+        "skidMarks": 221,
+        "maxCalls": 157,
+        "maxTris": 885711
+      }
+    },
+    {
+      "id": "R4-budget-all",
+      "pass": true,
+      "detail": {
+        "worstCalls": 158,
+        "worstTris": 943111
+      }
+    },
+    {
+      "id": "R4-errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "console": []
+      }
+    }
+  ],
+  "pass": true
+}
