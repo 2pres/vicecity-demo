@@ -1,0 +1,3781 @@
+{
+  "startedAt": "2026-12-22T10:36:42.605Z",
+  "url": "http://127.0.0.1:8766/vicecity/index.html",
+  "results": [
+    {
+      "id": "T1-load",
+      "pass": true,
+      "detail": {
+        "readyMs": 3170,
+        "wallReadyMs": 3295,
+        "version": "1.0.0",
+        "productVersion": "3.1.0",
+        "statePV": "3.1.0",
+        "errors": [],
+        "console": [],
+        "threeSource": "vendor",
+        "keys": [
+          "longhua.north.settings.v1",
+          "longhua.north.mission.v1"
+        ],
+        "versions": [
+          "v3.1.0",
+          "v3.1.0",
+          "v3.1.0"
+        ],
+        "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "quality": "high",
+        "title": "龙华 · 深圳北站 · Longhua Drive",
+        "stateKeys": [
+          "mode",
+          "camera",
+          "speedKmh",
+          "pos",
+          "heading",
+          "vel",
+          "rpm",
+          "radio",
+          "muted",
+          "fps",
+          "district",
+          "frames",
+          "drawCalls",
+          "triangles",
+          "softRenderer",
+          "renderer",
+          "skidMarks",
+          "quality",
+          "qualityRequested",
+          "scale",
+          "pixelRatio",
+          "internalSize",
+          "post",
+          "exposure",
+          "ao",
+          "particles",
+          "paused",
+          "ui",
+          "panel",
+          "helpOpen",
+          "started",
+          "fov",
+          "sensitivity",
+          "invertY",
+          "look",
+          "lookYaw",
+          "lookPitch",
+          "audioMix",
+          "fullscreen",
+          "settings",
+          "reducedMotion",
+          "title",
+          "deploy",
+          "boot",
+          "productVersion",
+          "threeSource",
+          "touch",
+          "pad",
+          "input",
+          "keys",
+          "announcements",
+          "mission",
+          "rail"
+        ],
+        "stages": [
+          "postcard-east:postcard@326.1,-257.5",
+          "drift-hbc:drift@442.9,35.2",
+          "postcard-west:postcard@-219.3,192.8",
+          "postcard-park:postcard@-300,400"
+        ]
+      }
+    },
+    {
+      "id": "T1-deploy",
+      "pass": true,
+      "detail": {
+        "ui": "playing",
+        "mode": "drive",
+        "district": "民塘路 · Mintang Rd",
+        "pos": {
+          "x": 326.1,
+          "y": 0.03,
+          "z": -257.5
+        },
+        "deploy": {
+          "visible": false,
+          "zh": "东广场",
+          "en": "EAST PLAZA"
+        }
+      }
+    },
+    {
+      "id": "T2-screenshots",
+      "pass": true,
+      "detail": {
+        "views": {
+          "station-east": {
+            "path": "shots/s2-station-east.png",
+            "bytes": 1289230,
+            "mean": 94.58,
+            "nonBlack": 0.994,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "民塘路 · Mintang Rd",
+            "pos": {
+              "x": 326.1,
+              "y": 0.03,
+              "z": -257.5
+            },
+            "heading": -0.901,
+            "drawCalls": 218,
+            "triangles": 905656,
+            "fps": 52,
+            "errors": 0,
+            "pass": true
+          },
+          "station-west": {
+            "path": "shots/s2-station-west.png",
+            "bytes": 1155875,
+            "mean": 103.52,
+            "nonBlack": 0.998,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "西广场 · West Plaza",
+            "pos": {
+              "x": -280,
+              "y": 0.12,
+              "z": 245
+            },
+            "heading": 2.27,
+            "drawCalls": 225,
+            "triangles": 902216,
+            "fps": 54,
+            "errors": 0,
+            "pass": true
+          },
+          "station-front": {
+            "path": "shots/s2-station-front.png",
+            "bytes": 1221870,
+            "mean": 95.65,
+            "nonBlack": 0.993,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "玉龙路 · Yulong Rd",
+            "pos": {
+              "x": 3.2,
+              "y": 0.03,
+              "z": 335.1
+            },
+            "heading": -2.7,
+            "drawCalls": 197,
+            "triangles": 899922,
+            "fps": 58,
+            "errors": 0,
+            "pass": true
+          },
+          "avenue": {
+            "path": "shots/s2-avenue.png",
+            "bytes": 1144211,
+            "mean": 70.47,
+            "nonBlack": 0.996,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "留仙大道 · Liuxian Blvd",
+            "pos": {
+              "x": 81.7,
+              "y": 0.03,
+              "z": -400.1
+            },
+            "heading": 2.123,
+            "drawCalls": 164,
+            "triangles": 864590,
+            "fps": 53,
+            "errors": 0,
+            "pass": true
+          },
+          "towers": {
+            "path": "shots/s2-towers.png",
+            "bytes": 1344177,
+            "mean": 83.74,
+            "nonBlack": 0.936,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "留仙大道 · Liuxian Blvd",
+            "pos": {
+              "x": 81.7,
+              "y": 0.03,
+              "z": -400.1
+            },
+            "heading": 0.45,
+            "drawCalls": 193,
+            "triangles": 898356,
+            "fps": 53,
+            "errors": 0,
+            "pass": true
+          },
+          "park": {
+            "path": "shots/s2-park.png",
+            "bytes": 1091094,
+            "mean": 94.4,
+            "nonBlack": 0.998,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "北站中心公园 · North Station Central Park",
+            "pos": {
+              "x": -300,
+              "y": 0,
+              "z": 400
+            },
+            "heading": -2.35,
+            "drawCalls": 173,
+            "triangles": 905310,
+            "fps": 55,
+            "errors": 0,
+            "pass": true
+          },
+          "metro": {
+            "path": "shots/s2-metro.png",
+            "bytes": 1371824,
+            "mean": 97.09,
+            "nonBlack": 0.992,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "新区大道辅路 · Xinqu Ave Service",
+            "pos": {
+              "x": 161,
+              "y": 0.03,
+              "z": 74.9
+            },
+            "heading": 1.215,
+            "drawCalls": 194,
+            "triangles": 905960,
+            "fps": 53,
+            "errors": 0,
+            "pass": true
+          },
+          "cockpit": {
+            "path": "shots/s2-cockpit.png",
+            "bytes": 1257997,
+            "mean": 46.83,
+            "nonBlack": 0.994,
+            "mode": "drive",
+            "camera": "cockpit",
+            "district": "民塘路 · Mintang Rd",
+            "pos": {
+              "x": 326.1,
+              "y": 0.03,
+              "z": -257.5
+            },
+            "heading": 0.569,
+            "drawCalls": 171,
+            "triangles": 864398,
+            "fps": 53,
+            "errors": 0,
+            "pass": true
+          },
+          "chase": {
+            "path": "shots/s2-chase.png",
+            "bytes": 1219530,
+            "mean": 61.55,
+            "nonBlack": 0.929,
+            "mode": "drive",
+            "camera": "chase",
+            "district": "民塘路 · Mintang Rd",
+            "pos": {
+              "x": 326.1,
+              "y": 0.03,
+              "z": -257.5
+            },
+            "heading": 0.569,
+            "drawCalls": 175,
+            "triangles": 864842,
+            "fps": 55,
+            "errors": 0,
+            "pass": true
+          }
+        },
+        "legacyAliases": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "T3-driving",
+      "pass": true,
+      "detail": {
+        "accel": {
+          "speedKmh": 139.2,
+          "pos": {
+            "x": 372.32,
+            "y": 0.03,
+            "z": -185.23
+          },
+          "rpm": 5109,
+          "skid": 0
+        },
+        "drift": {
+          "beforeKmh": 88.2,
+          "afterKmh": 10,
+          "headingDelta": -0.564,
+          "vf": 0.84,
+          "vl": 2.64,
+          "slip": 1.264,
+          "skidMarks": 16
+        },
+        "collision": {
+          "xAtWall": 343.76,
+          "zAtWall": -98.11,
+          "speedAtWall": 2.6,
+          "xAfterReverse": 353.97,
+          "backedOutBy": 10.21
+        },
+        "reset": {
+          "pos": {
+            "x": 105.93,
+            "y": 0.03,
+            "z": 4.89
+          },
+          "speedKmh": 0,
+          "onRoadNamed": true
+        },
+        "walk": {
+          "modeAfterE": "walk",
+          "walkFrom": {
+            "x": -301.19,
+            "y": 0,
+            "z": 401.21
+          },
+          "walkTo": {
+            "x": -303.03,
+            "y": 0,
+            "z": 399.39
+          },
+          "walkDist": 2.59,
+          "modeAfterEnter": "drive"
+        }
+      }
+    },
+    {
+      "id": "T4-npcs-rail",
+      "pass": true,
+      "detail": {
+        "cars": 30,
+        "kinds": {
+          "bus": 4,
+          "taxi": 8,
+          "car": 18
+        },
+        "peds": 52,
+        "carMoved": 30,
+        "pedMoved": 52,
+        "busMoved": 4,
+        "busColors": [
+          "#1c7ce6",
+          "#25a86c"
+        ],
+        "taxiColors": [
+          "#1c8cf0",
+          "#de3b45"
+        ],
+        "sampleCar": {
+          "type": "car",
+          "kind": "bus",
+          "name": "深圳公交 · 蓝",
+          "color": "#1c7ce6",
+          "pos": {
+            "x": 199.48,
+            "y": 0.03,
+            "z": -466.14
+          },
+          "speed": 8.2,
+          "lane": "留仙大道",
+          "len": 11.6,
+          "wid": 2.55
+        },
+        "samplePed": {
+          "type": "ped",
+          "pos": {
+            "x": -624.47,
+            "y": 0.13,
+            "z": -4.62
+          },
+          "path": "sidewalk"
+        },
+        "roads": [
+          "内部道路",
+          "玉龙路",
+          "民康路",
+          "白石龙路",
+          "樟坑村1号路",
+          "民治民福南路",
+          "福龙路",
+          "新区大道",
+          "民泰路",
+          "横岭北街",
+          "华玺路",
+          "致远南路",
+          "致远中路",
+          "民宝路",
+          "留仙大道",
+          "民塘路",
+          "福龙路辅路",
+          "白松一路",
+          "望辉路",
+          "民繁南路",
+          "留仙大道辅路",
+          "玉龙路辅路",
+          "赤公坑路",
+          "新区大道辅路",
+          "红锦路",
+          "红玉路",
+          "长岭陂大桥",
+          "宁远路",
+          "逸秀路",
+          "平安路",
+          "民德路",
+          "白松四路",
+          "红木山路",
+          "金龙路",
+          "民治大道",
+          "民丰路",
+          "汇龙路",
+          "沙园路",
+          "民埔路",
+          "创业一路",
+          "白松二路",
+          "白石龙一街",
+          "岭越路",
+          "民乐路",
+          "龙华大道",
+          "创业二路",
+          "白松路",
+          "白松三路",
+          "深远北路",
+          "龙华环城绿道 - 红木山段",
+          "岭南路",
+          "民荣南路",
+          "民愉路",
+          "民利路",
+          "民芳路",
+          "腾龙路",
+          "民治民福北路",
+          "二线公路",
+          "致远北路",
+          "长顺路",
+          "葡京路",
+          "满园路",
+          "路线",
+          "2"
+        ],
+        "roadsOk": true,
+        "hsr": [
+          {
+            "id": "G-1001 · 蓝线",
+            "x": 150.66,
+            "z0": 278.19,
+            "z1": 307.45,
+            "moving": true,
+            "length": 196.2,
+            "cars": 8,
+            "y": 6.44
+          },
+          {
+            "id": "G-88 · 复兴号",
+            "x": -142.86,
+            "z0": -48.06,
+            "z1": -48.06,
+            "moving": false,
+            "length": 196.2,
+            "cars": 8,
+            "y": 6.44
+          }
+        ],
+        "metro": [
+          {
+            "id": "4号线 0421",
+            "line": 4,
+            "dist": 37.76,
+            "speed": 19.02
+          },
+          {
+            "id": "6号线 0628",
+            "line": 6,
+            "dist": 12.5,
+            "speed": 8.53
+          }
+        ],
+        "railErrors": []
+      }
+    },
+    {
+      "id": "T5-audio",
+      "pass": true,
+      "detail": {
+        "radio": [
+          true,
+          false,
+          true
+        ],
+        "muted": [
+          false,
+          true,
+          false
+        ],
+        "rpmIdle": 900,
+        "rpmAtSpeed": 3112,
+        "speedAtRpm": 73.3,
+        "selfTest": {
+          "ok": true,
+          "cues": [
+            {
+              "name": "door_open",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.55,
+              "peak": 0.92,
+              "rms": 0.124918,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.124918,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.55
+                }
+              ]
+            },
+            {
+              "name": "door_close",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.45,
+              "peak": 0.92,
+              "rms": 0.162599,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.162599,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.45
+                }
+              ]
+            },
+            {
+              "name": "gear_shift",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 2,
+              "duration": 0.34,
+              "peak": 0.92,
+              "rms": 0.179666,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.184723,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.3
+                },
+                {
+                  "index": 1,
+                  "peak": 0.92,
+                  "rms": 0.174463,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.34
+                }
+              ]
+            },
+            {
+              "name": "handbrake_up",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.52,
+              "peak": 0.92,
+              "rms": 0.133531,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.133531,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.52
+                }
+              ]
+            },
+            {
+              "name": "handbrake_release",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.3,
+              "peak": 0.92,
+              "rms": 0.185096,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.185096,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.3
+                }
+              ]
+            },
+            {
+              "name": "tire_squeal",
+              "group": "vehicle",
+              "pool": "tire",
+              "loop": true,
+              "variantCount": 1,
+              "duration": 1.4,
+              "peak": 0.92,
+              "rms": 0.333219,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.333219,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 1.4
+                }
+              ]
+            },
+            {
+              "name": "tire_chirp",
+              "group": "vehicle",
+              "pool": "tire",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.32,
+              "peak": 0.92,
+              "rms": 0.351283,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.351283,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.32
+                }
+              ]
+            },
+            {
+              "name": "collision_light",
+              "group": "vehicle",
+              "pool": "spatial",
+              "loop": false,
+              "variantCount": 3,
+              "duration": 0.28,
+              "peak": 0.92,
+              "rms": 0.101893,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.104605,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.24
+                },
+                {
+                  "index": 1,
+                  "peak": 0.92,
+                  "rms": 0.089653,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.28
+                },
+                {
+                  "index": 2,
+                  "peak": 0.92,
+                  "rms": 0.110304,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.22
+                }
+              ]
+            },
+            {
+              "name": "collision_medium",
+              "group": "vehicle",
+              "pool": "spatial",
+              "loop": false,
+              "variantCount": 3,
+              "duration": 0.46,
+              "peak": 0.92,
+              "rms": 0.140507,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.136367,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.42
+                },
+                {
+                  "index": 1,
+                  "peak": 0.92,
+                  "rms": 0.128144,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.46
+                },
+                {
+                  "index": 2,
+                  "peak": 0.92,
+                  "rms": 0.155595,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.4
+                }
+              ]
+            },
+            {
+              "name": "collision_heavy",
+              "group": "vehicle",
+              "pool": "spatial",
+              "loop": false,
+              "variantCount": 3,
+              "duration": 0.86,
+              "peak": 0.92,
+              "rms": 0.144788,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.147674,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.78
+                },
+                {
+                  "index": 1,
+                  "peak": 0.92,
+                  "rms": 0.139794,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.86
+                },
+                {
+                  "index": 2,
+                  "peak": 0.92,
+                  "rms": 0.146769,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.72
+                }
+              ]
+            },
+            {
+              "name": "backfire",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.28,
+              "peak": 0.92,
+              "rms": 0.136079,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.136079,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.28
+                }
+              ]
+            },
+            {
+              "name": "horn_tap",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.32,
+              "peak": 0.92,
+              "rms": 0.181378,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.181378,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.32
+                }
+              ]
+            },
+            {
+              "name": "shutter",
+              "group": "mission",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 2,
+              "duration": 0.45,
+              "peak": 0.92,
+              "rms": 0.067249,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.067162,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.42
+                },
+                {
+                  "index": 1,
+                  "peak": 0.92,
+                  "rms": 0.067336,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.45
+                }
+              ]
+            },
+            {
+              "name": "postcard",
+              "group": "mission",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.85,
+              "peak": 0.92,
+              "rms": 0.193988,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.193988,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.85
+                }
+              ]
+            },
+            {
+              "name": "stage",
+              "group": "mission",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.66,
+              "peak": 0.92,
+              "rms": 0.199505,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.199505,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.66
+                }
+              ]
+            },
+            {
+              "name": "complete",
+              "group": "mission",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 1.55,
+              "peak": 0.92,
+              "rms": 0.175792,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.175792,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 1.55
+                }
+              ]
+            },
+            {
+              "name": "fail",
+              "group": "mission",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 1.15,
+              "peak": 0.92,
+              "rms": 0.195504,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.195504,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 1.15
+                }
+              ]
+            },
+            {
+              "name": "ignition",
+              "group": "vehicle",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.44,
+              "peak": 0.92,
+              "rms": 0.216323,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.216323,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.44
+                }
+              ]
+            },
+            {
+              "name": "countdown_warn",
+              "group": "mission",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.42,
+              "peak": 0.92,
+              "rms": 0.214619,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.214619,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "name": "countdown_tick",
+              "group": "mission",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.1,
+              "peak": 0.92,
+              "rms": 0.147678,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.147678,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.1
+                }
+              ]
+            },
+            {
+              "name": "tick",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.07,
+              "peak": 0.92,
+              "rms": 0.401849,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.401849,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.07
+                }
+              ]
+            },
+            {
+              "name": "ui_click",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 2,
+              "duration": 0.07,
+              "peak": 0.92,
+              "rms": 0.410787,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.414873,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.06
+                },
+                {
+                  "index": 1,
+                  "peak": 0.92,
+                  "rms": 0.40666,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.07
+                }
+              ]
+            },
+            {
+              "name": "ui_hover",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.05,
+              "peak": 0.92,
+              "rms": 0.511997,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.511997,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.05
+                }
+              ]
+            },
+            {
+              "name": "ui_toggle_on",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.15,
+              "peak": 0.92,
+              "rms": 0.371415,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.371415,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.15
+                }
+              ]
+            },
+            {
+              "name": "ui_toggle_off",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.15,
+              "peak": 0.92,
+              "rms": 0.37044,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.37044,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.15
+                }
+              ]
+            },
+            {
+              "name": "ui_open",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.24,
+              "peak": 0.92,
+              "rms": 0.341594,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.341594,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.24
+                }
+              ]
+            },
+            {
+              "name": "ui_close",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.22,
+              "peak": 0.92,
+              "rms": 0.355338,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.355338,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.22
+                }
+              ]
+            },
+            {
+              "name": "ui_deny",
+              "group": "ui",
+              "pool": "ui",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 0.22,
+              "peak": 0.92,
+              "rms": 0.468234,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.468234,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.22
+                }
+              ]
+            },
+            {
+              "name": "gull_cry",
+              "group": "ambient",
+              "pool": "spatial",
+              "loop": false,
+              "variantCount": 3,
+              "duration": 0.82,
+              "peak": 0.92,
+              "rms": 0.241611,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.243377,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.68
+                },
+                {
+                  "index": 1,
+                  "peak": 0.92,
+                  "rms": 0.234659,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.82
+                },
+                {
+                  "index": 2,
+                  "peak": 0.92,
+                  "rms": 0.246638,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 0.6
+                }
+              ]
+            },
+            {
+              "name": "wave_crash",
+              "group": "ambient",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 2.6,
+              "peak": 0.92,
+              "rms": 0.126111,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.126111,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 2.6
+                }
+              ]
+            },
+            {
+              "name": "wind_gust",
+              "group": "ambient",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 2.3,
+              "peak": 0.92,
+              "rms": 0.135888,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.135888,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 2.3
+                }
+              ]
+            },
+            {
+              "name": "palm_rustle",
+              "group": "ambient",
+              "pool": "world",
+              "loop": false,
+              "variantCount": 1,
+              "duration": 1.4,
+              "peak": 0.92,
+              "rms": 0.140636,
+              "over": 0,
+              "nan": 0,
+              "variants": [
+                {
+                  "index": 0,
+                  "peak": 0.92,
+                  "rms": 0.140636,
+                  "over": 0,
+                  "nan": 0,
+                  "duration": 1.4
+                }
+              ]
+            }
+          ],
+          "score": {
+            "sampleRate": 44100,
+            "stepSec": 0.15,
+            "profiles": [
+              {
+                "state": "title",
+                "peak": 0.03446,
+                "rms": 0.005005,
+                "over": 0,
+                "nan": 0,
+                "duration": 4.8,
+                "active": [
+                  "pad",
+                  "arp"
+                ],
+                "layerTarget": {
+                  "pad": 1,
+                  "bass": 0,
+                  "drums": 0,
+                  "arp": 0.22,
+                  "lead": 0,
+                  "pulse": 0
+                },
+                "cutoff": {
+                  "pad": 760,
+                  "bass": 420,
+                  "arp": 1400,
+                  "lead": 2200,
+                  "pulse": 2600
+                }
+              },
+              {
+                "state": "cruise",
+                "peak": 0.2755,
+                "rms": 0.021085,
+                "over": 0,
+                "nan": 0,
+                "duration": 4.8,
+                "active": [
+                  "pad",
+                  "bass",
+                  "drums",
+                  "arp"
+                ],
+                "layerTarget": {
+                  "pad": 1,
+                  "bass": 1,
+                  "drums": 0.9,
+                  "arp": 0.9,
+                  "lead": 0,
+                  "pulse": 0
+                },
+                "cutoff": {
+                  "pad": 900,
+                  "bass": 480,
+                  "arp": 2600,
+                  "lead": 2600,
+                  "pulse": 3000
+                }
+              },
+              {
+                "state": "drift",
+                "peak": 0.302821,
+                "rms": 0.022837,
+                "over": 0,
+                "nan": 0,
+                "duration": 4.8,
+                "active": [
+                  "pad",
+                  "bass",
+                  "drums",
+                  "arp",
+                  "lead"
+                ],
+                "layerTarget": {
+                  "pad": 0.95,
+                  "bass": 1,
+                  "drums": 1,
+                  "arp": 1,
+                  "lead": 1,
+                  "pulse": 0
+                },
+                "cutoff": {
+                  "pad": 1100,
+                  "bass": 520,
+                  "arp": 4200,
+                  "lead": 5200,
+                  "pulse": 3000
+                }
+              },
+              {
+                "state": "tension",
+                "peak": 0.30267,
+                "rms": 0.02262,
+                "over": 0,
+                "nan": 0,
+                "duration": 4.8,
+                "active": [
+                  "pad",
+                  "bass",
+                  "drums",
+                  "arp",
+                  "lead",
+                  "pulse"
+                ],
+                "layerTarget": {
+                  "pad": 0.9,
+                  "bass": 1,
+                  "drums": 1,
+                  "arp": 0.85,
+                  "lead": 0.6,
+                  "pulse": 1
+                },
+                "cutoff": {
+                  "pad": 1050,
+                  "bass": 560,
+                  "arp": 3800,
+                  "lead": 4200,
+                  "pulse": 3400
+                }
+              },
+              {
+                "state": "debrief",
+                "peak": 0.082729,
+                "rms": 0.008694,
+                "over": 0,
+                "nan": 0,
+                "duration": 4.8,
+                "active": [
+                  "pad",
+                  "bass",
+                  "arp",
+                  "lead"
+                ],
+                "layerTarget": {
+                  "pad": 1,
+                  "bass": 0.55,
+                  "drums": 0,
+                  "arp": 0.8,
+                  "lead": 0.55,
+                  "pulse": 0
+                },
+                "cutoff": {
+                  "pad": 1100,
+                  "bass": 520,
+                  "arp": 3200,
+                  "lead": 3800,
+                  "pulse": 3000
+                }
+              },
+              {
+                "state": "failed",
+                "peak": 0.037569,
+                "rms": 0.004998,
+                "over": 0,
+                "nan": 0,
+                "duration": 4.8,
+                "active": [
+                  "pad",
+                  "bass",
+                  "arp"
+                ],
+                "layerTarget": {
+                  "pad": 0.8,
+                  "bass": 0.25,
+                  "drums": 0,
+                  "arp": 0.12,
+                  "lead": 0,
+                  "pulse": 0
+                },
+                "cutoff": {
+                  "pad": 560,
+                  "bass": 300,
+                  "arp": 900,
+                  "lead": 1200,
+                  "pulse": 2400
+                }
+              }
+            ],
+            "layers": [
+              {
+                "layer": "pad",
+                "solo": true,
+                "gain": 1,
+                "peak": 0.035117,
+                "rms": 0.005368,
+                "over": 0,
+                "nan": 0,
+                "duration": 3.6
+              },
+              {
+                "layer": "bass",
+                "solo": true,
+                "gain": 1,
+                "peak": 0.112118,
+                "rms": 0.011106,
+                "over": 0,
+                "nan": 0,
+                "duration": 3.6
+              },
+              {
+                "layer": "drums",
+                "solo": true,
+                "gain": 1,
+                "peak": 0.265848,
+                "rms": 0.019763,
+                "over": 0,
+                "nan": 0,
+                "duration": 3.6
+              },
+              {
+                "layer": "arp",
+                "solo": true,
+                "gain": 1,
+                "peak": 0.03072,
+                "rms": 0.00463,
+                "over": 0,
+                "nan": 0,
+                "duration": 3.6
+              },
+              {
+                "layer": "lead",
+                "solo": true,
+                "gain": 1,
+                "peak": 0.022182,
+                "rms": 0.002377,
+                "over": 0,
+                "nan": 0,
+                "duration": 3.6
+              },
+              {
+                "layer": "pulse",
+                "solo": true,
+                "gain": 1,
+                "peak": 0.016418,
+                "rms": 0.001134,
+                "over": 0,
+                "nan": 0,
+                "duration": 3.6
+              }
+            ]
+          },
+          "summary": {
+            "cues": 32,
+            "buffers": 43,
+            "prewarmedVariants": 11,
+            "worldSpatialVariants": 32,
+            "worldSlotSourceNodesPerTrigger": 1,
+            "poolCapacity": {
+              "world": 10,
+              "spatial": 4
+            },
+            "cuePeakMax": 0.92,
+            "cueRmsMin": 0.067249,
+            "cueOver": 0,
+            "cueNan": 0,
+            "profilePeakMax": 0.302821,
+            "profileRmsMin": 0.004998,
+            "soloPeakMin": 0.016418,
+            "soloRmsMin": 0.001134,
+            "scoreOver": 0,
+            "scoreNan": 0
+          },
+          "error": null
+        },
+        "cueCount": 32,
+        "autoplayLogs": [],
+        "errors": []
+      }
+    },
+    {
+      "id": "T6-mission",
+      "pass": true,
+      "detail": {
+        "init": {
+          "status": "running",
+          "stage": 0,
+          "pos": {
+            "x": 326.1,
+            "z": -257.5,
+            "heading": 0.569
+          },
+          "dist": 0,
+          "inZone": true
+        },
+        "inZone": {
+          "pos": {
+            "x": 326.1,
+            "z": -257.5,
+            "heading": 0.569
+          },
+          "dist": 0,
+          "inZone": true,
+          "stopped": true,
+          "prompt": true
+        },
+        "partialHold": {
+          "during": 0.801,
+          "holdingE": true,
+          "postcardsAfterRelease": 0,
+          "holdAfterRelease": 0
+        },
+        "stage1": {
+          "postcards": 1,
+          "stage": 1,
+          "kind": "drift",
+          "last": "postcard",
+          "shutterCount": 1,
+          "subtitleSpeaker": "FM 98.6 龙华之声 · DJ 小北",
+          "subtitleFull": "咔嚓——完美！第一张到手。下一站，汇隆商务中心，那边的弯道已经等不及了。"
+        },
+        "stage2": {
+          "preKmh": 56.8,
+          "preInDriftZone": true,
+          "driftActiveSeen": true,
+          "driftSamples": 2,
+          "maxDriftRaw": 506.41,
+          "stageAfter": 2,
+          "stageKind": "postcard",
+          "driftScore": 506,
+          "feedbackLast": "drift-clear",
+          "subtitleSpeaker": "FM 98.6 龙华之声 · DJ 小北"
+        },
+        "stage3": {
+          "before": {
+            "stage": 2,
+            "inZone": true,
+            "stopped": true,
+            "pos": {
+              "x": -219.3,
+              "z": 192.8,
+              "heading": 1.571
+            }
+          },
+          "after": {
+            "status": "running",
+            "stage": 3,
+            "postcards": 2
+          }
+        },
+        "stage4": {
+          "before": {
+            "stage": 3,
+            "inZone": true,
+            "stopped": true,
+            "pos": {
+              "x": -300,
+              "z": 400,
+              "heading": 3.142
+            }
+          },
+          "after": {
+            "status": "outro",
+            "stage": 4,
+            "postcards": 3
+          }
+        },
+        "debrief": {
+          "status": "debrief",
+          "ui": "debrief",
+          "overlayOn": true,
+          "heading": "NORTH STATION DELIVERED北站已签收 · 三张明信片全部寄出",
+          "score": 4964,
+          "grade": "S",
+          "timeSec": 14,
+          "totalTimeExact": 14.12,
+          "postcards": 3,
+          "driftScore": 506,
+          "driftRaw": 506.41,
+          "collisions": 0,
+          "timeBonus": 858,
+          "penalty": 0,
+          "raw": 4964,
+          "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 506) + 858 − 200×0) = 4964",
+          "recalc": 4964,
+          "gradeCalc": "S",
+          "sub": "NORTH STATION RUN · 4 / 4 STAGES · 00:14",
+          "bestLabel": "NEW BEST · 新纪录 S · 4964 PTS",
+          "storedBest": {
+            "score": 4964,
+            "grade": "S",
+            "timeSec": 14,
+            "postcards": 3,
+            "drift": 506,
+            "collisions": 0,
+            "at": "2026-12-22T10:38:17.429Z"
+          }
+        },
+        "retryFromDebrief": {
+          "ok": true,
+          "status": "running",
+          "stage": 0,
+          "postcards": 0,
+          "driftScore": 0,
+          "elapsed": 0.649
+        },
+        "pauseFreeze": {
+          "state": "paused",
+          "paused": true,
+          "timeLeftBefore": 79.351,
+          "timeLeftAfter1200ms": 79.351,
+          "frozen": true,
+          "timeLeftAfterResume": 78.65,
+          "resumedDecreased": true
+        },
+        "fail": {
+          "status": "failed",
+          "reason": "timeout",
+          "stageZh": "东广场 · 站名大字",
+          "ui": "failed",
+          "overlayOn": true,
+          "heading": "NORTH STATION LOST北站失约 · 末班夕阳没有等你",
+          "lead": "倒计时归零，「东广场 · 站名大字」这一站没能赶上。最后一班夕阳已经驶离站台，电台里只剩沙沙的电流声——但龙华的夜班车才刚发车。",
+          "badge": "TIMEOUT · 限时耗尽"
+        },
+        "retryAfterFail": {
+          "status": "running",
+          "stage": 0,
+          "postcards": 0,
+          "driftScore": 0,
+          "collisions": 0,
+          "totalTime": 0.7,
+          "timeLeft": 79.3,
+          "pos": {
+            "x": 326.1,
+            "z": -257.5,
+            "heading": 0.569
+          },
+          "retries": 2
+        }
+      }
+    },
+    {
+      "id": "T8-devices-a11y",
+      "pass": true,
+      "detail": {
+        "handles": {
+          "touch": true,
+          "pad": true,
+          "announce": true,
+          "inputState": true,
+          "srLive": true,
+          "srAria": "polite"
+        },
+        "settings": {
+          "master": 65,
+          "storedMaster": 65,
+          "key": "longhua.north.settings.v1"
+        },
+        "touch": {
+          "beforeVisible": true,
+          "active": true,
+          "steer": -0.6594,
+          "throttle": 0.6594,
+          "mergedThrottle": 0.6594,
+          "mergedSteer": -0.6594,
+          "releasedActive": false
+        },
+        "pad": {
+          "mocked": true,
+          "active": true,
+          "steer": -0.7727,
+          "throttle": 1,
+          "mergedThrottle": 1,
+          "mergedSteer": -0.7727,
+          "polls": 22,
+          "updatedSteer": 0.4318,
+          "updatedThrottle": 0.25,
+          "disconnected": true,
+          "mappingKeys": [
+            "steer",
+            "throttle",
+            "brake",
+            "handbrake",
+            "interact",
+            "camera",
+            "reset",
+            "radio",
+            "pause",
+            "menu",
+            "deadzone"
+          ]
+        },
+        "a11y": {
+          "announcementsBefore": 53,
+          "count": 54,
+          "live": "无障碍播报测试 · 深圳北站东广场",
+          "aria": "polite",
+          "role": "status",
+          "spoken": 31
+        },
+        "menus": {
+          "helpOpen": true,
+          "helpClosed": true,
+          "pauseOn": true,
+          "pauseOff": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "T7-perf-gpu",
+      "pass": true,
+      "detail": {
+        "samples": 84,
+        "medianFps": 59.85,
+        "p5Fps": 55.58,
+        "minFps": 51.9,
+        "maxFps": 64.23,
+        "emaMedian": 62,
+        "callsMax": 171,
+        "callsMedian": 171,
+        "trisMax": 864398,
+        "trisMedian": 864398,
+        "kmhMedian": 31.1,
+        "scaleMin": 0.64,
+        "errors": []
+      }
+    },
+    {
+      "id": "T9-hud",
+      "pass": true,
+      "detail": {
+        "scenarios": [
+          {
+            "tag": "390x844-desktop",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "390x844-desktop",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "390x844-desktop",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "677x840-desktop",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "677x840-desktop",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "677x840-desktop",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "711x890-desktop",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "711x890-desktop",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "711x890-desktop",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "844x390-desktop",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "844x390-desktop",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "844x390-desktop",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "1280x720-desktop",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "1280x720-desktop",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "1280x720-desktop",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "390x844-touch",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "390x844-touch",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "390x844-touch",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "677x840-touch",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "677x840-touch",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "677x840-touch",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "711x890-touch",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "711x890-touch",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "711x890-touch",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "844x390-touch",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "844x390-touch",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "844x390-touch",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "1280x720-touch",
+            "scenario": "free-toast",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "1280x720-touch",
+            "scenario": "mission-card",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          },
+          {
+            "tag": "1280x720-touch",
+            "scenario": "mission-steady",
+            "pass": true,
+            "overlaps": [],
+            "offscreen": [],
+            "intrusions": [],
+            "btnHits": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10-satellite-alignment",
+      "pass": true,
+      "detail": {
+        "roof": {
+          "roofWayId": 1212433645,
+          "osmAreaCentroid": [
+            -40.28,
+            32.73
+          ],
+          "renderedRoofBBoxCenter": [
+            -29.281,
+            22.8
+          ],
+          "osmMinRectCenter": [
+            -29.281,
+            22.8
+          ],
+          "centerErrorM": 0,
+          "metadataCentroidErrorM": 0,
+          "osmMinRectAngleDeg": -42.235,
+          "renderedMinRectAngleDeg": -42.235,
+          "angleErrorDeg": 0,
+          "roofTopY": 43.6,
+          "bboxExtentErrorM": 0,
+          "meshVertices": 240,
+          "topXZVertices": 120,
+          "matrixIdentity": true
+        },
+        "roads": {
+          "新区大道": {
+            "osmWays": 18,
+            "renderedSegments": 122,
+            "samples": 610,
+            "maxDeviationM": 0,
+            "meanDeviationM": 0
+          },
+          "留仙大道": {
+            "osmWays": 27,
+            "renderedSegments": 138,
+            "samples": 690,
+            "maxDeviationM": 0,
+            "meanDeviationM": 0
+          },
+          "玉龙路": {
+            "osmWays": 22,
+            "renderedSegments": 113,
+            "samples": 565,
+            "maxDeviationM": 0,
+            "meanDeviationM": 0
+          },
+          "民塘路": {
+            "osmWays": 20,
+            "renderedSegments": 139,
+            "samples": 695,
+            "maxDeviationM": 0,
+            "meanDeviationM": 0
+          }
+        },
+        "trains": [
+          {
+            "id": "G-1001 · 蓝线",
+            "kind": "hsr",
+            "x": 127.56,
+            "z": 252.86,
+            "cars": 8,
+            "deviationFromOsmGuideM": 0.001
+          },
+          {
+            "id": "G-88 · 复兴号",
+            "kind": "hsr",
+            "x": -142.86,
+            "z": -48.06,
+            "cars": 8,
+            "deviationFromOsmGuideM": 0
+          },
+          {
+            "id": "4号线 0421",
+            "kind": "metro",
+            "x": 50.44,
+            "z": -83.74,
+            "cars": 6,
+            "deviationFromOsmGuideM": 0.001
+          },
+          {
+            "id": "6号线 0628",
+            "kind": "metro",
+            "x": -164.24,
+            "z": -341.4,
+            "cars": 6,
+            "deviationFromOsmGuideM": 0.002
+          }
+        ],
+        "buildings": {
+          "placedOSM": 781,
+          "detailedExtentPlaced": 781,
+          "minimumHubBoxPlaced": 102,
+          "minimumHubBoxSourceCount": {
+            "x0": -650,
+            "x1": 750,
+            "z0": -1000,
+            "z1": 700
+          },
+          "strictBoxWayOverlapSourceCount": 110,
+          "note": "The supplied extract contains only 102 non-station building centroids inside the minimum box; all 102 are rendered. The detailed extent renders 781 buildings (>=150).",
+          "tallest": [
+            {
+              "name": "新城CBD商务中心",
+              "h": 258,
+              "x": 144.2,
+              "z": -298.84
+            },
+            {
+              "name": "民治股份大厦",
+              "h": 250,
+              "x": 164.15,
+              "z": -942.86
+            },
+            {
+              "name": "龙华区数字创新中心A座",
+              "h": 250,
+              "x": 107.35,
+              "z": -776.26
+            },
+            {
+              "name": "龙华区数字创新中心B座",
+              "h": 210.8,
+              "x": 76.41,
+              "z": -917.71
+            },
+            {
+              "name": "汇隆中心南塔",
+              "h": 208,
+              "x": 412.63,
+              "z": -8.91
+            },
+            {
+              "name": "鸿荣源·天俊",
+              "h": 200,
+              "x": 226.69,
+              "z": -866.64
+            }
+          ]
+        },
+        "metro": {
+          "ways": 6,
+          "lines": [
+            4,
+            6
+          ],
+          "canopy": {
+            "x": 217.5,
+            "z": 95.9,
+            "headingDeg": 48.2,
+            "length": 150
+          },
+          "entrances": [
+            {
+              "letter": "C",
+              "x": 1359.7,
+              "z": 980
+            },
+            {
+              "letter": "D",
+              "x": 1400.1,
+              "z": 956.5
+            },
+            {
+              "letter": "A",
+              "x": 1288.6,
+              "z": 854
+            },
+            {
+              "letter": "B",
+              "x": 1257.1,
+              "z": 894.3
+            }
+          ],
+          "sign": "深圳北站地铁站"
+        },
+        "overlay": {
+          "path": "shots/s2-overlay.png",
+          "bytes": 5302106,
+          "satellite": "Esri World imagery geo/sat-z17.png 3840×2304",
+          "render": "orthographic map-top, OSM metric bounds x[-1991.16,2243.24] z[-1288.03,1234.38]",
+          "blendAlpha": 0.46
+        }
+      }
+    },
+    {
+      "id": "T7-perf-soft",
+      "pass": true,
+      "detail": {
+        "readyMs": 3980,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 54,
+        "medianFps": 18.3,
+        "p5Fps": 7.26,
+        "minFps": 0,
+        "maxFps": 29.13,
+        "emaMedian": 23,
+        "callsMax": 114,
+        "trisMax": 432195,
+        "kmhMedian": 30.5,
+        "scaleMin": 0.6,
+        "errors": [],
+        "console": []
+      }
+    }
+  ],
+  "metrics": {
+    "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "high",
+    "readyMs": 3170,
+    "screenshots": {
+      "station-east": {
+        "mean": 94.58,
+        "nonBlack": 0.994,
+        "calls": 218,
+        "tris": 905656,
+        "district": "民塘路 · Mintang Rd"
+      },
+      "station-west": {
+        "mean": 103.52,
+        "nonBlack": 0.998,
+        "calls": 225,
+        "tris": 902216,
+        "district": "西广场 · West Plaza"
+      },
+      "station-front": {
+        "mean": 95.65,
+        "nonBlack": 0.993,
+        "calls": 197,
+        "tris": 899922,
+        "district": "玉龙路 · Yulong Rd"
+      },
+      "avenue": {
+        "mean": 70.47,
+        "nonBlack": 0.996,
+        "calls": 164,
+        "tris": 864590,
+        "district": "留仙大道 · Liuxian Blvd"
+      },
+      "towers": {
+        "mean": 83.74,
+        "nonBlack": 0.936,
+        "calls": 193,
+        "tris": 898356,
+        "district": "留仙大道 · Liuxian Blvd"
+      },
+      "park": {
+        "mean": 94.4,
+        "nonBlack": 0.998,
+        "calls": 173,
+        "tris": 905310,
+        "district": "北站中心公园 · North Station Central Park"
+      },
+      "metro": {
+        "mean": 97.09,
+        "nonBlack": 0.992,
+        "calls": 194,
+        "tris": 905960,
+        "district": "新区大道辅路 · Xinqu Ave Service"
+      },
+      "cockpit": {
+        "mean": 46.83,
+        "nonBlack": 0.994,
+        "calls": 171,
+        "tris": 864398,
+        "district": "民塘路 · Mintang Rd"
+      },
+      "chase": {
+        "mean": 61.55,
+        "nonBlack": 0.929,
+        "calls": 175,
+        "tris": 864842,
+        "district": "民塘路 · Mintang Rd"
+      }
+    },
+    "T3": {
+      "accel": {
+        "speedKmh": 139.2,
+        "pos": {
+          "x": 372.32,
+          "y": 0.03,
+          "z": -185.23
+        },
+        "rpm": 5109,
+        "skid": 0
+      },
+      "drift": {
+        "beforeKmh": 88.2,
+        "afterKmh": 10,
+        "headingDelta": -0.564,
+        "vf": 0.84,
+        "vl": 2.64,
+        "slip": 1.264,
+        "skidMarks": 16
+      },
+      "collision": {
+        "xAtWall": 343.76,
+        "zAtWall": -98.11,
+        "speedAtWall": 2.6,
+        "xAfterReverse": 353.97,
+        "backedOutBy": 10.21
+      },
+      "reset": {
+        "pos": {
+          "x": 105.93,
+          "y": 0.03,
+          "z": 4.89
+        },
+        "speedKmh": 0,
+        "onRoadNamed": true
+      },
+      "walk": {
+        "modeAfterE": "walk",
+        "walkFrom": {
+          "x": -301.19,
+          "y": 0,
+          "z": 401.21
+        },
+        "walkTo": {
+          "x": -303.03,
+          "y": 0,
+          "z": 399.39
+        },
+        "walkDist": 2.59,
+        "modeAfterEnter": "drive"
+      }
+    },
+    "T4": {
+      "cars": 30,
+      "kinds": {
+        "bus": 4,
+        "taxi": 8,
+        "car": 18
+      },
+      "peds": 52,
+      "carMoved": 30,
+      "pedMoved": 52,
+      "busMoved": 4,
+      "hsrMoveDz": 39.6,
+      "metroMove": [
+        {
+          "id": "4号线 0421",
+          "line": 4,
+          "dist": 37.76,
+          "speed": 19.02
+        },
+        {
+          "id": "6号线 0628",
+          "line": 6,
+          "dist": 12.5,
+          "speed": 8.53
+        }
+      ]
+    },
+    "T5": {
+      "selfTest": {
+        "ok": true,
+        "cues": [
+          {
+            "name": "door_open",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.55,
+            "peak": 0.92,
+            "rms": 0.124918,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.124918,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.55
+              }
+            ]
+          },
+          {
+            "name": "door_close",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.45,
+            "peak": 0.92,
+            "rms": 0.162599,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.162599,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.45
+              }
+            ]
+          },
+          {
+            "name": "gear_shift",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 2,
+            "duration": 0.34,
+            "peak": 0.92,
+            "rms": 0.179666,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.184723,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.3
+              },
+              {
+                "index": 1,
+                "peak": 0.92,
+                "rms": 0.174463,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.34
+              }
+            ]
+          },
+          {
+            "name": "handbrake_up",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.52,
+            "peak": 0.92,
+            "rms": 0.133531,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.133531,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.52
+              }
+            ]
+          },
+          {
+            "name": "handbrake_release",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.3,
+            "peak": 0.92,
+            "rms": 0.185096,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.185096,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.3
+              }
+            ]
+          },
+          {
+            "name": "tire_squeal",
+            "group": "vehicle",
+            "pool": "tire",
+            "loop": true,
+            "variantCount": 1,
+            "duration": 1.4,
+            "peak": 0.92,
+            "rms": 0.333219,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.333219,
+                "over": 0,
+                "nan": 0,
+                "duration": 1.4
+              }
+            ]
+          },
+          {
+            "name": "tire_chirp",
+            "group": "vehicle",
+            "pool": "tire",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.32,
+            "peak": 0.92,
+            "rms": 0.351283,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.351283,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.32
+              }
+            ]
+          },
+          {
+            "name": "collision_light",
+            "group": "vehicle",
+            "pool": "spatial",
+            "loop": false,
+            "variantCount": 3,
+            "duration": 0.28,
+            "peak": 0.92,
+            "rms": 0.101893,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.104605,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.24
+              },
+              {
+                "index": 1,
+                "peak": 0.92,
+                "rms": 0.089653,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.28
+              },
+              {
+                "index": 2,
+                "peak": 0.92,
+                "rms": 0.110304,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.22
+              }
+            ]
+          },
+          {
+            "name": "collision_medium",
+            "group": "vehicle",
+            "pool": "spatial",
+            "loop": false,
+            "variantCount": 3,
+            "duration": 0.46,
+            "peak": 0.92,
+            "rms": 0.140507,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.136367,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.42
+              },
+              {
+                "index": 1,
+                "peak": 0.92,
+                "rms": 0.128144,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.46
+              },
+              {
+                "index": 2,
+                "peak": 0.92,
+                "rms": 0.155595,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.4
+              }
+            ]
+          },
+          {
+            "name": "collision_heavy",
+            "group": "vehicle",
+            "pool": "spatial",
+            "loop": false,
+            "variantCount": 3,
+            "duration": 0.86,
+            "peak": 0.92,
+            "rms": 0.144788,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.147674,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.78
+              },
+              {
+                "index": 1,
+                "peak": 0.92,
+                "rms": 0.139794,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.86
+              },
+              {
+                "index": 2,
+                "peak": 0.92,
+                "rms": 0.146769,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.72
+              }
+            ]
+          },
+          {
+            "name": "backfire",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.28,
+            "peak": 0.92,
+            "rms": 0.136079,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.136079,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.28
+              }
+            ]
+          },
+          {
+            "name": "horn_tap",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.32,
+            "peak": 0.92,
+            "rms": 0.181378,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.181378,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.32
+              }
+            ]
+          },
+          {
+            "name": "shutter",
+            "group": "mission",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 2,
+            "duration": 0.45,
+            "peak": 0.92,
+            "rms": 0.067249,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.067162,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.42
+              },
+              {
+                "index": 1,
+                "peak": 0.92,
+                "rms": 0.067336,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.45
+              }
+            ]
+          },
+          {
+            "name": "postcard",
+            "group": "mission",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.85,
+            "peak": 0.92,
+            "rms": 0.193988,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.193988,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.85
+              }
+            ]
+          },
+          {
+            "name": "stage",
+            "group": "mission",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.66,
+            "peak": 0.92,
+            "rms": 0.199505,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.199505,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.66
+              }
+            ]
+          },
+          {
+            "name": "complete",
+            "group": "mission",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 1.55,
+            "peak": 0.92,
+            "rms": 0.175792,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.175792,
+                "over": 0,
+                "nan": 0,
+                "duration": 1.55
+              }
+            ]
+          },
+          {
+            "name": "fail",
+            "group": "mission",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 1.15,
+            "peak": 0.92,
+            "rms": 0.195504,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.195504,
+                "over": 0,
+                "nan": 0,
+                "duration": 1.15
+              }
+            ]
+          },
+          {
+            "name": "ignition",
+            "group": "vehicle",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.44,
+            "peak": 0.92,
+            "rms": 0.216323,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.216323,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.44
+              }
+            ]
+          },
+          {
+            "name": "countdown_warn",
+            "group": "mission",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.42,
+            "peak": 0.92,
+            "rms": 0.214619,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.214619,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.42
+              }
+            ]
+          },
+          {
+            "name": "countdown_tick",
+            "group": "mission",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.1,
+            "peak": 0.92,
+            "rms": 0.147678,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.147678,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.1
+              }
+            ]
+          },
+          {
+            "name": "tick",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.07,
+            "peak": 0.92,
+            "rms": 0.401849,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.401849,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.07
+              }
+            ]
+          },
+          {
+            "name": "ui_click",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 2,
+            "duration": 0.07,
+            "peak": 0.92,
+            "rms": 0.410787,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.414873,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.06
+              },
+              {
+                "index": 1,
+                "peak": 0.92,
+                "rms": 0.40666,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.07
+              }
+            ]
+          },
+          {
+            "name": "ui_hover",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.05,
+            "peak": 0.92,
+            "rms": 0.511997,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.511997,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.05
+              }
+            ]
+          },
+          {
+            "name": "ui_toggle_on",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.15,
+            "peak": 0.92,
+            "rms": 0.371415,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.371415,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.15
+              }
+            ]
+          },
+          {
+            "name": "ui_toggle_off",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.15,
+            "peak": 0.92,
+            "rms": 0.37044,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.37044,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.15
+              }
+            ]
+          },
+          {
+            "name": "ui_open",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.24,
+            "peak": 0.92,
+            "rms": 0.341594,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.341594,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.24
+              }
+            ]
+          },
+          {
+            "name": "ui_close",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.22,
+            "peak": 0.92,
+            "rms": 0.355338,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.355338,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.22
+              }
+            ]
+          },
+          {
+            "name": "ui_deny",
+            "group": "ui",
+            "pool": "ui",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 0.22,
+            "peak": 0.92,
+            "rms": 0.468234,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.468234,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.22
+              }
+            ]
+          },
+          {
+            "name": "gull_cry",
+            "group": "ambient",
+            "pool": "spatial",
+            "loop": false,
+            "variantCount": 3,
+            "duration": 0.82,
+            "peak": 0.92,
+            "rms": 0.241611,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.243377,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.68
+              },
+              {
+                "index": 1,
+                "peak": 0.92,
+                "rms": 0.234659,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.82
+              },
+              {
+                "index": 2,
+                "peak": 0.92,
+                "rms": 0.246638,
+                "over": 0,
+                "nan": 0,
+                "duration": 0.6
+              }
+            ]
+          },
+          {
+            "name": "wave_crash",
+            "group": "ambient",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 2.6,
+            "peak": 0.92,
+            "rms": 0.126111,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.126111,
+                "over": 0,
+                "nan": 0,
+                "duration": 2.6
+              }
+            ]
+          },
+          {
+            "name": "wind_gust",
+            "group": "ambient",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 2.3,
+            "peak": 0.92,
+            "rms": 0.135888,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.135888,
+                "over": 0,
+                "nan": 0,
+                "duration": 2.3
+              }
+            ]
+          },
+          {
+            "name": "palm_rustle",
+            "group": "ambient",
+            "pool": "world",
+            "loop": false,
+            "variantCount": 1,
+            "duration": 1.4,
+            "peak": 0.92,
+            "rms": 0.140636,
+            "over": 0,
+            "nan": 0,
+            "variants": [
+              {
+                "index": 0,
+                "peak": 0.92,
+                "rms": 0.140636,
+                "over": 0,
+                "nan": 0,
+                "duration": 1.4
+              }
+            ]
+          }
+        ],
+        "score": {
+          "sampleRate": 44100,
+          "stepSec": 0.15,
+          "profiles": [
+            {
+              "state": "title",
+              "peak": 0.03446,
+              "rms": 0.005005,
+              "over": 0,
+              "nan": 0,
+              "duration": 4.8,
+              "active": [
+                "pad",
+                "arp"
+              ],
+              "layerTarget": {
+                "pad": 1,
+                "bass": 0,
+                "drums": 0,
+                "arp": 0.22,
+                "lead": 0,
+                "pulse": 0
+              },
+              "cutoff": {
+                "pad": 760,
+                "bass": 420,
+                "arp": 1400,
+                "lead": 2200,
+                "pulse": 2600
+              }
+            },
+            {
+              "state": "cruise",
+              "peak": 0.2755,
+              "rms": 0.021085,
+              "over": 0,
+              "nan": 0,
+              "duration": 4.8,
+              "active": [
+                "pad",
+                "bass",
+                "drums",
+                "arp"
+              ],
+              "layerTarget": {
+                "pad": 1,
+                "bass": 1,
+                "drums": 0.9,
+                "arp": 0.9,
+                "lead": 0,
+                "pulse": 0
+              },
+              "cutoff": {
+                "pad": 900,
+                "bass": 480,
+                "arp": 2600,
+                "lead": 2600,
+                "pulse": 3000
+              }
+            },
+            {
+              "state": "drift",
+              "peak": 0.302821,
+              "rms": 0.022837,
+              "over": 0,
+              "nan": 0,
+              "duration": 4.8,
+              "active": [
+                "pad",
+                "bass",
+                "drums",
+                "arp",
+                "lead"
+              ],
+              "layerTarget": {
+                "pad": 0.95,
+                "bass": 1,
+                "drums": 1,
+                "arp": 1,
+                "lead": 1,
+                "pulse": 0
+              },
+              "cutoff": {
+                "pad": 1100,
+                "bass": 520,
+                "arp": 4200,
+                "lead": 5200,
+                "pulse": 3000
+              }
+            },
+            {
+              "state": "tension",
+              "peak": 0.30267,
+              "rms": 0.02262,
+              "over": 0,
+              "nan": 0,
+              "duration": 4.8,
+              "active": [
+                "pad",
+                "bass",
+                "drums",
+                "arp",
+                "lead",
+                "pulse"
+              ],
+              "layerTarget": {
+                "pad": 0.9,
+                "bass": 1,
+                "drums": 1,
+                "arp": 0.85,
+                "lead": 0.6,
+                "pulse": 1
+              },
+              "cutoff": {
+                "pad": 1050,
+                "bass": 560,
+                "arp": 3800,
+                "lead": 4200,
+                "pulse": 3400
+              }
+            },
+            {
+              "state": "debrief",
+              "peak": 0.082729,
+              "rms": 0.008694,
+              "over": 0,
+              "nan": 0,
+              "duration": 4.8,
+              "active": [
+                "pad",
+                "bass",
+                "arp",
+                "lead"
+              ],
+              "layerTarget": {
+                "pad": 1,
+                "bass": 0.55,
+                "drums": 0,
+                "arp": 0.8,
+                "lead": 0.55,
+                "pulse": 0
+              },
+              "cutoff": {
+                "pad": 1100,
+                "bass": 520,
+                "arp": 3200,
+                "lead": 3800,
+                "pulse": 3000
+              }
+            },
+            {
+              "state": "failed",
+              "peak": 0.037569,
+              "rms": 0.004998,
+              "over": 0,
+              "nan": 0,
+              "duration": 4.8,
+              "active": [
+                "pad",
+                "bass",
+                "arp"
+              ],
+              "layerTarget": {
+                "pad": 0.8,
+                "bass": 0.25,
+                "drums": 0,
+                "arp": 0.12,
+                "lead": 0,
+                "pulse": 0
+              },
+              "cutoff": {
+                "pad": 560,
+                "bass": 300,
+                "arp": 900,
+                "lead": 1200,
+                "pulse": 2400
+              }
+            }
+          ],
+          "layers": [
+            {
+              "layer": "pad",
+              "solo": true,
+              "gain": 1,
+              "peak": 0.035117,
+              "rms": 0.005368,
+              "over": 0,
+              "nan": 0,
+              "duration": 3.6
+            },
+            {
+              "layer": "bass",
+              "solo": true,
+              "gain": 1,
+              "peak": 0.112118,
+              "rms": 0.011106,
+              "over": 0,
+              "nan": 0,
+              "duration": 3.6
+            },
+            {
+              "layer": "drums",
+              "solo": true,
+              "gain": 1,
+              "peak": 0.265848,
+              "rms": 0.019763,
+              "over": 0,
+              "nan": 0,
+              "duration": 3.6
+            },
+            {
+              "layer": "arp",
+              "solo": true,
+              "gain": 1,
+              "peak": 0.03072,
+              "rms": 0.00463,
+              "over": 0,
+              "nan": 0,
+              "duration": 3.6
+            },
+            {
+              "layer": "lead",
+              "solo": true,
+              "gain": 1,
+              "peak": 0.022182,
+              "rms": 0.002377,
+              "over": 0,
+              "nan": 0,
+              "duration": 3.6
+            },
+            {
+              "layer": "pulse",
+              "solo": true,
+              "gain": 1,
+              "peak": 0.016418,
+              "rms": 0.001134,
+              "over": 0,
+              "nan": 0,
+              "duration": 3.6
+            }
+          ]
+        },
+        "summary": {
+          "cues": 32,
+          "buffers": 43,
+          "prewarmedVariants": 11,
+          "worldSpatialVariants": 32,
+          "worldSlotSourceNodesPerTrigger": 1,
+          "poolCapacity": {
+            "world": 10,
+            "spatial": 4
+          },
+          "cuePeakMax": 0.92,
+          "cueRmsMin": 0.067249,
+          "cueOver": 0,
+          "cueNan": 0,
+          "profilePeakMax": 0.302821,
+          "profileRmsMin": 0.004998,
+          "soloPeakMin": 0.016418,
+          "soloRmsMin": 0.001134,
+          "scoreOver": 0,
+          "scoreNan": 0
+        },
+        "error": null
+      },
+      "cueCount": 32,
+      "rpmIdle": 900,
+      "rpmAtSpeed": 3112
+    },
+    "T6": {
+      "score": 4964,
+      "grade": "S",
+      "timeSec": 14,
+      "drift": 506,
+      "maxDrift": 506.41,
+      "recalc": 4964,
+      "gradeCalc": "S",
+      "debriefOk": true
+    },
+    "gpu": {
+      "samples": 84,
+      "medianFps": 59.85,
+      "p5Fps": 55.58,
+      "minFps": 51.9,
+      "maxFps": 64.23,
+      "emaMedian": 62,
+      "callsMax": 171,
+      "callsMedian": 171,
+      "trisMax": 864398,
+      "trisMedian": 864398,
+      "kmhMedian": 31.1,
+      "scaleMin": 0.64,
+      "errors": []
+    },
+    "T9": {
+      "pass": true,
+      "total": 30,
+      "failed": []
+    },
+    "T10": {
+      "roof": {
+        "roofWayId": 1212433645,
+        "osmAreaCentroid": [
+          -40.28,
+          32.73
+        ],
+        "renderedRoofBBoxCenter": [
+          -29.281,
+          22.8
+        ],
+        "osmMinRectCenter": [
+          -29.281,
+          22.8
+        ],
+        "centerErrorM": 0,
+        "metadataCentroidErrorM": 0,
+        "osmMinRectAngleDeg": -42.235,
+        "renderedMinRectAngleDeg": -42.235,
+        "angleErrorDeg": 0,
+        "roofTopY": 43.6,
+        "bboxExtentErrorM": 0,
+        "meshVertices": 240,
+        "topXZVertices": 120,
+        "matrixIdentity": true
+      },
+      "roads": {
+        "新区大道": {
+          "osmWays": 18,
+          "renderedSegments": 122,
+          "samples": 610,
+          "maxDeviationM": 0,
+          "meanDeviationM": 0
+        },
+        "留仙大道": {
+          "osmWays": 27,
+          "renderedSegments": 138,
+          "samples": 690,
+          "maxDeviationM": 0,
+          "meanDeviationM": 0
+        },
+        "玉龙路": {
+          "osmWays": 22,
+          "renderedSegments": 113,
+          "samples": 565,
+          "maxDeviationM": 0,
+          "meanDeviationM": 0
+        },
+        "民塘路": {
+          "osmWays": 20,
+          "renderedSegments": 139,
+          "samples": 695,
+          "maxDeviationM": 0,
+          "meanDeviationM": 0
+        }
+      },
+      "trains": [
+        {
+          "id": "G-1001 · 蓝线",
+          "kind": "hsr",
+          "x": 127.56,
+          "z": 252.86,
+          "cars": 8,
+          "deviationFromOsmGuideM": 0.001
+        },
+        {
+          "id": "G-88 · 复兴号",
+          "kind": "hsr",
+          "x": -142.86,
+          "z": -48.06,
+          "cars": 8,
+          "deviationFromOsmGuideM": 0
+        },
+        {
+          "id": "4号线 0421",
+          "kind": "metro",
+          "x": 50.44,
+          "z": -83.74,
+          "cars": 6,
+          "deviationFromOsmGuideM": 0.001
+        },
+        {
+          "id": "6号线 0628",
+          "kind": "metro",
+          "x": -164.24,
+          "z": -341.4,
+          "cars": 6,
+          "deviationFromOsmGuideM": 0.002
+        }
+      ],
+      "buildings": {
+        "placedOSM": 781,
+        "detailedExtentPlaced": 781,
+        "minimumHubBoxPlaced": 102,
+        "minimumHubBoxSourceCount": {
+          "x0": -650,
+          "x1": 750,
+          "z0": -1000,
+          "z1": 700
+        },
+        "strictBoxWayOverlapSourceCount": 110,
+        "note": "The supplied extract contains only 102 non-station building centroids inside the minimum box; all 102 are rendered. The detailed extent renders 781 buildings (>=150).",
+        "tallest": [
+          {
+            "name": "新城CBD商务中心",
+            "h": 258,
+            "x": 144.2,
+            "z": -298.84
+          },
+          {
+            "name": "民治股份大厦",
+            "h": 250,
+            "x": 164.15,
+            "z": -942.86
+          },
+          {
+            "name": "龙华区数字创新中心A座",
+            "h": 250,
+            "x": 107.35,
+            "z": -776.26
+          },
+          {
+            "name": "龙华区数字创新中心B座",
+            "h": 210.8,
+            "x": 76.41,
+            "z": -917.71
+          },
+          {
+            "name": "汇隆中心南塔",
+            "h": 208,
+            "x": 412.63,
+            "z": -8.91
+          },
+          {
+            "name": "鸿荣源·天俊",
+            "h": 200,
+            "x": 226.69,
+            "z": -866.64
+          }
+        ]
+      },
+      "metro": {
+        "ways": 6,
+        "lines": [
+          4,
+          6
+        ],
+        "canopy": {
+          "x": 217.5,
+          "z": 95.9,
+          "headingDeg": 48.2,
+          "length": 150
+        },
+        "entrances": [
+          {
+            "letter": "C",
+            "x": 1359.7,
+            "z": 980
+          },
+          {
+            "letter": "D",
+            "x": 1400.1,
+            "z": 956.5
+          },
+          {
+            "letter": "A",
+            "x": 1288.6,
+            "z": 854
+          },
+          {
+            "letter": "B",
+            "x": 1257.1,
+            "z": 894.3
+          }
+        ],
+        "sign": "深圳北站地铁站"
+      },
+      "overlay": {
+        "path": "shots/s2-overlay.png",
+        "bytes": 5302106,
+        "satellite": "Esri World imagery geo/sat-z17.png 3840×2304",
+        "render": "orthographic map-top, OSM metric bounds x[-1991.16,2243.24] z[-1288.03,1234.38]",
+        "blendAlpha": 0.46
+      }
+    },
+    "soft": {
+      "readyMs": 3980,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "samples": 54,
+      "medianFps": 18.3,
+      "p5Fps": 7.26,
+      "minFps": 0,
+      "maxFps": 29.13,
+      "emaMedian": 23,
+      "callsMax": 114,
+      "trisMax": 432195,
+      "kmhMedian": 30.5,
+      "scaleMin": 0.6,
+      "errors": [],
+      "console": []
+    }
+  },
+  "finishedAt": "2026-12-22T10:40:30.247Z",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": []
+  }
+}

@@ -1,0 +1,566 @@
+=== RAILWAY stations/platforms (nodes) ===
+2301385055 1191.7 -870.6 station station 民治
+2959672931 476.3 -824.6  platform 铁路桥
+2959673334 1518.8 701.5  platform 石龙路口
+2959673341 549.4 -566.6  platform 铁路桥
+2959673387 1618.0 757.9  platform 惠鑫公寓 ②
+4863839322 1664.0 229.0  platform 横岭
+5192381649 1359.7 980.0 subway_entrance  C
+5192381652 1400.1 956.5 subway_entrance  D
+5192381654 1288.6 854.0 subway_entrance  A
+5192381658 1257.1 894.3 subway_entrance  B
+5214636455 123.1 -105.8 stop stop_position 深圳北站
+5214636456 121.7 -107.2 station station 深圳北站
+5214753196 69.9 -61.6 stop stop_position 深圳北站
+5214753197 81.7 -73.5 stop stop_position 深圳北站
+5214753198 59.8 -52.9 station station 深圳北站
+5214753199 1317.6 928.3 stop stop_position 白石龙
+5214753200 1326.6 918.2 stop stop_position 白石龙
+5214753201 1323.7 920.6 station station 白石龙
+5369745039 -56.8 51.2 station station 深圳北
+7191811489 1096.7 -906.0 subway_entrance  D
+7416449646 1194.9 -865.3 stop stop_position 民治
+7750445757 -56.4 57.3 stop stop_position 深圳北
+7750445758 -50.3 51.9 stop stop_position 深圳北
+7822253163 65.3 -57.6 stop stop_position 深圳北站
+7822253164 54.4 -48.2 stop stop_position 深圳北站
+8913115100 1107.7 -1015.0  platform 沙元埔
+8913115101 1147.7 -977.6  platform 沙元埔
+8913115102 1174.8 -777.5  platform 民治地铁站
+8913115103 1236.7 -706.3  platform 民治地铁站
+8913115104 1345.4 -393.1  platform 横岭二区
+8913115105 1405.2 -337.4  platform 横岭二区
+8913115106 1633.4 224.2  platform 横岭
+9062180342 118.3 -110.9 stop stop_position 深圳北站
+9062180355 1189.0 -876.6 stop stop_position 民治
+9100406774 391.2 860.3  platform 龙悦居三期
+9100406775 356.2 832.8  platform 龙悦居三期
+9100481645 246.9 773.6  platform 龙悦居
+9100481646 262.0 785.4  platform 龙悦居
+9218583683 -836.4 -992.7  platform 创业花园
+9218583684 -669.2 -681.6  platform 创业花园
+9218583694 -394.0 120.6  platform 深圳北汽车站
+9218583695 -330.5 242.7  platform 深圳北汽车站
+9218583696 -183.4 775.5  platform 玉龙路天桥
+9218583697 -60.0 749.3  platform 龙悦居二期
+9218583698 45.8 899.4  platform 龙悦居总站
+9218583699 79.4 731.7  platform 致远南路
+9218583700 111.8 619.9  platform 龙悦居四期
+9218583701 156.9 638.0  platform 龙悦居四期
+9218583702 609.6 482.5  platform 营救文化名人旧址
+9218583703 611.9 516.7  platform 营救文化名人旧址
+9218583704 608.6 710.7  platform 新彩苑社康
+9218583705 644.1 684.5  platform 新彩苑社康
+9218583706 727.8 744.8  station 新龙大厦公交首末站
+9218583707 1157.2 935.5  platform 白石龙地铁站西
+9218583708 1165.4 990.8  platform 白石龙地铁站西
+9220579442 1320.2 943.5  platform 白石龙地铁站
+9220579443 1320.1 891.1  platform 白石龙地铁站
+9220579444 1487.1 917.2  platform 龙泽苑公交首末站 (上客区)
+9220579445 1686.7 918.5  platform 惠鑫公寓 ②
+9220579446 1675.2 825.9  platform 惠鑫公寓 ①
+9220579447 1588.7 790.8  platform 惠鑫公寓 ①
+9220579448 1350.8 664.2  platform 汇龙苑
+9220579449 1066.1 667.9  platform 白石龙村
+9220579450 1055.1 705.6  platform 白石龙村
+9220579451 814.8 498.1  platform 白石龙幼儿园
+9220579452 917.4 538.2  platform 白石龙幼儿园
+9220579453 723.6 334.8  platform 民治南园公园
+9220579454 542.9 137.8  platform 民治南园公园
+9220579455 1382.3 441.0  platform 石龙路口
+9220579456 1498.6 -79.7  platform 民治天虹
+9220579457 1326.3 -71.8  platform 潜龙学校
+9220579458 1257.7 23.5  platform 潜龙学校
+9220579459 1178.6 256.1  platform 民丰天桥
+9220579460 1069.2 32.9  platform 民丰天桥
+9220579461 1036.1 235.7  platform 白石龙下一区
+9220579462 948.0 360.0  platform 白石龙下一区
+9220579463 427.1 -142.2  platform 深圳北站东广场
+9220579464 310.0 -269.5  platform 深圳北站东广场
+9220579465 618.7 -74.2  platform 玉龙民塘路口
+9220579466 677.9 -179.6  platform 玉龙民塘路口
+9220579467 875.5 -139.1  platform 樟坑
+9220579468 739.4 -394.5  platform 樟坑
+9220579469 963.3 -371.2  platform 樟坑村口
+9220579470 981.6 -347.9  platform 樟坑村口
+9220579471 1176.6 -488.7  platform 樟坑三区
+9220579472 1144.8 -441.9  platform 樟坑三区
+9220579473 1547.8 -276.9  platform 民治体育公园南
+9220579474 1657.1 -466.9  platform 行知实验小学
+9220579475 1685.0 -443.0  platform 行知实验小学
+9220579476 1411.1 -618.3  platform 皓月花园
+9220579477 1407.1 -585.0  platform 皓月花园
+9220579478 1736.4 -793.5  platform 荣域碧水龙庭
+9220579479 1764.0 -784.4  platform 荣域碧水龙庭
+9220579480 377.5 -615.1  platform 彩悦大厦
+9220579481 142.7 -597.9  platform 龙华绿廊公园
+9220579482 48.2 -717.8  platform 龙华绿廊公园
+9670127821 -125.2 -881.1  platform 创想大厦公交首末站
+10146529329 -422.8 -78.7  platform 北站留仙大道桥
+10146529330 -372.5 -77.4  platform 北站西广场应急停车场 (下客区)
+10146529331 -433.3 7.8  platform 北站西广场应急停车场 (上客区)
+10870912441 127.6 -960.9  platform 民治股份商业中心公交首末站 (上客区)
+10870912442 83.2 -951.6  platform 民治股份商业中心公交首末站 (下客区)
+11512725157 1571.6 -257.9  platform 民治体育公园南
+11543228558 74.1 -239.4  platform 深圳北站交通枢纽公交场站（二层）
+11636617251 1155.2 -864.7 stop stop_position 民治
+11636617257 1674.4 438.6 stop stop_position 民新
+11636617383 1679.8 435.4 stop stop_position 民新
+11636617392 1157.9 -865.6 stop stop_position 民治
+11832423859 26.8 -20.5 stop stop_position 深圳北
+11832423860 21.0 -15.1 stop stop_position 深圳北
+11832423861 11.7 -6.3 stop stop_position 深圳北
+11832423862 6.4 -1.4 stop stop_position 深圳北
+11832423863 -4.2 8.6 stop stop_position 深圳北
+11832423864 -9.8 13.8 stop stop_position 深圳北
+11832423865 -19.9 23.3 stop stop_position 深圳北
+11832423866 -25.3 28.4 stop stop_position 深圳北
+11832423867 -35.8 38.2 stop stop_position 深圳北
+11832423868 -41.6 43.7 stop stop_position 深圳北
+11832440169 -66.3 66.5 stop stop_position 深圳北
+11832440170 -71.1 71.1 stop stop_position 深圳北
+11832440171 -81.3 80.7 stop stop_position 深圳北
+11832440172 -87.1 86.1 stop stop_position 深圳北
+11832440173 -96.0 94.5 stop stop_position 深圳北
+11832440174 -102.9 101.0 stop stop_position 深圳北
+11832440175 -112.3 109.9 stop stop_position 深圳北
+11832440176 -119.0 116.1 stop stop_position 深圳北
+12050458775 1240.4 851.4 stop stop_position 白石龙
+12050458777 -22.7 941.2 stop stop_position 民丰路
+12050458795 -313.4 344.1 stop stop_position 北站西广场
+12050459017 -305.3 340.5 stop stop_position 北站西广场
+12050459095 803.8 -256.1 stop stop_position 民康
+12050459096 797.1 -250.9 stop stop_position 民康
+12050459097 1224.3 836.9 stop stop_position 白石龙
+12050459098 -19.3 940.9 stop stop_position 民丰路
+12086509120 1536.3 873.3  platform 龙泽苑公交首末站 (下客区)
+14137759349 75.8 -67.6 station station 深圳北站
+
+=== BUILDINGS (name, height, area m2, bbox local x,z) ===
+1212433645 area=147303 c=(-54,46) size=(500x508) h= lv=5 kind=train_station name=深圳北站
+1450789392 area=22845 c=(1856,501) size=(200x191) h= lv= kind=retail name=龙华印象汇
+1164511388 area=14810 c=(1332,-701) size=(150x218) h= lv= kind=construction name=
+556678394 area=11739 c=(275,24) size=(154x152) h= lv= kind=retail name=深铁汇城
+370233869 area=9689 c=(77,-71) size=(169x176) h= lv= kind=train_station name=深圳北站
+334288407 area=9547 c=(1454,747) size=(147x172) h= lv= kind=residential name=鑫海公寓
+1410852146 area=7864 c=(301,645) size=(137x116) h= lv= kind=retail name=福到来龙悦城购物中心
+414560161 area=6801 c=(122,-108) size=(155x145) h= lv=0 kind=train_station name=深圳北站
+1268616282 area=6578 c=(652,-984) size=(125x132) h= lv= kind=retail name=A座
+836703573 area=6034 c=(176,1112) size=(107x159) h= lv= kind=yes name=
+1299337543 area=5956 c=(1213,-880) size=(280x184) h=0 lv=0 kind=transportation name=民治站
+705887073 area=5054 c=(1625,-24) size=(92x109) h= lv= kind=commercial name=
+392480285 area=5000 c=(-159,340) size=(109x97) h= lv= kind=yes name=深铁北站君璞酒店
+720791087 area=4548 c=(1166,22) size=(184x125) h= lv= kind=apartments name=
+706013105 area=4469 c=(1296,964) size=(137x114) h= lv= kind=commercial name=
+535354524 area=4423 c=(-359,80) size=(100x115) h=22.25 lv=5 kind=commercial name=深圳通大厦
+535354515 area=4194 c=(-92,290) size=(95x89) h= lv= kind=yes name=北站公交派出所
+1169532091 area=4062 c=(-789,-62) size=(130x134) h= lv=9 kind=school name=李贤义楼
+535354526 area=3838 c=(-291,44) size=(82x118) h= lv=3 kind=public name=深圳北汽车客运站
+1422245935 area=3823 c=(832,329) size=(158x70) h= lv=3 kind=construction name=
+723733223 area=3703 c=(1087,633) size=(79x82) h= lv= kind=yes name=
+1277747819 area=3654 c=(1540,581) size=(85x124) h= lv= kind=retail name=
+1266183197 area=3611 c=(-711,-1004) size=(86x98) h= lv= kind=hospital name=
+1266183194 area=3488 c=(-764,-969) size=(85x98) h= lv= kind=hospital name=
+556678397 area=3475 c=(224,-35) size=(85x83) h= lv= kind=retail name=
+1158925392 area=3311 c=(-127,-847) size=(80x80) h= lv=3 kind=commercial name=
+418068230 area=3136 c=(1324,920) size=(136x124) h= lv= kind=train_station name=白石龙站
+1563443128 area=2829 c=(-178,-995) size=(84x65) h= lv= kind=school name=
+887755652 area=2672 c=(1687,48) size=(77x67) h= lv= kind=commercial name=
+727357528 area=2669 c=(1276,-455) size=(66x75) h= lv= kind=apartments name=
+1268616283 area=2543 c=(579,-905) size=(73x72) h= lv= kind=retail name=B座
+1137332885 area=2512 c=(1724,271) size=(98x42) h= lv=20 kind=commercial name=悦湖大厦
+1410852137 area=2466 c=(155,762) size=(72x64) h= lv=4 kind=retail name=
+334287437 area=2452 c=(1473,468) size=(91x48) h= lv= kind=hotel name=天健华里酒店
+706973057 area=2431 c=(310,-96) size=(70x70) h= lv=44 kind=commercial name=总部大厦
+860764590 area=2344 c=(-718,670) size=(74x93) h= lv= kind=yes name=人才驿站
+1158925360 area=2324 c=(107,-776) size=(65x69) h=250 lv=56 kind=commercial name=龙华区数字创新中心A座
+1410503130 area=2319 c=(716,246) size=(83x78) h= lv= kind=construction name=
+1410852163 area=2264 c=(-558,-305) size=(66x65) h= lv= kind=office name=
+742380768 area=2257 c=(413,-9) size=(68x67) h= lv= kind=apartments name=汇隆中心南塔
+334180575 area=2244 c=(1580,-107) size=(83x65) h= lv= kind=yes name=兰廷酒店
+1449557115 area=2209 c=(1496,-765) size=(85x112) h= lv= kind=apartments name=3栋
+1410503141 area=2178 c=(670,-254) size=(67x66) h= lv= kind=construction name=
+1410503140 area=2174 c=(610,-196) size=(67x66) h= lv= kind=construction name=
+1158925359 area=2107 c=(164,-943) size=(58x49) h=250 lv=57 kind=commercial name=民治股份大厦
+705695753 area=2083 c=(1616,403) size=(57x59) h= lv= kind=yes name=维也纳三好酒店
+1158925361 area=2071 c=(76,-918) size=(48x58) h=210.8 lv=47 kind=commercial name=龙华区数字创新中心B座
+1450697732 area=2019 c=(1351,-15) size=(68x104) h= lv= kind=apartments name=6栋
+887857588 area=2015 c=(1251,65) size=(95x95) h= lv= kind=apartments name=1栋
+1158925393 area=1997 c=(-65,-806) size=(66x58) h= lv=22 kind=commercial name=深圳(龙华)国际合作中心
+1449557116 area=1979 c=(1498,-919) size=(99x45) h= lv= kind=apartments name=9栋
+706973059 area=1964 c=(144,-299) size=(63x62) h=258 lv=58 kind=commercial name=新城CBD商务中心
+1169532090 area=1893 c=(-729,-57) size=(63x75) h= lv=9 kind=school name=信义楼
+1268559183 area=1889 c=(1016,-605) size=(91x43) h= lv= kind=industrial name=
+1449557114 area=1881 c=(1627,-845) size=(94x74) h= lv= kind=apartments name=4栋
+1563443129 area=1859 c=(-214,-1041) size=(64x54) h= lv= kind=school name=
+1410852164 area=1800 c=(-638,-330) size=(58x59) h= lv= kind=office name=
+1449557111 area=1785 c=(1637,-783) size=(100x48) h= lv= kind=apartments name=2栋
+1449557112 area=1783 c=(1531,-728) size=(89x80) h= lv= kind=apartments name=1栋
+727357116 area=1766 c=(1741,-573) size=(100x64) h= lv=23 kind=apartments name=2C栋
+1346181242 area=1703 c=(532,471) size=(58x61) h= lv=15 kind=commercial name=彩旺大厦
+706973058 area=1659 c=(162,-395) size=(66x56) h= lv= kind=commercial name=汇德大厦
+723728801 area=1657 c=(853,723) size=(76x70) h= lv= kind=apartments name=
+1450789391 area=1654 c=(1801,537) size=(86x92) h= lv= kind=retail name=
+727357530 area=1616 c=(1127,-381) size=(62x56) h= lv= kind=apartments name=蓝坤大厦
+1450697731 area=1611 c=(1426,-96) size=(94x67) h= lv= kind=apartments name=5栋
+1449557120 area=1610 c=(1481,-829) size=(85x58) h= lv= kind=apartments name=5栋
+1449557121 area=1607 c=(1590,-891) size=(84x60) h= lv= kind=apartments name=10栋
+1266183193 area=1604 c=(-560,-208) size=(55x54) h= lv= kind=yes name=
+887751069 area=1581 c=(1388,-184) size=(68x103) h= lv=13 kind=apartments name=1栋
+727356538 area=1574 c=(1043,896) size=(81x99) h= lv=12 kind=apartments name=5栋
+778560204 area=1573 c=(729,718) size=(58x54) h= lv= kind=apartments name=新龙大厦
+1451013073 area=1566 c=(-641,-1055) size=(56x74) h= lv=26 kind=apartments name=4D栋
+720788787 area=1565 c=(1508,888) size=(56x55) h= lv= kind=apartments name=龙泽苑 A栋
+727357527 area=1546 c=(1232,-566) size=(43x63) h= lv= kind=office name=东浩大厦
+1450697734 area=1525 c=(1480,-3) size=(74x59) h= lv= kind=apartments name=3栋
+1172019148 area=1521 c=(1030,-714) size=(41x59) h= lv=7 kind=office name=向南商业大厦
+1450697729 area=1495 c=(1488,50) size=(98x70) h= lv= kind=apartments name=1栋
+1563443127 area=1494 c=(-124,-1022) size=(43x57) h= lv= kind=school name=
+704236379 area=1468 c=(1579,923) size=(79x56) h= lv= kind=apartments name=D栋
+1245571022 area=1461 c=(-461,-176) size=(57x51) h=97.9 lv=21 kind=office name=天马总部大厦
+1451250626 area=1446 c=(1682,1022) size=(66x80) h= lv= kind=apartments name=B栋
+1158925386 area=1439 c=(226,-866) size=(52x68) h=200 lv= kind=apartments name=鸿荣源·天俊
+1243089629 area=1411 c=(14,881) size=(60x54) h= lv=3 kind=kindergarten name=
+1563443130 area=1369 c=(-428,-908) size=(60x56) h= lv= kind=yes name=
+1450789396 area=1367 c=(1788,449) size=(63x45) h= lv=47 kind=apartments name=1-5栋
+1268559181 area=1359 c=(1031,-574) size=(67x38) h= lv= kind=industrial name=
+1563443114 area=1354 c=(82,-1051) size=(70x34) h= lv=32 kind=apartments name=A座
+1410503139 area=1344 c=(900,-29) size=(54x51) h= lv= kind=kindergarten name=超核幼儿园
+720788786 area=1343 c=(1438,938) size=(55x53) h= lv= kind=apartments name=龙泽苑 B栋
+1449557104 area=1341 c=(1602,-630) size=(80x54) h= lv=18 kind=apartments name=1栋
+727357534 area=1321 c=(1167,-269) size=(25x90) h= lv=16 kind=apartments name=B栋
+334287436 area=1318 c=(1448,416) size=(86x54) h= lv=16 kind=residential name=皇嘉梅陇公馆
+706979546 area=1300 c=(457,-1042) size=(46x42) h= lv= kind=yes name=民治街道行政服务大楼
+727357531 area=1299 c=(1168,-366) size=(28x91) h= lv=16 kind=apartments name=A栋
+727357535 area=1274 c=(1153,-183) size=(48x53) h= lv= kind=apartments name=
+727052934 area=1254 c=(1617,666) size=(66x75) h= lv=30 kind=apartments name=B6栋
+1450697733 area=1251 c=(1386,50) size=(70x49) h= lv= kind=apartments name=2栋
+723728802 area=1245 c=(806,804) size=(52x51) h= lv= kind=apartments name=新彩苑公寓B座
+727052926 area=1244 c=(1772,864) size=(62x70) h= lv=30 kind=apartments name=A5栋
+727356530 area=1227 c=(1060,1023) size=(47x76) h= lv=6 kind=apartments name=2栋
+1450867388 area=1215 c=(986,1026) size=(71x73) h= lv=6 kind=apartments name=1栋
+1449557119 area=1205 c=(1458,-862) size=(65x48) h= lv= kind=apartments name=6栋
+782584301 area=1202 c=(1791,-1012) size=(59x43) h= lv= kind=industrial name=4栋
+1450789414 area=1197 c=(1489,251) size=(45x47) h= lv= kind=commercial name=
+727357115 area=1181 c=(1796,-603) size=(70x40) h= lv=18 kind=apartments name=10栋
+1410852165 area=1178 c=(-594,-368) size=(47x46) h= lv= kind=office name=
+727052935 area=1178 c=(1640,606) size=(64x57) h= lv=30 kind=apartments name=B1栋
+1284894517 area=1167 c=(1373,-255) size=(50x43) h= lv=8 kind=apartments name=17栋
+1266183176 area=1167 c=(-584,-1063) size=(58x53) h= lv=26 kind=apartments name=4C栋
+782584303 area=1162 c=(1659,-962) size=(58x42) h= lv= kind=industrial name=6号楼
+1164604443 area=1154 c=(1101,-945) size=(37x60) h= lv=12 kind=commercial name=东边商务大楼
+727357533 area=1146 c=(1194,-344) size=(28x86) h= lv=16 kind=apartments name=C栋
+583645104 area=1143 c=(1773,-1048) size=(61x43) h=21 lv=7 kind=industrial name=5栋
+720788789 area=1138 c=(1408,905) size=(56x54) h= lv= kind=apartments name=
+1449557113 area=1134 c=(1574,-819) size=(42x39) h= lv= kind=yes name=
+1451250628 area=1134 c=(1502,984) size=(66x56) h= lv= kind=apartments name=E栋
+1243089643 area=1125 c=(230,962) size=(78x63) h= lv=28 kind=apartments name=6栋
+1243089642 area=1125 c=(134,1025) size=(78x63) h= lv=28 kind=apartments name=1栋
+1243089645 area=1123 c=(108,934) size=(78x63) h= lv=28 kind=apartments name=2栋
+
+=== HIGHWAYS named ===
+(unnamed) len=86343m kind=footway lanes= oneway= sample=[(-646.3, 1026.3), (-653.5, 1025.7), (-660.4, 1026.4)]
+新区大道 len=8088m kind=primary lanes=3 oneway=yes sample=[(1342.3, 1462.8), (1330.7, 1450.8), (1326.7, 1446.6)]
+民塘路 len=6070m kind=secondary lanes=3 oneway=yes sample=[(2.5, -943.4), (7.3, -918.3), (16.2, -871.0)]
+留仙大道 len=6065m kind=primary lanes=3 oneway=yes sample=[(208.6, -474.7), (216.8, -479.5), (245.0, -496.1)]
+福龙路 len=5513m kind=trunk lanes=3 oneway=yes sample=[(-1649.5, -817.3), (-1646.3, -926.6), (-1643.1, -1013.1)]
+龙华大道 len=5363m kind=primary lanes=4 oneway=yes sample=[(622.1, -485.2), (697.0, -390.5), (768.2, -300.5)]
+民丰路 len=5285m kind=secondary lanes=3 oneway=yes sample=[(1431.5, -167.5), (1305.4, -42.3), (1301.3, -38.1)]
+民治大道 len=4579m kind=primary lanes= oneway=yes sample=[(1659.4, 382.4), (1661.4, 393.0), (1664.2, 404.4)]
+玉龙路 len=4538m kind=primary lanes=3 oneway=yes sample=[(798.3, -262.0), (788.6, -256.3), (784.4, -253.6)]
+龙华大道绿道 len=3550m kind=cycleway lanes= oneway=no sample=[(428.1, -801.4), (430.9, -799.7), (435.0, -795.8)]
+金龙路 len=3270m kind=secondary lanes=2 oneway=yes sample=[(318.6, 736.7), (322.7, 742.8), (333.8, 765.3)]
+民康路 len=3269m kind=primary lanes=2 oneway=yes sample=[(822.9, -262.7), (834.8, -269.7), (841.0, -273.8)]
+人才绿道 len=2942m kind=cycleway lanes= oneway=no sample=[(-233.6, 1971.7), (-235.8, 1973.4), (-238.1, 1973.4)]
+龙华环城绿道－绿廊公园段 len=2371m kind=cycleway lanes= oneway= sample=[(348.8, 729.6), (350.0, 731.7), (347.7, 734.6)]
+新区大道辅路 len=2211m kind=secondary lanes= oneway=yes sample=[(-205.9, -332.6), (-217.6, -343.9), (-234.9, -360.1)]
+留仙大道辅路 len=2146m kind=secondary lanes= oneway=yes sample=[(-700.4, -24.5), (-726.9, -14.3), (-751.0, -4.2)]
+白松路 len=1932m kind=secondary lanes= oneway=yes sample=[(-2.4, -791.8), (-109.4, -721.3), (-116.0, -717.2)]
+新区大道绿道 len=1598m kind=cycleway lanes= oneway= sample=[(-1102.3, -1320.8), (-970.4, -1110.6), (-853.3, -927.9)]
+致远中路 len=1437m kind=tertiary lanes= oneway=yes sample=[(-643.1, -6.9), (-626.6, 3.2), (-595.1, 20.6)]
+白石龙路 len=1423m kind=secondary lanes= oneway=yes sample=[(1236.3, 866.7), (1253.2, 842.9), (1258.4, 835.6)]
+福龙路辅路 len=1373m kind=primary lanes=2 oneway=yes sample=[(-1649.5, -817.3), (-1641.8, -869.2), (-1636.5, -909.0)]
+民宝路 len=1327m kind=tertiary lanes= oneway=yes sample=[(-1015.6, -93.8), (-1006.1, -78.4), (-996.6, -65.6)]
+新通路 len=1235m kind=construction lanes= oneway=yes sample=[(74.3, -436.4), (0.7, -550.4), (-38.3, -610.7)]
+二线公路 len=1181m kind=unclassified lanes=2 oneway=no sample=[(-1582.8, 1032.9), (-1590.8, 1041.5), (-1586.2, 1048.1)]
+汇龙路 len=1101m kind=residential lanes=2 oneway=yes sample=[(14.0, 681.8), (19.5, 677.6), (28.0, 671.0)]
+深远南路 len=1096m kind=construction lanes=2 oneway=yes sample=[(645.4, -105.1), (648.8, -106.4), (652.2, -106.7)]
+玉龙路辅路 len=1075m kind=secondary lanes= oneway=yes sample=[(11.2, 310.0), (-15.6, 319.7), (-79.9, 356.9)]
+龙华环城绿道 - 红木山段 len=1034m kind=unclassified lanes= oneway= sample=[(-1108.4, -1016.6), (-1131.2, -1040.2), (-1156.6, -1065.2)]
+致远南路 len=1014m kind=tertiary lanes=2 oneway=yes sample=[(181.2, 823.4), (175.9, 824.6), (170.6, 824.6)]
+民乐路 len=995m kind=primary lanes=4 oneway=yes sample=[(1641.8, 437.7), (1607.2, 456.7), (1571.2, 477.8)]
+赤公坑路 len=980m kind=tertiary lanes=2 oneway=yes sample=[(1508.1, 936.6), (1516.6, 929.3), (1521.1, 925.5)]
+平安路 len=953m kind=unclassified lanes=2 oneway=no sample=[(1168.2, -866.1), (1175.3, -870.2), (1182.8, -874.5)]
+白松四路 len=877m kind=construction lanes= oneway= sample=[(118.8, -622.4), (128.7, -628.0), (178.1, -655.9)]
+深圳北站西广场 len=875m kind=pedestrian lanes= oneway= sample=[(-311.9, 113.2), (-262.1, 66.9), (-257.2, 72.3)]
+白松三路 len=872m kind=proposed lanes= oneway= sample=[(-322.1, -459.4), (-273.5, -502.0), (-251.0, -516.2)]
+白松一路 len=860m kind=tertiary lanes=2 oneway= sample=[(-8.0, -1005.3), (-19.8, -1002.0), (-36.2, -997.5)]
+广东万里碧道－油松河段 len=833m kind=construction lanes= oneway= sample=[(1334.8, -955.9), (1342.5, -950.8), (1346.5, -947.3)]
+民愉路 len=779m kind=tertiary lanes=2 oneway=no sample=[(1884.3, 727.2), (1922.0, 724.0), (1927.0, 722.7)]
+满园路 len=684m kind=tertiary lanes= oneway= sample=[(966.6, -42.7), (805.6, 94.2), (800.0, 99.0)]
+红玉路 len=661m kind=tertiary lanes=2 oneway= sample=[(234.4, -930.0), (228.6, -944.5), (227.1, -948.3)]
+岭越路 len=633m kind=tertiary lanes=2 oneway=no sample=[(1622.7, 102.9), (1741.4, 81.3), (1746.6, 80.4)]
+民泰路 len=613m kind=residential lanes= oneway= sample=[(1293.6, -17.7), (1299.0, -9.1), (1302.1, -4.1)]
+白松二路 len=610m kind=proposed lanes= oneway= sample=[(-134.3, -887.7), (-119.5, -896.3), (-96.1, -908.1)]
+创业一路 len=598m kind=residential lanes=1 oneway=no sample=[(-683.9, -862.8), (-675.5, -855.4), (-662.3, -843.7)]
+民埔路 len=566m kind=unclassified lanes=2 oneway=no sample=[(692.2, -562.1), (722.1, -584.7), (838.6, -664.1)]
+民德路 len=541m kind=tertiary lanes= oneway=no sample=[(767.4, -690.0), (796.7, -711.6), (883.8, -764.3)]
+岭南路 len=536m kind=residential lanes= oneway= sample=[(1767.0, 76.4), (1779.4, 54.2), (1783.4, 44.8)]
+沙园路 len=509m kind=residential lanes= oneway=no sample=[(1108.4, -1050.5), (1119.3, -1053.9), (1126.1, -1055.6)]
+长顺路 len=507m kind=tertiary lanes=1 oneway=yes sample=[(-586.5, -998.0), (-593.9, -993.5), (-599.1, -990.8)]
+腾龙路 len=500m kind=secondary lanes= oneway=yes sample=[(-319.7, -884.7), (-324.8, -886.8), (-336.2, -892.9)]
+致远北路 len=494m kind=tertiary lanes=2 oneway=yes sample=[(-656.9, -39.2), (-664.0, -48.0), (-669.2, -58.5)]
+宁远路 len=493m kind=tertiary lanes= oneway=no sample=[(1116.5, 489.4), (1089.3, 536.0), (1078.7, 554.1)]
+望辉路 len=464m kind=tertiary lanes=2 oneway=no sample=[(888.1, 385.7), (1116.5, 489.4), (1310.8, 576.4)]
+龙华环城绿道 - 民治西段 len=404m kind=cycleway lanes= oneway= sample=[(-583.4, 578.1), (-585.6, 585.5), (-586.2, 599.3)]
+留仙大道—民宝路绿道 len=389m kind=cycleway lanes= oneway= sample=[(-673.0, -858.0), (-655.9, -877.9), (-635.4, -902.0)]
+百通街 len=386m kind=construction lanes= oneway= sample=[(397.2, -170.6), (445.0, -201.4), (495.1, -238.5)]
+深远北路 len=357m kind=construction lanes= oneway=no sample=[(222.6, -784.7), (215.5, -796.9), (161.6, -884.2)]
+民治民福南路 len=348m kind=unclassified lanes= oneway= sample=[(1003.1, -500.6), (1068.7, -434.1), (1077.6, -425.1)]
+留仙大道人行天桥 len=343m kind=footway lanes= oneway= sample=[(-423.8, -138.1), (-394.6, -159.6), (-385.6, -148.3)]
+樟坑村1号路 len=337m kind=living_street lanes= oneway=yes sample=[(796.7, -711.6), (781.1, -779.5), (761.3, -844.2)]
+华玺路 len=328m kind=tertiary lanes=2 oneway=no sample=[(395.5, 905.2), (390.2, 906.7), (386.9, 908.0)]
+红木山路 len=307m kind=tertiary lanes=2 oneway=no sample=[(-727.2, -162.9), (-720.9, -166.9), (-710.6, -173.5)]
+群贤广场 len=306m kind=pedestrian lanes= oneway= sample=[(-674.1, 704.7), (-676.5, 697.2), (-682.5, 699.8)]
+长岭陂大桥 len=295m kind=trunk lanes=3 oneway=yes sample=[(-1681.5, -241.2), (-1679.1, -206.0), (-1674.8, -170.1)]
+创业二路 len=283m kind=residential lanes= oneway= sample=[(-555.6, -679.0), (-520.5, -679.7), (-432.7, -681.2)]
+春续街 len=273m kind=construction lanes= oneway= sample=[(767.1, -66.8), (722.3, -31.3), (717.1, -26.8)]
+路线 len=263m kind=unclassified lanes= oneway= sample=[(-639.5, -701.6), (-630.8, -706.8), (-628.4, -708.2)]
+逸秀路 len=263m kind=residential lanes= oneway=no sample=[(658.7, 1228.6), (665.0, 1223.1), (667.6, 1218.3)]
+民芳路 len=255m kind=residential lanes=1 oneway=no sample=[(736.9, -512.9), (908.4, -341.5), (917.5, -332.4)]
+红锦路 len=253m kind=tertiary lanes=2 oneway=no sample=[(-210.8, -940.2), (-215.3, -949.4), (-315.8, -1154.5)]
+白石龙一街 len=252m kind=residential lanes= oneway=no sample=[(918.6, 747.5), (911.2, 741.2), (831.4, 673.0)]
+民繁南路 len=252m kind=unclassified lanes=2 oneway=yes sample=[(-79.4, -985.9), (-80.8, -992.2), (-87.4, -1021.0)]
+新正路 len=232m kind=construction lanes= oneway= sample=[(177.9, -686.2), (191.5, -664.0), (203.5, -645.4)]
+空中走廊 len=225m kind=footway lanes= oneway= sample=[(-505.0, 434.3), (-502.5, 434.2), (-503.7, 399.1)]
+横岭北街 len=211m kind=residential lanes=2 oneway=no sample=[(1388.8, 135.6), (1573.5, 33.8)]
+民荣南路 len=207m kind=residential lanes=2 oneway=no sample=[(1784.6, -314.2), (1887.6, -314.5), (1893.5, -316.4)]
+新治路 len=202m kind=construction lanes= oneway= sample=[(-123.5, -549.8), (-121.5, -545.8), (-109.4, -518.3)]
+民利路 len=179m kind=residential lanes=1 oneway=no sample=[(736.9, -512.9), (864.7, -638.1)]
+2 len=164m kind=living_street lanes= oneway= sample=[(-523.9, -844.1), (-522.3, -764.8), (-520.5, -679.7)]
+深远中路 len=164m kind=construction lanes= oneway= sample=[(516.9, -227.7), (514.7, -205.7), (559.5, -143.8)]
+
+=== RAILWAYS (way names/types) ===
+36 ('rail', '', 'siding', '', '')
+24 ('rail', '', 'crossover', '', '')
+9 ('rail', '', '', '', '')
+9 ('rail', '', 'yard', '', '')
+8 ('rail', '广深港高速线', '', '', '')
+8 ('rail', '广深港高速线', '', '', '1')
+4 ('abandoned', '平南线', '', '', '')
+4 ('rail', '杭深深北联络线', '', '', '1')
+4 ('subway', '深圳地铁4号线', '', 'yes', '2')
+4 ('subway', '深圳地铁6号线', '', 'yes', '2')
+4 ('subway', '', 'siding', 'yes', '4')
+4 ('subway', '深圳地铁6号线', '', '', '')
+3 ('abandoned', '平南线', '', 'yes', '1')
+3 ('rail', '杭深线', '', '', '1')
+3 ('rail', '广深港高速线', '', 'yes', '1')
+2 ('subway', '深圳地铁5号线', '', '', '-2')
+2 ('rail', '杭深线', '', '', '')
+2 ('subway', '深圳地铁5号线', '', '', '-1')
+2 ('rail', '杭深线', '', 'yes', '1')
+2 ('subway', '深圳地铁4号线', '', 'viaduct', '4')
+2 ('subway', '深圳地铁4号线', '', 'yes', '4')
+2 ('subway', '深圳地铁6号线', '', '', '-2')
+2 ('rail', '', 'crossover', 'yes', '1')
+2 ('rail', '', 'siding', 'yes', '1')
+2 ('subway', '', 'crossover', 'viaduct', '4')
+2 ('construction', '深圳地铁22号线', '', '', '-2')
+2 ('construction', '深圳地铁27号线', '', '', '-1')
+1 ('dismantled', '平南线', '', '', '')
+1 ('disused', '平南线', '', '', '-2')
+1 ('subway', '深圳地铁6号线', '', 'viaduct', '4')
+1 ('subway', '深圳地铁6号线', '', 'yes', '4')
+1 ('rail', '阳深疏解线', '', '', '')
+1 ('rail', '阳深联络线', '', '', '')
+1 ('platform', '2站台', '', '', '2')
+1 ('platform', '1站台', '', '', '2')
+1 ('rail', '', '', 'yes', '1')
+1 ('subway', '', 'crossover', '', '-2')
+1 ('construction', '深惠城际线', '', '', '-2')
+
+=== LANDUSE / LEISURE / NATURAL / AMENITY (named) ===
+221901478 area=49869 c=(632,1000) size=(242x372) residential name=逸秀新村
+221901479 area=20647 c=(1268,675) size=(240x246) residential name=汇龙苑
+221901480 area=33141 c=(1070,950) size=(256x272) residential name=中航阳光新苑
+221901481 area=66948 c=(1538,-860) size=(322x373) residential name=皓月花园
+221901483 area=59660 c=(1827,-686) size=(272x296) residential name=碧水龙庭
+221901485 area=220739 c=(-103,1374) size=(542x727) residential name=圣莫丽斯
+221901486 area=148203 c=(905,-384) size=(470x737) residential name=
+222028524 area=27686 c=(-1469,-627) size=(155x329) water name=红木山水库
+227401314 area=37475 c=(621,-753) size=(255x281) residential name=樟坑新村二区
+228394325 area=117250 c=(-286,934) size=(517x374) residential name=圣莫丽斯C区
+334180570 area=12352 c=(1338,-149) size=(168x184) residential name=潜龙·华城B区
+334180573 area=28232 c=(1301,161) size=(221x233) residential name=白石龙村二区
+334180574 area=15286 c=(1578,307) size=(130x158) residential name=榕苑
+334180576 area=39253 c=(1301,-314) size=(218x325) residential name=潜龙花园
+334180803 area=24133 c=(1194,-100) size=(174x275) school name=深圳市潜龙学校
+334288399 area=15822 c=(1529,445) size=(235x148) commercial name=
+334288563 area=71039 c=(1370,1219) size=(372x365) residential name=万科·金域华府
+334288564 area=46501 c=(1237,1059) size=(303x324) residential name=龙光·玖龙玺
+334288565 area=35092 c=(1505,215) size=(216x337) residential name=横岭村三区
+334288566 area=36513 c=(1715,-142) size=(141x316) residential name=横岭村四区南院
+334288852 area=9662 c=(1855,-39) size=(116x111) school name=深圳市龙华高级中学教育集团民治校区
+334288853 area=14216 c=(1777,-405) size=(169x159) residential name=横岭村四区北院
+334288854 area=10251 c=(1407,-387) size=(178x308) residential name=
+369687140 area=31773 c=(-113,628) size=(206x268) school name=深圳市玉龙学校
+369687268 area=39373 c=(210,927) size=(316x283) residential name=龙悦居三期
+369687387 area=25960 c=(16,806) size=(218x220) residential name=龙悦居二期
+369687455 area=17381 c=(160,710) size=(236x133) residential name=龙悦居一期
+369687564 area=75265 c=(119,539) size=(536x345) residential name=龙悦居四期
+533642895 area=8128 c=(15,-263) size=(131x128) bus_station name=深圳北站枢纽公交场站
+535354525 area=10205 c=(-322,32) size=(147x143) bus_station name=深圳北汽车客运站
+555601798 area=95278 c=(454,-393) size=(432x402) construction name=深圳北站超核绿芯
+701096491 area=193708 c=(980,1315) size=(576x663) park name=白石龙音乐主题公园
+701096492 area=54725 c=(481,869) size=(239x436) park name=逸秀公园
+701096493 area=33065 c=(338,1050) size=(235x251) school name=深圳外国语学校（集团）龙华学校
+701099279 area=18241 c=(930,866) size=(186x197) residential name=民兴苑
+701102243 area=66370 c=(-374,676) size=(281x429) residential name=鸿荣源-熙园山院
+704234665 area=14673 c=(819,754) size=(160x164) residential name=
+705397884 area=5428 c=(1593,-643) size=(106x98) residential name=碧水龙庭三期
+705642510 area=430 c=(490,1017) size=(18x29) pitch name=
+705642522 area=508 c=(450,856) size=(28x36) grass name=
+705933688 area=54731 c=(1334,-760) size=(269x380) construction name=深圳市第二儿童医院
+706976439 area=18949 c=(604,-1023) size=(200x206) park name=民治社区公园
+720788790 area=4325 c=(1406,840) size=(96x94) grass name=
+720790833 area=574 c=(1096,295) size=(36x34) pitch name=
+720848711 area=37803 c=(1464,-472) size=(263x315) park name=民治体育公园
+723729104 area=2148 c=(825,746) size=(70x76) commercial name=新彩苑-居民楼
+727052939 area=1333 c=(1722,668) size=(55x55) swimming_pool name=
+727052941 area=67958 c=(1742,775) size=(353x474) residential name=星河盛世
+727357110 area=18446 c=(1022,771) size=(196x190) industrial name=
+742380771 area=172199 c=(-520,387) size=(571x557) park name=深圳北站中心公园
+759540683 area=450996 c=(-572,-481) size=(2080x2221) railway name=
+759540684 area=43774 c=(857,1047) size=(771x833) railway name=
+770444513 area=36232 c=(857,-891) size=(214x338) residential name=南景新村
+781704452 area=987 c=(-384,355) size=(44x46) water name=影霞湾
+836376511 area=1189 c=(982,496) size=(52x51) pitch name=
+859400652 area=33006 c=(458,221) size=(256x250) park name=南园公园
+859400654 area=31607 c=(-197,-1073) size=(208x242) school name=深圳高级中学（集团）北校区紫园
+860764578 area=3799 c=(-629,400) size=(66x97) playground name=儿童乐园
+860764620 area=2792 c=(-730,564) size=(57x75) pitch name=
+860764623 area=649 c=(-683,540) size=(29x38) pitch name=
+887749529 area=394 c=(1202,-164) size=(29x29) pitch name=
+887749530 area=393 c=(1215,-177) size=(29x29) pitch name=
+887749531 area=392 c=(1228,-190) size=(29x29) pitch name=
+887749532 area=2402 c=(1404,87) size=(74x57) kindergarten name=兴茂幼儿园
+887755655 area=852 c=(1770,151) size=(30x40) pitch name=
+919023810 area=36044 c=(-984,1095) size=(318x252) park name=寄山公园
+927428585 area=76951 c=(-2011,671) size=(818x372) grass name=
+958530108 area=68147 c=(-812,-1095) size=(344x432) hospital name=深圳市新华医院
+989327510 area=70604 c=(1356,-1141) size=(472x310) residential name=沙元埔村
+989327513 area=7726 c=(1627,-1029) size=(117x138) park name=民新社区公园
+989327554 area=11405 c=(335,-830) size=(136x119) bus_station name=民治民塘路总站
+989451120 area=24998 c=(223,1139) size=(214x217) school name=深圳市龙华高级中学
+1025529306 area=41898 c=(-838,-108) size=(294x249) school name=深圳香港培侨书院龙华信义学校
+1025529307 area=37445 c=(-538,-261) size=(268x301) commercial name=龙华设计产业园
+1137332873 area=17426 c=(1870,152) size=(208x164) residential name=深国际万科和雅轩
+1137332880 area=13249 c=(1606,-524) size=(92x170) school name=深圳市行知实验小学
+1137332882 area=15000 c=(1709,172) size=(118x179) residential name=横岭村一区
+1137332883 area=7194 c=(1821,224) size=(117x105) residential name=潜龙横岭小区
+1137332884 area=15356 c=(1787,322) size=(222x127) residential name=横岭村五区
+1158925342 area=8633 c=(-101,-412) size=(126x119) grass name=龙华新城核心地区12-13地块临时绿地
+1158925343 area=8920 c=(-12,-460) size=(127x126) grass name=龙华新城核心地区12-14地块临时绿地
+1158925344 area=8774 c=(82,-518) size=(113x136) grass name=龙华新城核心地区12-15地块临时绿地
+1158925349 area=21543 c=(-158,-612) size=(202x175) school name=深圳高级中学（集团）北校区新园
+1158925350 area=6329 c=(-164,-484) size=(113x89) forest name=
+1158925351 area=3992 c=(-66,-550) size=(89x89) forest name=
+1158925352 area=6082 c=(23,-615) size=(103x98) forest name=
+1158925389 area=13194 c=(-447,-617) size=(227x93) residential name=中海学仕里
+1158925396 area=18606 c=(-322,-1025) size=(190x214) residential name=金亨利都荟首府
+1159618966 area=1180 c=(293,-1059) size=(54x28) fuel name=中国石化（梅龙加油站）
+1159618968 area=2963 c=(466,-984) size=(68x66) fuel name=中国石化（金龙安加油站）
+1159618973 area=40207 c=(937,151) size=(228x335) construction name=中洲迎玺二期
+1159618974 area=36969 c=(815,-66) size=(255x290) construction name=超核中心润府
+1159618976 area=10751 c=(617,8) size=(152x149) construction name=中海珑悦理
+1159685071 area=14236 c=(-354,-532) size=(170x145) construction name=深北家园
+1159685072 area=5071 c=(-272,-452) size=(97x97) forest name=
+1159685076 area=10101 c=(-138,-380) size=(210x123) grass name=
+1159685079 area=4210 c=(-494,-997) size=(90x86) police name=民新派出所
+1159685080 area=18779 c=(-489,-925) size=(207x145) residential name=安居瑞龙苑
+1159859866 area=7648 c=(276,-1111) size=(141x142) park name=梅龙路三号地块公园
+1159859873 area=25024 c=(109,-1116) size=(167x180) residential name=金亨利·瑜璟苑
+1160661847 area=14970 c=(-155,-919) size=(273x138) park name=白松公园
+1164426102 area=46989 c=(1850,551) size=(246x328) residential name=深国际万科和颂轩
+1164511392 area=28267 c=(1192,439) size=(272x246) school name=深圳市龙腾学校
+1164511401 area=1398 c=(1130,259) size=(97x123) grass name=
+1164604465 area=1780 c=(-658,881) size=(58x42) garden name=求知花园
+1167714354 area=3654 c=(-169,574) size=(48x80) pitch name=
+1167714355 area=459 c=(-189,656) size=(16x30) pitch name=
+1167714356 area=459 c=(-171,656) size=(16x30) pitch name=
+1167714357 area=459 c=(-154,656) size=(16x30) pitch name=
+1167714358 area=7248 c=(-169,576) size=(63x128) track name=
+1167714370 area=3080 c=(1288,360) size=(309x398) grass name=
+1167764389 area=6042 c=(1152,433) size=(70x120) track name=
+1167764390 area=2400 c=(1151,428) size=(47x66) pitch name=
+1168190350 area=26092 c=(1865,-204) size=(151x202) construction name=民治中心地区11-10-01地块
+1181960007 area=3775 c=(1639,820) size=(368x477) grass name=
+1184100500 area=7488 c=(702,-896) size=(104x148) residential name=樟坑老村
+1184610787 area=4098 c=(812,-1092) size=(109x114) residential name=塘水围新村三区
+1184610796 area=73881 c=(942,-1028) size=(273x418) residential name=朝阳新村
+1189432918 area=35623 c=(1151,-665) size=(170x346) construction name=深圳市文化馆新馆
+1243089628 area=2968 c=(14,878) size=(80x75) kindergarten name=深圳市龙华区玉龙学校附属幼儿园
+1243089633 area=591 c=(-455,950) size=(34x35) swimming_pool name=
+1243089634 area=574 c=(-462,1011) size=(19x31) pitch name=
+1243089635 area=600 c=(-443,1011) size=(20x31) pitch name=
+1410503110 area=27413 c=(586,386) size=(250x194) residential name=保利招商龙誉花园
+1410503120 area=41017 c=(792,251) size=(288x267) construction name=中洲迎玺三期
+1410503121 area=23670 c=(681,108) size=(207x230) construction name=深圳市格致中学（民治校区）
+1410852136 area=5075 c=(159,758) size=(103x92) residential name=金众金域阁
+1410852156 area=506 c=(-464,1063) size=(18x30) pitch name=
+1410852157 area=506 c=(-446,1063) size=(18x30) pitch name=
+1410852168 area=10439 c=(507,152) size=(158x184) construction name=超核紫云府
+1411777337 area=7711 c=(1468,-436) size=(113x130) pitch name=
+1411777343 area=423 c=(1526,-362) size=(26x32) pitch name=
+1411777344 area=422 c=(1542,-369) size=(26x32) pitch name=
+1411777345 area=423 c=(1495,-351) size=(26x32) pitch name=
+1411777350 area=12546 c=(1560,-339) size=(189x165) brownfield name=
+1411777351 area=412 c=(1609,-563) size=(28x15) pitch name=
+1411777352 area=412 c=(1609,-580) size=(28x15) pitch name=
+1423221945 area=25127 c=(-616,-1116) size=(196x233) residential name=龙光·玖钻（南区）
+1423221946 area=5410 c=(-599,-882) size=(126x77) residential name=恒壹红山华府
+1423221949 area=15436 c=(-102,-825) size=(166x160) commercial name=
+1423221950 area=11408 c=(132,-913) size=(170x119) commercial name=
+1423221951 area=16085 c=(165,-818) size=(198x183) commercial name=
+1425729333 area=9187 c=(-27,-696) size=(119x147) construction name=深业上城学府
+1449557105 area=43236 c=(1757,-1083) size=(221x313) industrial name=民兴工业区
+1449557106 area=18354 c=(1702,-890) size=(173x202) industrial name=深圳市计量质量检测研究院
+1449557110 area=9387 c=(1475,-1012) size=(218x157) commercial name=1970文化创意产业园
+1450697705 area=5048 c=(1131,-387) size=(73x106) commercial name=蓝坤大厦
+1450697707 area=7481 c=(1182,-318) size=(64x194) residential name=民康花园
+1450697722 area=421 c=(1284,-364) size=(26x31) pitch name=
+1450697730 area=31873 c=(1426,-23) size=(236x232) residential name=潜龙·华城A区
+1450789275 area=2291 c=(1147,-32) size=(36x67) pitch name=
+1450789278 area=11077 c=(1164,25) size=(202x148) residential name=鑫茂公寓
+1450789280 area=1115 c=(1196,127) size=(49x47) commercial name=鑫茂花园酒店（深圳北站店）
+1450789281 area=4618 c=(1255,66) size=(114x117) residential name=潜龙·华城C区
+1450789399 area=1698 c=(1697,353) size=(35x81) construction name=
+1450789400 area=2957 c=(1622,196) size=(43x174) construction name=
+1451250600 area=2298 c=(1643,1040) size=(71x66) residential name=祥瑞华大厦
+1451250606 area=33157 c=(1591,1061) size=(246x275) residential name=澳门新村
+1451250623 area=11086 c=(1603,1012) size=(286x245) residential name=惠鑫公寓
+1462104572 area=303 c=(-793,462) size=(12x26) pitch name=
+1462104573 area=303 c=(-813,462) size=(12x26) pitch name=
+1462104579 area=15783 c=(-330,442) size=(175x160) garden name=紫荆园
+1462104582 area=14339 c=(-441,246) size=(153x180) garden name=樱花园 сакура
+1462104589 area=1613 c=(-487,304) size=(78x62) water name=印月湖
+1462104590 area=10698 c=(-312,325) size=(162x235) construction name=深圳地铁27号线一期工程
+1462198592 area=1451 c=(-804,464) size=(40x38) sports_centre name=
+1462321550 area=29357 c=(640,-246) size=(236x236) construction name=超核办公双塔
+1462322862 area=21838 c=(357,-71) size=(202x235) commercial name=HBC汇隆中心
+1462324042 area=15069 c=(500,-139) size=(162x188) construction name=北站超核万象中心
+1470013474 area=2589 c=(-865,1063) size=(81x48) cemetery name=
+1470172128 area=1261 c=(-1727,884) size=(93x96) farmyard name=
+1470235334 area=2064 c=(-1458,682) size=(64x49) grass name=
+1470235346 area=5549 c=(-1716,904) size=(111x106) industrial name=长岭陂泵站
+1563443125 area=1317 c=(-158,-914) size=(55x44) pitch name=
+1568060500 area=35129 c=(-793,-1055) size=(252x326) hospital name=深圳市新华医院
+1590181640 area=2776 c=(465,398) size=(64x90) park name=白石龙街心公园
+1590341756 area=1000 c=(457,172) size=(54x38) playground name=
+1590384300 area=1793 c=(-553,413) size=(43x101) garden name=紫荆园
+
+=== station building polygons (way ids 370233869, 414560161, 1212433645) ===
+370233869 深圳北站 pts= [(29.2, -159.7), (5.9, -138.5), (-7.7, -126.2), (124.3, 16.8), (161.1, -16.7), (29.2, -159.7)]
+414560161 深圳北站 pts= [(173.2, -180.0), (199.7, -151.1), (71.0, -35.0), (44.5, -64.0), (173.2, -180.0)]
+1212433645 深圳北站 pts= [(-222.7, 59.6), (-247.2, 82.6), (-177.7, 157.6), (-108.2, 232.5), (-85.5, 211.8), (-63.6, 235.6), (-60.1, 232.4), (1.8, 299.7), (195.6, 123.9), (134.7, 57.6), (139.0, 53.7), (115.4, 28.0), (187.7, -38.0), (48.7, -187.9), (-22.7, -122.4), (-43.0, -144.4), (-47.5, -140.3), (-110.6, -208.7), (-304.0, -33.1), (-240.8, 34.7), (-243.5, 37.1), (-222.7, 59.6)]

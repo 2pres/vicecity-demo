@@ -1,0 +1,180 @@
+{
+  "url": "http://127.0.0.1:8766/vicecity/index.html",
+  "startedAt": "2026-12-22T10:40:42.517Z",
+  "views": {
+    "station-east": {
+      "path": "shots/s2-station-east.png",
+      "bytes": 1282181,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 326.1,
+        "y": 0.03,
+        "z": -257.5
+      },
+      "district": "民塘路 · Mintang Rd",
+      "drawCalls": 218,
+      "triangles": 905656,
+      "fps": 60,
+      "errors": 0
+    },
+    "station-west": {
+      "path": "shots/s2-station-west.png",
+      "bytes": 1169882,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": -280,
+        "y": 0.12,
+        "z": 245
+      },
+      "district": "西广场 · West Plaza",
+      "drawCalls": 225,
+      "triangles": 902216,
+      "fps": 76,
+      "errors": 0
+    },
+    "station-front": {
+      "path": "shots/s2-station-front.png",
+      "bytes": 1222239,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 3.2,
+        "y": 0.03,
+        "z": 335.1
+      },
+      "district": "玉龙路 · Yulong Rd",
+      "drawCalls": 197,
+      "triangles": 899922,
+      "fps": 63,
+      "errors": 0
+    },
+    "avenue": {
+      "path": "shots/s2-avenue.png",
+      "bytes": 1160065,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 81.7,
+        "y": 0.03,
+        "z": -400.1
+      },
+      "district": "留仙大道 · Liuxian Blvd",
+      "drawCalls": 164,
+      "triangles": 864590,
+      "fps": 60,
+      "errors": 0
+    },
+    "towers": {
+      "path": "shots/s2-towers.png",
+      "bytes": 1354055,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 81.7,
+        "y": 0.03,
+        "z": -400.1
+      },
+      "district": "留仙大道 · Liuxian Blvd",
+      "drawCalls": 193,
+      "triangles": 898356,
+      "fps": 67,
+      "errors": 0
+    },
+    "park": {
+      "path": "shots/s2-park.png",
+      "bytes": 1108145,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": -300,
+        "y": 0,
+        "z": 400
+      },
+      "district": "北站中心公园 · North Station Central Park",
+      "drawCalls": 173,
+      "triangles": 905310,
+      "fps": 60,
+      "errors": 0
+    },
+    "metro": {
+      "path": "shots/s2-metro.png",
+      "bytes": 1364718,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 161,
+        "y": 0.03,
+        "z": 74.9
+      },
+      "district": "新区大道辅路 · Xinqu Ave Service",
+      "drawCalls": 194,
+      "triangles": 905960,
+      "fps": 80,
+      "errors": 0
+    },
+    "cockpit": {
+      "path": "shots/s2-cockpit.png",
+      "bytes": 1254040,
+      "mode": "drive",
+      "camera": "cockpit",
+      "pos": {
+        "x": 326.1,
+        "y": 0.03,
+        "z": -257.5
+      },
+      "district": "民塘路 · Mintang Rd",
+      "drawCalls": 171,
+      "triangles": 864398,
+      "fps": 60,
+      "errors": 0
+    },
+    "chase": {
+      "path": "shots/s2-chase.png",
+      "bytes": 1211695,
+      "mode": "drive",
+      "camera": "chase",
+      "pos": {
+        "x": 326.1,
+        "y": 0.03,
+        "z": -257.5
+      },
+      "district": "民塘路 · Mintang Rd",
+      "drawCalls": 175,
+      "triangles": 864842,
+      "fps": 59,
+      "errors": 0
+    },
+    "map-top": {
+      "path": "shots/s2-map-top.png",
+      "bytes": 1320809,
+      "camera": "orthographic",
+      "drawCalls": 247,
+      "triangles": 536906,
+      "bounds": true
+    }
+  },
+  "readyMs": 3522,
+  "overlay": {
+    "path": "shots/s2-overlay.png",
+    "bytes": 5319604,
+    "method": "Esri World Imagery z17 + orthographic map-top, 46% render alpha, 1920×1152"
+  },
+  "geo": {
+    "roads": 485,
+    "lanes": 406,
+    "trafficLanes": 95,
+    "connectors": 344,
+    "buildings": 781,
+    "placedCore": 781,
+    "placedMinimumCore": 102,
+    "railWays": 115,
+    "metroWays": 6,
+    "trees": 1462,
+    "parks": 83
+  },
+  "errors": [],
+  "console": [],
+  "finishedAt": "2026-12-22T10:41:36.651Z"
+}
