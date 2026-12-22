@@ -794,15 +794,15 @@ html.is-touch .not-touch{display:none}
 <div id="boot" role="status" aria-live="polite" aria-label="龙华 · 深圳北站 Longhua Drive 正在启动">
   <div class="boot-sun" aria-hidden="true"></div>
   <div class="boot-inner">
-    <div class="boot-eyebrow">Longhua Transit Picture · 都市黄昏特辑</div>
+    <div class="boot-eyebrow">Longhua Transit Picture · 晴日深圳特辑</div>
     <div class="boot-mark"><span class="boot-vice">龙华 · 深圳北站</span><span class="boot-sub">SHENZHEN NORTH · LONGHUA</span></div>
     <div class="boot-status"><span id="bootStageZh">点燃引擎</span><span id="bootStageEn">IGNITION</span></div>
     <div class="boot-track" id="bootProgress" role="progressbar" aria-label="启动进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4"><div class="boot-fill" id="bootFill"></div></div>
-    <div class="boot-meta"><span id="bootPct">04%</span><span id="bootHint">黄金时刻 19:42 · 晚霞已进站</span></div>
-    <div class="boot-caption">A golden-hour city drive around Shenzhen North</div>
-    <div class="boot-cn">一座枢纽 · 四条街道 · 一整场龙华日落</div>
+    <div class="boot-meta"><span id="bootPct">04%</span><span id="bootHint">晴 · 深圳 26°C · 蓝天白云已进站</span></div>
+    <div class="boot-caption">A bright daytime city drive around Shenzhen North</div>
+    <div class="boot-cn">一座枢纽 · 四条街道 · 一整个龙华的晴天</div>
   </div>
-  <div class="boot-foot">龙华 · 深圳北站 <span>◆</span> SHENZHEN NORTH · LONGHUA <span>◆</span> FM 98.6 龙华之声 <span>◆</span> <b id="bootVersion">v3.1.0</b></div>
+  <div class="boot-foot">龙华 · 深圳北站 <span>◆</span> SHENZHEN NORTH · LONGHUA <span>◆</span> FM 98.6 龙华之声 <span>◆</span> <b id="bootVersion">v3.2.0</b></div>
 </div>
 
 <!-- In-game HUD (v3-M6 layout): every readout is an item of ONE viewport-spanning CSS grid (#hudTop) — grid items can
@@ -833,7 +833,7 @@ html.is-touch .not-touch{display:none}
      content once per event (district / objective / subtitle line / result), so per-frame HUD updates never spam a reader. -->
 <div id="toast" class="hud" aria-hidden="true"></div>
 <div id="missionCard" aria-hidden="true">
-  <div class="mc-stamp"><span>NORTH</span><b>19:42</b><small>POST</small></div>
+  <div class="mc-stamp"><span>NORTH</span><b>10:24</b><small>POST</small></div>
   <div class="mc-body"><div class="mc-kicker" id="mcKicker"></div><div class="mc-big" id="mcBig"></div><div class="mc-zh" id="mcZh"></div><div class="mc-note" id="mcNote"></div></div>
 </div>
 <div id="interactPrompt" aria-hidden="true">
@@ -868,12 +868,12 @@ html.is-touch .not-touch{display:none}
 <!-- Live cinematic title: the real city renders behind this transparent scrim. #start stays the single deploy hook. -->
 <div id="startOverlay" class="overlay title-screen hidden" aria-label="龙华 · 深圳北站 Longhua Drive 标题菜单">
   <div class="title-shell">
-    <div class="title-eyebrow"><span class="eyebrow-badge">龙华 · 深圳北站 · Vol. 03</span><span>SHENZHEN NORTH · LONGHUA · 黄金时刻 19:42</span></div>
+    <div class="title-eyebrow"><span class="eyebrow-badge">龙华 · 深圳北站 · Vol. 04</span><span>SHENZHEN NORTH · LONGHUA · 晴 · 深圳 26°C</span></div>
     <div class="title-lockup">
       <span class="title-vice" role="heading" aria-level="1">龙华 · 深圳北站</span>
       <span class="title-drive">Longhua Drive <span class="title-drive-cn">深圳北站 · 龙华兜风</span></span>
     </div>
-    <p class="title-premise"><strong>黄昏七点四十二。</strong>把后视镜留给白天，沿留仙大道驶进深圳北站的灯火。<em>让引擎盖过晚风</em>，开到霓虹亮起，开到末班夕阳进站。</p>
+    <p class="title-premise"><strong>晴朗的上午，蓝天白云。</strong>沿留仙大道驶进深圳北站，白色网格大屋顶在阳光下发亮，红字站名迎面而来。<em>让引擎盖过风声</em>，穿过玻璃幕墙与棕榈树列，开进这座真实城区的烟火气里。按 <b>T</b> 还能切到黄昏晚霞。</p>
     <div class="title-actions">
       <button id="start" class="btn btn-primary" type="button"><span>发动引擎 · 出发 <span class="start-en">DEPLOY</span></span><span class="start-arrow" aria-hidden="true">→</span></button>
       <button id="btnTitleSettings" class="btn btn-ghost" type="button">设置 <small>SETTINGS</small></button>
@@ -882,14 +882,14 @@ html.is-touch .not-touch{display:none}
     <button id="btnTitleMission" class="mission-entry" type="button" aria-label="进入任务模式 NORTH STATION RUN 北站巡游：四阶段，三张明信片">
       <span class="me-badge">STORY</span>
       <span class="me-main"><b>NORTH STATION RUN</b><i>北站巡游</i></span>
-      <span class="me-note">4 阶段 · 3 张明信片 · 1 场龙华日落</span>
+      <span class="me-note">4 阶段 · 3 张明信片 · 1 场晴日巡游</span>
       <span class="me-best" id="missionBest">BEST —</span>
       <span class="me-arrow" aria-hidden="true">→</span>
     </button>
-    <div class="title-meta"><span>龙华枢纽自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span><span class="title-ver" id="titleVersion">v3.1.0</span></div>
+    <div class="title-meta"><span>龙华枢纽自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span><span class="title-ver" id="titleVersion">v3.2.0</span></div>
   </div>
   <aside class="title-notes" aria-label="电台与快捷操作">
-    <div class="on-air"><span class="on-air-dot" aria-hidden="true"></span><div><strong>FM 98.6 龙华之声</strong><span>正在播放 · 都市黄昏合成波</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    <div class="on-air"><span class="on-air-dot" aria-hidden="true"></span><div><strong>FM 98.6 龙华之声</strong><span>正在播放 · 都市晴日驾驶波</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
     <div class="title-legend"><div class="legend-head"><span>Quick Shift · 快捷键</span><span>KBM</span></div><div id="titleLegend"></div></div>
   </aside>
 </div>
@@ -901,16 +901,16 @@ html.is-touch .not-touch{display:none}
     <div class="loc-zh" id="deployZh">东广场</div>
     <div class="loc-en" id="deployEn">EAST PLAZA</div>
     <div class="loc-rule"></div>
-    <div class="loc-note" id="deployNote">黄金时刻 · 深圳北站东广场落客区</div>
+    <div class="loc-note" id="deployNote">晴 · 深圳北站东广场落客区</div>
   </div>
 </div>
 
 <!-- Pause / Settings / Controls share one card language and one state machine. -->
 <div id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseHeading">
   <div class="pause-card">
-    <div class="kicker">Intermission · 黄昏间歇</div>
+    <div class="kicker">Intermission · 小憩片刻</div>
     <h2 class="pause-title" id="pauseHeading"><span class="zh">暂停</span><span class="en">PAUSED</span></h2>
-    <p class="pause-line">晚霞不会走远，站房的灯也等你回来。<br>车流、物理与声浪都停在这一帧。</p>
+    <p class="pause-line">蓝天白云不会走远，站房与广场也等你回来。<br>车流、物理与声浪都停在这一帧。</p>
     <div class="pause-meta"><span id="pauseDistrict">东广场 · EAST PLAZA</span><span>FM 98.6 龙华之声</span></div>
     <nav class="menu-stack" aria-label="暂停菜单">
       <button id="pauseResume" class="btn btn-primary" type="button">继续旅程 <span class="en">RESUME</span></button>
@@ -925,7 +925,7 @@ html.is-touch .not-touch{display:none}
 <div id="settingsOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
   <div class="sheet settings-sheet">
     <header class="sheet-head">
-      <div><div class="kicker">Tune your ride · 调校座驾</div><h2 id="settingsHeading"><span class="zh">设置</span><span class="en">SETTINGS</span></h2><p class="sheet-lead">每一项改动即时生效，并自动保存在这台设备上。下次点火，还是你喜欢的龙华黄昏。</p></div>
+      <div><div class="kicker">Tune your ride · 调校座驾</div><h2 id="settingsHeading"><span class="zh">设置</span><span class="en">SETTINGS</span></h2><p class="sheet-lead">每一项改动即时生效，并自动保存在这台设备上。下次点火，仍是晴朗的龙华。</p></div>
       <button id="settingsClose" class="btn-close" type="button" aria-label="关闭设置">ESC / 返回</button>
     </header>
     <div class="settings-grid">
@@ -950,7 +950,10 @@ html.is-touch .not-touch{display:none}
           <button type="button" role="radio" aria-checked="false" data-quality="auto">AUTO</button><button type="button" role="radio" aria-checked="false" data-quality="low">LOW</button><button type="button" role="radio" aria-checked="false" data-quality="medium">MEDIUM</button><button type="button" role="radio" aria-checked="false" data-quality="high">HIGH</button><button type="button" role="radio" aria-checked="false" data-quality="ultra">ULTRA</button>
         </div></div>
         <p class="quality-detail" id="qualityDetail">当前：自动 → HIGH</p>
-        <div class="setting-row"><span class="setting-name" id="fullscreenLabel">全屏驾驶<small>Fullscreen · 沉浸式龙华黄昏</small></span><button id="setFullscreen" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="fullscreenLabel" aria-label="全屏驾驶"></button></div>
+        <div class="setting-row"><span class="setting-name" id="fullscreenLabel">全屏驾驶<small>Fullscreen · 沉浸式晴日龙华</small></span><button id="setFullscreen" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="fullscreenLabel" aria-label="全屏驾驶"></button></div>
+        <div class="setting-row seg-row"><span class="setting-name" id="timeLabel">时段与天空<small>Time of day · 白天晴空 / 黄昏晚霞（快捷键 T）</small></span><div class="seg" id="timeSeg" role="radiogroup" aria-labelledby="timeLabel">
+          <button type="button" role="radio" aria-checked="true" data-time="day">白天 DAY</button><button type="button" role="radio" aria-checked="false" data-time="dusk">黄昏 DUSK</button>
+        </div></div>
       </section>
     </div>
     <footer class="sheet-foot"><span>更改即时生效 · 已自动保存至本机 · Esc 返回</span><button id="settingsDone" class="btn btn-primary" type="button">完成 · DONE</button></footer>
@@ -960,13 +963,13 @@ html.is-touch .not-touch{display:none}
 <div id="help" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
   <div class="sheet manual-sheet">
     <header class="sheet-head">
-      <div><div class="kicker">Field manual · 驾驶手册 · <b id="helpVersion">v3.1.0</b></div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整座北站枢纽都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
+      <div><div class="kicker">Field manual · 驾驶手册 · <b id="helpVersion">v3.2.0</b></div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整座北站枢纽都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
       <button id="helpClose" class="btn-close" type="button" aria-label="关闭操作说明">ESC / 返回</button>
     </header>
     <div id="helpControls" class="manual-grid"></div>
     <div class="manual-devices-head">触控与手柄 <span>TOUCH &amp; GAMEPAD · v2-M5</span></div>
     <div id="helpDevices" class="manual-grid manual-grid-devices" aria-label="触控与手柄键位"></div>
-    <div class="manual-note"><span><b>鼠标环视：</b>游玩时点击画面捕获鼠标，Esc 释放并自动暂停。</span><span><b>H：</b>随时翻开或合上本手册。</span><span><b>触控：</b>触屏设备自动显示动态摇杆与按钮，设置 → 「触控显示」可强制开 / 关；与键鼠可同时使用。</span><span><b>手柄：</b>标准映射（Xbox / DualShock 布局）插入即用，连接 / 断开有提示；菜单中用十字键移动焦点、A 确认、B 返回。</span></div>
+<div class="manual-note"><span><b>鼠标环视：</b>游玩时点击画面捕获鼠标，Esc 释放并自动暂停。</span><span><b>H：</b>随时翻开或合上本手册。</span><span><b>T：</b>切换白天晴空（默认）与黄昏晚霞，天空、光照、曝光与车灯整体切换，不影响玩法。</span><span><b>触控：</b>触屏设备自动显示动态摇杆与按钮，设置 → 「触控显示」可强制开 / 关；与键鼠可同时使用。</span><span><b>手柄：</b>标准映射（Xbox / DualShock 布局）插入即用，连接 / 断开有提示；菜单中用十字键移动焦点、A 确认、B 返回。</span></div>
     <div class="manual-note mission-rules-note"><span><b>NORTH STATION RUN · 北站巡游：</b>标题页进入四阶段任务。在目标区停稳车后按住 E 2.2 秒拍明信片（松开、离开或超速都会清零进度）；汇隆街区内漂移累计 500 分达标（每秒 = 车速 m/s × |滑移角| rad × 600）；每阶段限时，超时即北站失约。</span><span><b>评级公式：</b>SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)；S ≥ 4800，A ≥ 4200，B ≥ 3600，其余 C。</span></div>
     <footer class="sheet-foot"><span>键盘 + 鼠标 · 触控 · 手柄 · 全键位文档</span><button id="helpDone" class="btn btn-primary" type="button">返回 · BACK</button></footer>
   </div>
@@ -1155,7 +1158,7 @@ const S2_OSM = await (await fetch('./geo/osm-local.json')).json();
 //  identical in the browser and in the Node simulation harness (test/sim.mjs).
 // =====================================================================================
 const VERSION = '1.0.0';          // debug-API contract version (window.__demo.version) — asserted by the acceptance benches, never the product label
-const PRODUCT_VERSION = '3.1.0';  // product version shown on boot / title / help and reported by __demo.state().productVersion
+const PRODUCT_VERSION = '3.2.0';  // product version shown on boot / title / help and reported by __demo.state().productVersion
 // ---------------------------------------------------------------------------------------------
 // S1 · 《龙华 · 深圳北站》 world model — a flat 900 m × 600 m urban hub district.
 // +x = east, +z = south. The station hall sits at the origin, east/west plazas flank it,
@@ -1671,13 +1674,24 @@ function buildingColliders() { return BUILDINGS.map(b => ({ x0: b.x - b.w / 2, x
 // =====================================================================================
 //  RENDER LAYER
 // =====================================================================================
-const FOG_COLOR = new THREE.Color(0xf2a184);
-const SUN_DIR = new THREE.Vector3(-0.55, 0.19, 0.81).normalize();
+// S3 · time-of-day. Default is a bright Shenzhen day (blue sky + white cumulus, high warm-white sun); the old plum
+// sunset stays available as an optional mode (T key / settings / __demo.setTimeMode). Every light, sky material, fog,
+// environment probe, grade uniform and headlight below is switched together — gameplay is untouched.
+const FOG_COLOR = new THREE.Color(0xc3d9ec);
+const SUN_DAY = new THREE.Vector3(0.30, 0.83, -0.47).normalize();       // high east-north sun: lights the plaza-facing facade
+const SUN_DUSK = new THREE.Vector3(-0.55, 0.19, 0.81).normalize();
+const SUN_DIR = SUN_DAY.clone();
+const TIME = { mode: 'day' };
+const TIME_PAL = {
+  day: { sunColor: 0xfff1d8, sunIntensity: 2.75, hemiSky: 0xd6e9ff, hemiGround: 0x9fa492, hemiIntensity: 0.9, fillColor: 0xbfd8ff, fillIntensity: 0.3, fog: 0xc9dcec, fogNear: 480, fogFar: 3600, key: 0.19, min: 0.58, max: 1.05, sat: 1.08, vig: 0.12, grain: 0.012, fallbackExposure: 0.94, softExposure: 1.06, sky: 'blue-cumulus' },
+  dusk: { sunColor: 0xffb46e, sunIntensity: 2.35, hemiSky: 0xffb9c8, hemiGround: 0xe9b48c, hemiIntensity: 0.6, fillColor: 0x7c86e0, fillIntensity: 0.34, fog: 0xf2a184, fogNear: 600, fogFar: 1800, key: 0.155, min: 0.56, max: 1.22, sat: 1.09, vig: 0.34, grain: 0.026, fallbackExposure: 1.08, softExposure: 1.42, sky: 'violet-sunset' }
+};
 const HDR = (r, g, b) => new THREE.Color(r, g, b);      // values > 1 feed the bloom pass
 const app = document.getElementById('app');
 let rendererName = '';
 try { const pg = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); const dbg = pg && pg.getExtension('WEBGL_debug_renderer_info'); rendererName = dbg ? pg.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) {}
 const SOFT = /swiftshader|llvmpipe|software|basic render/i.test(rendererName);
+if (SOFT) { Object.assign(TIME_PAL.day, { sunIntensity: 2.45, hemiIntensity: 1.08, fillIntensity: 0.3 }); Object.assign(TIME_PAL.dusk, { sunIntensity: 2.55, hemiSky: 0xffc6d0, hemiGround: 0xe6c09c, hemiIntensity: 0.92 }); }
 // Quality tiers: real GPUs get HDR (half-float) post with MSAA + dense terrain; software renderers (SwiftShader) get a
 // cheaper LDR post chain and coarser static meshes so the demo stays interactive. Scene content is identical.
 // Q = device-tier STATIC geometry/detail budget (decided once from the renderer string, never changes at runtime).
@@ -1699,10 +1713,12 @@ const TIERS = {
     ultra:  { shadowRes: 1024, pixelRatio: 0.60, bloom: true,  exposure: false, grade: true, ao: false, particles: 1.00, bloomStrength: 0.74, bloomRadius: 0.4, threshold: 0.85 }
   },
   gpu: {
-    low:    { shadowRes: 1024, pixelRatio: 0.70, bloom: false, exposure: false, grade: true, ao: false, particles: 0.40, bloomStrength: 0.0,  bloomRadius: 0.45, threshold: 1.05 },
-    medium: { shadowRes: 1536, pixelRatio: 0.90, bloom: true,  exposure: true,  grade: true, ao: false, particles: 0.70, bloomStrength: 0.28, bloomRadius: 0.46, threshold: 1.04 },
-    high:   { shadowRes: 2048, pixelRatio: 1.00, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.00, bloomStrength: 0.30, bloomRadius: 0.48, threshold: 1.02 },
-    ultra:  { shadowRes: 3072, pixelRatio: 1.50, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.50, bloomStrength: 0.34, bloomRadius: 0.54, threshold: 0.98 }
+    // S3: the denser daytime scene (instanced trees, gridded roof, plaza) keeps the four presets but trims the top pixel-ratio / shadow
+    // budgets slightly so the default HIGH tier holds a steady 60 fps on the integrated Intel GPU (adaptive scale still runs 0.6–1.0).
+    low:    { shadowRes: 512,  pixelRatio: 0.60, bloom: false, exposure: false, grade: true, ao: false, particles: 0.40, bloomStrength: 0.0,  bloomRadius: 0.45, threshold: 1.05 },
+    medium: { shadowRes: 768,  pixelRatio: 0.68, bloom: true,  exposure: true,  grade: true, ao: false, particles: 0.70, bloomStrength: 0.28, bloomRadius: 0.46, threshold: 1.04 },
+    high:   { shadowRes: 1024, pixelRatio: 0.76, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.00, bloomStrength: 0.30, bloomRadius: 0.48, threshold: 1.02 },
+    ultra:  { shadowRes: 1536, pixelRatio: 1.12, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.50, bloomStrength: 0.34, bloomRadius: 0.54, threshold: 0.98 }
   }
 };
 function autoQualityName() { return SOFT ? 'medium' : 'high'; }
@@ -1733,7 +1749,7 @@ let PR = SOFT ? QUAL.cfg.pixelRatio : Math.min(window.devicePixelRatio || 1, QUA
 renderer.setPixelRatio(PR);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = TIME_PAL.day.fallbackExposure;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = Q.shadowType;
@@ -1742,13 +1758,13 @@ renderer.shadowMap.needsUpdate = true;
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(FOG_COLOR, 600, 1800);
+scene.fog = new THREE.Fog(FOG_COLOR, TIME_PAL.day.fogNear, TIME_PAL.day.fogFar);
 let camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.12, 4500);
 const perspCamera = camera;
-await boot.stage('renderer', '点亮龙华晚霞 · 渲染器就绪', 'RENDERER ONLINE', 14);
+await boot.stage('renderer', '点亮深圳晴空 · 渲染器就绪', 'RENDERER ONLINE', 14);
 
 // ---- lights
-const sun = new THREE.DirectionalLight(0xffb46e, SOFT ? 2.55 : 2.35);
+const sun = new THREE.DirectionalLight(TIME_PAL.day.sunColor, TIME_PAL.day.sunIntensity);
 sun.castShadow = true;
 sun.shadow.mapSize.set(QUAL.cfg.shadowRes, QUAL.cfg.shadowRes);
 sun.shadow.camera.near = 20; sun.shadow.camera.far = 1000;
@@ -1758,15 +1774,16 @@ sun.shadow.camera.updateProjectionMatrix();
 scene.add(sun); scene.add(sun.target);
 // The software tier's Lambert materials have no IBL, so its ambient fill is raised to keep shaded street canyons from
 // crushing to black at 0.35 base pixel ratio (the GPU tier gets its fill from the PMREM environment probe instead).
-const hemi = new THREE.HemisphereLight(SOFT ? 0xffc6d0 : 0xffb9c8, SOFT ? 0xe6c09c : 0xe9b48c, SOFT ? 0.92 : 0.6);   // v3-M6: a touch more warm ground bounce on the GPU tier
+const hemi = new THREE.HemisphereLight(TIME_PAL.day.hemiSky, TIME_PAL.day.hemiGround, TIME_PAL.day.hemiIntensity);   // S3: daylight sky fill (palette-switched)
 scene.add(hemi);
-const fill = new THREE.DirectionalLight(0x7c86e0, 0.34);      // cool fill from the opposite (shadow) side
+const fill = new THREE.DirectionalLight(TIME_PAL.day.fillColor, TIME_PAL.day.fillIntensity);      // cool sky fill from the opposite (shadow) side
 fill.position.set(300, 200, -500);
 if (Q.fillLight) scene.add(fill);
 
-// ---- sky dome: procedural fbm cloud deck + Mie sun halo + HDR sun disk on the GPU tier; the software tier samples
-// the same sunset/cloud model baked once into an equirectangular canvas (one texture fetch per pixel).
-// Shared GLSL: value noise + fbm (kept to 5 octaves max; the cloud deck is only evaluated above the horizon).
+// ---- S3 sky dome. DAY (default): saturated blue gradient + sunlit white cumulus with blue-grey shaded cores, high warm-white
+// sun. DUSK (optional, T): the original violet / flamingo sunset deck. GPU tiers evaluate fbm clouds in the fragment shader;
+// software tiers sample the same model baked into a canvas map. Both feed the PMREM probe so glass, paint and metal
+// reflect the very sky that is on screen.
 const SKY_NOISE_GLSL = `
   float sh21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float snoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -1774,7 +1791,10 @@ const SKY_NOISE_GLSL = `
     return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
   float sfbm(vec2 p){ float v = 0.0, a = 0.52; for (int i = 0; i < 4; i++) { v += a * snoise(p); p = p * 2.07 + vec2(13.7, 7.1); a *= 0.5; } return v; }
 `;
-const SKY_FRAG_COMMON = `
+const SKY_VERT = `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const SKY_DUSK_FRAG = `
+  uniform vec3 sunDir; uniform float time; varying vec3 vDir;
+  ${SKY_NOISE_GLSL}
   vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
   vec3 skyBase(vec3 d){
     float h = d.y;
@@ -1784,17 +1804,22 @@ const SKY_FRAG_COMMON = `
     col = mix(col, lin(vec3(0.42, 0.24, 0.38)), smoothstep(0.0, -0.25, h));
     return col;
   }
-  vec3 skyClouds(vec3 d, float tm, float sd, inout vec3 col){
+  void main(){
+    vec3 d = normalize(vDir); vec3 col = skyBase(d);
+    float sd = max(dot(d, sunDir), 0.0);
+    col += lin(vec3(1.0, 0.52, 0.26)) * pow(sd, 5.0) * 0.38;
+    col += lin(vec3(1.0, 0.68, 0.38)) * pow(sd, 36.0) * 0.62;
+    col += lin(vec3(1.0, 0.86, 0.62)) * pow(sd, 260.0) * 1.1;
+    col += vec3(6.5, 4.4, 2.4) * smoothstep(0.99955, 0.99985, sd);
     if (d.y > -0.02) {
       float hh = max(d.y, 0.0);
-      vec2 cp = d.xz / (hh + 0.17) * 0.82 + vec2(tm * 0.0042, tm * 0.0021);
-      float warp = sfbm(cp * 0.55 + vec2(tm * 0.0026, 1.7));
+      vec2 cp = d.xz / (hh + 0.17) * 0.82 + vec2(time * 0.0042, time * 0.0021);
+      float warp = sfbm(cp * 0.55 + vec2(time * 0.0026, 1.7));
       vec2 cw = cp + vec2(warp * 1.25, warp * 0.45);
       float base = sfbm(cw);
-      float detail = sfbm(cw * 2.9 + vec2(-tm * 0.01, 3.1));
+      float detail = sfbm(cw * 2.9 + vec2(-time * 0.01, 3.1));
       float dens = base * 0.74 + detail * 0.26;
-      float cov = smoothstep(0.46, 0.74, dens);
-      cov *= smoothstep(-0.01, 0.085, d.y);
+      float cov = smoothstep(0.46, 0.74, dens); cov *= smoothstep(-0.01, 0.085, d.y);
       float thick = smoothstep(0.52, 0.9, dens);
       float sunSide = pow(sd, 3.0);
       vec3 lit = mix(vec3(0.62, 0.34, 0.46), vec3(1.55, 0.92, 0.55), clamp(sunSide * 1.25 + (1.0 - thick) * 0.45, 0.0, 1.0));
@@ -1804,45 +1829,120 @@ const SKY_FRAG_COMMON = `
       cloud += vec3(1.7, 0.78, 0.36) * pow(sd, 12.0) * (1.0 - thick * 0.8) * 1.5;
       col = mix(col, cloud, cov * 0.92);
     }
+    gl_FragColor = vec4(col, 1.0);
+  }`;
+const SKY_DAY_FRAG = `
+  uniform vec3 sunDir; uniform float time; varying vec3 vDir;
+  ${SKY_NOISE_GLSL}
+  vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+  vec3 dayBase(vec3 d){
+    float h = max(d.y, 0.0);
+    vec3 col = mix(lin(vec3(0.72, 0.865, 0.975)), lin(vec3(0.30, 0.59, 0.94)), smoothstep(0.0, 0.22, h));
+    col = mix(col, lin(vec3(0.075, 0.30, 0.84)), smoothstep(0.18, 0.95, h));
+    col = mix(col, lin(vec3(0.70, 0.80, 0.88)), smoothstep(0.0, -0.15, d.y));
     return col;
   }
-`;
-function bakeSky() {
+  void main(){
+    vec3 d = normalize(vDir); vec3 col = dayBase(d);
+    float sd = max(dot(d, sunDir), 0.0);
+    col += lin(vec3(1.0, 0.97, 0.90)) * pow(sd, 7.0) * 0.14;
+    col += lin(vec3(1.0, 0.985, 0.95)) * pow(sd, 110.0) * 0.55;
+    col += vec3(3.4, 3.2, 2.9) * smoothstep(0.99945, 0.9998, sd);
+    if (d.y > -0.005) {
+      float hh = max(d.y, 0.0);
+      vec2 cp = d.xz / (hh + 0.24) * 0.86 + vec2(time * 0.0040, time * 0.0016);
+      float warp = sfbm(cp * 0.42 + vec2(4.1 + time * 0.0012, 1.3));
+      vec2 cw = cp + vec2(warp * 0.85, warp * 0.34);
+      float base = sfbm(cw * 1.55);
+      float detail = sfbm(cw * 4.3 + vec2(5.2, -time * 0.004));
+      float dens = base * 0.64 + detail * 0.36;
+      float cov = smoothstep(0.455, 0.565, dens) * smoothstep(-0.005, 0.06, d.y);
+      float thick = smoothstep(0.47, 0.74, dens);
+      vec2 sun2 = normalize(sunDir.xz + vec2(1e-4));
+      float grad = sfbm((cw + sun2 * 0.075) * 1.55) - base;
+      float ndl = clamp(0.50 + grad * 10.5 + (1.0 - thick) * 0.36 + pow(sd, 4.0) * 0.2, 0.0, 1.0);
+      vec3 shade = lin(vec3(0.55, 0.64, 0.79));
+      vec3 lit = lin(vec3(1.0, 0.99, 0.975)) * 1.5;
+      vec3 cloud = mix(shade, lit, ndl);
+      cloud += vec3(0.30, 0.29, 0.26) * pow(sd, 14.0) * (1.0 - thick * 0.75);
+      col = mix(col, cloud, cov * 0.965);
+      float under = (1.0 - thick) * (1.0 - ndl);
+      col *= 1.0 - 0.10 * under * cov;
+    }
+    gl_FragColor = vec4(col, 1.0);
+  }`;
+function skyMaterialFor(mode) {
+  return new THREE.ShaderMaterial({
+    uniforms: { sunDir: { value: (mode === 'day' ? SUN_DAY : SUN_DUSK).clone() }, time: { value: 0 } },
+    side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: SKY_VERT,
+    fragmentShader: mode === 'day' ? SKY_DAY_FRAG : SKY_DUSK_FRAG
+  });
+}
+// Software-tier equirect bake: identical colour model evaluated once per texel (no per-frame fbm cost).
+function bakeSky(mode) {
+  const day = mode === 'day';
   const W = SOFT ? 768 : 1024, H = SOFT ? 384 : 512, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), img = g.createImageData(W, H), d = img.data;
   const lin = (r, gg, b) => [Math.pow(r, 2.2), Math.pow(gg, 2.2), Math.pow(b, 2.2)];
-  const zen = lin(0.15, 0.11, 0.36), mid = lin(0.62, 0.30, 0.56), pink = lin(0.99, 0.45, 0.52), hor = lin(1.00, 0.58, 0.30), low = lin(0.42, 0.24, 0.38);
-  const cShade = lin(0.17, 0.11, 0.30), cLitA = lin(0.62, 0.34, 0.46), cLitB = lin(1.55, 0.92, 0.55), g1 = lin(1.0, 0.52, 0.26), g2 = lin(1.0, 0.68, 0.38), g3 = lin(1.0, 0.86, 0.62);
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const enc = v => { v = clamp(v, 0, 1); return Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)); };
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  let sd0 = 20261221 | 0;
+  let sd0 = (day ? 20261222 : 20261221) | 0;
   const h21 = (x, y) => { let n = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + sd0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
   const vnoise = (x, y) => { const ix = Math.floor(x), iy = Math.floor(y); let fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); const a = h21(ix, iy), b = h21(ix + 1, iy), cc = h21(ix, iy + 1), dd = h21(ix + 1, iy + 1); return (a + (b - a) * fx) + ((cc + (dd - cc) * fx) - (a + (b - a) * fx)) * fy; };
   const fbm = (x, y) => { let v = 0, a = 0.52; for (let i = 0; i < 4; i++) { v += a * vnoise(x, y); x = x * 2.07 + 13.7; y = y * 2.07 + 7.1; a *= 0.5; } return v; };
+  const sunD = day ? SUN_DAY : SUN_DUSK;
+  const zen = day ? lin(0.075, 0.30, 0.84) : lin(0.15, 0.11, 0.36), mid = day ? lin(0.30, 0.59, 0.94) : lin(0.62, 0.30, 0.56), hor = day ? lin(0.72, 0.865, 0.975) : lin(1.00, 0.58, 0.30), low = day ? lin(0.70, 0.80, 0.88) : lin(0.42, 0.24, 0.38);
+  const pink = lin(0.99, 0.45, 0.52);
+  const cShadeD = lin(0.55, 0.64, 0.79), cLitD = [1.5, 1.485, 1.4625];
+  const cShade = lin(0.17, 0.11, 0.30), cLitA = lin(0.62, 0.34, 0.46), cLitB = lin(1.55, 0.92, 0.55), g1 = lin(1.0, 0.52, 0.26), g2 = lin(1.0, 0.68, 0.38), g3 = lin(1.0, 0.86, 0.62);
+  const sl = Math.hypot(sunD.x, sunD.z) || 1, sunx = sunD.x / sl, sunz = sunD.z / sl;
   for (let j = 0; j < H; j++) {
-    const theta = (1 - (j + 0.5) / H) * Math.PI, st = Math.sin(theta), dy = Math.cos(theta);
+    const theta = (1 - (j + 0.5) / H) * Math.PI, st = Math.sin(theta), dy = -Math.cos(theta);   // canvas row 0 = zenith (SphereGeometry v=1 samples it)
     for (let i = 0; i < W; i++) {
       const phi = ((i + 0.5) / W) * Math.PI * 2, dx = -Math.cos(phi) * st, dz = Math.sin(phi) * st;     // SphereGeometry mapping
-      let col = mix(hor, pink, ss(-0.02, 0.10, dy)); col = mix(col, mid, ss(0.07, 0.30, dy)); col = mix(col, zen, ss(0.24, 0.78, dy)); col = mix(col, low, ss(0.0, -0.25, dy));
-      const sd = Math.max(dx * SUN_DIR.x + dy * SUN_DIR.y + dz * SUN_DIR.z, 0), sd2 = sd * sd;
-      const glow = Math.pow(sd, 5) * 0.38, glow2 = Math.pow(sd, 36) * 0.62, glow3 = Math.pow(sd, 260) * 1.1, core = ss(0.99955, 0.99985, sd);
-      col = [col[0] + g1[0] * glow + g2[0] * glow2 + g3[0] * glow3 + 6.5 * core, col[1] + g1[1] * glow + g2[1] * glow2 + g3[1] * glow3 + 4.4 * core, col[2] + g1[2] * glow + g2[2] * glow2 + g3[2] * glow3 + 2.4 * core];
-      if (dy > -0.02) {                                  // cloud deck, same model as the GPU shader
-        const hh = Math.max(dy, 0), cpx = dx / (hh + 0.17) * 0.82, cpz = dz / (hh + 0.17) * 0.82;
-        const warp = fbm(cpx * 0.55, cpz * 0.55);
-        const wx = cpx + warp * 1.25, wz = cpz + warp * 0.45;
-        const base = fbm(wx, wz), detail = fbm(wx * 2.9 + 3.1, wz * 2.9 + 3.1);
-        let cov = ss(0.46, 0.74, base * 0.74 + detail * 0.26) * ss(-0.01, 0.085, dy);
-        const thick = ss(0.52, 0.9, base);
-        const sunSide = Math.pow(sd, 3), sl = Math.hypot(SUN_DIR.x, SUN_DIR.z) || 1;
-        const grad = fbm(wx + SUN_DIR.x / sl * 0.16, wz + SUN_DIR.z / sl * 0.16) - base;
-        const ndl = clamp(0.46 + grad * 5.2 + sunSide * 0.55, 0, 1);
-        const lit = mix(cLitA, cLitB, clamp(sunSide * 1.25 + (1 - thick) * 0.45, 0, 1));
-        let cl = mix(cShade, lit, ndl);
-        const rim = Math.pow(sd, 12) * (1 - thick * 0.8) * 1.5;
-        cl = [cl[0] + 1.7 * rim, cl[1] + 0.78 * rim, cl[2] + 0.36 * rim];
-        col = mix(col, cl, cov * 0.92);
+      let col;
+      const sd = Math.max(dx * sunD.x + dy * sunD.y + dz * sunD.z, 0);
+      if (day) {
+        col = mix(hor, mid, ss(0.0, 0.22, dy)); col = mix(col, zen, ss(0.18, 0.95, dy)); col = mix(col, low, ss(0.0, -0.15, dy));
+        const gl1 = Math.pow(sd, 7) * 0.14, gl2 = Math.pow(sd, 110) * 0.55, core = ss(0.99945, 0.9998, sd);
+        col = [col[0] + 1.0 * gl1 + 1.0 * gl2 + 3.4 * core, col[1] + 0.97 * gl1 + 0.985 * gl2 + 3.2 * core, col[2] + 0.90 * gl1 + 0.95 * gl2 + 2.9 * core];
+        if (dy > -0.005) {
+          const hh = Math.max(dy, 0), cpx = dx / (hh + 0.24) * 0.86, cpz = dz / (hh + 0.24) * 0.86;
+          const warp = fbm(cpx * 0.42 + 4.1, cpz * 0.42 + 1.3);
+          const wx = cpx + warp * 0.85, wz = cpz + warp * 0.34;
+          const bx = wx * 1.55, bz = wz * 1.55, base = fbm(bx, bz), detail = fbm(wx * 4.3 + 5.2, wz * 4.3);
+          const dens = base * 0.64 + detail * 0.36;
+          const cov = ss(0.455, 0.565, dens) * ss(-0.005, 0.06, dy), thick = ss(0.47, 0.74, dens);
+          const grad = fbm((wx + sunx * 0.075) * 1.55, (wz + sunz * 0.075) * 1.55) - base;
+          const ndl = clamp(0.50 + grad * 10.5 + (1 - thick) * 0.36 + Math.pow(sd, 4) * 0.2, 0, 1);
+          let cl = mix(cShadeD, cLitD, ndl);
+          const rim = Math.pow(sd, 14) * (1 - thick * 0.75) * 0.30;
+          cl = [cl[0] + rim, cl[1] + rim * 0.967, cl[2] + rim * 0.867];
+          col = mix(col, cl, cov * 0.965);
+          const under = (1 - thick) * (1 - ndl);
+          const k = 1 - 0.10 * under * cov; col = [col[0] * k, col[1] * k, col[2] * k];
+        }
+      } else {
+        col = mix(hor, pink, ss(-0.02, 0.10, dy)); col = mix(col, mid, ss(0.07, 0.30, dy)); col = mix(col, zen, ss(0.24, 0.78, dy)); col = mix(col, low, ss(0.0, -0.25, dy));
+        const glow = Math.pow(sd, 5) * 0.38, glow2 = Math.pow(sd, 36) * 0.62, glow3 = Math.pow(sd, 260) * 1.1, core = ss(0.99955, 0.99985, sd);
+        col = [col[0] + g1[0] * glow + g2[0] * glow2 + g3[0] * glow3 + 6.5 * core, col[1] + g1[1] * glow + g2[1] * glow2 + g3[1] * glow3 + 4.4 * core, col[2] + g1[2] * glow + g2[2] * glow2 + g3[2] * glow3 + 2.4 * core];
+        if (dy > -0.02) {
+          const hh = Math.max(dy, 0), cpx = dx / (hh + 0.17) * 0.82, cpz = dz / (hh + 0.17) * 0.82;
+          const warp = fbm(cpx * 0.55, cpz * 0.55);
+          const wx = cpx + warp * 1.25, wz = cpz + warp * 0.45;
+          const base = fbm(wx, wz), detail = fbm(wx * 2.9 + 3.1, wz * 2.9 + 3.1);
+          let cov = ss(0.46, 0.74, base * 0.74 + detail * 0.26) * ss(-0.01, 0.085, dy);
+          const thick = ss(0.52, 0.9, base);
+          const sunSide = Math.pow(sd, 3);
+          const grad = fbm(wx + sunx * 0.16, wz + sunz * 0.16) - base;
+          const ndl = clamp(0.46 + grad * 5.2 + sunSide * 0.55, 0, 1);
+          const lit = mix(cLitA, cLitB, clamp(sunSide * 1.25 + (1 - thick) * 0.45, 0, 1));
+          let cl = mix(cShade, lit, ndl);
+          const rim = Math.pow(sd, 12) * (1 - thick * 0.8) * 1.5;
+          cl = [cl[0] + 1.7 * rim, cl[1] + 0.78 * rim, cl[2] + 0.36 * rim];
+          col = mix(col, cl, cov * 0.92);
+        }
       }
       const o = (j * W + i) * 4;
       d[o] = enc(col[0]); d[o + 1] = enc(col[1]); d[o + 2] = enc(col[2]); d[o + 3] = 255;
@@ -1851,43 +1951,56 @@ function bakeSky() {
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const skyMat = Q.bakedSky ? new THREE.MeshBasicMaterial({ map: bakeSky(), side: THREE.BackSide, depthWrite: false, fog: false }) : new THREE.ShaderMaterial({
-  uniforms: { sunDir: { value: SUN_DIR.clone() }, time: { value: 0 } },
-  side: THREE.BackSide, depthWrite: false, fog: false,
-  vertexShader: `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-  fragmentShader: `
-    uniform vec3 sunDir; uniform float time; varying vec3 vDir;
-    ${SKY_NOISE_GLSL}
-    ${SKY_FRAG_COMMON.replace('inout vec3 col', 'inout vec3 col')}
-    void main(){
-      vec3 d = normalize(vDir);
-      vec3 col = skyBase(d);
-      float sd = max(dot(d, sunDir), 0.0);
-      col += lin(vec3(1.0, 0.52, 0.26)) * pow(sd, 5.0) * 0.38;
-      col += lin(vec3(1.0, 0.68, 0.38)) * pow(sd, 36.0) * 0.62;
-      col += lin(vec3(1.0, 0.86, 0.62)) * pow(sd, 260.0) * 1.1;
-      col += vec3(6.5, 4.4, 2.4) * smoothstep(0.99955, 0.99985, sd);
-      col = skyClouds(d, time, sd, col);
-      gl_FragColor = vec4(col, 1.0);
-    }`
-});
+const skyMatDay = Q.bakedSky ? null : skyMaterialFor('day');
+const skyMatDusk = Q.bakedSky ? null : skyMaterialFor('dusk');
+const skyTexDay = Q.bakedSky ? bakeSky('day') : null;
+const skyTexDusk = Q.bakedSky ? bakeSky('dusk') : null;
+let skyMat = Q.bakedSky ? new THREE.MeshBasicMaterial({ map: skyTexDay, side: THREE.BackSide, depthWrite: false, fog: false }) : skyMatDay;
 const sky = new THREE.Mesh(new THREE.SphereGeometry(3400, Q.skySegs[0], Q.skySegs[1]), skyMat);
-scene.add(sky);
-// Environment probe: the SAME clouded sky shader is prefiltered with PMREM, so glossy materials (clear-coat car paint,
-// glass, chrome, wet asphalt) reflect the real sunset/cloud field (real GPUs only; soft tier stays unlit-Lambert).
-{
-  if (Q.env) {
+sky.name = 's3-sky'; sky.userData.noBatch = true; scene.add(sky);
+const water = null;   // inland hub: no ocean; the soft-tier batcher still tests `o === water`
+// Environment probes: BOTH skies are prefiltered once with PMREM; switching time swaps scene.environment instantly.
+const ENV = { day: null, dusk: null };
+if (Q.env) {
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(sky.geometry, skyMat));
-  scene.environment = pmrem.fromScene(envScene, 0, 1, 7000).texture;
-  pmrem.dispose();
+  for (const [mode, mat] of [['day', skyMatDay], ['dusk', skyMatDusk]]) {
+    const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), mat));
+    ENV[mode] = pmrem.fromScene(envScene, 0, 1, 7000).texture; envScene.clear();
   }
+  scene.environment = ENV.day; pmrem.dispose();
 }
-
-// ---- S1: the 龙华 · 深圳北站 ocean / beach / swell shader is intentionally removed. 龙华 · 深圳北站 is a flat inland hub;
-// the sky dome + PMREM sunset probe above stay untouched, so the golden-hour light still reflects in the curtain walls.
-const water = null;
-await boot.stage('sky', '铺展龙华晚霞', 'DUSK SKY OVER LONGHUA', 27);
+function applyTimePalette(mode) {
+  const p = TIME_PAL[mode] || TIME_PAL.day;
+  sun.color.setHex(p.sunColor); sun.intensity = p.sunIntensity;
+  hemi.color.setHex(p.hemiSky); hemi.groundColor.setHex(p.hemiGround); hemi.intensity = p.hemiIntensity;
+  fill.color.setHex(p.fillColor); fill.intensity = p.fillIntensity;
+  SUN_DIR.copy(mode === 'day' ? SUN_DAY : SUN_DUSK);
+  FOG_COLOR.setHex(p.fog);
+  if (scene.fog) { scene.fog.color.setHex(p.fog); scene.fog.near = p.fogNear; scene.fog.far = p.fogFar; }
+  else if (!game.mapView) scene.fog = new THREE.Fog(p.fog, p.fogNear, p.fogFar);
+  POST.auto.key = p.key; POST.auto.min = p.min; POST.auto.max = p.max;
+  renderer.toneMappingExposure = p.fallbackExposure;
+  if (gradePass) { gradePass.uniforms.uSat.value = p.sat; gradePass.uniforms.uVignette.value = p.vig; gradePass.uniforms.uGrain.value = p.grain; gradePass.uniforms.uDay.value = mode === 'day' ? 1 : 0; }
+  if (Q.bakedSky) { skyMat.map = mode === 'day' ? skyTexDay : skyTexDusk; skyMat.needsUpdate = true; }
+  else { skyMat = mode === 'day' ? skyMatDay : skyMatDusk; sky.material = skyMat; }
+  if (Q.env && ENV[mode]) scene.environment = ENV[mode];
+  if (bloomPass) {
+    // Daylight glare control: the HDR UnrealBloom chain is switched OFF in day mode on real GPUs (the sky, white roof and
+    // chrome reflections are already bright; no neon halo, no overexposure, and a steady 60 fps on the integrated GPU).
+    // Dusk restores the full bloom pass. The software tier keeps its cheap 1/4-res glow with a lower composite exposure.
+    if ((bloomPass instanceof UnrealBloomPass)) { bloomPass.enabled = mode === 'day' ? false : !!QUAL.cfg.bloom; bloomPass.strength = mode === 'day' ? 0 : QUAL.cfg.bloomStrength; }
+    else if (bloomPass.uniforms && bloomPass.uniforms.exposure) bloomPass.uniforms.exposure.value = p.softExposure;
+  }
+  scene.traverse(o => { const m = o.material; if (!m) return; const ms = Array.isArray(m) ? m : [m]; for (const mm of ms) { const ud = mm.userData; if (!ud) continue; if (ud.s3Emissive) mm.emissiveIntensity = ud.s3Emissive[mode] === undefined ? mm.emissiveIntensity : ud.s3Emissive[mode]; if (ud.s3Color) mm.color.setHex(ud.s3Color[mode] === undefined ? 0xffffff : ud.s3Color[mode]); if (ud.s3Gain) { const g = ud.s3Gain[mode]; if (g !== undefined) mm.color.setScalar(g); } } });
+}
+function setTimeMode(mode) {
+  const m = mode === 'dusk' ? 'dusk' : 'day';
+  TIME.mode = m; applyTimePalette(m);
+  if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+  try { const seg = document.getElementById('timeSeg'); if (seg) for (const b of seg.querySelectorAll('button')) b.setAttribute('aria-checked', String(b.dataset.time === m)); } catch (_) {}
+  return m;
+}
+await boot.stage('sky', '铺展深圳晴空与白云', 'BLUE SKY OVER SHENZHEN', 27);
 // =====================================================================================
 //  Canvas textures
 // =====================================================================================
@@ -1961,71 +2074,91 @@ const woodTex = canvasTex(256, 256, (g, w, h) => {
 }, true);
 // Facade atlases (512²): gradient glass panes with sky/neon reflections and warm lit interiors (with silhouettes),
 // mullions + spandrel bands for towers; Art Deco trimmed windows, sills, shutters and awnings for the pastel blocks.
+// S3 daytime facade atlases (512²). glass = blue-grey curtain walls reflecting a blue sky with clouds; pastel = light
+// limestone / painted-concrete residential & office blocks with sky-reflecting windows, sills, balconies and AC units.
+// Windows are mostly unlit by day (litP 4–6%); the emissive sibling only contains those few warm interiors, and the
+// material scales it down in daylight and back up in dusk mode.
 function windowTextures(kind, variant = 0) {
-  // v3-M6: two atlases per style — variant 1 is the darker, curtained / blinded set (half the lit windows, cool reflections)
   const S = 512, cols = kind === 'glass' ? 8 : 6, rows = cols, cw = S / cols, ch = S / rows;
-  const litP = kind === 'glass' ? (variant ? 0.15 : 0.24) : (variant ? 0.2 : 0.34);
+  const rnd = (() => { let a = (kind === 'glass' ? 13579 : 24680) + variant * 977 + Math.round(variant * 31); return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+  const litP = kind === 'glass' ? (variant ? 0.035 : 0.055) : (variant ? 0.04 : 0.06);
   const make = (emissive) => canvasTex(S, S, (g) => {
-    g.fillStyle = emissive ? '#000000' : (kind === 'glass' ? '#0d1724' : '#efe9dc'); g.fillRect(0, 0, S, S);
+        g.fillStyle = emissive ? '#000000' : (kind === 'glass' ? '#2b4356' : '#f1ede3');
+    g.fillRect(0, 0, S, S);
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const x = c * cw, y = r * ch, lit = Math.random() < litP, wxp = variant ? Math.min(1, Math.random() * 0.7 + 0.3) : Math.random();
+      const x = c * cw, y = r * ch, lit = rnd() < litP, wxp = rnd(), wxp2 = rnd();
       if (kind === 'glass') {
-        const mx = 4, my = 6, wx = x + mx, wy = y + my, ww = cw - 2 * mx, wh = ch - 2 * my;
+        const mx = 3, my = 3, wx = x + mx, wy = y + my, ww = cw - 2 * mx, wh = ch - 2 * my;
         if (emissive) {
-          if (lit) {
-            const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, '#ffe1a0'); grd.addColorStop(0.55, '#ffbe6a'); grd.addColorStop(1, '#e08a45');
-            g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
-            g.fillStyle = 'rgba(70,34,20,0.55)'; g.fillRect(wx + ww * (0.12 + Math.random() * 0.4), wy + wh * 0.52, ww * 0.18, wh * 0.48);
-            g.fillStyle = 'rgba(40,22,20,0.45)'; g.fillRect(wx, wy + wh * 0.14, ww, 3);
-            if (variant && Math.random() < 0.5) { g.fillStyle = 'rgba(255,236,200,0.5)'; for (let k = 0; k < ww; k += 5) g.fillRect(wx + k, wy, 2.5, wh); g.fillStyle = 'rgba(40,22,20,0.35)'; g.fillRect(wx, wy, ww, 3); }
+          if (lit) { const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, '#d9a86a'); grd.addColorStop(1, '#8a5a32'); g.fillStyle = grd; g.fillRect(wx, wy, ww, wh * 0.62); }
+          continue;
+        }
+        // cool aluminium spandrel under the vision glass
+        g.fillStyle = '#2c4457'; g.fillRect(x, y, cw, ch);
+        const sp = g.createLinearGradient(0, wy + wh - 15, 0, wy + wh); sp.addColorStop(0, '#b9c8d2'); sp.addColorStop(0.5, '#93a8b6'); sp.addColorStop(1, '#a9bbc7');
+        g.fillStyle = sp; g.fillRect(wx, wy + wh - 15, ww, 15);
+        g.fillStyle = 'rgba(30,48,64,0.5)'; g.fillRect(wx, wy + wh - 16, ww, 1.6);
+        const gh = wh - 15;
+        if (lit) {
+          const grd = g.createLinearGradient(0, wy, 0, wy + gh); grd.addColorStop(0, '#ffe2ae'); grd.addColorStop(0.7, '#eab878'); grd.addColorStop(1, '#c6975e'); g.fillStyle = grd; g.fillRect(wx, wy, ww, gh);
+          g.fillStyle = 'rgba(86,58,38,0.32)'; g.fillRect(wx + ww * (0.15 + wxp2 * 0.35), wy + gh * 0.5, ww * 0.2, gh * 0.5);
+        } else {
+          // sky / cloud / interior reflections, each pane slightly different
+          const kindOf = wxp < 0.70 ? 0 : wxp < 0.91 ? 1 : 2;
+          const pal = kindOf === 0 ? ['#c2d8e8', '#b0cee1', '#9ec0d6', '#8ab0c8'] : kindOf === 1 ? ['#a6c2d6', '#92b2c9', '#7ea0b9', '#6d92ab'] : ['#829fb4', '#708ea5', '#628097', '#55748b'];
+          const grd = g.createLinearGradient(0, wy, 0, wy + gh); grd.addColorStop(0, pal[0]); grd.addColorStop(0.42, pal[1]); grd.addColorStop(0.8, pal[2]); grd.addColorStop(1, pal[3]);
+          g.fillStyle = grd; g.fillRect(wx, wy, ww, gh);
+          if (kindOf === 0 && wxp2 < 0.8) {         // white cumulus reflection
+            g.fillStyle = 'rgba(255,255,255,' + (0.18 + wxp2 * 0.22).toFixed(2) + ')';
+            g.beginPath(); g.ellipse(wx + ww * (0.25 + wxp2 * 0.5), wy + gh * (0.25 + wxp2 * 0.2), ww * 0.38, gh * 0.13, -0.3, 0, 6.2832); g.fill();
+            g.beginPath(); g.ellipse(wx + ww * (0.5 + wxp2 * 0.25), wy + gh * (0.4 + wxp2 * 0.12), ww * 0.46, gh * 0.09, 0.15, 0, 6.2832); g.fill();
           }
-          continue;
+          if (kindOf === 2 && variant && wxp2 < 0.7) { // half-drawn venetian blinds
+            for (let k = 2; k < gh * (0.35 + wxp2 * 0.4); k += 3) { g.fillStyle = 'rgba(214,205,186,0.42)'; g.fillRect(wx, wy + k, ww, 1.5); }
+            g.fillStyle = 'rgba(40,52,66,0.3)'; g.fillRect(wx, wy, ww, 2);
+          } else if (kindOf === 2) { g.fillStyle = 'rgba(12,24,36,0.28)'; g.fillRect(wx, wy + gh * 0.52, ww, 2.5); }
+          // glass sheen: diagonal bright streak from upper-left
+          g.save(); g.beginPath(); g.rect(wx, wy, ww, gh); g.clip();
+          g.fillStyle = 'rgba(255,255,255,' + (0.06 + wxp2 * 0.10).toFixed(2) + ')';
+          g.beginPath(); g.moveTo(wx - 6, wy + gh * 0.82); g.lineTo(wx + ww * (0.35 + wxp * 0.2), wy); g.lineTo(wx + ww * (0.52 + wxp * 0.2), wy); g.lineTo(wx - 6, wy + gh * 0.96); g.closePath(); g.fill(); g.restore();
         }
-        // frame + spandrel
-        g.fillStyle = '#0d1724'; g.fillRect(x, y, cw, ch);
-        g.fillStyle = 'rgba(110,130,160,0.20)'; g.fillRect(x, y + ch - 5, cw, 2);
-        if (lit) {
-          const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, '#ffe0a2'); grd.addColorStop(0.55, '#ffc070'); grd.addColorStop(1, '#e08d4c');
-          g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
-          g.fillStyle = 'rgba(80,38,22,0.5)'; g.fillRect(wx + ww * (0.12 + Math.random() * 0.4), wy + wh * 0.52, ww * 0.18, wh * 0.48);
-          g.fillStyle = 'rgba(40,22,20,0.4)'; g.fillRect(wx, wy + wh * 0.14, ww, 3);
-        } else {
-          // sky / sunset / city-light reflection gradient per pane
-          const grd = g.createLinearGradient(0, wy, 0, wy + wh);
-          const hue = wxp < 0.36 ? ['#243d5c', '#3f6385', '#5d7fa0'] : wxp < 0.68 ? ['#1d2f4e', '#3a4d78', '#70639a'] : ['#2a3550', '#4d5670', '#c98266'];
-          grd.addColorStop(0, hue[0]); grd.addColorStop(0.55, hue[1]); grd.addColorStop(1, hue[2]);
-          g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
-          if (Math.random() < 0.55) { g.fillStyle = 'rgba(255,190,130,0.16)'; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww * (0.4 + Math.random() * 0.5), wy); g.lineTo(wx + ww, wy); g.lineTo(wx + ww, wy + wh * 0.4); g.closePath(); g.fill(); }
-          g.fillStyle = 'rgba(8,12,22,0.35)'; g.fillRect(wx, wy + wh * 0.48, ww, 2);       // transom
-          if (variant && Math.random() < 0.4) { g.fillStyle = 'rgba(20,26,40,0.55)'; for (let k = 2; k < wh; k += 4) g.fillRect(wx, wy + k, ww, 1.6); }   // half-drawn blinds
-        }
-        g.fillStyle = 'rgba(150,170,200,0.28)'; g.fillRect(wx - 1, wy, 1.5, wh);             // top-lit mullion edge
+        g.fillStyle = 'rgba(10,22,34,0.55)'; g.fillRect(wx + ww * 0.5 - 1, wy, 2, gh);          // vertical mullion
+        g.fillStyle = 'rgba(214,228,238,0.5)'; g.fillRect(wx, wy, ww, 1.5); g.fillRect(wx, wy, 1.5, gh); // silver frame highlight
+        g.fillStyle = 'rgba(230,238,244,0.75)'; g.fillRect(x, y + ch - 1, cw, 1.6); g.fillRect(x, y, 1.8, ch);
+        g.fillStyle = '#c9d5de'; g.fillRect(x, y, 2.6, ch);                                      // aluminium mullion
       } else {
-        // pastel / Art Deco block
-        const mx = 13, my = 9, wx = x + mx, wy = y + my, ww = cw - 2 * mx, wh = ch - 2 * my - 3;
+        // painted concrete / limestone residential & office facade
         if (emissive) {
-          if (lit) { const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, '#ffe4a8'); grd.addColorStop(1, '#ffb866'); g.fillStyle = grd; g.fillRect(wx, wy, ww, wh); g.fillStyle = 'rgba(90,44,30,0.5)'; g.fillRect(wx, wy + wh * 0.2, ww, 4); g.fillRect(wx + ww * 0.46, wy, 3, wh); g.fillStyle = 'rgba(60,30,22,0.4)'; g.fillRect(wx + ww * 0.12, wy + wh * 0.5, ww * 0.22, wh * 0.5); }
+          if (lit) { const grd = g.createLinearGradient(0, y + 18, 0, y + 58); grd.addColorStop(0, '#d4a66a'); grd.addColorStop(1, '#986a3c'); g.fillStyle = grd; g.fillRect(x + 17, y + 16, cw - 36, ch * 0.48); }
           continue;
         }
-        g.fillStyle = 'rgba(40,30,40,0.30)'; g.fillRect(x + 2, y + ch - 4, cw - 4, 3);        // floor shadow line
-        if (lit) {
-          const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, '#ffe0a0'); grd.addColorStop(1, '#ffb668');
-          g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
-          g.fillStyle = 'rgba(96,48,32,0.45)'; g.fillRect(wx, wy + wh * 0.22, ww, 4); g.fillRect(wx + ww * 0.46, wy, 3, wh);
-          if (variant && Math.random() < 0.5) { g.fillStyle = 'rgba(255,238,205,0.5)'; for (let k = 0; k < ww; k += 4) g.fillRect(wx + k, wy, 2, wh); }
-        } else {
-          const grd = g.createLinearGradient(0, wy, 0, wy + wh);
-          const hue = wxp < 0.4 ? ['#213650', '#3e607c', '#7d98ae'] : wxp < 0.72 ? ['#242e4e', '#48517a', '#8a7aa6'] : ['#2c3048', '#5a4c62', '#d08a70'];
-          grd.addColorStop(0, hue[0]); grd.addColorStop(0.6, hue[1]); grd.addColorStop(1, hue[2]);
-          g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
-          if (Math.random() < 0.5) { g.fillStyle = 'rgba(255,196,140,0.18)'; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww * 0.65, wy); g.lineTo(wx + ww, wy); g.lineTo(wx + ww, wy + wh * 0.45); g.closePath(); g.fill(); }
-          g.fillStyle = 'rgba(16,20,34,0.5)'; g.fillRect(wx, wy + wh * 0.5, ww, 2.5); g.fillRect(wx + ww * 0.47, wy, 2.5, wh);
-          if (variant && Math.random() < 0.35) { g.fillStyle = 'rgba(230,220,200,0.35)'; for (let k = 2; k < wh * 0.6; k += 3.5) g.fillRect(wx, wy + k, ww, 1.5); }
+        const wallA = variant ? '#d7dcda' : '#e9e3d5', wallB = variant ? '#c7cfce' : '#dbd3c2';
+        const wg = g.createLinearGradient(0, y, 0, y + ch); wg.addColorStop(0, wallA); wg.addColorStop(1, wallB); g.fillStyle = wg; g.fillRect(x, y, cw, ch);
+        g.fillStyle = 'rgba(104,96,82,0.20)'; g.fillRect(x, y + ch - 2, cw, 2); g.fillRect(x + cw - 1.5, y, 1.5, ch);   // panel joints
+        g.fillStyle = 'rgba(255,255,255,0.28)'; g.fillRect(x, y, cw, 1.5);
+        const mx = 17, my = 14, wx = x + mx, wy = y + my, ww = cw - 2 * mx - 4, wh = ch * 0.48;
+        // recessed shadow frame
+        g.fillStyle = 'rgba(66,68,72,0.55)'; g.fillRect(wx - 3, wy - 3, ww + 6, wh + 6);
+        if (lit) { const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, '#ffe6b4'); grd.addColorStop(1, '#e5b276'); g.fillStyle = grd; g.fillRect(wx, wy, ww, wh); }
+        else {
+          const kindOf = wxp < 0.42 ? 0 : wxp < 0.76 ? 1 : 2;
+          const pal = kindOf === 0 ? ['#a8cce6', '#6fa0c8', '#3e6e96', '#2a4f71'] : kindOf === 1 ? ['#698fae', '#456c8d', '#30506d', '#223d57'] : ['#3d566b', '#2f465a', '#24394b', '#1a2b3b'];
+          const grd = g.createLinearGradient(0, wy, 0, wy + wh); grd.addColorStop(0, pal[0]); grd.addColorStop(0.45, pal[1]); grd.addColorStop(1, pal[3]); g.fillStyle = grd; g.fillRect(wx, wy, ww, wh);
+          if (wxp2 < 0.3) { g.fillStyle = 'rgba(238,233,220,0.75)'; g.fillRect(wx, wy, ww * (0.25 + wxp2 * 1.5), wh); }     // curtains
+          else if (wxp2 < 0.5) { for (let k = 2; k < wh * 0.55; k += 3.5) { g.fillStyle = 'rgba(222,214,198,0.55)'; g.fillRect(wx, wy + k, ww, 1.6); } }
+          if (kindOf === 0) { g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww * 0.7, wy); g.lineTo(wx + ww, wy); g.lineTo(wx + ww, wy + wh * 0.3); g.closePath(); g.fill(); }
         }
-        g.fillStyle = 'rgba(255,250,240,0.55)'; g.fillRect(wx - 4, wy - 4, ww + 8, 3); g.fillRect(wx - 4, wy - 4, 3, wh + 8); g.fillRect(wx + ww + 1, wy - 4, 3, wh + 8);   // trim
-        g.fillStyle = 'rgba(255,250,238,0.75)'; g.fillRect(wx - 6, wy + wh + 3, ww + 12, 4);                                                                               // sill
-        g.fillStyle = 'rgba(70,50,40,0.35)'; g.fillRect(wx - 6, wy + wh + 7, ww + 12, 2);
-        if ((r + c) % 4 === 1) { g.fillStyle = ['rgba(214,74,96,0.62)', 'rgba(46,150,142,0.58)', 'rgba(232,150,60,0.6)'][(r + c) % 3]; g.fillRect(wx - 7, wy - 9, ww + 14, 8); g.fillStyle = 'rgba(255,255,255,0.28)'; for (let k = wx - 7; k < wx + ww + 7; k += 12) g.fillRect(k, wy - 9, 4, 8); }
+        g.fillStyle = 'rgba(224,228,228,0.9)'; g.fillRect(wx + ww * 0.5 - 1.2, wy, 2.6, wh); g.fillRect(wx, wy + wh * 0.42, ww, 1.8); // sash
+        // sill, lintel and drip shadow
+        g.fillStyle = 'rgba(255,252,242,0.95)'; g.fillRect(wx - 6, wy + wh + 3, ww + 12, 4);
+        g.fillStyle = 'rgba(70,60,48,0.32)'; g.fillRect(wx - 6, wy + wh + 7, ww + 12, 2.5);
+        g.fillStyle = 'rgba(255,252,242,0.7)'; g.fillRect(wx - 4, wy - 5, ww + 8, 2.4);
+        if (!variant && wxp2 > 0.72) { // balcony rail band
+          g.fillStyle = 'rgba(120,132,140,0.55)'; g.fillRect(wx - 10, wy + wh + 12, ww + 20, 9);
+          g.fillStyle = 'rgba(236,240,238,0.85)'; for (let k = wx - 9; k < wx + ww + 9; k += 5) g.fillRect(k, wy + wh + 12, 1.8, 9);
+          g.fillStyle = 'rgba(244,240,230,0.9)'; g.fillRect(wx - 11, wy + wh + 10, ww + 22, 2.4);
+        }
+        if (wxp > 0.55) { g.fillStyle = '#c8c9c3'; g.fillRect(wx + ww - 13, wy + wh + 11, 14, 8); g.fillStyle = 'rgba(90,96,100,0.55)'; g.fillRect(wx + ww - 11, wy + wh + 13, 10, 4); }  // AC outdoor unit
       }
     }
   }, true);
@@ -3170,11 +3303,11 @@ const CARMAT = SOFT ? {
   chrome: new THREE.MeshStandardMaterial({ color: 0xd8d8dc, metalness: 0.9, roughness: 0.2, envMapIntensity: 1.0 }),
   tire: new THREE.MeshLambertMaterial({ color: 0x111114 }),
   rim: new THREE.MeshStandardMaterial({ color: 0xd0d0d4, metalness: 0.8, roughness: 0.3, envMapIntensity: 0.9 }),
-  headlight: new THREE.MeshBasicMaterial({ color: HDR(2.4, 2.25, 1.9) }),
-  taillight: new THREE.MeshBasicMaterial({ color: HDR(1.9, 0.12, 0.1) }),
+  headlight: new THREE.MeshBasicMaterial({ color: 0xa8b2bc }),
+  taillight: new THREE.MeshBasicMaterial({ color: 0x8a1a1a }),
   mirror: new THREE.MeshStandardMaterial({ color: 0x9ab0c8, metalness: 0.95, roughness: 0.08, envMapIntensity: 1.0 })
 } : {
-  paint: new THREE.MeshPhysicalMaterial({ color: 0xdd3616, metalness: 0.36, roughness: 0.4, clearcoat: 0.85, clearcoatRoughness: 0.06, envMapIntensity: 0.42 }),
+  paint: new THREE.MeshPhysicalMaterial({ color: 0xe0361a, metalness: 0.42, roughness: 0.34, clearcoat: 0.9, clearcoatRoughness: 0.05, envMapIntensity: 0.95 }),
   glass: new THREE.MeshPhysicalMaterial({ color: 0x07121d, metalness: 0.2, roughness: 0.045, transparent: true, opacity: 0.42, side: THREE.DoubleSide, envMapIntensity: 1.25, clearcoat: 1.0, clearcoatRoughness: 0.03, depthWrite: false }),
   cabin: new THREE.MeshStandardMaterial({ color: 0x36313b, roughness: 0.82, metalness: 0.05, envMapIntensity: 0.35, emissive: 0x0e0c12, emissiveIntensity: 0.7 }),
   dark: new THREE.MeshStandardMaterial({ color: 0x34343e, roughness: 0.48, metalness: 0.32, envMapIntensity: 0.75, emissive: 0x0a0a10, emissiveIntensity: 0.6 }),
@@ -3184,10 +3317,13 @@ const CARMAT = SOFT ? {
   chrome: new THREE.MeshStandardMaterial({ color: 0xe9ecf2, metalness: 1.0, roughness: 0.1, envMapIntensity: 1.6 }),
   tire: new THREE.MeshStandardMaterial({ color: 0x0d0d10, roughness: 0.93, metalness: 0.0, envMapIntensity: 0.25 }),
   rim: new THREE.MeshStandardMaterial({ color: 0xe8dcc4, metalness: 0.95, roughness: 0.19, envMapIntensity: 1.5 }),
-  headlight: new THREE.MeshBasicMaterial({ color: HDR(2.4, 2.25, 1.9) }),
-  taillight: new THREE.MeshBasicMaterial({ color: HDR(1.9, 0.12, 0.1) }),
+  headlight: new THREE.MeshBasicMaterial({ color: 0xa8b2bc }),
+  taillight: new THREE.MeshBasicMaterial({ color: 0x8a1a1a }),
   mirror: new THREE.MeshStandardMaterial({ color: 0x4a5a6a, metalness: 1.0, roughness: 0.1, envMapIntensity: 0.6 })
 };
+// S3 daylight lamps: headlights are OFF by day (pale reflector glass), tail lamps only a dim red; dusk restores warm lenses.
+CARMAT.headlight.userData.s3Color = { day: 0xa8b2bc, dusk: 0xffe2a8 };
+CARMAT.taillight.userData.s3Color = { day: 0x8a1a1a, dusk: 0xf03024 };
 // v1.5 (P0-3): the player car is excluded from the bloom pass. With the low sun straight ahead, the paint/glass
 // specular and the sun-lit dashboard reached HDR values far above the bloom threshold (0.85) and UnrealBloomPass turned
 // the whole car — and the cockpit's instrument area — into a white-orange blob (player shots 45/46). Every car
@@ -3767,8 +3903,9 @@ for (let t = 0; t < NPC_TYPES; t++) {
 traffic.forEach((c, i) => { c.type = c.kind === 'bus' ? 3 : (i % 3); npcCount[c.type]++; });
 const npcBodyIMs = [], npcCabinIMs = [];
 for (let t = 0; t < NPC_TYPES; t++) {
-  const b = new THREE.InstancedMesh(npcBodyGeos[t], new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!Q.npcMerge }), npcCount[t]); npcBodyIMs.push(b);
-  npcCabinIMs.push(Q.npcMerge || !npcCabinGeos[t] ? null : new THREE.InstancedMesh(npcCabinGeos[t], new THREE.MeshLambertMaterial({ color: 0x1a2430 }), npcCount[t]));
+  // S3: daytime car paint / glass on the GPU tier (sky-reflecting PBR driven by the PMREM probe); Lambert stays on SwiftShader
+  const b = new THREE.InstancedMesh(npcBodyGeos[t], SOFT ? new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!Q.npcMerge }) : new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: !!Q.npcMerge, metalness: 0.38, roughness: 0.32, envMapIntensity: 0.95 }), npcCount[t]); npcBodyIMs.push(b);
+  npcCabinIMs.push(Q.npcMerge || !npcCabinGeos[t] ? null : new THREE.InstancedMesh(npcCabinGeos[t], SOFT ? new THREE.MeshLambertMaterial({ color: 0x1a2430 }) : new THREE.MeshStandardMaterial({ color: 0x16242f, metalness: 0.6, roughness: 0.1, envMapIntensity: 1.35 }), npcCount[t]));
 }
 const npcWheelIM = Q.npcMerge ? null : new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, Q.npcWheelSegs).rotateZ(Math.PI / 2), CARMAT.tire, traffic.length * 4);
 const npcHeadIM = new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(0.45, 0.14, 0.08).translate(0.6, 0.62, 2.12), new THREE.BoxGeometry(0.45, 0.14, 0.08).translate(-0.6, 0.62, 2.12)]), CARMAT.headlight, traffic.length);
@@ -3780,7 +3917,7 @@ if (npcWheelIM) { npcWheelIM.castShadow = Q.castSmall; scene.add(npcWheelIM); }
 scene.add(npcHeadIM, npcTailIM);
 // taxi roof lanterns (blue/red Shenzhen taxis): one instanced draw, matrices written in updateTrafficMeshes
 const taxiCount = traffic.filter(c => c.kind === 'taxi').length;
-const taxiLightIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.52, 0.16, 0.24).translate(0, 1.5, 0.08), new THREE.MeshBasicMaterial({ color: HDR(1.9, 1.55, 0.72) }), Math.max(1, taxiCount));
+const taxiLightIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.52, 0.16, 0.24).translate(0, 1.5, 0.08), new THREE.MeshBasicMaterial({ color: 0xe6d7a0 }), Math.max(1, taxiCount));
 taxiLightIM.count = taxiCount; taxiLightIM.frustumCulled = false; scene.add(taxiLightIM);
 
 const pedTorsoIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.54, 0.2).translate(0, 1.15, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), peds.length);
@@ -4020,7 +4157,7 @@ class ExposurePass extends Pass {
     const old = renderer.getRenderTarget();
     renderer.setRenderTarget(this.rt);
     this.fsQuad.render(renderer);
-    if ((game.frames % 3) === 0) {
+    if ((game.frames % 12) === 0) {   // S3: 5 Hz luminance readback instead of every 3rd frame — same adaptation, far fewer GPU sync stalls
       try { renderer.readRenderTargetPixels(this.rt, 0, 0, 1, 1, this.buf); POST.auto.raw = this.buf[0] / 255; } catch (e) { POST.auto.failed = true; POST.log.push('exposure readback failed: ' + (e && e.message || e)); }
     }
     renderer.setRenderTarget(old);
@@ -4032,12 +4169,12 @@ class ExposurePass extends Pass {
 class GradePass extends Pass {
   constructor() {
     super();
-    this.uniforms = { tDiffuse: { value: null }, uExposure: { value: 1.0 }, uTime: { value: 0 }, uVignette: { value: 0.34 }, uGrain: { value: 0.026 }, uSat: { value: 1.09 } };
+    this.uniforms = { tDiffuse: { value: null }, uExposure: { value: 1.0 }, uTime: { value: 0 }, uVignette: { value: 0.12 }, uGrain: { value: 0.012 }, uSat: { value: 1.08 }, uDay: { value: 1 } };
     this.material = new THREE.ShaderMaterial({
       uniforms: this.uniforms, depthTest: false, depthWrite: false,
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: `
-        uniform sampler2D tDiffuse; uniform float uExposure; uniform float uTime; uniform float uVignette; uniform float uGrain; uniform float uSat;
+        uniform sampler2D tDiffuse; uniform float uExposure; uniform float uTime; uniform float uVignette; uniform float uGrain; uniform float uSat; uniform float uDay;
         varying vec2 vUv;
         vec3 grRRT(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
         vec3 grAces(vec3 color){
@@ -4052,8 +4189,10 @@ class GradePass extends Pass {
           vec3 c = grAces(max(hdr, vec3(0.0)));
           float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
           c = mix(vec3(l), c, uSat);
-          c *= mix(vec3(0.95, 0.95, 1.06), vec3(1.045, 1.0, 0.935), smoothstep(0.12, 0.78, l));
-          c = mix(c, c * c * (3.0 - 2.0 * c), 0.2);
+          vec3 splitTone = mix(vec3(0.95, 0.95, 1.06), vec3(1.045, 1.0, 0.935), smoothstep(0.12, 0.78, l));
+          vec3 dayTone = mix(vec3(0.985, 1.0, 1.02), vec3(1.025, 1.012, 0.988), smoothstep(0.12, 0.78, l));
+          c *= mix(splitTone, dayTone, uDay);
+          c = mix(c, c * c * (3.0 - 2.0 * c), mix(0.2, 0.1, uDay));
           vec2 q = vUv - 0.5; float vr = length(q * vec2(1.0, 0.82));
           c *= mix(1.0 - uVignette, 1.0, smoothstep(0.86, 0.26, vr));
           vec3 o = grSRGB(clamp(c, 0.0, 1.0));
@@ -4153,7 +4292,7 @@ function applyQuality(name, opts) {
   }
   renderer.shadowMap.needsUpdate = true;
   if (bloomPass) {
-    if (bloomPass.isUnrealBloomPass) { bloomPass.strength = cfg.bloomStrength; bloomPass.radius = cfg.bloomRadius; bloomPass.threshold = cfg.threshold; }
+    if ((bloomPass instanceof UnrealBloomPass)) { bloomPass.strength = cfg.bloomStrength; bloomPass.radius = cfg.bloomRadius; bloomPass.threshold = cfg.threshold; }
     else if (bloomPass.uniforms && bloomPass.uniforms.strength) bloomPass.uniforms.strength.value = cfg.bloom ? cfg.bloomStrength : 0.0;
     bloomPass.enabled = !!cfg.bloom;
   }
@@ -4161,6 +4300,7 @@ function applyQuality(name, opts) {
   if (!cfg.exposure) { POST.auto.adapted = 1.0; if (gradePass) gradePass.uniforms.uExposure.value = 1.0; }
   if (typeof setContactAO === 'function') setContactAO(!!cfg.ao);
   if (typeof setParticleBudget === 'function') setParticleBudget(cfg.particles);
+  if (TIME.mode === 'day' && bloomPass) { if ((bloomPass instanceof UnrealBloomPass)) { bloomPass.enabled = false; bloomPass.strength = 0; } else if (bloomPass.uniforms && bloomPass.uniforms.exposure) bloomPass.uniforms.exposure.value = TIME_PAL.day.softExposure; }
   if (!opts || !opts.keepScale) applyRenderSize();
   return getRenderConfig();
 }
@@ -4181,6 +4321,7 @@ buildPost();
 POST.cfg = QUAL.cfg;
 if (POST.mode !== 'fallback' && bloomPass) { bloomPass.enabled = !!QUAL.cfg.bloom; }
 applyRenderSize();
+setTimeMode('day');   // S3 · default sky/lighting/exposure: bright daytime Shenzhen
 await boot.stage('grade', '调和电影光色', 'CINEMA GRADE', 80);
 
 // =====================================================================================
@@ -5215,7 +5356,7 @@ if (reduceMotionQuery) { const onMotionPref = e => { ui.reducedMotion = !!e.matc
 game.car.x = START_POSE.x; game.car.z = START_POSE.z; game.car.h = START_POSE.h; game.car.y = surfaceH(game.car.x, game.car.z);
 
 const KEYMAP = { KeyW: 'fwd', ArrowUp: 'fwd', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hb', ShiftLeft: 'run', ShiftRight: 'run', KeyE: 'use' };
-const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: 'f', KeyQ: 'q', KeyP: 'p' };
+const ACTIONS = { KeyC: 'c', KeyE: 'e', KeyR: 'r', KeyM: 'm', KeyH: 'h', KeyF: 'f', KeyQ: 'q', KeyP: 'p', KeyT: 't' };
 function effectiveInput() {
   const k = game.keys, a = game.api;
   const kbTh = (k.fwd ? 1 : 0) - (k.back ? 1 : 0), kbSt = (k.right ? 1 : 0) - (k.left ? 1 : 0);
@@ -5255,6 +5396,7 @@ function enterCar() {
 function doAction(a) {
   if (a === 'h') { toggleHelp(); return; }
   if (a === 'p') { togglePause(); return; }
+  if (a === 't') { const m = setTimeMode(TIME.mode === 'day' ? 'dusk' : 'day'); if (ui.state === 'playing' && !game.paused) showToast(m === 'day' ? '晴 · 深圳 · 白天模式' : '黄昏 · 龙华晚霞模式', 'notice'); return; }
   if (ui.state !== 'playing' || game.paused) return;
   if (a === 'c') toggleCamera();
   else if (a === 'e') {
@@ -5899,7 +6041,7 @@ function startDeploy() {
   syncUI();
   updateCarTransform(0.016); updateCamera(0.016, true);
   game.district = ''; hideToast();
-  showDeployCard('东广场', 'EAST PLAZA', '黄金时刻 · 深圳北站东广场落客区');
+  showDeployCard('东广场', 'EAST PLAZA', '晴 · 深圳北站东广场');
   updateHUD(0.016);
   if (settings.fullscreen && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
   requestLock();
@@ -5915,7 +6057,7 @@ function restartDrive(opts = {}) {
   syncUI();
   updateCarTransform(0.016); updateCamera(0.016, true);
   game.district = ''; hideToast();
-  showDeployCard('东广场', 'EAST PLAZA', '新的一圈 · 晚霞还在北站上空等你');
+  showDeployCard('东广场', 'EAST PLAZA', '新的一圈 · 晴空还在北站上空等你');
   updateHUD(0.016);
   if (!opts || opts.requestLock !== false) requestLock();
   return true;
@@ -5930,7 +6072,7 @@ const MISSION_STAGES = [
   { id: 'postcard-east', code: 'P1', kind: 'postcard', en: 'SHENZHEN NORTH STATION', zh: '东广场 · 站名大字', title: '驶入东广场，在「深圳北站」站名大字前停稳车，拍下第一张明信片', hint: '停稳车 · 按住 E 2.2 秒拍照', x: 326.1, z: -257.5, r: 20, h: 0.569, timeLimit: 80 },
   { id: 'drift-hbc', code: 'D2', kind: 'drift', en: 'HBC DRIFT', zh: '汇隆街区漂移', title: '在留仙大道与汇隆商务中心之间的真实街区漂移，累计 500 漂移分', hint: 'W 油门 + A/D 转向 + Space 手刹 · 仅汇隆街区计分', x: 442.9, z: 35.2, r: 38, h: 0.569, timeLimit: 95, target: 500, zone: { x0: 300, x1: 650, z0: -280, z1: 180 } },
   { id: 'postcard-west', code: 'P3', kind: 'postcard', en: 'WEST PLAZA', zh: '西广场', title: '绕到西广场，在换乘大厅前停稳车，拍下第二张明信片', hint: '停稳车 · 按住 E 2.2 秒拍照', x: -219.3, z: 192.8, r: 18, h: Math.PI / 2, timeLimit: 90 },
-  { id: 'postcard-park', code: 'P4', kind: 'postcard', en: 'CENTRAL PARK SUNSET', zh: '北站中心公园', title: '驶入北站中心公园，在绿地与站房之间为今天的日落拍下最后一张明信片', hint: '停稳车 · 按住 E 2.2 秒拍照', x: -300, z: 400, r: 20, h: Math.PI, timeLimit: 120 }
+  { id: 'postcard-park', code: 'P4', kind: 'postcard', en: 'CENTRAL PARK IN DAYLIGHT', zh: '北站中心公园', title: '驶入北站中心公园，在绿地与站房之间为今天的晴空拍下最后一张明信片', hint: '停稳车 · 按住 E 2.2 秒拍照', x: -300, z: 400, r: 20, h: Math.PI, timeLimit: 120 }
 ];
 const MISSION_TOTAL_POSTCARDS = MISSION_STAGES.filter(s => s.kind === 'postcard').length;
 const MISSION_RULES = Object.freeze({
@@ -5941,16 +6083,16 @@ const MISSION_RULES = Object.freeze({
 const MISSION_FORMULA = 'SCORE = max(0, 2400 + 400×明信片 + min(1200, 漂移分) + max(0, 900 − 3×总秒数) − 200×碰撞)';
 const MISSION_SPEAKER = 'FM 98.6 龙华之声 · DJ 小北';
 const MISSION_LINES = {
-  start: '黄昏七点四十二，龙华晚霞正好，我是小北，FM 98.6 龙华之声。今晚的北站只此一班——替我寄出三张明信片，好吗？',
-  s1: '第一站，东广场。把车停在「深圳北站」四个大字前面，给今晚的站房拍张合影。',
+  start: '上午好，深圳晴空万里，我是小北，FM 98.6 龙华之声。今天的北站只此一班——替我寄出三张明信片，好吗？',
+  s1: '第一站，东广场。把车停在「深圳北站」四个大字前面，给今天的站房拍张合影。',
   s1clear: '咔嚓——完美！第一张到手。下一站，汇隆商务中心，那边的弯道已经等不及了。',
   s2: '沿留仙大道往汇隆街区走。别急着赶路，让后轮在楼宇之间多唱一会儿，甩够五百分。',
   s2clear: '听见了吗？整条留仙大道都在为你打拍子。现在，绕去西广场！',
-  s3: '穿过站区去西广场，换乘大厅的灯已经亮起来了。日落可不等人，亲爱的。',
-  s3clear: '第二张！站房另一头，北站中心公园的草坪已经铺好了金色的光。',
-  s4: '最后一站，北站中心公园。把最后一张明信片，寄给今晚的日落。',
-  s4clear: '三张明信片，一张不少。晚安，龙华——明天，太阳照常落下。',
-  fail: '信号沙沙作响……最后一班夕阳开走了。没关系，龙华的夜班车才刚发车——再来一次？'
+  s3: '穿过站区去西广场，阳光下的换乘大厅通透明亮。好天气可不等人，亲爱的。',
+  s3clear: '第二张！站房另一头，北站中心公园的草坪正绿得发亮。',
+  s4: '最后一站，北站中心公园。把最后一张明信片，寄给今天这片晴空。',
+  s4clear: '三张明信片，一张不少。晴空下的龙华，明天见。',
+  fail: '信号沙沙作响……这一班晴天快车开走了。没关系，龙华的下一个晴天还在路上——再来一次？'
 };
 function loadMissionBest() {
   try {
@@ -6169,7 +6311,7 @@ function takePostcard() {
   mission.feedback.last = 'postcard'; mission.feedback.shutterCount++; mission.feedback.flashCount++;
   pushFeed('明信片 +1 · ' + mission.postcards + '/' + MISSION_TOTAL_POSTCARDS, 'good');
   announce('明信片 ' + mission.postcards + ' / ' + MISSION_TOTAL_POSTCARDS + ' 已拍下');
-  showMissionCard('photo', 'POSTCARD ' + String(mission.postcards).padStart(2, '0') + ' / ' + String(MISSION_TOTAL_POSTCARDS).padStart(2, '0') + ' · ' + st.zh, st.en, st.zh + ' · 龙华晚霞 19:42', 'LONGHUA TRANSIT PICTURE · 今日冲印', 2400);
+  showMissionCard('photo', 'POSTCARD ' + String(mission.postcards).padStart(2, '0') + ' / ' + String(MISSION_TOTAL_POSTCARDS).padStart(2, '0') + ' · ' + st.zh, st.en, st.zh + ' · 晴空下的龙华', 'LONGHUA TRANSIT PICTURE · 今日冲印', 2400);
   sayMission('s' + (mission.stageIndex + 1) + 'clear', true, 'clear:' + st.id);
   advanceMissionStage();
 }
@@ -6210,7 +6352,7 @@ function completeMission() {
   const res = computeMissionResult(); mission.result = res;
   audio.sfx('complete'); mission.feedback.last = 'complete';
   pushFeed(res.isBest ? 'NEW BEST · ' + res.grade + ' · ' + res.score + ' PTS' : '结算完成 · ' + res.grade + ' · ' + res.score + ' PTS', res.isBest ? 'gold' : 'good');
-  if (mdom.card.className === 'mc-photo') { /* final postcard card stays up through the outro beat */ } else { showMissionCard('photo', 'POSTCARD 03 / 03 · 北站中心公园', 'CENTRAL PARK SUNSET', '北站中心公园 · 最后一张明信片', 'LONGHUA TRANSIT PICTURE · 今日冲印', 2400); }
+  if (mdom.card.className === 'mc-photo') { /* final postcard card stays up through the outro beat */ } else { showMissionCard('photo', 'POSTCARD 03 / 03 · 北站中心公园', 'CENTRAL PARK IN DAYLIGHT', '北站中心公园 · 最后一张明信片', 'LONGHUA TRANSIT PICTURE · 今日冲印', 2400); }
   ui.state = 'outro'; ui.panel = null; ui.pauseReason = null; ui.autoPaused = false;
   mission.outroAt = performance.now() + MISSION_RULES.OUTRO_MS;
   syncUI();
@@ -6406,7 +6548,7 @@ function startMissionRun(source = 'api') {
   updateCarTransform(0.016); updateCamera(0.016, true);
   game.district = ''; hideToast();
   COMPASS.force = true; updateMissionHUD(0.016);
-  showMissionCard('stage', 'NORTH STATION RUN · 北站巡游', '今晚，寄出三张明信片', 'STORY MISSION · 4 STAGES · 3 POSTCARDS · 1 LONGHUA SUNSET', 2600);
+  showMissionCard('stage', 'NORTH STATION RUN · 北站巡游', '今天，寄出三张明信片', 'STORY MISSION · 4 STAGES · 3 POSTCARDS · 1 LONGHUA DAY', 2600);
   sayMission('start', true, 'start'); sayMission('s1', false, 'stage:' + MISSION_STAGES[0].id);
   if (settings.fullscreen && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
   requestLock();
@@ -6478,7 +6620,7 @@ function missionSnapshot() {
 refreshMissionBestLabel();
 
 function finishTitleBoot() {
-  return boot.stage('ready', '晚霞进站 · 准备就绪', 'LONGHUA READY', 100).then(() => {
+  return boot.stage('ready', '晴空进站 · 准备就绪', 'LONGHUA READY', 100).then(() => {
     ui.ready = true; ui.state = 'title'; ui.titleReadyAt = performance.now();
     boot.done = true;
     document.getElementById('boot').classList.add('done');
@@ -6524,6 +6666,7 @@ function finishTitleBoot() {
   el('setFullscreen').addEventListener('click', () => { setSetting('fullscreen', !document.fullscreenElement); });
   for (const b of el('qualitySeg').querySelectorAll('button')) b.addEventListener('click', () => { setSetting('quality', b.dataset.quality); });
   for (const b of el('touchSeg').querySelectorAll('button')) b.addEventListener('click', () => { setSetting('touchUI', b.dataset.touch); });
+  const timeSegEl = el('timeSeg'); if (timeSegEl) for (const b of timeSegEl.querySelectorAll('button')) b.addEventListener('click', () => { setTimeMode(b.dataset.time); });
   // v2-M5 input devices (touch layer + Gamepad API) are wired once here, after every helper they call exists.
   initTouchInput(); initGamepadInput();
 })();
@@ -6553,9 +6696,13 @@ await boot.stage('interface', '接入龙华界面', 'LONGHUA INTERFACE', 94);
 // ---- debug / acceptance API
 const VIEWS = {
   // S2 · real-coordinate camera presets. map-top is an orthographic north-up frame covering the full Esri z17 extent.
-  'station-east': { mode: 'drive', cam: 'chase', x: 326.1, z: -257.5, h: -0.901, ov: { h: 9.5, d: 20, ahead: 34, lookY: 20 } },
+  // S3: station-east = ref-02/03/04-like plaza-level composition (car on the East Plaza axis facing the real NE facade,
+  // ring sculpture + glass pyramid + palms in the foreground); station-front = ref-01-like aerial over the symmetric plaza.
+  'station-east': { mode: 'drive', cam: 'chase', x: 326.1, z: -257.5, h: -0.823, fov: 68, ov: { h: 8.8, d: 22, ahead: 165, lookY: 26 } },
   'station-west': { mode: 'drive', cam: 'chase', x: -280, z: 245, h: 2.27, ov: { h: 10.5, d: 18, ahead: 34, lookY: 18 } },
-  'station-front': { mode: 'drive', cam: 'chase', x: 3.2, z: 335.1, h: -2.70, ov: { h: 11.5, d: 17, ahead: 35, lookY: 19 } },
+  'station-front': { mode: 'drive', cam: 'chase', x: 326.1, z: -257.5, h: -0.823, fov: 58, ov: { h: 150, d: 66, ahead: 150, lookY: 22 } },
+  // S3 bonus evidence view: commercial podium on the plaza's road-side flank (真功夫 / 缤果空间 / 7-ELEVEN / 瑞幸咖啡 signs)
+  'plaza-shops': { mode: 'drive', cam: 'chase', x: 295.34, z: -217.15, h: 1.459, fov: 62, ov: { h: 3.6, d: 14, ahead: 46, lookY: 5.2 } },
   'avenue': { mode: 'drive', cam: 'chase', x: 81.7, z: -400.1, h: 2.123, ov: { h: 4.0, d: 11, ahead: 38, lookY: 9 } },
   'towers': { mode: 'drive', cam: 'chase', x: 81.7, z: -400.1, h: 0.45, ov: { h: 19, d: 20, ahead: 160, lookY: 88 } },
   'park': { mode: 'drive', cam: 'chase', x: -300, z: 400, h: -2.35, ov: { h: 4.6, d: 13, ahead: 26, lookY: 10 } },
@@ -6585,6 +6732,7 @@ window.__demo.state = () => {
     heading: +(drive ? c.h : game.look.yaw + Math.PI).toFixed(3), vel: { x: +c.vx.toFixed(2), z: +c.vz.toFixed(2) },
     rpm: Math.round(game.rpm), radio: game.radio, muted: game.muted, fps: Math.round(game.fps), district: game.district, frames: game.frames,
     drawCalls: r.calls, triangles: r.triangles, softRenderer: SOFT, renderer: rendererName, skidMarks: skid.count,
+    timeOfDay: TIME.mode, sky: TIME_PAL[TIME.mode].sky, sunIntensity: +sun.intensity.toFixed(2), sunColor: '#' + sun.color.getHexString(), hemiIntensity: +hemi.intensity.toFixed(2), fogColor: '#' + FOG_COLOR.getHexString(), envProbe: !!scene.environment, skyDome: !!sky && sky.visible !== false,
     quality: QUAL.name, qualityRequested: QUAL.requested, scale: +DYN.scale.toFixed(2), pixelRatio: +PR.toFixed(3), internalSize: [DYN.iw, DYN.ih],
     post: POST.mode, exposure: +POST.auto.adapted.toFixed(3), ao: !!QUAL.cfg.ao, particles: (typeof FX !== 'undefined' ? FX.alive() : 0),
     paused: !!game.paused, ui: ui.state, panel: ui.panel || null, helpOpen: !!game.helpOpen, started: !!game.started,
@@ -6610,7 +6758,7 @@ window.__demo.npcs = () => [
 window.__demo.setThrottle = v => { game.api.throttle = clamp(+v, -1, 1); };
 window.__demo.setSteer = v => { game.api.steer = clamp(+v, -1, 1); };
 window.__demo.setHandbrake = b => { game.api.handbrake = !!b; };
-window.__demo.pressKey = k => { if (['c', 'e', 'r', 'm', 'h', 'f', 'q', 'p'].includes(k)) doAction(k); };
+window.__demo.pressKey = k => { if (['c', 'e', 'r', 'm', 'h', 'f', 'q', 'p', 't'].includes(k)) doAction(k); };
 window.__demo.teleport = (x, z, h) => {
   if (!Number.isFinite(+x) || !Number.isFinite(+z) || (h !== undefined && !Number.isFinite(+h))) return;   // v1.5: garbage in must not strand the car (NaN → every AudioParam call throws)
   if (game.mode === 'drive') placeCar(+x, +z, h); else { game.walk.x = +x; game.walk.z = +z; if (h !== undefined) game.look.yaw = +h + Math.PI; }
@@ -6633,13 +6781,15 @@ window.__demo.view = name => {
     return true;
   }
   if (game.mapView || camera !== perspCamera) {
-    game.mapView = false; camera = perspCamera; sky.visible = true; scene.background = null; scene.fog = new THREE.Fog(FOG_COLOR, 600, 1800);
-    if (game.mapPrev) { sun.intensity = game.mapPrev.sun; sun.color.set(0xffb46e); hemi.intensity = game.mapPrev.hemi; hemi.color.set(SOFT ? 0xffc6d0 : 0xffb9c8); hemi.groundColor.set(SOFT ? 0xe6c09c : 0xe9b48c); fill.intensity = game.mapPrev.fill; renderer.shadowMap.enabled = game.mapPrev.shadow; renderer.shadowMap.needsUpdate = true; game.mapPrev = null; }
+    game.mapView = false; camera = perspCamera; sky.visible = true; scene.background = null; scene.fog = new THREE.Fog(FOG_COLOR, TIME_PAL[TIME.mode].fogNear, TIME_PAL[TIME.mode].fogFar);
+    if (game.mapPrev) { renderer.shadowMap.enabled = game.mapPrev.shadow; renderer.shadowMap.needsUpdate = true; game.mapPrev = null; }
+    applyTimePalette(TIME.mode);   // S3: restore the active day/dusk lighting instead of the old hard-coded sunset
     if (composer) for (const p of composer.passes) if (p.camera) p.camera = camera;
     window.__demo._camera = camera;
     camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
   }
   game.mode = v.mode; game.camera = v.cam || game.camera; game.camOverride = v.ov || null;
+  camera.fov = v.fov || settings.fov; camera.updateProjectionMatrix();
   if (v.mode === 'drive') { placeCar(v.x, v.z, v.h); game.look.yaw = 0; game.look.pitch = 0; }
   else { game.walk.x = v.x; game.walk.z = v.z; game.look.yaw = v.yaw; game.look.pitch = v.pitch || 0; }
   game.camInit = false; updateCarTransform(0.016); updateCamera(0.016, true); audio.applyRadio();
@@ -6671,6 +6821,10 @@ window.__demo.cycleQuality = () => { const cfg = cycleQuality(); settings.qualit
 window.__demo.getRenderConfig = () => getRenderConfig();
 window.__demo.setScale = (s, manual) => setScale(s, manual);
 window.__demo.setPost = (mode) => setPostMode(mode);
+// S3 additive handles: time-of-day (day default / dusk optional), sky palette summary.
+window.__demo.time = () => ({ mode: TIME.mode, sky: TIME_PAL[TIME.mode].sky, sunColor: '#' + sun.color.getHexString(), sunIntensity: +sun.intensity.toFixed(3), hemiIntensity: +hemi.intensity.toFixed(3), fillIntensity: +fill.intensity.toFixed(3), fog: '#' + FOG_COLOR.getHexString(), fogNear: scene.fog ? scene.fog.near : null, fogFar: scene.fog ? scene.fog.far : null, exposure: +renderer.toneMappingExposure.toFixed(3), autoExposure: +POST.auto.adapted.toFixed(3), environment: !!scene.environment, skyMaterial: sky.material === skyMat ? 'current' : 'stale', gradeDay: gradePass ? gradePass.uniforms.uDay.value : null, bloom: bloomPass ? (bloomPass.enabled ? +((bloomPass.strength !== undefined ? bloomPass.strength : bloomPass.uniforms.strength.value)).toFixed(3) : 0) : 0 });
+window.__demo.setTimeMode = mode => setTimeMode(mode);
+window.__demo.cycleTimeMode = () => setTimeMode(TIME.mode === 'day' ? 'dusk' : 'day');
 window.__demo._fx = () => (typeof FX !== 'undefined' ? FX.stats() : null);
 window.__demo._stress = (ms) => { DYN.stressMs = clamp(+ms || 0, 0, 30); return DYN.stressMs; };   // artificial per-frame CPU load (adaptive-resolution acceptance)
 // v2-M2 additive handles: boot/title/pause/settings/persistence/audio-mix/look coefficient. Existing fields above keep their meaning.
@@ -6852,7 +7006,7 @@ function frame() {
   }
   renderer.info.reset();
   if (POST.mode === 'fallback' || !composer) {
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = TIME_PAL[TIME.mode].fallbackExposure;
     renderer.setRenderTarget(null); renderer.render(scene, camera);
   } else composer.render();
   game.frames++;
