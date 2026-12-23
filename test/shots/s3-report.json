@@ -1,16 +1,16 @@
 {
-  "startedAt": "2026-12-22T14:21:38.829Z",
+  "startedAt": "2026-12-23T02:55:46.360Z",
   "url": "http://127.0.0.1:8766/vicecity/index.html",
   "results": [
     {
       "id": "T1-load",
       "pass": true,
       "detail": {
-        "readyMs": 7494,
-        "wallReadyMs": 7613,
+        "readyMs": 5935,
+        "wallReadyMs": 8678,
         "version": "1.0.0",
-        "productVersion": "3.2.0",
-        "statePV": "3.2.0",
+        "productVersion": "3.3.0",
+        "statePV": "3.3.0",
         "errors": [],
         "console": [],
         "threeSource": "vendor",
@@ -19,15 +19,40 @@
           "longhua.north.mission.v1"
         ],
         "versions": [
-          "v3.2.0",
-          "v3.2.0",
-          "v3.2.0"
+          "v3.3.0",
+          "v3.3.0",
+          "v3.3.0"
         ],
         "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "quality": "high",
         "title": "龙华 · 深圳北站 · Longhua Drive",
         "t1day": true,
         "t1copy": true,
+        "t1clarity": true,
+        "settleTries": 12,
+        "render": {
+          "quality": "high",
+          "requested": "auto",
+          "dpr": 1,
+          "pixelRatio": 1,
+          "effectivePixelRatio": 1,
+          "scale": 1,
+          "internalSize": [
+            1280,
+            720
+          ],
+          "canvas": [
+            1280,
+            720
+          ],
+          "samples": 4,
+          "targetSamples": 4,
+          "shadowRes": 2048,
+          "shadowType": 2,
+          "bloom": false,
+          "exposure": true,
+          "post": "gpu-full"
+        },
         "tod": "day",
         "sky": "blue-cumulus",
         "timeInfo": {
@@ -41,7 +66,7 @@
           "fogNear": 480,
           "fogFar": 3600,
           "exposure": 0.94,
-          "autoExposure": 0.843,
+          "autoExposure": 0.586,
           "environment": true,
           "skyMaterial": "current",
           "gradeDay": 1,
@@ -151,15 +176,15 @@
           "gradeDay": 1,
           "skyMaterial": "current",
           "environment": true,
-          "autoExposure": 1.037,
+          "autoExposure": 1.032,
           "seg": "day:true,dusk:false"
         },
         "dayBand": {
-          "r": 82.4,
-          "g": 107.3,
-          "b": 131.1
+          "r": 82,
+          "g": 106.8,
+          "b": 130
         },
-        "dayMean": 88.11,
+        "dayMean": 87.36,
         "dusk": {
           "timeOfDay": "dusk",
           "sky": "violet-sunset",
@@ -170,15 +195,15 @@
           "gradeDay": 0,
           "skyMaterial": "current",
           "environment": true,
-          "autoExposure": 1.188,
+          "autoExposure": 1.186,
           "seg": "day:false,dusk:true"
         },
         "duskBand": {
-          "r": 154.7,
-          "g": 91.2,
-          "b": 127.9
+          "r": 154,
+          "g": 90.3,
+          "b": 127.8
         },
-        "duskMean": 94.09,
+        "duskMean": 93.87,
         "duskEnd": {
           "timeOfDay": "dusk",
           "sky": "violet-sunset",
@@ -189,7 +214,7 @@
           "gradeDay": 0,
           "skyMaterial": "current",
           "environment": true,
-          "autoExposure": 0.953,
+          "autoExposure": 0.956,
           "seg": "day:false,dusk:true"
         },
         "restored": {
@@ -202,15 +227,15 @@
           "gradeDay": 1,
           "skyMaterial": "current",
           "environment": true,
-          "autoExposure": 0.702,
+          "autoExposure": 0.763,
           "seg": "day:true,dusk:false"
         },
         "restoredBand": {
-          "r": 84.6,
-          "g": 113.8,
-          "b": 132.1
+          "r": 83.9,
+          "g": 113.2,
+          "b": 131
         },
-        "restoredMean": 111.36,
+        "restoredMean": 110.17,
         "restoredEnd": {
           "timeOfDay": "day",
           "sky": "blue-cumulus",
@@ -221,7 +246,7 @@
           "gradeDay": 1,
           "skyMaterial": "current",
           "environment": true,
-          "autoExposure": 0.732,
+          "autoExposure": 0.727,
           "seg": "day:true,dusk:false"
         }
       }
@@ -233,13 +258,13 @@
         "views": {
           "station-east": {
             "path": "shots/s3-station-east.png",
-            "bytes": 1011225,
-            "mean": 119.02,
-            "nonBlack": 1,
+            "bytes": 1257863,
+            "mean": 118.8,
+            "nonBlack": 0.999,
             "topBand": {
               "r": 70.7,
-              "g": 103.1,
-              "b": 146.9
+              "g": 103,
+              "b": 146.7
             },
             "mode": "drive",
             "camera": "chase",
@@ -251,19 +276,19 @@
             },
             "heading": -0.823,
             "drawCalls": 222,
-            "triangles": 779460,
-            "fps": 53,
+            "triangles": 1236322,
+            "fps": 80,
             "errors": 0,
             "pass": true
           },
           "station-west": {
             "path": "shots/s3-station-west.png",
-            "bytes": 766122,
-            "mean": 142.83,
+            "bytes": 970787,
+            "mean": 142.61,
             "nonBlack": 1,
             "topBand": {
               "r": 130.6,
-              "g": 140,
+              "g": 139.9,
               "b": 160.1
             },
             "mode": "drive",
@@ -275,21 +300,21 @@
               "z": 245
             },
             "heading": 2.27,
-            "drawCalls": 232,
-            "triangles": 776026,
-            "fps": 54,
+            "drawCalls": 267,
+            "triangles": 1493644,
+            "fps": 91,
             "errors": 0,
             "pass": true
           },
           "station-front": {
             "path": "shots/s3-station-front.png",
-            "bytes": 1119501,
-            "mean": 116.02,
+            "bytes": 1372041,
+            "mean": 116.56,
             "nonBlack": 1,
             "topBand": {
-              "r": 88.3,
-              "g": 105.2,
-              "b": 120.4
+              "r": 88.7,
+              "g": 105.5,
+              "b": 120.8
             },
             "mode": "drive",
             "camera": "chase",
@@ -301,20 +326,20 @@
             },
             "heading": -0.823,
             "drawCalls": 191,
-            "triangles": 771724,
+            "triangles": 1228586,
             "fps": 54,
             "errors": 0,
             "pass": true
           },
           "avenue": {
             "path": "shots/s3-avenue.png",
-            "bytes": 1044439,
-            "mean": 110.61,
-            "nonBlack": 0.999,
+            "bytes": 1198371,
+            "mean": 109.27,
+            "nonBlack": 0.998,
             "topBand": {
-              "r": 101.7,
-              "g": 116.9,
-              "b": 141.9
+              "r": 101.3,
+              "g": 116.4,
+              "b": 141.4
             },
             "mode": "drive",
             "camera": "chase",
@@ -326,20 +351,20 @@
             },
             "heading": 2.123,
             "drawCalls": 128,
-            "triangles": 667615,
-            "fps": 58,
+            "triangles": 1124477,
+            "fps": 93,
             "errors": 0,
             "pass": true
           },
           "towers": {
             "path": "shots/s3-towers.png",
-            "bytes": 1101076,
-            "mean": 115.56,
+            "bytes": 1281580,
+            "mean": 114.64,
             "nonBlack": 1,
             "topBand": {
-              "r": 76.8,
-              "g": 102.3,
-              "b": 149
+              "r": 76,
+              "g": 101.6,
+              "b": 148.5
             },
             "mode": "drive",
             "camera": "chase",
@@ -350,16 +375,16 @@
               "z": -400.1
             },
             "heading": 0.45,
-            "drawCalls": 190,
-            "triangles": 772146,
-            "fps": 55,
+            "drawCalls": 232,
+            "triangles": 1498868,
+            "fps": 56,
             "errors": 0,
             "pass": true
           },
           "park": {
             "path": "shots/s3-park.png",
-            "bytes": 841356,
-            "mean": 126.15,
+            "bytes": 977586,
+            "mean": 125.91,
             "nonBlack": 0.999,
             "topBand": {
               "r": 106.2,
@@ -375,20 +400,20 @@
               "z": 400
             },
             "heading": -2.35,
-            "drawCalls": 158,
-            "triangles": 861119,
-            "fps": 57,
+            "drawCalls": 159,
+            "triangles": 1406661,
+            "fps": 97,
             "errors": 0,
             "pass": true
           },
           "metro": {
             "path": "shots/s3-metro.png",
-            "bytes": 1098615,
-            "mean": 111.09,
-            "nonBlack": 0.999,
+            "bytes": 1233396,
+            "mean": 110.93,
+            "nonBlack": 0.997,
             "topBand": {
-              "r": 96.4,
-              "g": 113.1,
+              "r": 96.1,
+              "g": 113,
               "b": 136.6
             },
             "mode": "drive",
@@ -400,21 +425,21 @@
               "z": 74.9
             },
             "heading": 1.215,
-            "drawCalls": 147,
-            "triangles": 720007,
-            "fps": 54,
+            "drawCalls": 189,
+            "triangles": 1446729,
+            "fps": 56,
             "errors": 0,
             "pass": true
           },
           "cockpit": {
             "path": "shots/s3-cockpit.png",
-            "bytes": 956216,
-            "mean": 87.9,
+            "bytes": 1155713,
+            "mean": 87.87,
             "nonBlack": 1,
             "topBand": {
-              "r": 56.3,
-              "g": 68.4,
-              "b": 90
+              "r": 56.2,
+              "g": 68.1,
+              "b": 89.3
             },
             "mode": "drive",
             "camera": "cockpit",
@@ -425,21 +450,21 @@
               "z": -257.5
             },
             "heading": 0.569,
-            "drawCalls": 193,
-            "triangles": 932337,
-            "fps": 53,
+            "drawCalls": 194,
+            "triangles": 1477879,
+            "fps": 56,
             "errors": 0,
             "pass": true
           },
           "chase": {
             "path": "shots/s3-chase.png",
-            "bytes": 998811,
-            "mean": 112.06,
+            "bytes": 1164368,
+            "mean": 111.75,
             "nonBlack": 1,
             "topBand": {
               "r": 73.3,
               "g": 103.7,
-              "b": 133.6
+              "b": 132.9
             },
             "mode": "drive",
             "camera": "chase",
@@ -450,9 +475,9 @@
               "z": -257.5
             },
             "heading": 0.569,
-            "drawCalls": 152,
-            "triangles": 745477,
-            "fps": 54,
+            "drawCalls": 198,
+            "triangles": 1478323,
+            "fps": 56,
             "errors": 0,
             "pass": true
           }
@@ -537,24 +562,24 @@
             "y": 0.03,
             "z": -185.23
           },
-          "rpm": 5108,
+          "rpm": 5107,
           "skid": 0
         },
         "drift": {
           "beforeKmh": 87.1,
-          "afterKmh": 24.1,
-          "headingDelta": -1.452,
-          "vf": 4.96,
-          "vl": 4.48,
-          "slip": 0.734,
-          "skidMarks": 25
+          "afterKmh": 10.3,
+          "headingDelta": -0.579,
+          "vf": 0.89,
+          "vl": 2.72,
+          "slip": 1.256,
+          "skidMarks": 16
         },
         "collision": {
           "xAtWall": 343.76,
           "zAtWall": -98.11,
           "speedAtWall": 2.6,
-          "xAfterReverse": 353.98,
-          "backedOutBy": 10.22
+          "xAfterReverse": 354.13,
+          "backedOutBy": 10.37
         },
         "reset": {
           "pos": {
@@ -573,11 +598,11 @@
             "z": 401.21
           },
           "walkTo": {
-            "x": -303.03,
+            "x": -302.97,
             "y": 0,
-            "z": 399.39
+            "z": 399.45
           },
-          "walkDist": 2.59,
+          "walkDist": 2.5,
           "modeAfterEnter": "drive"
         }
       }
@@ -610,9 +635,9 @@
           "name": "深圳公交 · 蓝",
           "color": "#1c7ce6",
           "pos": {
-            "x": 201.86,
+            "x": 205.32,
             "y": 0.03,
-            "z": -467.71
+            "z": -470.01
           },
           "speed": 8.2,
           "lane": "留仙大道",
@@ -622,9 +647,9 @@
         "samplePed": {
           "type": "ped",
           "pos": {
-            "x": -639.71,
+            "x": -640.57,
             "y": 0.13,
-            "z": -0.08
+            "z": 0.18
           },
           "path": "sidewalk"
         },
@@ -698,9 +723,9 @@
         "hsr": [
           {
             "id": "G-1001 · 蓝线",
-            "x": 279.34,
-            "z0": 419.32,
-            "z1": 441.39,
+            "x": 288.7,
+            "z0": 429.57,
+            "z1": 450.15,
             "moving": true,
             "length": 196.2,
             "cars": 8,
@@ -721,14 +746,14 @@
           {
             "id": "4号线 0421",
             "line": 4,
-            "dist": 20.06,
-            "speed": 11.32
+            "dist": 17.5,
+            "speed": 10.11
           },
           {
             "id": "6号线 0628",
             "line": 6,
-            "dist": 33.99,
-            "speed": -14.8
+            "dist": 37.57,
+            "speed": -16.66
           }
         ],
         "railErrors": []
@@ -1844,7 +1869,7 @@
           "prompt": true
         },
         "partialHold": {
-          "during": 0.818,
+          "during": 0.817,
           "holdingE": true,
           "postcardsAfterRelease": 0,
           "holdAfterRelease": 0
@@ -1859,14 +1884,14 @@
           "subtitleFull": "咔嚓——完美！第一张到手。下一站，汇隆商务中心，那边的弯道已经等不及了。"
         },
         "stage2": {
-          "preKmh": 58.1,
+          "preKmh": 58.7,
           "preInDriftZone": true,
           "driftActiveSeen": true,
           "driftSamples": 2,
-          "maxDriftRaw": 510.78,
+          "maxDriftRaw": 522.24,
           "stageAfter": 2,
           "stageKind": "postcard",
-          "driftScore": 510,
+          "driftScore": 522,
           "feedbackLast": "drift-clear",
           "subtitleSpeaker": "FM 98.6 龙华之声 · DJ 小北"
         },
@@ -1909,30 +1934,30 @@
           "ui": "debrief",
           "overlayOn": true,
           "heading": "NORTH STATION DELIVERED北站已签收 · 三张明信片全部寄出",
-          "score": 4968,
+          "score": 4980,
           "grade": "S",
           "timeSec": 14,
-          "totalTimeExact": 14.133,
+          "totalTimeExact": 14.116,
           "postcards": 3,
-          "driftScore": 510,
-          "driftRaw": 510.78,
+          "driftScore": 522,
+          "driftRaw": 522.24,
           "collisions": 0,
           "timeBonus": 858,
           "penalty": 0,
-          "raw": 4968,
-          "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 510) + 858 − 200×0) = 4968",
-          "recalc": 4968,
+          "raw": 4980,
+          "formula": "SCORE = max(0, 2400 + 400×3 + min(1200, 522) + 858 − 200×0) = 4980",
+          "recalc": 4980,
           "gradeCalc": "S",
           "sub": "NORTH STATION RUN · 4 / 4 STAGES · 00:14",
-          "bestLabel": "NEW BEST · 新纪录 S · 4968 PTS",
+          "bestLabel": "NEW BEST · 新纪录 S · 4980 PTS",
           "storedBest": {
-            "score": 4968,
+            "score": 4980,
             "grade": "S",
             "timeSec": 14,
             "postcards": 3,
-            "drift": 510,
+            "drift": 522,
             "collisions": 0,
-            "at": "2026-12-22T14:23:28.851Z"
+            "at": "2026-12-23T02:57:33.174Z"
           }
         },
         "retryFromDebrief": {
@@ -1941,15 +1966,15 @@
           "stage": 0,
           "postcards": 0,
           "driftScore": 0,
-          "elapsed": 0.6
+          "elapsed": 0.599
         },
         "pauseFreeze": {
           "state": "paused",
           "paused": true,
-          "timeLeftBefore": 79.382,
-          "timeLeftAfter1200ms": 79.382,
+          "timeLeftBefore": 79.401,
+          "timeLeftAfter1200ms": 79.401,
           "frozen": true,
-          "timeLeftAfterResume": 78.6,
+          "timeLeftAfterResume": 78.738,
           "resumedDecreased": true
         },
         "fail": {
@@ -1968,7 +1993,7 @@
           "postcards": 0,
           "driftScore": 0,
           "collisions": 0,
-          "totalTime": 0.69,
+          "totalTime": 0.692,
           "timeLeft": 79.31,
           "pos": {
             "x": 326.1,
@@ -2052,17 +2077,35 @@
       "pass": true,
       "detail": {
         "samples": 85,
-        "medianFps": 60.01,
-        "p5Fps": 57.14,
-        "minFps": 50.84,
-        "maxFps": 66.14,
+        "medianFps": 60.27,
+        "p5Fps": 56.63,
+        "minFps": 54.92,
+        "maxFps": 63.78,
         "emaMedian": 60,
-        "callsMax": 194,
-        "callsMedian": 148,
-        "trisMax": 932338,
-        "trisMedian": 745033,
-        "kmhMedian": 28.3,
-        "scaleMin": 0.6,
+        "callsMax": 195,
+        "callsMedian": 193,
+        "trisMax": 1477880,
+        "trisMedian": 1477711,
+        "kmhMedian": 30.7,
+        "scaleMin": 0.99,
+        "scaleMedian": 1,
+        "targetMinFps": 45,
+        "render": {
+          "quality": "high",
+          "requested": "auto",
+          "pixelRatio": 1,
+          "scale": 1,
+          "internalSize": [
+            1280,
+            720
+          ],
+          "effectivePixelRatio": 1,
+          "samples": 4,
+          "targetSamples": 4,
+          "shadowRes": 2048,
+          "shadowType": 2,
+          "post": "gpu-full"
+        },
         "errors": []
       }
     },
@@ -2407,10 +2450,10 @@
           {
             "id": "G-1001 · 蓝线",
             "kind": "hsr",
-            "x": 49.98,
-            "z": 165.67,
+            "x": 29.45,
+            "z": 142.38,
             "cars": 8,
-            "deviationFromOsmGuideM": 0.003
+            "deviationFromOsmGuideM": 0
           },
           {
             "id": "G-88 · 复兴号",
@@ -2423,18 +2466,18 @@
           {
             "id": "4号线 0421",
             "kind": "metro",
-            "x": 23.73,
-            "z": -114.14,
+            "x": 30.68,
+            "z": -106.23,
             "cars": 6,
             "deviationFromOsmGuideM": 0.002
           },
           {
             "id": "6号线 0628",
             "kind": "metro",
-            "x": -214.05,
-            "z": -428.27,
+            "x": -216.09,
+            "z": -432.04,
             "cars": 6,
-            "deviationFromOsmGuideM": 0.001
+            "deviationFromOsmGuideM": 0.004
           }
         ],
         "buildings": {
@@ -2526,7 +2569,7 @@
         },
         "overlay": {
           "path": "shots/s3-overlay.png",
-          "bytes": 5315093,
+          "bytes": 5316343,
           "satellite": "Esri World imagery geo/sat-z17.png 3840×2304",
           "render": "orthographic map-top, OSM metric bounds x[-1991.16,2243.24] z[-1288.03,1234.38]",
           "blendAlpha": 0.46
@@ -2537,17 +2580,17 @@
       "id": "T7-perf-soft",
       "pass": true,
       "detail": {
-        "readyMs": 5154,
+        "readyMs": 5511,
         "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "samples": 54,
-        "medianFps": 18.79,
-        "p5Fps": 3.75,
+        "medianFps": 18.55,
+        "p5Fps": 0,
         "minFps": 0,
-        "maxFps": 33.63,
-        "emaMedian": 24,
-        "callsMax": 135,
-        "trisMax": 419388,
-        "kmhMedian": 26.1,
+        "maxFps": 28.95,
+        "emaMedian": 26,
+        "callsMax": 136,
+        "trisMax": 467436,
+        "kmhMedian": 28.7,
         "scaleMin": 0.6,
         "errors": [],
         "console": []
@@ -2557,7 +2600,7 @@
   "metrics": {
     "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "quality": "high",
-    "readyMs": 7494,
+    "readyMs": 5935,
     "T1T": {
       "default": {
         "timeOfDay": "day",
@@ -2569,15 +2612,15 @@
         "gradeDay": 1,
         "skyMaterial": "current",
         "environment": true,
-        "autoExposure": 1.037,
+        "autoExposure": 1.032,
         "seg": "day:true,dusk:false"
       },
       "dayBand": {
-        "r": 82.4,
-        "g": 107.3,
-        "b": 131.1
+        "r": 82,
+        "g": 106.8,
+        "b": 130
       },
-      "dayMean": 88.11,
+      "dayMean": 87.36,
       "dusk": {
         "timeOfDay": "dusk",
         "sky": "violet-sunset",
@@ -2588,15 +2631,15 @@
         "gradeDay": 0,
         "skyMaterial": "current",
         "environment": true,
-        "autoExposure": 1.188,
+        "autoExposure": 1.186,
         "seg": "day:false,dusk:true"
       },
       "duskBand": {
-        "r": 154.7,
-        "g": 91.2,
-        "b": 127.9
+        "r": 154,
+        "g": 90.3,
+        "b": 127.8
       },
-      "duskMean": 94.09,
+      "duskMean": 93.87,
       "duskEnd": {
         "timeOfDay": "dusk",
         "sky": "violet-sunset",
@@ -2607,7 +2650,7 @@
         "gradeDay": 0,
         "skyMaterial": "current",
         "environment": true,
-        "autoExposure": 0.953,
+        "autoExposure": 0.956,
         "seg": "day:false,dusk:true"
       },
       "restored": {
@@ -2620,15 +2663,15 @@
         "gradeDay": 1,
         "skyMaterial": "current",
         "environment": true,
-        "autoExposure": 0.702,
+        "autoExposure": 0.763,
         "seg": "day:true,dusk:false"
       },
       "restoredBand": {
-        "r": 84.6,
-        "g": 113.8,
-        "b": 132.1
+        "r": 83.9,
+        "g": 113.2,
+        "b": 131
       },
-      "restoredMean": 111.36,
+      "restoredMean": 110.17,
       "restoredEnd": {
         "timeOfDay": "day",
         "sky": "blue-cumulus",
@@ -2639,76 +2682,76 @@
         "gradeDay": 1,
         "skyMaterial": "current",
         "environment": true,
-        "autoExposure": 0.732,
+        "autoExposure": 0.727,
         "seg": "day:true,dusk:false"
       }
     },
     "screenshots": {
       "station-east": {
-        "mean": 119.02,
-        "nonBlack": 1,
+        "mean": 118.8,
+        "nonBlack": 0.999,
         "calls": 222,
-        "tris": 779460,
+        "tris": 1236322,
         "district": "民塘路 · Mintang Rd",
         "topBand": {
           "r": 70.7,
-          "g": 103.1,
-          "b": 146.9
+          "g": 103,
+          "b": 146.7
         }
       },
       "station-west": {
-        "mean": 142.83,
+        "mean": 142.61,
         "nonBlack": 1,
-        "calls": 232,
-        "tris": 776026,
+        "calls": 267,
+        "tris": 1493644,
         "district": "西广场 · West Plaza",
         "topBand": {
           "r": 130.6,
-          "g": 140,
+          "g": 139.9,
           "b": 160.1
         }
       },
       "station-front": {
-        "mean": 116.02,
+        "mean": 116.56,
         "nonBlack": 1,
         "calls": 191,
-        "tris": 771724,
+        "tris": 1228586,
         "district": "民塘路 · Mintang Rd",
         "topBand": {
-          "r": 88.3,
-          "g": 105.2,
-          "b": 120.4
+          "r": 88.7,
+          "g": 105.5,
+          "b": 120.8
         }
       },
       "avenue": {
-        "mean": 110.61,
-        "nonBlack": 0.999,
+        "mean": 109.27,
+        "nonBlack": 0.998,
         "calls": 128,
-        "tris": 667615,
+        "tris": 1124477,
         "district": "留仙大道 · Liuxian Blvd",
         "topBand": {
-          "r": 101.7,
-          "g": 116.9,
-          "b": 141.9
+          "r": 101.3,
+          "g": 116.4,
+          "b": 141.4
         }
       },
       "towers": {
-        "mean": 115.56,
+        "mean": 114.64,
         "nonBlack": 1,
-        "calls": 190,
-        "tris": 772146,
+        "calls": 232,
+        "tris": 1498868,
         "district": "留仙大道 · Liuxian Blvd",
         "topBand": {
-          "r": 76.8,
-          "g": 102.3,
-          "b": 149
+          "r": 76,
+          "g": 101.6,
+          "b": 148.5
         }
       },
       "park": {
-        "mean": 126.15,
+        "mean": 125.91,
         "nonBlack": 0.999,
-        "calls": 158,
-        "tris": 861119,
+        "calls": 159,
+        "tris": 1406661,
         "district": "北站中心公园 · North Station Central Park",
         "topBand": {
           "r": 106.2,
@@ -2717,39 +2760,39 @@
         }
       },
       "metro": {
-        "mean": 111.09,
-        "nonBlack": 0.999,
-        "calls": 147,
-        "tris": 720007,
+        "mean": 110.93,
+        "nonBlack": 0.997,
+        "calls": 189,
+        "tris": 1446729,
         "district": "新区大道辅路 · Xinqu Ave Service",
         "topBand": {
-          "r": 96.4,
-          "g": 113.1,
+          "r": 96.1,
+          "g": 113,
           "b": 136.6
         }
       },
       "cockpit": {
-        "mean": 87.9,
+        "mean": 87.87,
         "nonBlack": 1,
-        "calls": 193,
-        "tris": 932337,
+        "calls": 194,
+        "tris": 1477879,
         "district": "民塘路 · Mintang Rd",
         "topBand": {
-          "r": 56.3,
-          "g": 68.4,
-          "b": 90
+          "r": 56.2,
+          "g": 68.1,
+          "b": 89.3
         }
       },
       "chase": {
-        "mean": 112.06,
+        "mean": 111.75,
         "nonBlack": 1,
-        "calls": 152,
-        "tris": 745477,
+        "calls": 198,
+        "tris": 1478323,
         "district": "民塘路 · Mintang Rd",
         "topBand": {
           "r": 73.3,
           "g": 103.7,
-          "b": 133.6
+          "b": 132.9
         }
       }
     },
@@ -2825,24 +2868,24 @@
           "y": 0.03,
           "z": -185.23
         },
-        "rpm": 5108,
+        "rpm": 5107,
         "skid": 0
       },
       "drift": {
         "beforeKmh": 87.1,
-        "afterKmh": 24.1,
-        "headingDelta": -1.452,
-        "vf": 4.96,
-        "vl": 4.48,
-        "slip": 0.734,
-        "skidMarks": 25
+        "afterKmh": 10.3,
+        "headingDelta": -0.579,
+        "vf": 0.89,
+        "vl": 2.72,
+        "slip": 1.256,
+        "skidMarks": 16
       },
       "collision": {
         "xAtWall": 343.76,
         "zAtWall": -98.11,
         "speedAtWall": 2.6,
-        "xAfterReverse": 353.98,
-        "backedOutBy": 10.22
+        "xAfterReverse": 354.13,
+        "backedOutBy": 10.37
       },
       "reset": {
         "pos": {
@@ -2861,11 +2904,11 @@
           "z": 401.21
         },
         "walkTo": {
-          "x": -303.03,
+          "x": -302.97,
           "y": 0,
-          "z": 399.39
+          "z": 399.45
         },
-        "walkDist": 2.59,
+        "walkDist": 2.5,
         "modeAfterEnter": "drive"
       }
     },
@@ -2880,19 +2923,19 @@
       "carMoved": 30,
       "pedMoved": 52,
       "busMoved": 4,
-      "hsrMoveDz": 29.88,
+      "hsrMoveDz": 27.85,
       "metroMove": [
         {
           "id": "4号线 0421",
           "line": 4,
-          "dist": 20.06,
-          "speed": 11.32
+          "dist": 17.5,
+          "speed": 10.11
         },
         {
           "id": "6号线 0628",
           "line": 6,
-          "dist": 33.99,
-          "speed": -14.8
+          "dist": 37.57,
+          "speed": -16.66
         }
       ]
     },
@@ -3963,28 +4006,46 @@
       "rpmAtSpeed": 3122
     },
     "T6": {
-      "score": 4968,
+      "score": 4980,
       "grade": "S",
       "timeSec": 14,
-      "drift": 510,
-      "maxDrift": 510.78,
-      "recalc": 4968,
+      "drift": 522,
+      "maxDrift": 522.24,
+      "recalc": 4980,
       "gradeCalc": "S",
       "debriefOk": true
     },
     "gpu": {
       "samples": 85,
-      "medianFps": 60.01,
-      "p5Fps": 57.14,
-      "minFps": 50.84,
-      "maxFps": 66.14,
+      "medianFps": 60.27,
+      "p5Fps": 56.63,
+      "minFps": 54.92,
+      "maxFps": 63.78,
       "emaMedian": 60,
-      "callsMax": 194,
-      "callsMedian": 148,
-      "trisMax": 932338,
-      "trisMedian": 745033,
-      "kmhMedian": 28.3,
-      "scaleMin": 0.6,
+      "callsMax": 195,
+      "callsMedian": 193,
+      "trisMax": 1477880,
+      "trisMedian": 1477711,
+      "kmhMedian": 30.7,
+      "scaleMin": 0.99,
+      "scaleMedian": 1,
+      "targetMinFps": 45,
+      "render": {
+        "quality": "high",
+        "requested": "auto",
+        "pixelRatio": 1,
+        "scale": 1,
+        "internalSize": [
+          1280,
+          720
+        ],
+        "effectivePixelRatio": 1,
+        "samples": 4,
+        "targetSamples": 4,
+        "shadowRes": 2048,
+        "shadowType": 2,
+        "post": "gpu-full"
+      },
       "errors": []
     },
     "T9": {
@@ -4052,10 +4113,10 @@
         {
           "id": "G-1001 · 蓝线",
           "kind": "hsr",
-          "x": 49.98,
-          "z": 165.67,
+          "x": 29.45,
+          "z": 142.38,
           "cars": 8,
-          "deviationFromOsmGuideM": 0.003
+          "deviationFromOsmGuideM": 0
         },
         {
           "id": "G-88 · 复兴号",
@@ -4068,18 +4129,18 @@
         {
           "id": "4号线 0421",
           "kind": "metro",
-          "x": 23.73,
-          "z": -114.14,
+          "x": 30.68,
+          "z": -106.23,
           "cars": 6,
           "deviationFromOsmGuideM": 0.002
         },
         {
           "id": "6号线 0628",
           "kind": "metro",
-          "x": -214.05,
-          "z": -428.27,
+          "x": -216.09,
+          "z": -432.04,
           "cars": 6,
-          "deviationFromOsmGuideM": 0.001
+          "deviationFromOsmGuideM": 0.004
         }
       ],
       "buildings": {
@@ -4171,30 +4232,30 @@
       },
       "overlay": {
         "path": "shots/s3-overlay.png",
-        "bytes": 5315093,
+        "bytes": 5316343,
         "satellite": "Esri World imagery geo/sat-z17.png 3840×2304",
         "render": "orthographic map-top, OSM metric bounds x[-1991.16,2243.24] z[-1288.03,1234.38]",
         "blendAlpha": 0.46
       }
     },
     "soft": {
-      "readyMs": 5154,
+      "readyMs": 5511,
       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "samples": 54,
-      "medianFps": 18.79,
-      "p5Fps": 3.75,
+      "medianFps": 18.55,
+      "p5Fps": 0,
       "minFps": 0,
-      "maxFps": 33.63,
-      "emaMedian": 24,
-      "callsMax": 135,
-      "trisMax": 419388,
-      "kmhMedian": 26.1,
+      "maxFps": 28.95,
+      "emaMedian": 26,
+      "callsMax": 136,
+      "trisMax": 467436,
+      "kmhMedian": 28.7,
       "scaleMin": 0.6,
       "errors": [],
       "console": []
     }
   },
-  "finishedAt": "2026-12-22T14:25:43.557Z",
+  "finishedAt": "2026-12-23T02:59:52.229Z",
   "summary": {
     "total": 13,
     "passed": 13,

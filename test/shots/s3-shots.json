@@ -1,10 +1,10 @@
 {
   "url": "http://127.0.0.1:8766/vicecity/index.html",
-  "startedAt": "2026-12-22T14:25:48.809Z",
+  "startedAt": "2026-12-23T03:02:02.550Z",
   "views": {
     "station-east": {
       "path": "shots/s3-station-east.png",
-      "bytes": 1126759,
+      "bytes": 1258634,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -14,13 +14,24 @@
       },
       "district": "民塘路 · Mintang Rd",
       "drawCalls": 222,
-      "triangles": 779460,
-      "fps": 60,
+      "triangles": 1236322,
+      "fps": 68,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "station-west": {
       "path": "shots/s3-station-west.png",
-      "bytes": 858541,
+      "bytes": 970877,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -29,14 +40,25 @@
         "z": 245
       },
       "district": "西广场 · West Plaza",
-      "drawCalls": 266,
-      "triangles": 948102,
-      "fps": 60,
+      "drawCalls": 232,
+      "triangles": 1232888,
+      "fps": 71,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "station-front": {
       "path": "shots/s3-station-front.png",
-      "bytes": 1240222,
+      "bytes": 1372266,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -45,14 +67,25 @@
         "z": -257.5
       },
       "district": "民塘路 · Mintang Rd",
-      "drawCalls": 236,
-      "triangles": 959028,
-      "fps": 60,
+      "drawCalls": 191,
+      "triangles": 1228586,
+      "fps": 71,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "avenue": {
       "path": "shots/s3-avenue.png",
-      "bytes": 1081027,
+      "bytes": 1200061,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -61,14 +94,25 @@
         "z": -400.1
       },
       "district": "留仙大道 · Liuxian Blvd",
-      "drawCalls": 128,
-      "triangles": 667615,
-      "fps": 60,
+      "drawCalls": 170,
+      "triangles": 1394337,
+      "fps": 70,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "towers": {
       "path": "shots/s3-towers.png",
-      "bytes": 1152963,
+      "bytes": 1280999,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -77,14 +121,25 @@
         "z": -400.1
       },
       "district": "留仙大道 · Liuxian Blvd",
-      "drawCalls": 190,
-      "triangles": 772146,
-      "fps": 60,
+      "drawCalls": 232,
+      "triangles": 1498868,
+      "fps": 71,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "park": {
       "path": "shots/s3-park.png",
-      "bytes": 866681,
+      "bytes": 977925,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -93,14 +148,25 @@
         "z": 400
       },
       "district": "北站中心公园 · North Station Central Park",
-      "drawCalls": 124,
-      "triangles": 689043,
-      "fps": 63,
+      "drawCalls": 160,
+      "triangles": 1406662,
+      "fps": 69,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "metro": {
       "path": "shots/s3-metro.png",
-      "bytes": 1124565,
+      "bytes": 1235585,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -109,14 +175,25 @@
         "z": 74.9
       },
       "district": "新区大道辅路 · Xinqu Ave Service",
-      "drawCalls": 147,
-      "triangles": 720007,
-      "fps": 65,
+      "drawCalls": 189,
+      "triangles": 1446729,
+      "fps": 67,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "cockpit": {
       "path": "shots/s3-cockpit.png",
-      "bytes": 1020037,
+      "bytes": 1155738,
       "mode": "drive",
       "camera": "cockpit",
       "pos": {
@@ -125,14 +202,25 @@
         "z": -257.5
       },
       "district": "民塘路 · Mintang Rd",
-      "drawCalls": 193,
-      "triangles": 932337,
-      "fps": 63,
+      "drawCalls": 194,
+      "triangles": 1477879,
+      "fps": 79,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "chase": {
       "path": "shots/s3-chase.png",
-      "bytes": 1037315,
+      "bytes": 1164212,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -141,14 +229,25 @@
         "z": -257.5
       },
       "district": "民塘路 · Mintang Rd",
-      "drawCalls": 152,
-      "triangles": 745477,
-      "fps": 62,
+      "drawCalls": 198,
+      "triangles": 1478323,
+      "fps": 71,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "plaza-shops": {
       "path": "shots/s3-plaza-shops.png",
-      "bytes": 999479,
+      "bytes": 1115377,
       "mode": "drive",
       "camera": "chase",
       "pos": {
@@ -158,49 +257,60 @@
       },
       "district": "东广场 · East Plaza",
       "drawCalls": 137,
-      "triangles": 715425,
-      "fps": 60,
+      "triangles": 1172287,
+      "fps": 70,
+      "quality": "high",
+      "pixelRatio": 1,
+      "scale": 1,
+      "internalSize": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "samples": 4,
+      "targetSamples": 4,
+      "shadowRes": 2048,
       "errors": 0
     },
     "map-top": {
       "path": "shots/s3-map-top.png",
-      "bytes": 1022829,
+      "bytes": 1028754,
       "camera": "orthographic",
       "drawCalls": 295,
-      "triangles": 777824,
+      "triangles": 1234686,
       "bounds": true
     }
   },
-  "readyMs": 7635,
+  "readyMs": 3496,
   "dusk": {
     "path": "shots/s3-dusk-station-east.png",
-    "bytes": 1178453,
+    "bytes": 1342567,
     "mode": "dusk",
     "sky": "violet-sunset",
     "sunColor": "#ffb46e",
     "sunIntensity": 2.35,
     "fog": "#f2a184",
-    "drawCalls": 280,
-    "triangles": 966777,
+    "drawCalls": 235,
+    "triangles": 1236335,
     "errors": 0
   },
   "overlay": {
     "path": "shots/s3-overlay.png",
-    "bytes": 5330638,
+    "bytes": 5310156,
     "method": "Esri World Imagery z17 + orthographic map-top, 46% render alpha, 1920×1152"
   },
   "compare": {
     "ref01": {
       "path": "shots/s3-compare-ref01.png",
-      "bytes": 4369335
+      "bytes": 4497572
     },
     "ref03": {
       "path": "shots/s3-compare-ref03.png",
-      "bytes": 3390632
+      "bytes": 3531605
     },
     "ref04": {
       "path": "shots/s3-compare-ref04.png",
-      "bytes": 3582695
+      "bytes": 3722279
     }
   },
   "geo": {
@@ -218,5 +328,5 @@
   },
   "errors": [],
   "console": [],
-  "finishedAt": "2026-12-22T14:27:04.383Z"
+  "finishedAt": "2026-12-23T03:03:06.912Z"
 }

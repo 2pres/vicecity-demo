@@ -51,17 +51,16 @@ try {
   report.readyMs = Date.now() - t0; await sleep(1000);
   await shot(page, 'shots/s3-title.png');
 await domClick(page, '#start'); await sleep(2600);
-// S3.1: stills are captured with the adaptive scale pinned at 1.0 (photo-mode style) so the evidence shows the full-quality frame;
-// the live game leaves it automatic (T7 / real play cruise on the adaptive controller).
-await page.evaluate(() => { try { window.__demo.setScale(1.0, true); } catch (e) {} }); await sleep(300);
+// S3.2: stills are captured in the default automatic mode (pixel ratio 1.0 at DPR1, adaptive scale starts at 1.0 and only floors at 0.85).
+// No setScale pin: these screenshots show exactly what the player gets.
 for (const v of VIEWS) {
     const ok = await page.evaluate(n => window.__demo.view(n), v); if (!ok) throw new Error('view not found: ' + v);
     await sleep(4200);
     await page.evaluate(() => { const t = document.getElementById('toast'); if (t) t.classList.remove('on'); }); await sleep(250);
     const buf = await shot(page, `shots/s3-${v}.png`);
-    const st = await page.evaluate(() => { const s = window.__demo.state(); return { mode: s.mode, camera: s.camera, pos: s.pos, district: s.district, drawCalls: s.drawCalls, triangles: s.triangles, fps: Math.round(s.fps), errors: window.__demo.errors.length }; });
+    const st = await page.evaluate(() => { const s = window.__demo.state(), g = window.__demo.getRenderConfig(); return { mode: s.mode, camera: s.camera, pos: s.pos, district: s.district, drawCalls: s.drawCalls, triangles: s.triangles, fps: Math.round(s.fps), quality: s.quality, pixelRatio: s.pixelRatio, scale: s.scale, internalSize: s.internalSize, dpr: g.devicePixelRatio, samples: g.samples, targetSamples: g.targetSamples, shadowRes: g.shadowRes, errors: window.__demo.errors.length }; });
     report.views[v] = { path: `shots/s3-${v}.png`, bytes: buf.length, ...st };
-    console.log(v, JSON.stringify({ calls: st.drawCalls, tris: st.triangles, district: st.district, errors: st.errors, bytes: buf.length }));
+    console.log(v, JSON.stringify({ calls: st.drawCalls, tris: st.triangles, quality: st.quality, pixelRatio: st.pixelRatio, scale: st.scale, internalSize: st.internalSize, samples: st.targetSamples, shadowRes: st.shadowRes, errors: st.errors, bytes: buf.length }));
   }
   // Orthographic map-top (hud hidden), then blend it 46/54 over Esri z17 in-page.
   // Optional dusk evidence frame (does not change the default: the page is switched back to day right after).

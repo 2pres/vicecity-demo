@@ -802,7 +802,7 @@ html.is-touch .not-touch{display:none}
     <div class="boot-caption">A bright daytime city drive around Shenzhen North</div>
     <div class="boot-cn">一座枢纽 · 四条街道 · 一整个龙华的晴天</div>
   </div>
-  <div class="boot-foot">龙华 · 深圳北站 <span>◆</span> SHENZHEN NORTH · LONGHUA <span>◆</span> FM 98.6 龙华之声 <span>◆</span> <b id="bootVersion">v3.2.0</b></div>
+  <div class="boot-foot">龙华 · 深圳北站 <span>◆</span> SHENZHEN NORTH · LONGHUA <span>◆</span> FM 98.6 龙华之声 <span>◆</span> <b id="bootVersion">v3.3.0</b></div>
 </div>
 
 <!-- In-game HUD (v3-M6 layout): every readout is an item of ONE viewport-spanning CSS grid (#hudTop) — grid items can
@@ -886,7 +886,7 @@ html.is-touch .not-touch{display:none}
       <span class="me-best" id="missionBest">BEST —</span>
       <span class="me-arrow" aria-hidden="true">→</span>
     </button>
-    <div class="title-meta"><span>龙华枢纽自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span><span class="title-ver" id="titleVersion">v3.2.0</span></div>
+    <div class="title-meta"><span>龙华枢纽自由巡航</span><span>街机漂移</span><span>实时程序化电台</span><span>零下载世界</span><span class="title-ver" id="titleVersion">v3.3.0</span></div>
   </div>
   <aside class="title-notes" aria-label="电台与快捷操作">
     <div class="on-air"><span class="on-air-dot" aria-hidden="true"></span><div><strong>FM 98.6 龙华之声</strong><span>正在播放 · 都市晴日驾驶波</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
@@ -963,7 +963,7 @@ html.is-touch .not-touch{display:none}
 <div id="help" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
   <div class="sheet manual-sheet">
     <header class="sheet-head">
-      <div><div class="kicker">Field manual · 驾驶手册 · <b id="helpVersion">v3.2.0</b></div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整座北站枢纽都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
+      <div><div class="kicker">Field manual · 驾驶手册 · <b id="helpVersion">v3.3.0</b></div><h2 id="helpHeading"><span class="zh">操作说明</span><span class="en">CONTROLS</span></h2><p class="sheet-lead">方向盘、油门与整座北站枢纽都在你手里。以下键位同时用于标题页速查与游戏内手册。</p></div>
       <button id="helpClose" class="btn-close" type="button" aria-label="关闭操作说明">ESC / 返回</button>
     </header>
     <div id="helpControls" class="manual-grid"></div>
@@ -1158,7 +1158,7 @@ const S2_OSM = await (await fetch('./geo/osm-local.json')).json();
 //  identical in the browser and in the Node simulation harness (test/sim.mjs).
 // =====================================================================================
 const VERSION = '1.0.0';          // debug-API contract version (window.__demo.version) — asserted by the acceptance benches, never the product label
-const PRODUCT_VERSION = '3.2.0';  // product version shown on boot / title / help and reported by __demo.state().productVersion
+const PRODUCT_VERSION = '3.3.0';  // product version shown on boot / title / help and reported by __demo.state().productVersion
 // ---------------------------------------------------------------------------------------------
 // S1 · 《龙华 · 深圳北站》 world model — a flat 900 m × 600 m urban hub district.
 // +x = east, +z = south. The station hall sits at the origin, east/west plazas flank it,
@@ -1702,7 +1702,7 @@ const Q = SOFT
   ? { rtType: THREE.UnsignedByteType, samples: 0, pixelRatio: 0.31, litePost: true, env: false, fillLight: false, buildingEmissive: false, shadowType: THREE.BasicShadowMap, bloomStrength: 0.7, glowTaps: 4,
       hillStep: 12, flatStep: 40, waterSegs: 32, skySegs: [24, 12], fronds: 5, frondSegs: 2, trunkSegs: [5, 2], lampSegs: 4, pedHead: [5, 3], npcWheelSegs: 8, shadowRes: 640, castSmall: false, staticMerge: true, terrainNoise: false, hudEvery: 3,
       bakedSky: true, npcMerge: true, yachtBob: false, carMerge: true, staticBatch: true }
-  : { rtType: THREE.HalfFloatType, samples: 0, pixelRatio: 1, litePost: false, env: true, fillLight: true, shadowType: THREE.PCFSoftShadowMap, bloomStrength: 0.55,
+  : { rtType: THREE.HalfFloatType, samples: 4, pixelRatio: 1, litePost: false, env: true, fillLight: true, shadowType: THREE.PCFSoftShadowMap, bloomStrength: 0.55,   // S3.2: MSAA 4× restored on the half-float composer target
       hillStep: 4, flatStep: 8, waterSegs: 200, skySegs: [48, 24], fronds: 9, frondSegs: 5, trunkSegs: [6, 6], lampSegs: 6, pedHead: [8, 6], npcWheelSegs: 10, shadowRes: 2048, castSmall: true, staticMerge: false, glowTaps: 9, terrainNoise: true, hudEvery: 1, buildingEmissive: true };
 const QUALITY_ORDER = ['low', 'medium', 'high', 'ultra'];
 const TIERS = {
@@ -1713,14 +1713,13 @@ const TIERS = {
     ultra:  { shadowRes: 1024, pixelRatio: 0.60, bloom: true,  exposure: false, grade: true, ao: false, particles: 1.00, bloomStrength: 0.74, bloomRadius: 0.4, threshold: 0.85 }
   },
   gpu: {
-    // S3: the denser daytime scene (instanced trees, gridded roof, plaza) keeps the four presets but trims the top pixel-ratio / shadow
-    // budgets slightly so the default HIGH tier holds a steady 60 fps on the integrated Intel GPU (adaptive scale still runs 0.6–1.0).
-    // S3.1: pixel-ratio cap restored toward native; the adaptive controller (DYN, starts at the 0.6 floor on the GPU tier and climbs
-    // only while a steady 60 Hz is held) now sets the real render scale, and the canvas + GradePass follow it too.
-    low:    { shadowRes: 512,  pixelRatio: 0.60, bloom: false, exposure: false, grade: true, ao: false, particles: 0.40, bloomStrength: 0.0,  bloomRadius: 0.45, threshold: 1.05 },
-    medium: { shadowRes: 640,  pixelRatio: 0.78, bloom: true,  exposure: true,  grade: true, ao: false, particles: 0.70, bloomStrength: 0.28, bloomRadius: 0.46, threshold: 1.04 },
-    high:   { shadowRes: 768,  pixelRatio: 0.90, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.00, bloomStrength: 0.30, bloomRadius: 0.48, threshold: 1.02 },
-    ultra:  { shadowRes: 1024, pixelRatio: 1.18, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.50, bloomStrength: 0.34, bloomRadius: 0.54, threshold: 0.98 }
+    // S3.2 (quality-first, user feedback "画质和像素太低了"): `auto` → high renders at NATIVE resolution on DPR=1 (cap 2.0) and
+    // supersamples at 2.0× on DPR=2/3 phones; MSAA 4×, 2048² shadows, 4096×2048 baked sky and the full tree/guardrail/roof detail.
+    // The adaptive scale only trims gently (floor 0.85) when frame time clearly overruns; weak devices can still pick low/medium.
+    low:    { shadowRes: 512,  pixelRatio: 0.75, bloom: false, exposure: false, grade: true, ao: false, particles: 0.40, bloomStrength: 0.0,  bloomRadius: 0.45, threshold: 1.05 },
+    medium: { shadowRes: 1024, pixelRatio: 1.25, bloom: true,  exposure: true,  grade: true, ao: false, particles: 0.70, bloomStrength: 0.28, bloomRadius: 0.46, threshold: 1.04 },
+    high:   { shadowRes: 2048, pixelRatio: 2.00, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.00, bloomStrength: 0.30, bloomRadius: 0.48, threshold: 1.02 },
+    ultra:  { shadowRes: 2048, pixelRatio: 2.50, bloom: true,  exposure: true,  grade: true, ao: true,  particles: 1.50, bloomStrength: 0.34, bloomRadius: 0.54, threshold: 0.98 }
   }
 };
 function autoQualityName() { return SOFT ? 'medium' : 'high'; }
@@ -1953,13 +1952,13 @@ function bakeSky(mode) {
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-// S3.1 · GPU day-sky cache: the procedural fbm cumulus deck is evaluated ONCE into a 3072×1536 linear half-float equirect
+// S3.1/S3.2 · GPU day-sky cache: the procedural fbm cumulus deck is evaluated ONCE into a 4096×2048 linear half-float equirect
 // render target and then drawn as a plain textured dome (one texture fetch per pixel instead of ~20 noise octaves/frame).
 // The live ShaderMaterial (`skyMatDay`) is still used for the PMREM probe; dusk keeps its animated shader.
 let skyDayCache = null;
 if (!Q.bakedSky) {
   try {
-    const skyRT = new THREE.WebGLRenderTarget(3072, 1536, { type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+    const skyRT = new THREE.WebGLRenderTarget(4096, 2048, { type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
     skyRT.texture.wrapS = THREE.RepeatWrapping; skyRT.texture.wrapT = THREE.ClampToEdgeWrapping; skyRT.texture.colorSpace = THREE.NoColorSpace;
     const eqFrag = SKY_DAY_FRAG.replace('varying vec3 vDir;', 'varying vec2 vUv;').replace('vec3 d = normalize(vDir);', 'float skyPhi = vUv.x * 6.28318530718; float skyLat = (vUv.y - 0.5) * 3.14159265359; float skySt = cos(skyLat); vec3 d = vec3(-cos(skyPhi) * skySt, sin(skyLat), sin(skyPhi) * skySt);');
     if (eqFrag.indexOf('skyPhi') < 0) throw new Error('equirect shader patch failed');
@@ -4066,11 +4065,11 @@ let composer = null, bloomPass = null, gradePass = null, exposurePass = null;
 // Frame-time targets differ per tier: the GPU tier aims to hold the 60 Hz vsync (degrade above 18.4 ms, recover below
 // 17.3 ms); the SwiftShader tier's healthy band is 24–30 fps (degrade above 43 ms, recover below 34.5 ms). Both share the
 // same 0.6 hard floor and 0.05 recovery step.
-// S3.1: GPU-tier adaptive controller retuned to hold 60 Hz instead of drifting between 54–58 fps. It starts at the 0.6 floor (the
-// high-tier pixel-ratio cap is 0.90, so 0.6 × PR ≈ the old 0.76 × 0.71 effective resolution), degrades whenever the
-// 0.5 s average frame exceeds 17.02 ms (<58.8 fps), and climbs by +0.04 only after two consecutive windows under 16.9 ms (≥59.2 fps)
-// with a 1 s cooldown after any change (no render-target resize flapping). GPU internal scale is capped at 0.88. Soft tier unchanged.
-const DYN = { scale: SOFT ? 1.0 : 0.6, manual: false, accMs: 0, accN: 0, upHits: 0, iw: 0, ih: 0, min: 0.6, max: SOFT ? 1.0 : 0.88, downMs: SOFT ? 43 : 17.02, upMs: SOFT ? 37 : 16.9, lastChange: -9999 };
+// S3.2 quality-first adaptive controller: the GPU tier starts at scale 1.0 (native pixels), floor is 0.85 (never mushy 0.6), max 1.0.
+// Only a clearly over-budget 0.5 s window (>22.5 ms ≈ <44.4 fps) steps the internal scale down by 0.05, at most once every 45 frames;
+// it climbs back by +0.04 only after two consecutive windows under 20 ms (≥50 fps) with the same cooldown. Weak devices keep the
+// manual low/medium presets. The software tier (renderer-based, not user-facing) keeps its old responsiveness and 0.6 floor.
+const DYN = { scale: 1.0, manual: false, accMs: 0, accN: 0, upHits: 0, iw: 0, ih: 0, min: SOFT ? 0.6 : 0.85, max: 1.0, downMs: SOFT ? 43 : 22.5, upMs: SOFT ? 37 : 20.0, lastChange: -9999 };
 const POST = { requested: 'auto', mode: 'boot', cfg: QUAL.cfg, log: [], auto: { raw: 0.3, L: 0.3, adapted: 1.0, enabled: true, key: 0.155, speed: 1.5, failed: false, min: 0.56, max: 1.22 } };
 window.__demo.postLog = POST.log;
 try { const p = new URLSearchParams(location.search).get('post'); if (p === '0' || p === 'off') POST.requested = 'off'; } catch (_) {}
@@ -4302,7 +4301,8 @@ function getRenderConfig() {
   const cfg = QUAL.cfg;
   return {
     requested: QUAL.requested, quality: QUAL.name, tier: QUAL.tier, softRenderer: SOFT, scale: +DYN.scale.toFixed(3), manualScale: DYN.manual,
-    pixelRatio: +PR.toFixed(3), canvas: [renderer.domElement.width, renderer.domElement.height], internal: [DYN.iw, DYN.ih],
+    pixelRatio: +PR.toFixed(3), effectivePixelRatio: +(PR * DYN.scale).toFixed(3), canvas: [renderer.domElement.width, renderer.domElement.height], internal: [DYN.iw, DYN.ih], devicePixelRatio: +(window.devicePixelRatio || 1).toFixed(2),
+    samples: SOFT ? 0 : Q.samples, targetSamples: (composer && composer.renderTarget1 && composer.renderTarget1.samples) || 0,   // S3.2: MSAA on the HDR composer target (GPU: 4×)
     shadowRes: sun.shadow.mapSize.x, shadowType: renderer.shadowMap.type, bloom: !!(bloomPass && bloomPass.enabled), bloomStrength: cfg.bloomStrength, bloomRadius: cfg.bloomRadius, bloomThreshold: cfg.threshold,
     exposure: !!(POST.mode === 'gpu-full' && cfg.exposure), exposureValue: +POST.auto.adapted.toFixed(3), grade: POST.mode !== 'fallback', ao: !!cfg.ao, particles: cfg.particles, post: POST.mode
   };
@@ -6960,8 +6960,8 @@ function frame() {
   if (!DYN.manual && DYN.accMs >= 500) {
     const avgMs = DYN.accMs / Math.max(1, DYN.accN); DYN.accMs = 0; DYN.accN = 0;
     let ns = DYN.scale;
-    if (avgMs > DYN.downMs) { ns = Math.max(DYN.min, Math.round((DYN.scale - 0.08) * 100) / 100); DYN.upHits = 0; }
-    else if (avgMs < DYN.upMs && DYN.scale < DYN.max) { DYN.upHits++; if (DYN.upHits >= (SOFT ? 1 : 2) && (SOFT || game.frames - DYN.lastChange > 60)) { ns = Math.min(DYN.max, Math.round((DYN.scale + (SOFT ? 0.05 : 0.04)) * 100) / 100); DYN.upHits = 0; } }
+    if (avgMs > DYN.downMs) { if (SOFT || game.frames - DYN.lastChange > 45) { ns = Math.max(DYN.min, Math.round((DYN.scale - (SOFT ? 0.08 : 0.05)) * 100) / 100); } DYN.upHits = 0; }
+    else if (avgMs < DYN.upMs && DYN.scale < DYN.max) { DYN.upHits++; if (DYN.upHits >= (SOFT ? 1 : 2) && (SOFT || game.frames - DYN.lastChange > 45)) { ns = Math.min(DYN.max, Math.round((DYN.scale + (SOFT ? 0.05 : 0.04)) * 100) / 100); DYN.upHits = 0; } }
     else DYN.upHits = 0;
     if (ns !== DYN.scale) { DYN.scale = ns; DYN.lastChange = game.frames; applyRenderSize(); }
   }
@@ -7031,9 +7031,9 @@ function frame() {
     try { if (typeof updateVehicleFX === 'function' && ui.state === 'playing') updateVehicleFX(simDt, ui.worldT); } catch (e) { reportRuntimeError('fx', e); }
     try { updateContactAO(); } catch (e) { reportRuntimeError('ao', e); }
   }
-  // S3.1 · GPU shadow cadence: the sun shadow map (static buildings + cars + pedestrians) is re-rendered every 3rd frame
-  // (20 Hz) instead of every frame; between refreshes the previous depth map stays bound, so there is no pop or visual change.
-  if (!SOFT && renderer.shadowMap.enabled) { renderer.shadowMap.autoUpdate = false; if ((game.frames % 3) === 0) renderer.shadowMap.needsUpdate = true; }
+  // S3.2 · GPU shadow cadence: the 2048² sun shadow map (static buildings + cars + pedestrians) is re-rendered every 2nd frame
+  // (30 Hz, high quality kept); between refreshes the previous depth map stays bound, so there is no pop or visual change.
+  if (!SOFT && renderer.shadowMap.enabled) { renderer.shadowMap.autoUpdate = false; if ((game.frames % 2) === 0) renderer.shadowMap.needsUpdate = true; }
   renderer.info.reset();
   if (POST.mode === 'fallback' || !composer) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = TIME_PAL[TIME.mode].fallbackExposure;

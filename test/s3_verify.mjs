@@ -1,5 +1,5 @@
 // =====================================================================================
-//  S3 acceptance bench · 《龙华 · 深圳北站》 (v3.2.0) daytime realism pass on the Vice City engine
+//  S3 acceptance bench · 《龙华 · 深圳北站》 (v3.3.0) daytime realism pass + S3.2 quality-first rendering on the Vice City engine
 //  Covers T1 load/version, T2 GPU screenshots (9 views), T3 driving, T4 NPC + rail, T5 audio,
 //  T6 mission chain, T7 GPU + SwiftShader performance, T8 touch/gamepad/a11y/settings smoke,
 //  T9 five-viewport HUD overlap (desktop + touch).
@@ -42,21 +42,33 @@ try {
   const navT = Date.now();
   await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const readyWait = await waitReady(page, 30000);
+  // S3.2 clarity: wait (without ever pinning / setScale) for the adaptive controller to settle back to scale 1.0 after boot compile spikes.
+  let settleTries = 0;
+  for (; settleTries < 50; settleTries++) {
+    const q = await page.evaluate(() => { const s = window.__demo && window.__demo.state ? window.__demo.state() : null; return s ? { sc: s.scale, iw: s.internalSize[0], ih: s.internalSize[1] } : null; });
+    if (q && q.sc === 1 && q.iw === 1280 && q.ih === 720) break;
+    await sleep(200);
+  }
   const t1 = await page.evaluate(() => {
     const d = window.__demo, s = d && d.ready ? d.state() : null;
+    const g = d && d.getRenderConfig ? d.getRenderConfig() : null;
     const txt = id => (document.getElementById(id) || {}).textContent || '';
     return {
       title: document.title, ready: !!(d && d.ready), version: d && d.version, productVersion: d && d.productVersion, statePV: s && s.productVersion, errors: d && d.errors.slice(), threeSource: d && d.threeSource,
       settingsKey: d && d.settingsKey, missionKey: d && d.missionKey, renderer: s && s.renderer, soft: s && s.softRenderer, quality: s && s.quality,
       bootVersion: txt('bootVersion'), titleVersion: txt('titleVersion'), helpVersion: txt('helpVersion'), titleText: txt('startOverlay'), bootText: txt('boot'), onAir: (document.querySelector('.on-air') || {}).textContent || '',
       tod: s && s.timeOfDay, sky: s && s.sky, sunIntensity: s && s.sunIntensity, sunColor: s && s.sunColor, fogColor: s && s.fogColor, envProbe: s && s.envProbe, timeInfo: d && d.time ? d.time() : null,
+      render: g ? { quality: s.quality, requested: s.qualityRequested, dpr: g.devicePixelRatio, pixelRatio: s.pixelRatio, effectivePixelRatio: g.effectivePixelRatio, scale: s.scale, internalSize: s.internalSize, canvas: g.canvas, samples: g.samples, targetSamples: g.targetSamples, shadowRes: g.shadowRes, shadowType: g.shadowType, bloom: g.bloom, exposure: g.exposure, post: g.post } : null,
       stateKeys: s ? Object.keys(s) : [], missionStages: d && d.mission ? d.mission.stages.map(x => ({ id: x.id, kind: x.kind, zh: x.zh, x: x.x, z: x.z })) : [], rules: d && d.mission ? d.mission.rules : null
     };
   });
   const t1day = t1.tod === 'day' && t1.sky === 'blue-cumulus' && t1.envProbe === true && t1.timeInfo && t1.timeInfo.mode === 'day' && t1.timeInfo.sky === 'blue-cumulus' && t1.timeInfo.sunIntensity > 2.4 && t1.timeInfo.gradeDay === 1 && t1.timeInfo.environment === true && t1.timeInfo.skyMaterial === 'current';
   const t1copy = !/黄金时刻|19:42/.test(t1.bootText + t1.titleText.replace(/T 还能切到黄昏晚霞/g, '')) && /晴/.test(t1.bootText) && /晴/.test(t1.onAir) && /白天|晴/.test(t1.titleText);
-  const t1ok = readyWait >= 0 && readyWait <= 30000 && t1.ready && t1.version === '1.0.0' && t1.productVersion === '3.2.0' && t1.statePV === '3.2.0' && t1.errors.length === 0 && consoleErrors(page).length === 0 && t1.threeSource === 'vendor' && t1.settingsKey === 'longhua.north.settings.v1' && t1.missionKey === 'longhua.north.mission.v1' && t1.bootVersion === 'v3.2.0' && t1.titleVersion === 'v3.2.0' && t1.helpVersion === 'v3.2.0' && /龙华/.test(t1.title) && /深圳北站/.test(t1.title) && /龙华/.test(t1.titleText) && /深圳北站/.test(t1.titleText) && /NORTH STATION RUN/.test(t1.titleText) && /北站巡游/.test(t1.titleText) && /FM 98\.6 龙华之声/.test(t1.onAir) && !/VICE CITY|SUNSET RUN|NEON TIDE|Palmetto/i.test(t1.titleText + t1.bootText + t1.onAir) && t1day && t1copy;
-  rec('T1-load', t1ok, { readyMs: readyWait, wallReadyMs: Date.now() - navT, version: t1.version, productVersion: t1.productVersion, statePV: t1.statePV, errors: t1.errors, console: consoleErrors(page), threeSource: t1.threeSource, keys: [t1.settingsKey, t1.missionKey], versions: [t1.bootVersion, t1.titleVersion, t1.helpVersion], renderer: t1.renderer, quality: t1.quality, title: t1.title, t1day, t1copy, tod: t1.tod, sky: t1.sky, timeInfo: t1.timeInfo, stateKeys: t1.stateKeys, stages: t1.missionStages.map(s => s.id + ':' + s.kind + '@' + s.x + ',' + s.z) });
+  // S3.2 quality-first clarity assertion (DPR=1 desktop): default `auto` → high, native pixel ratio ≥1, internal target exactly 1280×720 at scale 1,
+  // MSAA ≥2 on the HDR composer target and a ≥1024² sun shadow map — none of it pinned via setScale.
+  const t1clarity = !!(t1.render && t1.render.quality === 'high' && t1.render.requested === 'auto' && t1.render.pixelRatio >= 1 && t1.render.dpr === 1 && t1.render.scale === 1 && t1.render.internalSize[0] === 1280 && t1.render.internalSize[1] === 720 && t1.render.canvas[0] >= 1280 && t1.render.canvas[1] >= 720 && t1.render.samples >= 2 && t1.render.targetSamples >= 2 && t1.render.shadowRes >= 1024 && t1.render.post === 'gpu-full');
+  const t1ok = readyWait >= 0 && readyWait <= 30000 && t1.ready && t1.version === '1.0.0' && t1.productVersion === '3.3.0' && t1.statePV === '3.3.0' && t1.errors.length === 0 && consoleErrors(page).length === 0 && t1.threeSource === 'vendor' && t1.settingsKey === 'longhua.north.settings.v1' && t1.missionKey === 'longhua.north.mission.v1' && t1.bootVersion === 'v3.3.0' && t1.titleVersion === 'v3.3.0' && t1.helpVersion === 'v3.3.0' && /龙华/.test(t1.title) && /深圳北站/.test(t1.title) && /龙华/.test(t1.titleText) && /深圳北站/.test(t1.titleText) && /NORTH STATION RUN/.test(t1.titleText) && /北巡游|北站巡游/.test(t1.titleText) && /FM 98\.6 龙华之声/.test(t1.onAir) && !/VICE CITY|SUNSET RUN|NEON TIDE|Palmetto/i.test(t1.titleText + t1.bootText + t1.onAir) && t1day && t1copy && t1clarity;
+  rec('T1-load', t1ok, { readyMs: readyWait, wallReadyMs: Date.now() - navT, version: t1.version, productVersion: t1.productVersion, statePV: t1.statePV, errors: t1.errors, console: consoleErrors(page), threeSource: t1.threeSource, keys: [t1.settingsKey, t1.missionKey], versions: [t1.bootVersion, t1.titleVersion, t1.helpVersion], renderer: t1.renderer, quality: t1.quality, title: t1.title, t1day, t1copy, t1clarity, settleTries, render: t1.render, tod: t1.tod, sky: t1.sky, timeInfo: t1.timeInfo, stateKeys: t1.stateKeys, stages: t1.missionStages.map(s => s.id + ':' + s.kind + '@' + s.x + ',' + s.z) });
   report.metrics.renderer = t1.renderer; report.metrics.quality = t1.quality; report.metrics.readyMs = readyWait;
 
   // ---- enter free drive (real click on #start; domClick releases pointer lock)
@@ -64,7 +76,7 @@ try {
   await domClick(page, '#start');
   await sleep(2700);
   let s0 = await state(page);
-  rec('T1-deploy', s0.ui === 'playing' && s0.mode === 'drive' && (s0.district.includes('民塘路') || s0.district.includes('东广场')) && s0.productVersion === '3.2.0', { ui: s0.ui, mode: s0.mode, district: s0.district, pos: s0.pos, deploy: s0.deploy });
+  rec('T1-deploy', s0.ui === 'playing' && s0.mode === 'drive' && (s0.district.includes('民塘路') || s0.district.includes('东广场')) && s0.productVersion === '3.3.0', { ui: s0.ui, mode: s0.mode, district: s0.district, pos: s0.pos, deploy: s0.deploy });
 
   // ================================================================= T1-time · default day; real T key toggles to dusk and back (sky + lights + fog + grade move together)
   const T1T = {};
@@ -329,8 +341,11 @@ try {
   }
   await drive(page, { throttle: 0 }); await sleep(200);
   const gFps = []; for (let i = 1; i < gs.length; i++) { const dt = (gs[i].t - gs[i - 1].t) / 1000, df = gs[i].f - gs[i - 1].f; if (dt > 0.05) gFps.push(df / dt); }
-  const gpuPerf = { samples: gFps.length, medianFps: round(median(gFps), 2), p5Fps: round([...gFps].sort((a, b) => a - b)[Math.floor(gFps.length * 0.05)] || 0, 2), minFps: round(Math.min(...gFps), 2), maxFps: round(Math.max(...gFps), 2), emaMedian: round(median(gs.map(q => q.fps)), 1), callsMax: Math.max(...gs.map(q => q.calls)), callsMedian: median(gs.map(q => q.calls)), trisMax: Math.max(...gs.map(q => q.tris)), trisMedian: median(gs.map(q => q.tris)), kmhMedian: round(median(gs.map(q => q.kmh)), 1), scaleMin: Math.min(...gs.map(q => q.scale)), errors: await errorsOf(page) };
-  const gpuOk = gpuPerf.medianFps >= 59 && gpuPerf.callsMax <= 700 && gpuPerf.trisMax <= 3300000 && gpuPerf.errors.length === 0 && gpuPerf.kmhMedian > 15;
+  const gCfg = await page.evaluate(() => { const g = window.__demo.getRenderConfig(), s = window.__demo.state(); return { quality: g.quality, requested: g.requested, pixelRatio: s.pixelRatio, scale: s.scale, internalSize: s.internalSize, effectivePixelRatio: g.effectivePixelRatio, samples: g.samples, targetSamples: g.targetSamples, shadowRes: g.shadowRes, shadowType: g.shadowType, post: g.post }; });
+  // S3.2 quality-first targets: GPU default high at native 1280×720 / MSAA 4× / 2048² shadows must hold a median ≥45 fps on the
+  // integrated Intel D3D11 GPU (S3.1's 59.5 fps target was for the downsized 0.6-scaled, MSAA-off, 768²-shadow budget).
+  const gpuPerf = { samples: gFps.length, medianFps: round(median(gFps), 2), p5Fps: round([...gFps].sort((a, b) => a - b)[Math.floor(gFps.length * 0.05)] || 0, 2), minFps: round(Math.min(...gFps), 2), maxFps: round(Math.max(...gFps), 2), emaMedian: round(median(gs.map(q => q.fps)), 1), callsMax: Math.max(...gs.map(q => q.calls)), callsMedian: median(gs.map(q => q.calls)), trisMax: Math.max(...gs.map(q => q.tris)), trisMedian: median(gs.map(q => q.tris)), kmhMedian: round(median(gs.map(q => q.kmh)), 1), scaleMin: Math.min(...gs.map(q => q.scale)), scaleMedian: round(median(gs.map(q => q.scale)), 2), targetMinFps: 45, render: gCfg, errors: await errorsOf(page) };
+  const gpuOk = gpuPerf.medianFps >= 45 && gpuPerf.callsMax <= 700 && gpuPerf.trisMax <= 3300000 && gpuPerf.errors.length === 0 && gpuPerf.kmhMedian > 15 && gpuPerf.scaleMin >= 0.85 - 1e-6 && gCfg.samples >= 2 && gCfg.shadowRes >= 1024 && gCfg.quality === 'high';
   rec('T7-perf-gpu', gpuOk, gpuPerf); report.metrics.gpu = gpuPerf;
 
   // ================================================================= T9 · five-viewport HUD overlap (desktop + touch)

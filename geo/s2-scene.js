@@ -434,10 +434,9 @@ export function buildS2World(ctx) {
     const shape = pts.map(p => new THREE.Vector2(p[0], p[1])), faces = THREE.ShapeUtils.triangulateShape(shape, []);
     const roofTint = new THREE.Color(info.glass ? 0x727c86 : 0x94877a).multiplyScalar(0.82 + 0.26 * hash01(w.id + 3));
     for (const f of faces) for (const idx of f) { roofPos.push(pts[idx][0], h + 0.04, pts[idx][1]); roofCol.push(roofTint.r, roofTint.g, roofTint.b); }
-    // roof parapet ring (thin, reads as a proper flat roof edge from above). S3.1: only for buildings near the hub / tall towers —
-    // the merged mesh is drawn as a whole, and parapets on far low-rise blocks are sub-pixel and pure vertex cost.
-    const nearHub = Math.abs(c[0] + 40) < 640 && Math.abs(c[1] - 33) < 580;
-    if (nearHub || h > 90) for (let i = 0; i < pts.length; i++) {
+    // roof parapet ring (thin, reads as a proper flat roof edge from above). S3.2: restored on every building (S3.1 had trimmed the
+    // far low-rise blocks for vertex budget; quality-first again).
+    for (let i = 0; i < pts.length; i++) {
       const a = pts[i], d = pts[(i + 1) % pts.length], dx = d[0] - a[0], dz = d[1] - a[1], len = Math.hypot(dx, dz); if (len < 0.4) continue;
       const heading = Math.atan2(dx, dz); waterTowers.push(bx(0.34, 0.55, len + 0.12, (a[0] + d[0]) / 2, h + 0.28, (a[1] + d[1]) / 2, 0xc6c0b4, heading));
     }
@@ -475,7 +474,7 @@ export function buildS2World(ctx) {
     const roofBuiltMat = SOFT ? new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.08, roughness: 0.8, envMapIntensity: 0.24, side: THREE.DoubleSide });
     const m = new THREE.Mesh(g, roofBuiltMat); m.receiveShadow = true; m.castShadow = true; scene.add(m);
   }
-  addMerged(waterTowers, VCM({ metalness: 0.15, roughness: 0.68, env: 0.32 }), { cast: false });   // S3.1: rooftop trim no longer cast into the sun shadow map
+  addMerged(waterTowers, VCM({ metalness: 0.15, roughness: 0.68, env: 0.32 }), { cast: true });   // S3.2: rooftop trim casts again onto the 2048² shadow map
 
   // ---- real landmark lettering (glowing Chinese + English) on the biggest named facades
   const signCache = new Map();
@@ -1012,7 +1011,9 @@ export function buildS2World(ctx) {
   // ---- broadleaf geometry: 3 variants, each a cluster of 4–5 irregular low-poly leaf masses on a slim forked trunk
   const treeRnd = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let q = Math.imul(a ^ (a >>> 15), 1 | a); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; }; };
   const leafGeom = (cx, cy, cz, rx, ry, rz, shade, seed, detail) => {
-    const g = new THREE.SphereGeometry(1, 5, 4), pos = g.attributes.position, rd = treeRnd(seed);   // S3.1: 5×4 lobe (30 tris) instead of 8×4 (48) — silhouette + smooth normals + leaf map keep the look
+    // S3.2: real GPUs draw the detailed 7×4 lobes (42 tris each → 4 lobes = 168 tris/tree, back in the S3 150–190 range); the software
+    // tier keeps the 6×4 single-lobe LOD (36 tris/tree).
+    const g = new THREE.SphereGeometry(1, detail ? 7 : 6, 4), pos = g.attributes.position, rd = treeRnd(seed);
     const ph = rd() * 6.28, ph2 = rd() * 6.28;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), ang = Math.atan2(z, x);
@@ -1029,14 +1030,17 @@ export function buildS2World(ctx) {
     const rd = treeRnd(1000 + v * 77), trunk = [], foliage = [];
     const th = 3.9 + v * 0.16;
     // one tapered trunk (capped) — branches are hidden inside the crown and only cost triangles
-    // S3.1: open-ended trunk (caps are hidden in the crown / underground) and no separate root collar → 12 tris per tree instead of 56
-    trunk.push(paint(new THREE.CylinderGeometry(0.10, 0.205, th, detail ? 6 : 5, 1, true).translate(0, th / 2, 0), 0x6b5744));
-    // S3.1: three slightly larger overlapping lobes per tree (3 × 30 = 90 tris) keep the crown volume / layered silhouette of the
-    // old 4–6 lobes (192+ tris) at ~53 % fewer foliage triangles; software tier still draws one lobe.
-    const lobes = v === 0 ? [[0.02, 5.72, 0, 1.98, 1.62, 1.9, 1.02], [1.22, 4.98, 0.34, 1.42, 1.2, 1.38, 0.9], [-1.12, 4.94, -0.3, 1.38, 1.15, 1.32, 0.86]]
-      : v === 1 ? [[0.08, 5.86, -0.05, 1.82, 1.7, 1.76, 1.02], [1.05, 5.1, -0.62, 1.4, 1.25, 1.36, 0.9], [-0.98, 5.15, 0.52, 1.42, 1.22, 1.4, 0.88]]
-      : [[0, 5.55, 0.05, 1.98, 1.5, 1.86, 1.02], [-1.15, 4.98, 0.55, 1.38, 1.1, 1.32, 0.88], [1.12, 5.18, -0.42, 1.44, 1.14, 1.36, 0.94]];
-    const use = detail ? lobes : lobes.slice(0, 1);   // software tier: one lightweight crown per tree (vertex-bound SwiftShader)
+    // S3.2: detailed GPU trunks restore the tapered capped trunk + root collar (56 tris/tree); the software tier keeps open-ended 5-seg trunks.
+    if (detail) {
+      trunk.push(paint(new THREE.CylinderGeometry(0.10, 0.205, th, 7).translate(0, th / 2, 0), 0x6b5744));
+      trunk.push(paint(new THREE.CylinderGeometry(0.245, 0.3, 0.24, 7).translate(0, 0.12, 0), 0x5c4b3b));
+    } else trunk.push(paint(new THREE.CylinderGeometry(0.10, 0.205, th, 5, 1, true).translate(0, th / 2, 0), 0x6b5744));
+    // S3.2: the full irregular crown is back for real GPUs — 4 overlapping lobes chosen from these 5–6 lobe layouts (S3.1's 3-lobe/90-tri
+    // LOD drew visibly blobby crowns, the user asked for the detailed look again). Software tier: one lightweight lobe per tree.
+    const lobes = v === 0 ? [[0, 5.55, 0, 1.78, 1.45, 1.72, 1.0], [1.12, 4.92, 0.32, 1.28, 1.1, 1.25, 0.9], [-1.05, 4.86, -0.28, 1.24, 1.06, 1.2, 0.84], [0.14, 6.5, 0.12, 1.18, 1.02, 1.22, 1.08], [-0.3, 4.95, 0.98, 0.98, 0.86, 0.98, 0.94]]
+      : v === 1 ? [[0.1, 5.7, 0, 1.55, 1.55, 1.5, 1.0], [0.95, 5.05, -0.72, 1.25, 1.16, 1.22, 0.88], [-0.92, 5.1, 0.52, 1.28, 1.14, 1.3, 0.9], [-0.25, 6.75, -0.1, 1.28, 1.2, 1.22, 1.09], [0.78, 5.4, 0.82, 0.98, 0.92, 1.0, 0.97], [-0.72, 4.45, -0.62, 0.88, 0.8, 0.9, 0.8]]
+      : [[0, 5.35, 0, 1.82, 1.32, 1.68, 1.0], [-1.08, 4.95, 0.55, 1.25, 1.02, 1.2, 0.88], [1.06, 5.2, -0.42, 1.32, 1.06, 1.26, 0.95], [0.2, 6.25, 0.3, 1.32, 0.98, 1.26, 1.07], [-0.35, 5.05, -0.88, 1.06, 0.9, 1.02, 0.86]];
+    const use = detail ? lobes.slice(0, 4) : lobes.slice(0, 1);   // GPU: four lobes (168 tris); software: one lightweight crown
     use.forEach((L, k) => foliage.push(leafGeom(L[0], L[1], L[2], L[3], L[4], L[5], L[6], 31 + v * 17 + k * 7, detail)));
     return { trunk: mergeGeometries(trunk.map(g => g.index ? g.toNonIndexed() : g)), foliage: mergeGeometries(foliage) };
   };
@@ -1342,8 +1346,8 @@ export function buildS2World(ctx) {
       const d2 = new THREE.CylinderGeometry(0.3, 0.3, 0.012, 12); d2.translate(x, y + 0.052, z); covers.push(paint(d2, 0x4c5258));
     }
     addMerged(covers, VCM({ metalness: 0.55, roughness: 0.5, env: 0.5 }), { cast: false });
-    // ---- galvanised roadside guardrails on the main boulevards around the hub (posts every 5.8 m + twin rail; S3.1 trimmed from 3.4 m
-    //      and from the wider metro box, since posts were a top-5 triangle consumer at ~90k tris for sub-pixel trim)
+    // ---- galvanised roadside guardrails on the main boulevards around the hub (posts every 3.4 m + twin rail over the wider metro box;
+    //      S3.2 restored the dense posts and full coverage after the S3.1 LOD trim)
     const grPost = [], grRail = [];
     for (const w of drivable) {
       const t = w.tags, cls = t.highway; if (!['primary', 'secondary'].includes(cls) || t.tunnel || t.bridge || roadY(t) > 1 || !t.name) continue;
@@ -1353,9 +1357,9 @@ export function buildS2World(ctx) {
         for (let i = 1; i < pts.length; i++) {
           const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); if (l < 2) continue;
           const tx = dx / l, tz = dz / l, nx = -tz * side, nz = tx * side, off = hw + 0.5, heading = Math.atan2(dx, dz);
-          let s = 2.2; while (s < l) { const px = a[0] + tx * s + nx * off, pz = a[1] + tz * s + nz * off; if (inBox(px, pz, { x0: -360, x1: 620, z0: -620, z1: 470 })) grPost.push(bx(0.09, 0.72, 0.09, px, 0.03 + 0.36, pz, 0xcbd4da, heading)); s += 5.8; }
+          let s = 2.2; while (s < l) { const px = a[0] + tx * s + nx * off, pz = a[1] + tz * s + nz * off; if (inBox(px, pz, { x0: -420, x1: 900, z0: -900, z1: 520 })) grPost.push(bx(0.09, 0.72, 0.09, px, 0.03 + 0.36, pz, 0xcbd4da, heading)); s += 3.4; }
           const mx = (a[0] + b[0]) / 2 + nx * off, mz = (a[1] + b[1]) / 2 + nz * off;
-          if (inBox(mx, mz, { x0: -360, x1: 620, z0: -620, z1: 470 })) { grRail.push(bx(0.075, 0.17, l - 0.18, mx, 0.03 + 0.56, mz, 0xd5dde2, heading)); grRail.push(bx(0.06, 0.11, l - 0.18, mx, 0.03 + 0.33, mz, 0xc0cbd2, heading)); }
+          if (inBox(mx, mz, { x0: -420, x1: 900, z0: -900, z1: 520 })) { grRail.push(bx(0.075, 0.17, l - 0.18, mx, 0.03 + 0.56, mz, 0xd5dde2, heading)); grRail.push(bx(0.06, 0.11, l - 0.18, mx, 0.03 + 0.33, mz, 0xc0cbd2, heading)); }
         }
       }
     }
